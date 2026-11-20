@@ -89,10 +89,10 @@ def test_newer_data_already_on_server_is_shown_honestly(ctx_factory, mock):
     assert "Showing the latest data" in t.inner_text() or "already up to date" in t.inner_text(); assert pg.inner_text("#rfval") == "13 Nov, 4:42 PM IST"
 
 
-def test_toast_sits_on_the_right_edge_of_the_screen_and_can_be_dismissed(ctx_factory, mock):
+def test_toast_sits_top_right_of_the_screen_and_can_be_dismissed(ctx_factory, mock):
     pg = start(ctx_factory, mock, "fail"); pg.click("#rfbtn"); t = pg.locator(".tst.error"); t.wait_for(timeout=8000)
     b = t.bounding_box(); rf = pg.locator(".rfcard").bounding_box(); vp = pg.viewport_size
-    assert vp["width"] - (b["x"] + b["width"]) <= 28 and vp["height"] - (b["y"] + b["height"]) <= 28, ("on the right edge, at the bottom", b, vp)
+    assert vp["width"] - (b["x"] + b["width"]) <= 28 and b["y"] <= 28, ("on the right edge, at the top", b, vp)
     assert not (b["x"] < rf["x"] + rf["width"] and b["x"] + b["width"] > rf["x"] and b["y"] < rf["y"] + rf["height"] and b["y"] + b["height"] > rf["y"]), "never on the Last refreshed card"
     t.locator(".cl2").click(); pg.wait_for_selector(".tst", state="detached")
 

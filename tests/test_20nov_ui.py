@@ -34,20 +34,21 @@ def test_success_text_has_no_rate_of_one(page):
 
 
 # ---------------------------------------------------------------- toasts
-def test_toast_text_is_short_and_sits_on_the_right_edge(page):
+def test_toast_text_is_short_and_sits_top_right(page):
     page.evaluate("notify({kind: 'success', title: 'Pulled from Jira', text: '12 tickets updated', meta: '1,041 tickets read'})")
     t = page.locator(".tst.success"); t.wait_for(); page.wait_for_timeout(300)
     b = t.bounding_box(); vp = page.viewport_size
-    assert vp["width"] - (b["x"] + b["width"]) <= 28 and vp["height"] - (b["y"] + b["height"]) <= 28 and b["height"] <= 90, (b, vp)
+    assert vp["width"] - (b["x"] + b["width"]) <= 28 and b["y"] <= 28 and b["height"] <= 90, (b, vp)      # top right corner of the screen
     assert t.inner_text().replace("\n", " ").replace("×", "").split() == "Pulled from Jira 12 tickets updated 1,041 tickets read".split()
 
 
-def test_toast_on_a_phone_sits_above_the_bottom_bar(ctx_factory, mock):
+def test_toast_on_a_phone_sits_at_the_very_top_and_covers_no_refresh_button(ctx_factory, mock):
     pg = ctx_factory(width=390, height=844); pg.goto(mock.url + "/index.html"); pg.wait_for_function("() => document.querySelectorAll('#mlist .item, #mlist button, #map .card').length > 0")
     pg.evaluate("notify({kind: 'info', title: 'Pulled from Jira', text: 'No tickets updated', meta: '1,041 tickets read'})"); t = pg.locator(".tst.info"); t.wait_for(); pg.wait_for_timeout(300)
-    b = t.bounding_box(); bar = pg.evaluate("() => { const e = document.querySelector('.mbar, .tabbar, #mobtabs, nav.bottom'); if (e) { const r = e.getBoundingClientRect(); return r.top; } return null; }")
-    assert b["x"] >= 0 and b["x"] + b["width"] <= 390 + 1 and b["y"] + b["height"] <= 844 - 60, b
-    if bar: assert b["y"] + b["height"] <= bar + 1, (b, bar)      # never on top of the bottom bar
+    b = t.bounding_box()
+    assert b["x"] >= 0 and b["x"] + b["width"] <= 391 and b["y"] <= 16, b      # the very top of the screen
+    hit = pg.evaluate("""b => [...document.querySelectorAll('#rfbtn, #guidebtn, .rfcard .ibtn')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top < 90 && !(r.right < b.x || r.left > b.x + b.width || r.bottom < b.y || r.top > b.y + b.height); }).map(e => e.id || e.className)""", b)
+    assert not hit, hit      # the toast never covers the Refresh button, the Guide button or the (i) next to Last refreshed
 
 
 # ---------------------------------------------------------------- Sprint end marker
@@ -128,3 +129,23 @@ def test_panel_fits_the_screen(ctx_factory, mock, w, h):
     assert r["over"] <= 1 and r["bars"] and r["facts"], r
     pg.evaluate("openItem('t', 'PROD-9111')"); pg.wait_for_timeout(200)
     r = pg.evaluate("() => { const d = document.querySelector('#drawer'); return d.scrollWidth - d.clientWidth; }"); assert r <= 1
+
+
+# ---------------------------------------------------------------- chart labels
+def test_now_label_finds_a_free_spot_in_awkward_places(page):
+    open_bd(page)
+    r = page.evaluate("""() => { const box = [60, 16, 1000 - 16 + 6, 16 + 238], out = [];
+      const lines = [[[600, 40], [900, 200], [984, 236]], [[600, 60], [984, 238]]];      // two lines falling to the bottom right, like the real chart
+      [[984, 236], [984, 120], [984, 30], [500, 236], [500, 30], [60, 236]].forEach(([x, y]) => { const p = placeNowLabel(x, y, 89, 12, box, lines, [[60, 16, 200, 38], [906, 16, 984, 38]]); const l = p.a === 'start' ? p.x : p.x - 89; out.push({ at: [x, y], rect: [l, p.y - 10, l + 89, p.y + 4], h: p.h }); });
+      return { out, box }; }""")
+    for o in r["out"]:
+        l, t, rr, b = o["rect"]; assert l >= 60 - 2 and rr <= 1000 - 16 + 8 and t >= 16 and b <= 16 + 238, o      # inside the plot, never on the axis text below it
+    low = r["out"][0]; assert low["rect"][3] <= 16 + 238 - 1 and low["h"] == 0, low      # the case from the screenshot: a dot low on the right edge
+
+
+@pytest.mark.parametrize("w,h", [(1440, 900), (1024, 768), (390, 844)])
+def test_no_chart_text_overlaps_other_chart_text(ctx_factory, mock, w, h):
+    pg = ctx_factory(width=w, height=h); pg.goto(mock.url + "/index.html"); open_bd(pg); pg.evaluate("() => { bdDay = 3; setGuide(3, true); renderDay(); }"); pg.wait_for_timeout(250)
+    bad = pg.evaluate("""() => { const out = []; document.querySelectorAll('#v-bd svg').forEach(svg => { const ts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && getComputedStyle(t).visibility !== 'hidden' && t.getAttribute('visibility') !== 'hidden' && !t.closest('[visibility=hidden]'));
+        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { if (/rotate/.test(ts[i].getAttribute('transform') || '') && /rotate/.test(ts[j].getAttribute('transform') || '')) continue; const a = ts[i].getBoundingClientRect(), b = ts[j].getBoundingClientRect(); const ow = Math.min(a.right, b.right) - Math.max(a.left, b.left), oh = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (ow > 2 && oh > 2) out.push(ts[i].textContent.trim() + ' / ' + ts[j].textContent.trim()); } }); return out.slice(0, 8); }""")
+    assert not bad, (w, bad)

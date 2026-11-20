@@ -22,6 +22,10 @@ CHECK = """() => {
   const leaves = [...scope.querySelectorAll('*')].filter(e => vis(e) && !e.closest('svg') && !e.closest('.tip, #gtip, #tip, #toasts, #stack, .sr, select, option') && e.children.length === 0 && (e.textContent || '').trim().length > 0);
   for (let i = 0; i < leaves.length; i++) for (let j = i + 1; j < leaves.length; j++) { const a = leaves[i], b = leaves[j]; if (a.contains(b) || b.contains(a)) continue; const p = a.getBoundingClientRect(), q = b.getBoundingClientRect();
     const w = Math.min(p.right, q.right) - Math.max(p.left, q.left), h = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top); if (w > 3 && h > 3) out.push('text overlaps: ' + label(a) + ' and ' + label(b)); }
+  document.querySelectorAll('svg').forEach(svg => { if (!vis(svg)) return; const sr = svg.getBoundingClientRect(), ts = [...svg.querySelectorAll('text')].filter(x => x.textContent.trim() && !x.closest('[visibility=hidden]') && x.getAttribute('visibility') !== 'hidden');
+    ts.forEach(x => { const r = x.getBoundingClientRect(); if (r.left < sr.left - 1 || r.right > sr.right + 1) out.push('chart text outside its chart: ' + x.textContent.trim().slice(0, 24)); });
+    for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const ta = ts[i].getAttribute('transform') || '', tb = ts[j].getAttribute('transform') || ''; if (/rotate/.test(ta) && /rotate/.test(tb)) continue;      // tilted names run side by side, their boxes overlap but the letters do not
+      const a = ts[i].getBoundingClientRect(), b = ts[j].getBoundingClientRect(), ow = Math.min(a.right, b.right) - Math.max(a.left, b.left), oh = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (ow > 2 && oh > 2) out.push('chart text overlap: ' + ts[i].textContent.trim().slice(0, 18) + ' x ' + ts[j].textContent.trim().slice(0, 18)); } });
   return out.slice(0, 12);
 }"""
 
