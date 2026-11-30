@@ -68,6 +68,17 @@ jobs:
         if: always()
         with:
           path: _site
-      - id: deploy
+      - id: deploy                 # the GitHub Pages copy is secondary (the team link is Vercel); GitHub sometimes loses the uploaded artifact, so a failure here is retried once
         if: always()
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - name: Wait before retrying the Pages deploy
+        if: always() && steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy2
+        if: always() && steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Say so when the Pages copy is stale
+        if: always() && steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: echo "::warning::The GitHub Pages copy was not updated. The Jira pull and the data save worked, so the Vercel link is current."
