@@ -9,10 +9,27 @@ SPRINT_IDS = {"S16": 1059, "S17": 1060, "S18": 1093, "S19": 1126, "S20": 1159, "
 # working window per sprint for the burndown: Mon to Fri, 11:00 to 19:00 IST, 8 h a day, 64 h capacity
 WIN = {"S16": ("2026-06-21", "2026-07-06"), "S17": ("2026-07-07", "2026-07-21"), "S19": ("2026-08-24", "2026-09-07"), "S20": ("2026-09-08", "2026-09-22"),
        "S21": ("2026-09-28", "2026-10-09"), "S22": ("2026-10-12", "2026-10-23"), "S23": ("2026-10-26", "2026-11-06"), "S24": ("2026-11-11", "2026-11-20")}
-SPRINT_START = {"S24": "2026-11-09"}          # real sprint start, used to split time logged in earlier sprints
-SHOW_BD = {"S20", "S21", "S22", "S23", "S24"}    # sprints shown in the dashboard: status history is read for these
-DESC_SPRINTS = {"S22", "S23", "S24"}           # descriptions refreshed for these sprints (older ones are kept)
-ROLLOVER_SPRINTS = {"S24"}                     # hours rule: task hours = original estimate minus time logged before the sprint start
+SPRINT_START = {"S24": "2026-11-09"}          # real sprint start, used to split time logged in earlier sprints; sprints the board adds later take it from the board
+
+
+class FromSprint:
+    """A rule by sprint number, so a new sprint on the board is picked up without editing this file."""
+    def __init__(self, n): self.n = n
+    def __contains__(self, k): return isinstance(k, str) and k[:1] == "S" and k[1:].isdigit() and int(k[1:]) >= self.n
+
+
+def after_planning(start):
+    """Sprint Planning takes the first two working days of a sprint and carries no capacity, so work starts on the third working day."""
+    d, n = dt.date.fromisoformat(start[:10]), 0
+    while n < 2:
+        if d.weekday() < 5: n += 1
+        d += dt.timedelta(1)
+    while d.weekday() > 4: d += dt.timedelta(1)
+    return d.isoformat()
+
+SHOW_BD = FromSprint(20)                      # sprints shown in the dashboard (Sprint 20 and every later one): status history is read for these
+DESC_SPRINTS = FromSprint(22)                 # descriptions refreshed for these sprints (older ones are kept)
+ROLLOVER_SPRINTS = FromSprint(24)                # hours rule: task hours = original estimate minus time logged before the sprint start
 BOARD = 243
 FIELDS = ["summary", "status", "assignee", "issuetype", "parent", "timeoriginalestimate", "worklog", "customfield_10044", "customfield_10020", "created", "updated", "statuscategorychangedate", "labels", "reporter", "duedate", "timespent", "issuelinks"]
 EXTRA_FIELDS = ["attachment", "comment"]       # names of attached files and the comment history, shown in the ticket drawer (names only, no files are stored)
@@ -220,8 +237,8 @@ def week_days(a, b):
 
 
 def sprint_label(date_str):
-    starts = [("S22", "2026-10-12"), ("S23", "2026-10-26"), ("S24", "2026-11-09"), ("S25", "2026-11-24")]
-    n, s = 25, dt.date.fromisoformat("2026-11-24")
+    starts = [("S22", "2026-10-12"), ("S23", "2026-10-26"), ("S24", "2026-11-09"), ("S25", "2026-11-30")]
+    n, s = 25, dt.date.fromisoformat("2026-11-30")
     while s < dt.date.fromisoformat(date_str):
         n += 1; s += dt.timedelta(14); starts.append((f"S{n}", s.isoformat()))
     lab = ""
@@ -241,7 +258,7 @@ def main():
             m = re.match(r"Sprint (\d+)$", sp["name"])
             if m and f"S{m.group(1)}" not in sprints and sp.get("startDate"):
                 k = f"S{m.group(1)}"; sprints[k] = sp["id"]
-                WIN[k] = (sp["startDate"][:10], sp["endDate"][:10]); names[k] = {"id": k, "name": sp["name"], "r": ""}
+                WIN[k] = (after_planning(sp["startDate"]), sp["endDate"][:10]); names[k] = {"id": k, "name": sp["name"], "r": ""}
     except Exception as ex:
         print("board lookup skipped:", ex)
     spdates = {}
@@ -257,6 +274,8 @@ def main():
             at += 50
     except Exception as ex:
         print("sprint dates skipped:", ex)
+    for k_, sid_ in sprints.items():
+        if sid_ in spdates: SPRINT_START.setdefault(k_, spdates[sid_][0])
     extra, info = {}, {}
     keys = sorted(sprints, key=lambda k: int(k[1:]))
     stories, epics, desc = {}, {}, {}
@@ -305,7 +324,7 @@ def main():
             bd[sk] = {"name": names.get(sk, {}).get("name", sk.replace("S", "Sprint ")), "win": [st, en], "start": sd[0], "end": sd[1], "tasks": sorted(tl, key=lambda r: r["k"]), "stories": sl, "epics": sorted(el_, key=lambda r: r["k"]),
                       "audit": {**audit, "afterWindow": round(audit["afterWindow"], 2)},
                       "people": {p: {"E": round(v["E"], 2), "logs": {d: round(h, 2) for d, h in sorted(v["logs"].items())}, "burn": {d: round(h, 2) for d, h in sorted(v["burn"].items())}, "over": round(v["over"], 2)} for p, v in ppl.items() if v["E"] > 0 or v["logs"]}}
-            if sk != "S24": bd[sk]["note"] = "Shows only work still attached to the sprint in Jira; tasks moved out at closure are not included."
+            if sk not in ("S24", "S25"): bd[sk]["note"] = "Shows only work still attached to the sprint in Jira; tasks moved out at closure are not included."
         else:
             bd[sk] = {"name": names.get(sk, {}).get("name", sk.replace("S", "Sprint ")), "win": None, "people": {}}
         # ---------- map: stories and their tasks in this sprint
@@ -336,7 +355,7 @@ def main():
             if sk in DESC_SPRINTS and f.get("description"): desc[k] = adf_md(f["description"]).strip()
             if sk in SHOW_BD and extras(x): extra[k] = extras(x)
             info[k] = infox(x)
-    if total < 200 or not any(s['sprint'] == 'S24' for s in stories.values()):
+    if total < 200 or not any(s['sprint'] in SHOW_BD for s in stories.values()):
         raise RuntimeError(f"Jira returned too little data ({total} issues); data files left unchanged")
     # epics: assignee and description
     if epics:

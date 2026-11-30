@@ -982,7 +982,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 let D = /*DATA*/{sprints:[],epics:[],stories:[],desc:{}};
 let BD = /*BD*/{}, META = /*META*/null, RUNS = /*RUNS*/[], LEAVE = /*LEAVE*/{};
 const REFRESH_URL = 'https://sprint-dashboard-umber.vercel.app/api/refresh';   // address of the refresh relay (relay/worker.js); it holds the GitHub token, the page holds none
-const SHOW = ['S20', 'S21', 'S22', 'S23', 'S24'];          // sprints offered in the dashboard
+const isShown = id => /^S\d+$/.test(id) && +id.slice(1) >= 20;          // Sprint 20 and every later sprint the board has is offered in the dashboard
 const CAP = 64, WH0 = 11, DH = 8, SCHED_START = '2026-11-13', SLOTS = [[10, 50], [18, 50]];
 const TEAM = ['Nikita', 'Sumit', 'Aditi', 'Abhishek', 'Rushikesh', 'Chetan', 'Nitin', 'Rujin'];
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -995,17 +995,19 @@ const sg = d => d > 0.05 ? '+' + f1(d) : d < -0.05 ? '−' + f1(-d) : '0';
 const ini = n => n && n !== 'Unassigned' ? n.slice(0, 2).toUpperCase() : '–';
 let SP = [], IDX = {}, E = {}, S = {}, T = {}, TK = {};
 function ingest() {
-  SP = D.sprints.filter(s => SHOW.includes(s.id)); IDX = {}; D.sprints.forEach((s, i) => IDX[s.id] = i);
+  SP = D.sprints.filter(s => isShown(s.id)); IDX = {}; D.sprints.forEach((s, i) => IDX[s.id] = i);
   E = {}; S = {}; T = {}; TK = {}; D.epics.forEach(e => E[e.key] = e); D.epics.forEach(e => TK[e.key] = { t: e.title, s: e.s || '', h: null, a: e.a, k: 'Epic' });
-  D.stories.filter(s => SHOW.includes(s.sprint)).forEach(s => { S[s.key] = s; TK[s.key] = { t: s.title, s: s.s || '', h: s.tasks.length ? null : (s.own || 0), a: s.a, k: 'Story' }; s.tasks.forEach(t => { T[t.key] = Object.assign({ story: s.key }, t); TK[t.key] = { t: t.t, s: t.s, h: t.h, a: t.a, k: 'Task' }; }); });
+  D.stories.filter(s => isShown(s.sprint)).forEach(s => { S[s.key] = s; TK[s.key] = { t: s.title, s: s.s || '', h: s.tasks.length ? null : (s.own || 0), a: s.a, k: 'Story' }; s.tasks.forEach(t => { T[t.key] = Object.assign({ story: s.key }, t); TK[t.key] = { t: t.t, s: t.s, h: t.h, a: t.a, k: 'Task' }; }); });
 }
 const SCOPE = () => Object.assign({ space: 'Product Development', board: 'PROD board' }, (D && D.scope) || {});
 function paintScope() { const b = $('#scopebar'); if (!b) return; const c = SCOPE(); b.innerHTML = `<span>Space</span><b>${esc(c.space)}</b><span class="sep" aria-hidden="true">·</span><span>Board</span><b>${esc(c.board)}</b>`; }
 ingest(); paintScope();
 const hrs = s => s.tasks.length ? s.tasks.reduce((a, t) => a + (t.h || 0), 0) : (s.own || 0);
-let tab = 'map', stack = [], selMap = ['S22', 'S23', 'S24'], selOne = 'S24', bdWho = 'Team';
-try { const x = JSON.parse(localStorage.getItem('sprintdash.map') || 'null'); if (Array.isArray(x)) selMap = x.filter(i => SHOW.includes(i)); const y = localStorage.getItem('sprintdash.one'); if (SHOW.includes(y)) selOne = y; } catch (e) {}
+let tab = 'map', stack = [], selMap = [], selOne = '', bdWho = 'Team';
+try { const x = JSON.parse(localStorage.getItem('sprintdash.map') || 'null'); if (Array.isArray(x)) selMap = x.filter(i => isShown(i)); const y = localStorage.getItem('sprintdash.one'); if (isShown(y)) selOne = y; } catch (e) {}
 const spName = id => (SP.find(s => s.id === id) || { name: id }).name;
+function fixSel() { selMap = selMap.filter(i => SP.some(s => s.id === i)); if (!selMap.length) selMap = SP.slice(-2).map(s => s.id); if (!SP.some(s => s.id === selOne) && SP.length) selOne = SP[SP.length - 1].id; }   // a sprint the data does not hold yet falls back to the newest one
+fixSel();
 
 function md(t) {
   let h = esc(String(t || '').replace(/<custom[^>]*>(https?:\/\/[^<\s]+)<\/custom>/g, '[Open link]($1)'));
@@ -1109,7 +1111,7 @@ function leaveInSprint(name, sp) {
 }
 function renderCap() {
   const by = {}; D.stories.filter(s => s.sprint === selOne).forEach(s => (s.tasks.length ? s.tasks : [{ a: s.a, h: s.own }]).forEach(t => by[t.a] = (by[t.a] || 0) + (t.h || 0)));
-  const names = selOne === 'S24' ? ['Nikita', 'Sumit', 'Aditi', 'Abhishek', 'Rushikesh', 'Nitin'] : TEAM.filter(n => (by[n] || 0) > 0);
+  const names = +selOne.slice(1) >= 25 ? ['Nikita', 'Sumit', 'Aditi', 'Abhishek', 'Rushikesh'].concat((by.Nitin || 0) > 0 ? ['Nitin'] : []) : selOne === 'S24' ? ['Nikita', 'Sumit', 'Aditi', 'Abhishek', 'Rushikesh', 'Nitin'] : TEAM.filter(n => (by[n] || 0) > 0);
   const rows = names.map(n => { const lv = leaveInSprint(n, selOne); return { n, h: by[n] || 0, lv, cap: CAP - lv }; });
   if (!rows.length) { $('#v-cap').innerHTML = `<div class="empty">No estimated team work recorded for ${esc(spName(selOne))}.</div>`; return; }
   const avail = $('#v-cap').clientWidth || 1300, W = Math.max(300, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
@@ -1480,7 +1482,7 @@ function renderLog() {
   const cnt = { ok: 0, bad: 0, warn: 0, up: 0 }; days.forEach(d => [0, 1].forEach(i => { const c = cell(d, i).c; if (cnt[c] != null) cnt[c]++; }));
   const inM = ms => { const x = Math.max(0, Math.round((ms - m.now) / 60000)); return x < 1 ? 'less than a minute' : x < 60 ? x + ' min' : Math.floor(x / 60) + ' h' + (x % 60 ? ' ' + (x % 60) + ' min' : ''); };
   const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
-  const picker = `<div class="pick" style="margin-bottom:14px"><label class="field"><span class="fl">Sprint</span><select id="plsel" class="ctl" aria-label="Sprint">${SHOW.slice().reverse().map(id => `<option value="${esc(id)}" ${id === selOne ? 'selected' : ''}>${esc(spName(id))}</option>`).join('')}</select></label></div>`;
+  const picker = `<div class="pick" style="margin-bottom:14px"><label class="field"><span class="fl">Sprint</span><select id="plsel" class="ctl" aria-label="Sprint">${SP.map(x => x.id).reverse().map(id => `<option value="${esc(id)}" ${id === selOne ? 'selected' : ''}>${esc(spName(id))}</option>`).join('')}</select></label></div>`;
   $('#v-log').innerHTML = picker + `<div class="sched3">
       <div class="stat s1"><span class="fl">Timers</span><b>Every day, twice a day</b><small>10:50 AM and 6:50 PM IST</small></div>
       <div class="stat s2"><span class="fl">${lab('Next scheduled pull', 'next')}</span><b>${m.next ? esc(tfmt(m.next.t)) : '–'}</b><small>${m.next ? 'in ' + inM(m.next.t) : ''}</small></div>
@@ -1566,7 +1568,7 @@ function openItem(kind, key) {
   stack = stack.slice(); if (stack[stack.length - 1] !== key) stack.push(key);
   const o = kind === 'e' ? E[key] : kind === 's' ? S[key] : T[key]; let h = '<button class="x" data-close>Close</button>' + crumbs();
   if (kind === 'e') {
-    const ss = D.stories.filter(s => s.epic === key && SHOW.includes(s.sprint)).sort((a, b) => IDX[a.sprint] - IDX[b.sprint]), hh = ss.reduce((a, s) => a + hrs(s), 0), pp = ss.reduce((a, s) => a + (s.sp || 0), 0);
+    const ss = D.stories.filter(s => s.epic === key && isShown(s.sprint)).sort((a, b) => IDX[a.sprint] - IDX[b.sprint]), hh = ss.reduce((a, s) => a + hrs(s), 0), pp = ss.reduce((a, s) => a + (s.sp || 0), 0);
     h += `<span class="kind epic">Epic</span><h2>${esc(o.title)}</h2><a class="link" target="_blank" rel="noopener" href="${J(key)}">${esc(key)} in Jira</a>
       ${whereLine()}<div class="facts">${fact(esc(o.a || 'Unassigned'), 'Assignee')}${whoFacts(key)}${fact(ss.length, 'User stories')}${fact(f1(hh) + ' h', 'Original estimate', true)}${pp ? fact(pp, 'Story points, total of its user stories', true) : ''}</div>
       ${infoBlocks(key, ...taskTime(ss.flatMap(x => x.tasks.length ? x.tasks : [{ key: x.key, h: x.own }])))}${descBlock(key)}<div class="sec"><div class="lb">User stories (${ss.length})</div><div class="list">${ss.map(s => `<button class="item story" data-s="${esc(s.key)}"><span class="k">${esc(s.key)}</span><span class="t">${esc(s.title)}</span><span class="h">${f1(hrs(s))} h${s.sp != null ? ' · ' + pts(s) : ''}</span><span class="s">${esc(spName(s.sprint))} · ${esc(s.a)}</span></button>`).join('')}</div></div>${linkBlock(key)}${extraBlocks(key)}`;
@@ -1802,7 +1804,7 @@ async function fetchAll() {   // data of the wrong shape (a half-written or dama
   if (!validMap(d) || !m || typeof m.refreshedAt !== 'string') throw new Error('The data files are not in the expected shape');
   return [d, (bd && typeof bd === 'object' && !Array.isArray(bd)) ? bd : {}, m, Array.isArray(r) ? r : [], (lv && typeof lv === 'object' && !Array.isArray(lv)) ? lv : {}];
 }
-function apply(d, bd, m, r, lv) { LOADFAIL = false; D = d; BD = bd; META = m; RUNS = r; LEAVE = lv || {}; ingest(); paintScope(); selMap = selMap.filter(i => SHOW.includes(i)); closeD(); show(); showMeta(); }
+function apply(d, bd, m, r, lv) { LOADFAIL = false; D = d; BD = bd; META = m; RUNS = r; LEAVE = lv || {}; ingest(); paintScope(); selMap = selMap.filter(i => isShown(i)); fixSel(); closeD(); show(); showMeta(); }
 async function loadData() { apply(...await fetchAll()); }
 const limitToast = (n, resetAt) => ({ kind: 'error', title: 'Daily refresh limit reached', text: n + ' of ' + LIMIT + ' refreshes were used in the last 24 hours. The limit comes from the free Vercel plan, and ' + RESERVE + ' are kept for the scheduled pulls.', meta: (resetAt ? 'You can refresh again after ' + tfmt(resetAt) + '. ' : '') + 'The backup copy at ckvcanary.github.io/sprint-dashboard always shows the latest data.', ms: 15000 });
 // What a refresh is compared with: one line per ticket (title, owner, status, estimate, time logged, labels, due date, reporter, links and comment count) from the data the page shows right now.
