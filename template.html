@@ -1641,7 +1641,8 @@ $('#v-people').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.ke
 /* ---------- leave editor: pick your name, click the days, save ---------- */
 const LV_PEOPLE = ['Abhishek', 'Aditi', 'Chetan', 'Nikita', 'Nitin', 'Rushikesh', 'Sumit'];
 const LEAVE_URL = /github\.io$/.test(location.hostname) ? 'https://sprint-dashboard-umber.vercel.app/api/leave' : '/api/leave';      // on Vercel (and a preview) the relay sits next to the page
-const LEAVE_FILE = /github\.io$|vercel\.app$/.test(location.hostname) ? 'https://raw.githubusercontent.com/ckvcanary/sprint-dashboard/main/data/leave.json' : 'data/leave.json';
+const LEAVE_REMOTE = /github\.io$|vercel\.app$/.test(location.hostname);      // raw.githubusercontent.com keeps old copies for minutes, so the saved file is read from the GitHub API, which shows a new commit at once
+const LEAVE_FILE = LEAVE_REMOTE ? 'https://api.github.com/repos/ckvcanary/sprint-dashboard/contents/data/leave.json?ref=main' : 'data/leave.json';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /* Clicking a day only SELECTS it. The panel under the calendar then sets Full day, Half day or your own hours for the selected days, and Save sends them. Saved leave is amber; a selected day has a dark outline. */
 let lvMe = '', lvMonth = '', lvBusy = false, lvSel = [], lvMode = 'full', lvHours = 3, lvLast = '';
@@ -1698,7 +1699,10 @@ async function lvSave(remove) {
   const match = j => { const f = flatLeave(j); return changes.every(c => { const h = (f.find(x => x.name === who && x.date === c.date) || {}).hours || 0; return +h === c.hours; }); };
   setLeave(lvApply(LEAVE_SRC, changes)); lvSel = []; lvLast = '';          // shown at once; confirmed below when the saved file shows it
   let confirmed = false; renderLeave();
-  for (let i = 0; i < 24 && !confirmed; i++) { await new Promise(res => setTimeout(res, 4000)); try { const j = await (await fetch(LEAVE_FILE + '?v=' + Date.now(), { cache: 'no-store' })).json(); if (match(j)) { confirmed = true; setLeave(j); } } catch (e) {} }
+  for (let i = 0; i < 24 && !confirmed; i++) { await new Promise(res => setTimeout(res, 4000));
+    for (const src of LEAVE_REMOTE ? [LEAVE_FILE + '&v=' + Date.now(), 'data/leave.json?v=' + Date.now()] : [LEAVE_FILE + '?v=' + Date.now()]) {      // the GitHub API first (a new commit shows at once), then this site's own copy (no request limit)
+      try { const j = await (await fetch(src, { cache: 'no-store', headers: src.includes('api.github.com') ? { Accept: 'application/vnd.github.raw+json' } : {} })).json(); if (match(j)) { confirmed = true; setLeave(j); break; } } catch (e) {}
+    } }
   lvBusy = false; if (tab === 'leave') renderLeave(); else if (tab === 'people') renderPeople();
   const verb = remove ? 'removed' : 'saved';
   notify(confirmed ? { kind: 'success', title: remove ? 'Leave removed' : 'Leave saved', text: who + ': ' + changes.length + (changes.length === 1 ? ' day ' : ' days ') + verb + '.' } : { kind: 'info', title: 'Leave sent, not confirmed yet', text: 'It can take a minute to reach the saved file. Open the Leave page again shortly to check.' });

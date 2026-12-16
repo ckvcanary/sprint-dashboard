@@ -553,3 +553,32 @@ def test_removing_the_leave_puts_capacity_back_everywhere(live):
     pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.evaluate("lvMonth = '2026-12'; renderLeave()"); day(pg, "2026-12-09").click(); pg.click("#lvremove"); pg.wait_for_function("!lvBusy && !LEAVE_FLAT.some(x => x.date === '2026-12-09')", timeout=25000)
     pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx"); assert pg.evaluate("[...document.querySelectorAll('.capx tbody tr')].find(r => r.cells[0].innerText.trim() === 'Aditi').cells[3].innerText.trim()") == "64"
     pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Aditi"); assert "of 64 h capacity" in pg.locator(".pplstats .stat").nth(3).inner_text() and "after leave" not in pg.locator(".pplstats .stat").nth(3).inner_text()
+
+
+def test_on_a_vercel_address_the_save_is_confirmed_from_the_github_api_not_the_cached_raw_file(live, browser):
+    """Same code path as the live site: a *.vercel.app host reads the saved file from api.github.com (raw.githubusercontent.com caches for minutes)."""
+    seen = []; c = browser.new_context(viewport={"width": 1440, "height": 900}); c.add_init_script("localStorage.setItem('sd_auth', 'fa9304349b9d');")
+    pg = c.new_page(); pg.errors = []
+    def same_site(route):       # the pretend vercel address is served by the local stand-in, request for request
+        u = route.request.url.replace("http://fake-dash.vercel.app", live.url); route.fulfill(response=route.fetch(url=u))
+    def api(route):
+        seen.append((route.request.url, route.request.headers.get("accept"))); route.fulfill(status=200, body=json.dumps(live.leave()), content_type="application/json", headers={"access-control-allow-origin": "*"})
+    pg.route("http://fake-dash.vercel.app/**", same_site); pg.route("https://api.github.com/**", api); pg.route("https://raw.githubusercontent.com/**", lambda r: (seen.append(("RAW", None)), r.abort())[1])
+    pg.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css")); pg.route("https://fonts.gstatic.com/**", lambda r: r.abort())
+    pg.goto("http://fake-dash.vercel.app/index.html"); pg.wait_for_function("D.stories.length > 0"); assert pg.evaluate("LEAVE_REMOTE") is True
+    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.select_option("#lvme", "Sumit")
+    d = far(5); pick_month(pg, d); day(pg, d).click(); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=30000); c.close()
+    assert seen and all(u.startswith("https://api.github.com/repos/ckvcanary/sprint-dashboard/contents/data/leave.json?ref=main&v=") for u, a in seen if u != "RAW"), seen
+    assert all(a == "application/vnd.github.raw+json" for u, a in seen) and not any(u == "RAW" for u, a in seen)
+    assert ("Sumit", d) in saved(live)
+
+
+def test_when_the_github_api_is_limited_the_save_is_confirmed_from_the_sites_own_copy(live, browser):
+    c = browser.new_context(viewport={"width": 1440, "height": 900}); c.add_init_script("localStorage.setItem('sd_auth', 'fa9304349b9d');")
+    pg = c.new_page()
+    pg.route("http://fake-dash.vercel.app/**", lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace("http://fake-dash.vercel.app", live.url))))
+    pg.route("https://api.github.com/**", lambda r: r.fulfill(status=403, body=json.dumps({"message": "API rate limit exceeded"}), content_type="application/json", headers={"access-control-allow-origin": "*"}))
+    pg.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css")); pg.route("https://fonts.gstatic.com/**", lambda r: r.abort())
+    pg.goto("http://fake-dash.vercel.app/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.select_option("#lvme", "Nikita")
+    d = far(5); pick_month(pg, d); day(pg, d).click(); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=30000); c.close()
+    assert ("Nikita", d) in saved(live)
