@@ -5,7 +5,7 @@ import pytest
 from test_burndown_math import SCEN
 
 pytestmark = pytest.mark.guard
-TABS = ["map", "cap", "bd", "leave", "log", "how"]
+TABS = ["map", "people", "cap", "bd", "leave", "log", "how"]
 WIDTHS = [360, 390, 430, 768, 1024, 1280, 1440]
 
 JS_IBTN = """() => [...document.querySelectorAll('.ibtn')].filter(b => b.offsetParent !== null && b.getBoundingClientRect().width > 0 && !b.classList.contains('ci') && !b.closest('[hidden]') && (!b.checkVisibility || b.checkVisibility())).map(b => {

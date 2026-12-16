@@ -893,6 +893,87 @@ body{padding:0}.wrap{max-width:none;margin:0}
 @media (min-width:721px) and (max-width:1100px){.dlist{overflow-x:auto;-webkit-overflow-scrolling:touch}}
 /* on a phone the second and third line of a toast share one line, so it stays short and clear of the Refresh and Guide buttons */
 @media (max-width:720px){.tst p,.tst small{display:inline!important;margin:0}.tst small::before{content:' · '}.tst{padding:7px 10px 9px 12px;gap:8px}.tst b{line-height:1.25;display:block}}
+
+/* ---------- people (epic, user story, task per person) and the leave calendar ---------- */
+.pplbar2{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;margin:0 0 16px}
+.pplbar2 .seg{margin:0}.pplbar2 .seg button{padding:8px 16px}
+.pdepth{display:inline-flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.pdepth button{font:600 13px var(--sans);height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--lineStrong);background:var(--bg);color:var(--ink);cursor:pointer}
+.pdepth button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:1100px){#v-people .pplstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pplstats .stat{min-width:0}.pplstats .stat .fl{white-space:normal;overflow-wrap:anywhere}.ptr,.ptr.noa{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "k h" "w s";row-gap:6px}.ptr.noa{grid-template-areas:"t t" "k h" "s s"}.ptr .k{grid-area:k}.ptr .t{grid-area:t;white-space:normal}.ptr .who{grid-area:w;min-width:0}.ptr .pst{grid-area:s;justify-self:end}.ptr.noa .pst{justify-self:start}.ptr .h{grid-area:h}.ptr.hd{display:none}}
+.pfold{display:inline-flex;gap:8px;margin-left:auto}.pfold button{font:600 13px var(--sans);height:36px;padding:0 16px;border-radius:9px;border:1px solid var(--lineStrong);background:var(--bg);color:var(--ink);cursor:pointer}.pfold button:hover{background:var(--soft)}
+@media (max-width:720px){.pfold{margin-left:0;width:100%}.pfold button{flex:1}}
+.pplstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.pplstats .stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.pplstats .stat b{font:600 24px var(--sans)}.pplstats .stat small{color:var(--muted);font-size:12px}
+.pplbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.pplbar i{display:block;height:100%;background:var(--blue)}.pplbar i.over{background:var(--red)}
+.kb{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:96px;height:24px;font:700 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;border-radius:7px;white-space:nowrap}
+.kb.e{background:var(--epic);color:var(--epicInk);border:1px solid var(--epicLine)}.kb.s{background:var(--story);color:var(--storyInk);border:1px solid var(--storyLine)}.kb.t{background:var(--task);color:var(--taskInk);border:1px solid var(--taskLine)}
+.pe{border:1px solid var(--epicLine);background:var(--epic);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.pe>summary,.ps>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:14px 96px minmax(0,1fr) auto;gap:12px;align-items:center}
+.pe>summary::-webkit-details-marker,.ps>summary::-webkit-details-marker{display:none}
+.pe>summary{padding:12px 16px;color:var(--epicInk)}.ps>summary{padding:10px 14px;color:var(--storyInk)}
+.pe>summary .tt,.ps>summary .tt{font:600 14px/1.35 var(--sans);min-width:0}
+.pe>summary::before,.ps>summary::before{content:"›";font:600 16px var(--sans);text-align:center;transition:transform .15s}
+.pe[open]>summary::before,.ps[open]>summary::before{transform:rotate(90deg)}
+.pbody{padding:0 12px 12px;background:var(--bg);border-top:1px solid var(--epicLine)}
+.ps{border:1px solid var(--storyLine);background:var(--story);border-radius:12px;margin:12px 0 0;overflow:hidden}
+.pm{font:500 12px var(--sans);opacity:.85;white-space:nowrap;text-align:right}
+.ptasks,.plist{background:var(--bg)}.ptasks{border-top:1px solid var(--storyLine)}
+.plist{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ptr{display:grid;grid-template-columns:96px minmax(0,1fr) 150px 150px 60px;gap:12px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);cursor:pointer;font-size:13px}
+.ptr:first-child{border-top:0}.ptr:hover{background:var(--task)}
+.ptr.noa{grid-template-columns:96px minmax(0,1fr) 150px 60px}
+.ptr.ce{background:var(--epic);box-shadow:inset 4px 0 0 var(--epicInk)}.ptr.ce .k{color:var(--epicInk)}.ptr.ce:hover{background:color-mix(in srgb,var(--epic) 85%,var(--epicInk))}
+.ptr.cs{background:var(--story);box-shadow:inset 4px 0 0 var(--storyInk)}.ptr.cs .k{color:var(--storyInk)}.ptr.cs:hover{background:color-mix(in srgb,var(--story) 85%,var(--storyInk))}
+.ptr.ct{box-shadow:inset 4px 0 0 var(--taskInk)}
+.ptr .k{color:var(--taskInk);font-weight:600}.ptr .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptr .t small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.ptr .h{text-align:right;color:var(--muted)}
+.ptr.hd{cursor:default;background:var(--soft);font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.ptr.hd:hover{background:var(--soft)}
+.pst{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--sans);padding:3px 10px;border-radius:999px;justify-self:start;max-width:100%;white-space:nowrap}
+.pst i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.pst.ok{background:var(--greenBg);color:var(--green)}.pst.wk{background:var(--task);color:var(--taskInk)}.pst.pl{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+@media (max-width:720px){.pplstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pdepth{margin-left:0}.pplbar2 .seg{width:100%;overflow-x:auto}.pplbar2 .seg button{flex:1;padding:8px 10px;white-space:nowrap}
+  .pe>summary,.ps>summary{grid-template-columns:14px 1fr;grid-template-areas:"c b" ". t" ". m"}.pe>summary::before,.ps>summary::before{grid-area:c}.pe>summary .kb,.ps>summary .kb{grid-area:b}.pe>summary .tt,.ps>summary .tt{grid-area:t}.pm{grid-area:m;text-align:left}
+}
+/* sprint strip on Burndown */
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.sdc{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sdc .w{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.sdc .n{font:600 22px var(--sans)}.sdc .l{font:500 11px var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdc.plan{background:var(--soft);border-style:dashed}.sdc.cap{background:color-mix(in srgb,var(--blue) 9%,var(--bg));border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
+.sdc.past{opacity:.6}.sdc.now{box-shadow:0 0 0 2px var(--blue);opacity:1}.sdc.now .l{color:var(--blue);font-weight:700}
+.sph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}.sph h3{margin:0;font:600 17px var(--sans)}.sph span{color:var(--muted);font-size:13px}
+.sfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.sfc{border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:12px 14px;min-width:0}.sfc .fl{display:block;margin-bottom:2px}.sfc b{display:block;font:600 20px var(--sans)}.sfc small{color:var(--muted);font-size:12px}
+@media (max-width:900px){.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.sfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lvl td,.lvl th{padding:10px 12px}
+.panel.term{padding:18px 20px}
+@media (max-width:720px){#lvlist .pplstats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}#lvlist .pplstats .stat{min-width:0;padding:10px}#lvlist .pplstats .stat b{font-size:18px}#lvlist .pplstats .fl{white-space:normal;overflow-wrap:anywhere;letter-spacing:.02em}}
+#lvedit{margin:0 0 16px}
+.lvrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin:0 0 12px}
+.lvmonth{display:flex;align-items:center;gap:6px}.lvmonth b{min-width:140px;text-align:center;font:600 15px var(--sans)}
+.lvmonth button{width:36px;height:36px;border-radius:9px;border:1px solid var(--lineStrong);background:var(--bg);color:var(--ink);font:600 18px var(--sans);cursor:pointer}.lvmonth button:disabled{opacity:.35;cursor:default}
+.lvgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.lvgrid .dn{font:600 11px var(--sans);color:var(--muted);text-align:center;padding:2px 0;letter-spacing:.04em;text-transform:uppercase}
+.lvd{position:relative;min-height:56px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px var(--sans);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6px 8px;cursor:pointer;text-align:left}
+.lvd .h{font:600 11px var(--sans);min-height:13px}
+.lvd .o{position:absolute;right:6px;top:6px;font:600 10px var(--sans);color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 6px;line-height:15px}
+.lvd:hover:not(:disabled){background:var(--soft)}
+.lvd:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lvd:disabled{background:var(--soft);color:var(--faint);cursor:default;border-style:dashed}
+.lvd.pad{visibility:hidden}
+.lvd.today{background:color-mix(in srgb,var(--ink) 11%,var(--bg))}.lvd.today .n{font-weight:700}.lvd.today:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 16%,var(--bg))}
+.lvd.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.lvd.on:hover:not(:disabled){background:var(--amberBg)}
+.lvd.on{background:var(--amberBg);border-color:var(--amber);color:var(--amber)}
+.lvleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:12px 0 0}.lvleg span{display:inline-flex;align-items:center;gap:6px}.lvleg i{width:12px;height:12px;border-radius:4px;border:1px solid var(--lineStrong)}
+.lvleg i.on{background:var(--amberBg);border-color:var(--amber)}.lvleg i.td{background:color-mix(in srgb,var(--ink) 11%,var(--bg))}.lvleg i.sel{border:2px solid var(--ink)}
+.lvdet{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.lvsum{font:500 14px var(--sans);margin:0 0 12px}.lvctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.lvctl .seg{margin:0}.lvhrs{display:block}.lvhrs input{min-width:0;width:120px}
+.lvwarn{color:var(--red);font-size:13px}
+#lvedit .ctl:focus,#lvedit .ctl:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.lvfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+.lvmsg{color:var(--muted);font-size:13px;padding:14px 0}
+@media (max-width:720px){.lvctl .seg{display:flex;width:100%}.lvctl .seg button{flex:1 1 0;min-width:0;white-space:normal;padding:8px 4px;font-size:13px;line-height:1.25}.lvfoot .btn{flex:1 1 40%}.lvd{min-height:48px;padding:5px 6px}.lvmonth b{min-width:110px}.lvrow .field{width:100%}}
 </style>
 
 <script>
@@ -944,6 +1025,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
       <div class="sidesec">Workflow</div>
       <div class="tabs" role="tablist" id="tabs">
       <button class="tab" role="tab" data-tab="map" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tl" data-s="Map">Map</span></button>
+      <button class="tab" role="tab" data-tab="people" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18.5 14.9c1.7.8 2.7 2.4 3 5.1"/></svg><span class="tl" data-s="People">People</span></button>
       <button class="tab" role="tab" data-tab="cap" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="tl" data-s="Capacity">Capacity</span></button>
       <button class="tab" role="tab" data-tab="bd" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18"/><path d="m6 9 4 4 3-3 5 5"/></svg><span class="tl" data-s="Burndown">Burndown</span></button>
       <button class="tab" role="tab" data-tab="leave" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tl" data-s="Leave">Leave</span></button>
@@ -967,6 +1049,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
   </div>
   <div class="loaderr" id="loaderr" role="alert" hidden><b>Could not load the dashboard data</b><p>Check your connection, then press Refresh or reload the page.</p><p class="hint">If it keeps happening, the latest scheduled update may have failed. The Pull log shows every update.</p></div>
   <section id="v-map">    <div class="scopebar" id="scopebar"></div><div class="mapwrap"><div class="map" id="map"></div><div class="mlist" id="mlist"></div><div class="mm" id="mm"></div></div></section>
+  <section id="v-people" hidden></section>
   <section id="v-cap" hidden></section>
   <section id="v-bd" hidden></section>
   <section id="v-leave" hidden></section>
@@ -981,6 +1064,14 @@ body{padding:0}.wrap{max-width:none;margin:0}
 <script>
 let D = /*DATA*/{sprints:[],epics:[],stories:[],desc:{}};
 let BD = /*BD*/{}, META = /*META*/null, RUNS = /*RUNS*/[], LEAVE = /*LEAVE*/{};
+/* Leave is stored as older sprint lists ("S24") plus one "_all" list written by the Leave page. LEAVE_FLAT is every day once; LEAVE is the same days grouped by the sprint that holds the date. */
+let LEAVE_SRC = LEAVE;
+function flatLeave(raw) { const m = new Map(); Object.keys(raw || {}).forEach(k => (Array.isArray(raw[k]) ? raw[k] : []).forEach(x => { if (x && typeof x.name === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') && +x.hours > 0) m.set(x.name + '|' + x.date, x); })); return [...m.values()]; }
+function spOfDate(d) { for (const id of Object.keys(BD)) { const b = BD[id], r = b && ((b.start && b.end) ? [b.start, b.end] : b.win); if (r && r[0] <= d && d <= r[1]) return id; } return ''; }
+function normLeave(raw) { const out = {}; Object.keys(raw || {}).forEach(k => { if (k !== '_all' && Array.isArray(raw[k])) out[k] = raw[k].slice(); });
+  flatLeave({ a: (raw && raw._all) || [] }).forEach(x => { const sp = spOfDate(x.date); if (!sp) return; const a = out[sp] = out[sp] || []; if (!a.some(y => y.name === x.name && y.date === x.date)) a.push(x); }); return out; }
+let LEAVE_FLAT = flatLeave(LEAVE); LEAVE = normLeave(LEAVE);
+function setLeave(raw) { LEAVE_SRC = raw || {}; LEAVE_FLAT = flatLeave(LEAVE_SRC); LEAVE = normLeave(LEAVE_SRC); }
 const REFRESH_URL = 'https://sprint-dashboard-umber.vercel.app/api/refresh';   // address of the refresh relay (relay/worker.js); it holds the GitHub token, the page holds none
 const isShown = id => /^S\d+$/.test(id) && +id.slice(1) >= 20;          // Sprint 20 and every later sprint the board has is offered in the dashboard
 const CAP = 64, WH0 = 11, DH = 8, SCHED_START = '2026-11-13', SLOTS = [[10, 50], [18, 50]];
@@ -1366,9 +1457,11 @@ function leavePanel(sel) {
   const eff = sel.filter(r => r.leaveH > .05), head = `<div class="cardhead"><h3>Leave and time off${tip('leave')}</h3><button type="button" class="btn ghost sm" data-gotab="leave">Open Leave page</button></div>`;
   if (!rows.length) return `<div class="panel" id="leavep" style="margin-top:16px">${head}<div class="empty" style="padding:8px 0">No leave in ${esc(BD[selOne] ? BD[selOne].name : 'this sprint')}</div></div>`;
   const G = '<colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>', sdl = sprintDays(BD[selOne]);
+  const capd = BD[selOne] && BD[selOne].win ? workDays(BD[selOne].win) : [];
+  const capTbl = eff.length ? `<h4 class="sub">Capacity</h4><table class="fit lvg" id="leavecap">${G}<thead><tr><th>Person</th><th>Capacity (h)</th><th>Days with leave</th><th>Leave (h)</th><th>Capacity after leave (h)</th></tr></thead><tbody>${eff.map(r => `<tr><td><b>${esc(r.name)}</b></td><td data-l="Capacity (h)">${f1(CAP)}</td><td data-l="Days with leave">${leaveDaysIn(r.name, selOne)}</td><td data-l="Leave (h)">${f1(r.leaveH)}</td><td data-l="Capacity after leave (h)" class="af">${f1(r.capP)}</td></tr>`).join('')}</tbody></table>` : '';
   return `<div class="panel" id="leavep" style="margin-top:16px">${head}
-    <h4 class="sub">Days on leave</h4><table class="fit lvg">${G}<thead><tr><th>Person</th><th>Date</th><th>Sprint day</th><th>Hours on leave</th><th>Hours available that day</th></tr></thead><tbody>${rows.map(x => { const i = sdl.indexOf(x.date); return `<tr><td><b>${esc(x.name)}</b></td><td data-l="Date">${esc(dayName(x.date) + ' ' + fmtD(x.date))}</td><td data-l="Sprint day">${i >= 0 ? 'Day ' + (i + 1) + ' of 10' : '–'}</td><td data-l="Hours on leave">${f1(x.hours)}</td><td data-l="Hours available that day">${f1(Math.max(0, DH - x.hours))}</td></tr>`; }).join('')}</tbody></table>
-    <h4 class="sub">Capacity</h4><table class="fit lvg" id="leavecap">${G}<thead><tr><th>Person</th><th>Capacity (h)</th><th>Days with leave</th><th>Leave (h)</th><th>Capacity after leave (h)</th></tr></thead><tbody>${eff.map(r => `<tr><td><b>${esc(r.name)}</b></td><td data-l="Capacity (h)">${f1(CAP)}</td><td data-l="Days with leave">${leaveDaysIn(r.name, selOne)}</td><td data-l="Leave (h)">${f1(r.leaveH)}</td><td data-l="Capacity after leave (h)" class="af">${f1(r.capP)}</td></tr>`).join('')}</tbody></table></div>`;
+    <h4 class="sub">Days on leave</h4><table class="fit lvg">${G}<thead><tr><th>Person</th><th>Date</th><th>Sprint day</th><th>Hours on leave</th><th>Hours available that day</th></tr></thead><tbody>${rows.map(x => { const i = sdl.indexOf(x.date), cd = capd.includes(x.date); return `<tr><td><b>${esc(x.name)}</b></td><td data-l="Date">${esc(dayName(x.date) + ' ' + fmtD(x.date))}</td><td data-l="Sprint day">${i >= 0 ? 'Day ' + (i + 1) + ' of 10' + (cd ? '' : ' (planning)') : '–'}</td><td data-l="Hours on leave">${f1(x.hours)}</td><td data-l="Hours available that day">${cd ? f1(Math.max(0, DH - x.hours)) : 'No capacity that day'}</td></tr>`; }).join('')}</tbody></table>
+    ${capTbl}</div>`;
 }
 // one table cell: the label for the phone card, then the value; on a phone the label itself is the tap target (like a field name on a trading screen)
 const cl = (label, key, val, cls) => `<td data-l="${label}"${key ? ` data-tip="@${key}"` : ''}${cls ? ` class="${cls}"` : ''}><span class="v">${val}</span></td>`;
@@ -1392,10 +1485,12 @@ function renderBd() {
   if (bdView === 'rules') bdView = 'overall';
   if (bdView === 'overall') {
     BDV = null;
-    const ov = [['Sprint', esc(s.name)], ['Dates', `${esc(fmtD(s.start || sd[0]))} to ${esc(fmtD(s.end || sd[sd.length - 1]))}`], ['Length', '10 working days']]
-      .concat(plan ? [['Sprint Planning', `Day${plan > 1 ? 's' : ''} 1${plan > 1 ? ' to ' + plan : ''} (${sd.slice(0, plan).map(d => dayName(d) + ' ' + fmtD(d)).join(' and ')}), no capacity counted`]] : [])
-      .concat([['Working time', '11:00 to 19:00 IST'], ['Hours a day', DH + ' hours'], ['Working days', `${wd.length} (days ${plan + 1} to ${plan + wd.length})`], ['Capacity per person', `${CAP} hours = (${wd.length} days) × (${DH} hours)`]]);
-    body = dayWidgets(sd, wd, plan, ad, s) + `<div class="panel term"><div class="tgrid ov">${ov.map(([k, v]) => `<div class="tk">${k}</div><div class="tv">${v}</div>`).join('')}</div></div>
+    const first = s.start || sd[0], last = s.end || sd[sd.length - 1], wkd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const cells = sd.map((d, i) => { const isPlan = i < plan, st = d < ad ? 'past' : d === ad ? 'now' : '', lab = d === ad ? 'Today' : isPlan ? 'Planning' : 'Day ' + (i - plan + 1);
+      return `<div class="sdc ${isPlan ? 'plan' : 'cap'} ${st}" title="${esc(dayName(d) + ' ' + fmtD(d) + (isPlan ? ', Sprint Planning, no capacity' : ''))}"><span class="w">${wkd[new Date(dUTC(d)).getUTCDay()]}</span><span class="n">${+d.slice(8)}</span><span class="l">${lab}</span></div>`; }).join('');
+    const tiles = [['Capacity per person', CAP + ' h', `${wd.length} days × ${DH} h`], ['Working time', '11:00 – 19:00', 'IST, every working day'], ['Working days', String(wd.length), plan ? `Days ${plan + 1} to ${plan + wd.length}` : `Days 1 to ${wd.length}`], ['Sprint Planning', plan ? plan + (plan > 1 ? ' days' : ' day') : 'None', plan ? `Days 1${plan > 1 ? ' to ' + plan : ''}, no capacity` : 'Capacity from day 1']]
+      .map(([k, v, sub]) => `<div class="sfc"><span class="fl">${k}</span><b>${v}</b><small>${sub}</small></div>`).join('');
+    body = dayWidgets(sd, wd, plan, ad, s) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtD(first))} to ${esc(fmtD(last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="sfacts">${tiles}</div></div>
       <div class="panel" id="capov">${capBars('Whole team', rs.length + ' people', aggOf(rs), wd.length)}</div>
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Hours by person</h3></div>${isNarrow() ? groupBarsM(rs) : groupBars(rs)}</div>${leavePanel(rs)}`;
@@ -1440,21 +1535,14 @@ $('#v-bd').addEventListener('mouseleave', () => { const t = $('#tip'); if (t) t.
 /* ---------- leave page: pick a person, see only the days they were on leave, and how leave changes the numbers ---------- */
 let lvWho = 'Team';
 function renderLeave() {
-  const s = BD[selOne], list = LEAVE[selOne] || [], box = $('#v-leave');
-  if (!s || !s.win) { box.innerHTML = `<h2 class="pgtitle">Leave</h2><div class="empty">No time-logging data for ${esc(spName(selOne))}.</div>`; return; }
-  const wd = workDays(s.win), sd = sprintDays(s), real = n => s.people[n] && (s.people[n].E > 0 || Object.keys(s.people[n].logs).length);
-  const names = [...new Set(Object.keys(s.people).filter(real).concat(list.map(x => x.name)))].sort();
-  if (lvWho !== 'Team' && !names.includes(lvWho)) lvWho = 'Team';
-  const who = lvWho === 'Team' ? names : [lvWho], who1 = lvWho === 'Team' ? 'Everyone' : lvWho;
-  const cap = who.map(n => { const lv = leaveInSprint(n, selOne); return { n, lv, after: CAP - lv }; });
-  const days = list.filter(x => who.includes(x.name) && wd.includes(x.date)).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
-  const tl = cap.reduce((a, r) => a + r.lv, 0), ta = cap.reduce((a, r) => a + r.after, 0);
-  const pick = `<label class="field"><span class="fl">Person</span><select id="lvwho" class="ctl" aria-label="Person">${['Team'].concat(names).map(x => `<option value="${esc(x)}" ${x === lvWho ? 'selected' : ''}>${x === 'Team' ? 'Everyone' : esc(x)}</option>`).join('')}</select></label>`;
-  box.innerHTML = `<h2 class="pgtitle">Leave</h2><div class="pick" style="margin-bottom:14px">${pick}</div>
-    <div class="panel acc-amber" id="lvcap"><div class="cardhead"><h3>Capacity · ${esc(who1)}${tip('leave')}</h3></div><table class="fit hd lvg"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>Person</th><th>Capacity (h)</th><th>Days with leave</th><th>Leave (h)</th><th>Capacity after leave (h)</th></tr></thead><tbody>
-      ${cap.map(r => `<tr><td><b>${esc(r.n)}</b></td><td data-l="Capacity (h)">${f1(CAP)}</td><td data-l="Days with leave">${leaveDaysIn(r.n, selOne)}</td><td data-l="Leave (h)" class="${r.lv > 0 ? 'lv' : ''}">${f1(r.lv)}</td><td data-l="Capacity after leave (h)" class="af">${f1(r.after)}</td></tr>`).join('')}
-      ${cap.length > 1 ? `<tr class="tot"><td>Total</td><td data-l="Capacity (h)">${f1(CAP * cap.length)}</td><td data-l="Days with leave">${cap.reduce((a, r) => a + leaveDaysIn(r.n, selOne), 0)}</td><td data-l="Leave (h)" class="${tl > 0 ? 'lv' : ''}">${f1(tl)}</td><td data-l="Capacity after leave (h)" class="af">${f1(ta)}</td></tr>` : ''}</tbody></table></div>
-    <div class="panel acc-blue" id="lvtable" style="margin-top:16px"><div class="cardhead"><h3>Days on leave · ${esc(who1)}</h3></div>${days.length ? `<table class="fit hd lvg"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>Person</th><th>Date</th><th>Sprint day</th><th>Hours on leave</th><th>Hours available that day</th></tr></thead><tbody>${days.map(x => { const i = sd.indexOf(x.date); return `<tr><td><b>${esc(x.name)}</b></td><td data-l="Date">${esc(dayName(x.date) + ' ' + fmtD(x.date))}</td><td data-l="Sprint day">Day ${i + 1} of 10</td><td data-l="Hours on leave" class="lv">${f1(x.hours)}</td><td data-l="Hours available that day">${f1(Math.max(0, DH - x.hours))}</td></tr>`; }).join('')}</tbody></table>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(s.name)}</div>`}</div>`;
+  const box = $('#v-leave'), ed = lvEditor(), [Y, M] = lvMonth.split('-').map(Number), mname = MONTHS[M - 1] + ' ' + Y;
+  const list = LEAVE_FLAT.filter(x => x.date.startsWith(lvMonth) && (lvWho === 'Team' || x.name === lvWho)).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  const people = new Set(list.map(x => x.name)).size, hrsT = list.reduce((a, x) => a + (+x.hours || 0), 0);
+  const pick = `<label class="field"><span class="fl">Show</span><select id="lvwho" class="ctl" aria-label="Show leave of"><option value="Team">Everyone</option>${LV_PEOPLE.map(n => `<option value="${n}" ${n === lvWho ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  box.innerHTML = `<h2 class="pgtitle">Leave</h2>${ed}
+    <div class="panel acc-amber" id="lvlist"><div class="cardhead"><h3>Leave in ${esc(mname)}</h3>${pick}</div>
+      <div class="pplstats" style="margin:0 0 14px;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><span class="fl">Days on leave</span><b>${list.length}</b></div><div class="stat"><span class="fl">People</span><b>${people}</b></div><div class="stat"><span class="fl">Hours on leave</span><b>${f1(hrsT)} h</b></div></div>
+      ${list.length ? `<table class="fit hd lvl"><colgroup><col style="width:30%"><col style="width:30%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>Person</th><th>Date</th><th>Length</th><th>Hours</th></tr></thead><tbody>${list.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Date">${esc(dayName(x.date) + ' ' + fmtD(x.date))}</td><td data-l="Length">${+x.hours >= DH ? 'Full day' : 'Part day'}</td><td data-l="Hours" class="lv">${f1(x.hours)} h</td></tr>`).join('')}</tbody></table>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(mname)}</div>`}</div>`;
 }
 $('#v-leave').addEventListener('change', e => { if (e.target.id === 'lvwho') { lvWho = e.target.value; renderLeave(); } });
 document.addEventListener('click', e => { const g = e.target.closest('[data-gotab]'); if (g) { e.preventDefault(); tab = g.dataset.gotab; closeD(); show(); window.scrollTo(0, 0); } });
@@ -1496,6 +1584,143 @@ function renderLog() {
     <div class="panel"><div class="cardhead"><h3>${esc(name)}: scheduled pulls by working day</h3></div>${days.length ? `<table class="plt"><thead><tr><th>Day</th><th>Date</th><th>${lab('10:50 AM', 'slot')}</th><th>${lab('6:50 PM', 'slot')}</th></tr></thead><tbody>${days.map(d => `<tr><td><b>${dayName(d)}</b></td><td data-l="Date">${esc(fmtD(d))}</td>${[0, 1].map(i => { const c = cell(d, i); return `<td data-l="${SLOTN[i]}"><span class="chip ${c.c}"><i></i>${c.t}${c.run ? ' · ' + tonly(c.run.ms) : ''}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table>` : '<div class="empty">No dates are recorded for this sprint.</div>'}</div>`;
 }
 
+
+
+/* ---------- people: epic, user story and task for each person ---------- */
+let pplWho = 'Everyone', pplView = 'tree', pplAll = true;      // pplAll: whether the epics and user stories of All levels start open
+const WORKING = ['In Progress', 'Code_Review', 'In Testing', 'ACTIVE', 'Reopened', 'Verified'];
+const stCls = (st, kind) => (kind === 'e' ? EPIC_CLOSED : kind === 't' ? TASK_CLOSED : STORY_CLOSED).includes(st) ? 'ok' : WORKING.includes(st) ? 'wk' : 'pl';
+const stChip = (st, kind) => `<span class="pst ${stCls(st, kind)}"><i></i>${esc(st || 'No status')}</span>`;
+function pplModel(sp, who) {
+  const mine = (s, t) => who === 'Everyone' || (t ? t.a === who : s.a === who);
+  const rows = [];
+  D.stories.filter(s => s.sprint === sp).forEach(s => {
+    const items = s.tasks.length ? tk(s).filter(t => mine(s, t)).map(t => ({ key: t.key, t: t.t, a: t.a, h: t.h || 0, s: t.s, task: true })) : (!PPL_HIDE.includes(s.a) && mine(s, null) ? [{ key: s.key, t: s.title, a: s.a, h: s.own || 0, s: s.s, task: false, self: true }] : []);
+    if (items.length) rows.push({ s, items });
+  });
+  const groups = {}; rows.forEach(r => { const k = r.s.epic || ''; (groups[k] = groups[k] || []).push(r); });
+  return Object.keys(groups).sort((a, b) => (!a) - (!b) || ((E[a] || {}).title || '').localeCompare((E[b] || {}).title || '')).map(k => ({ key: k, epic: E[k], stories: groups[k] }));
+}
+const PPL_HIDE = ['Edgar'];      // people who are not part of this team's work view: never listed or counted on the People page
+const tk = s => s.tasks.filter(t => !PPL_HIDE.includes(t.a)), whoP = a => PPL_HIDE.includes(a) ? '' : who(a);
+const sumH = rs => rs.reduce((a, r) => a + r.items.reduce((b, i) => b + i.h, 0), 0);
+function renderPeople() {
+  const sp = selOne, box = $('#v-people'), all = D.stories.filter(s => s.sprint === sp);
+  if (!all.length) { box.innerHTML = `<h2 class="pgtitle">People</h2><div class="empty">No user stories in ${esc(spName(sp))} yet.</div>`; return; }
+  const cnt = {}; all.forEach(s => { if (s.tasks.length) tk(s).forEach(t => { if (t.a) cnt[t.a] = (cnt[t.a] || 0) + 1; }); else if (s.a && !PPL_HIDE.includes(s.a)) cnt[s.a] = (cnt[s.a] || 0) + 1; });
+  const names = Object.keys(cnt).sort(); if (pplWho !== 'Everyone' && !names.includes(pplWho)) pplWho = 'Everyone';
+  const g = pplModel(sp, pplWho), many = pplWho === 'Everyone', flat = g.flatMap(x => x.stories.flatMap(r => r.items)), closed = flat.filter(i => (i.task ? TASK_CLOSED : STORY_CLOSED).includes(i.s)).length, hours = flat.reduce((a, i) => a + i.h, 0);
+  const nst = g.reduce((a, x) => a + x.stories.length, 0), ne = g.filter(x => x.key).length;
+  const lvH = (many ? names : [pplWho]).reduce((a, n) => a + leaveInSprint(n, sp), 0), capH = CAP * (many ? names.length : 1) - lvH, pc = capH > 0 ? hours / capH * 100 : 0;
+  const sel = `<label class="field"><span class="fl">Person</span><select id="pplwho" class="ctl" aria-label="Person"><option value="Everyone">Everyone</option>${names.map(n => `<option value="${esc(n)}" ${n === pplWho ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  const seg = `<div class="seg" role="tablist" aria-label="What to list">${[['epic', 'Epics'], ['story', 'User stories'], ['task', 'Tasks'], ['tree', 'All levels']].map(([k, l]) => `<button type="button" role="tab" data-pv="${k}" aria-selected="${pplView === k}">${l}</button>`).join('')}</div>`;
+  const hdr = cols => `<div class="ptr ${many ? '' : 'noa'} hd" aria-hidden="true">${cols.map(c => `<span>${c}</span>`).join('')}</div>`;
+  const row = (kind, key, title, sub, owner, st, h, tone) => `<div class="ptr ${many ? '' : 'noa'} c${tone || kind}" data-pk="${kind}" ${key ? `data-pkey="${esc(key)}" role="button" tabindex="0"` : ''}><span class="k">${key ? esc(key) : '–'}</span><span class="t" title="${esc(title)}">${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>${many ? `<span class="who">${whoP(owner)}</span>` : ''}${stChip(st, kind)}<span class="h">${f1(h)} h</span></div>`;
+  let body = '';
+  if (pplView === 'epic') body = `<div class="plist">${hdr(['Epic', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.map(x => { const nt = x.stories.reduce((a, r) => a + r.items.length, 0), pp = x.stories.reduce((a, r) => a + (r.s.sp || 0), 0);
+      return row('e', x.key, x.epic ? x.epic.title : 'Stories without an epic', `${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${nt} ${nt === 1 ? 'task' : 'tasks'}${pp ? ' · ' + pp + ' pts' : ''}`, x.epic && x.epic.a, x.epic && x.epic.s, sumH(x.stories)); }).join('')}</div>`;
+  else if (pplView === 'story') body = `<div class="plist">${hdr(['User story', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.flatMap(x => x.stories.map(r => row('s', r.s.key, r.s.title, (x.epic ? x.epic.title : 'No epic') + (pts(r.s) ? ' · ' + pts(r.s) : '') + ` · ${r.items.length}${r.s.tasks.length ? ' of ' + tk(r.s).length : ''} ${r.items.length === 1 && !r.s.tasks.length ? 'task' : 'tasks'}`, r.s.a, r.s.s, sumH([r])))).join('')}</div>`;
+  else if (pplView === 'task') body = `<div class="plist">${hdr(['Task', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.flatMap(x => x.stories.flatMap(r => r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, r.s.title, i.a, i.s, i.h, 't')))).join('')}</div>`;
+  else body = g.map(x => { const it = x.stories.reduce((a, r) => a + r.items.length, 0);
+    return `<details class="pe" ${pplAll ? 'open' : ''}><summary><span class="kb e">Epic</span><span class="tt">${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span><span class="pm">${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span></summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
+      return `<details class="ps" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt">${esc(st.title)}</span><span class="pm">${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span></summary><div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, '', i.a, i.s, i.h, 't')).join('')}</div></details>`; }).join('')}</div></details>`; }).join('');
+  box.innerHTML = `<h2 class="pgtitle">People</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every epic and user story"><button type="button" data-fold="open">Open all</button><button type="button" data-fold="close">Close all</button></div>` : ''}</div>
+    <div class="pplstats"><div class="stat"><span class="fl">Epics</span><b>${ne}</b></div><div class="stat"><span class="fl">User stories</span><b>${nst}</b></div><div class="stat"><span class="fl">Tasks closed</span><b>${closed} of ${flat.length}</b></div>
+    <div class="stat"><span class="fl">Original estimate</span><b>${f1(hours)} h</b><small>of ${f1(capH)} h capacity${lvH > 0 ? ' after leave' : ''}</small><div class="pplbar"><i class="${pc > 100.05 ? 'over' : ''}" style="width:${Math.min(100, pc)}%"></i></div></div></div>
+    ${body || '<div class="empty">No work is assigned to ' + esc(pplWho) + ' in ' + esc(spName(sp)) + '.</div>'}`;
+}
+const pplOpen = el => { if (!el.dataset.pkey) return; stack = []; openItem(el.dataset.pk, el.dataset.pkey); };
+$('#v-people').addEventListener('click', e => {
+  const v = e.target.closest('[data-pv]'); if (v) { pplView = v.dataset.pv; return renderPeople(); }
+  const f = e.target.closest('[data-fold]'); if (f) { pplAll = f.dataset.fold === 'open'; return renderPeople(); }
+  const r = e.target.closest('[data-pk]'); if (r) pplOpen(r);
+});
+$('#v-people').addEventListener('change', e => { if (e.target.id === 'pplwho') { pplWho = e.target.value; renderPeople(); } });
+$('#v-people').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-pk]')) { e.preventDefault(); pplOpen(e.target); } });
+
+/* ---------- leave editor: pick your name, click the days, save ---------- */
+const LV_PEOPLE = ['Abhishek', 'Aditi', 'Chetan', 'Nikita', 'Nitin', 'Rushikesh', 'Sumit'];
+const LEAVE_URL = /github\.io$/.test(location.hostname) ? 'https://sprint-dashboard-umber.vercel.app/api/leave' : '/api/leave';      // on Vercel (and a preview) the relay sits next to the page
+const LEAVE_FILE = /github\.io$|vercel\.app$/.test(location.hostname) ? 'https://raw.githubusercontent.com/ckvcanary/sprint-dashboard/main/data/leave.json' : 'data/leave.json';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/* Clicking a day only SELECTS it. The panel under the calendar then sets Full day, Half day or your own hours for the selected days, and Save sends them. Saved leave is amber; a selected day has a dark outline. */
+let lvMe = '', lvMonth = '', lvBusy = false, lvSel = [], lvMode = 'full', lvHours = 3, lvLast = '';
+try { lvMe = localStorage.getItem('sd_me') || ''; } catch (e) {}
+if (!LV_PEOPLE.includes(lvMe)) lvMe = '';
+const todayIST = () => istDay(Date.now());
+const lvSaved = (n, d) => { const x = LEAVE_FLAT.find(y => y.name === n && y.date === d); return x ? +x.hours : 0; };
+const lvH = () => lvMode === 'full' ? 8 : lvMode === 'half' ? 4 : +lvHours;
+const lvValid = () => { const h = lvH(); return isFinite(h) && h >= 0.5 && h <= 8 && (h * 2) % 1 === 0; };
+const lvHrs = h => (h >= DH ? 'On leave' : f1(h) + ' h');
+function lvPreset() { const hs = [...new Set(lvSel.map(d => lvSaved(lvMe, d)))]; if (hs.length === 1 && hs[0] > 0) { lvMode = hs[0] === 8 ? 'full' : hs[0] === 4 ? 'half' : 'custom'; if (lvMode === 'custom') lvHours = hs[0]; } }
+function lvSummary() {
+  if (!lvMe) return 'Choose your name to update your leave.';
+  if (!lvSel.length) return 'Click a day to select it. Click more days, or hold Shift to select a range.';
+  const n = lvSel.length, names = [...lvSel].sort().slice(0, 3).map(d => dayName(d) + ' ' + fmtD(d)).join(', ') + (n > 3 ? ' and ' + (n - 3) + ' more' : '');
+  return `${n} ${n === 1 ? 'day' : 'days'} selected: ${names}`;
+}
+function lvEditor() {
+  const today = todayIST(); if (!lvMonth) lvMonth = today.slice(0, 7);
+  const [Y, M] = lvMonth.split('-').map(Number), first = new Date(Date.UTC(Y, M - 1, 1)), lead = (first.getUTCDay() + 6) % 7, len = new Date(Date.UTC(Y, M, 0)).getUTCDate();
+  const lo = dStr(dUTC(today) - 60 * 864e5), hi = dStr(dUTC(today) + 400 * 864e5), mlo = lo.slice(0, 7), mhi = hi.slice(0, 7);
+  const sel = `<label class="field"><span class="fl">Your name</span><select id="lvme" class="ctl" aria-label="Your name"><option value="">Choose your name</option>${LV_PEOPLE.map(n => `<option ${n === lvMe ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  const nav = `<div class="lvmonth"><button type="button" data-lvm="-1" aria-label="Previous month" ${lvMonth <= mlo ? 'disabled' : ''}>‹</button><b id="lvmt">${MONTHS[M - 1]} ${Y}</b><button type="button" data-lvm="1" aria-label="Next month" ${lvMonth >= mhi ? 'disabled' : ''}>›</button></div>`;
+  let cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<div class="dn">${x}</div>`).join('') + '<span class="lvd pad"></span>'.repeat(lead);
+  for (let d = 1; d <= len; d++) {
+    const ds = `${lvMonth}-${String(d).padStart(2, '0')}`, wd = (lead + d - 1) % 7, off = wd > 4 || ds < lo || ds > hi || !lvMe || lvBusy;
+    const sv = lvMe ? lvSaved(lvMe, ds) : 0, picked = lvSel.includes(ds), others = LEAVE_FLAT.filter(x => x.date === ds && x.name !== lvMe).map(x => x.name);
+    cells += `<button type="button" class="lvd${sv > 0 ? ' on' : ''}${picked ? ' sel' : ''}${ds === today ? ' today' : ''}" data-d="${ds}" ${off ? 'disabled' : ''} aria-pressed="${picked}" aria-label="${esc(dayName(ds) + ' ' + fmtD(ds) + (sv > 0 ? ', on leave ' + f1(sv) + ' hours' : ', available') + (picked ? ', selected' : ''))}"><span class="n">${d}</span><span class="h">${sv > 0 ? lvHrs(sv) : ''}</span>${others.length ? `<span class="o" title="Also on leave: ${esc(others.join(', '))}">${others.length}</span>` : ''}</button>`;
+  }
+  const n = lvSel.length, hasSaved = lvSel.some(d => lvSaved(lvMe, d) > 0), can = !!lvMe && n > 0 && !lvBusy;
+  const seg = `<div class="seg lvseg" role="tablist" aria-label="Length of leave">${[['full', 'Full day · 8 h'], ['half', 'Half day · 4 h'], ['custom', 'Choose hours']].map(([k, l]) => `<button type="button" role="tab" data-lvmode="${k}" aria-selected="${lvMode === k}" ${can ? '' : 'disabled'}>${l}</button>`).join('')}</div>`;
+  const custom = lvMode === 'custom' ? `<label class="lvhrs"><span class="fl">Hours per day</span><input id="lvh" class="ctl" type="number" min="0.5" max="8" step="0.5" value="${esc(lvHours)}" inputmode="decimal" ${can ? '' : 'disabled'}></label>` : '';
+  return `<div class="panel acc-blue" id="lvedit"><div class="cardhead"><h3>Update your leave</h3></div><div class="lvrow">${sel}${nav}</div><div class="lvgrid" id="lvcal">${cells}</div>
+    <div class="lvleg"><span><i class="on"></i>On leave</span><span><i class="sel"></i>Selected</span><span><i class="td"></i>Today</span></div>
+    <div class="lvdet" id="lvdet"><div class="lvsum" id="lvsum">${esc(lvSummary())}</div>
+      <div class="lvctl">${seg}${custom}</div>
+      <div class="lvfoot"><button type="button" class="btn" id="lvsave" ${can && lvValid() ? '' : 'disabled'}>${lvBusy ? 'Saving…' : 'Save leave'}</button><button type="button" class="btn ghost" id="lvremove" ${can && hasSaved ? '' : 'disabled'}>Remove leave</button><button type="button" class="btn ghost" id="lvclear" ${n && !lvBusy ? '' : 'disabled'}>Clear selection</button><span class="lvwarn" id="lvwarn">${lvMode === 'custom' && !lvValid() ? 'Enter 0.5 to 8 hours, in steps of half an hour.' : ''}</span></div></div></div>`;
+}
+function lvApply(raw, changes) {    // the same rule as scripts/apply_leave.py, so the page shows the result at once
+  const o = {}; Object.keys(raw || {}).forEach(k => { if (Array.isArray(raw[k])) o[k] = raw[k].slice(); }); o._all = o._all || [];
+  changes.forEach(c => { Object.keys(o).forEach(k => { o[k] = o[k].filter(x => !(x.name === lvMe && x.date === c.date)); }); if (c.hours > 0) o._all.push({ name: lvMe, date: c.date, hours: c.hours }); });
+  return o;
+}
+async function lvSave(remove) {
+  const hours = remove ? 0 : lvH(), changes = [...lvSel].sort().map(date => ({ date, hours })), who = lvMe;
+  if (!who || !changes.length || lvBusy || (!remove && !lvValid())) return;
+  lvBusy = true; renderLeave();
+  const fail = (title, text) => { lvBusy = false; renderLeave(); notify({ kind: 'error', title, text }); };
+  let r; try { r = await fetch(LEAVE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: who, changes }) }); } catch (e) { return fail('Leave was not saved', 'The leave service could not be reached. Check your connection and try again.'); }
+  const info = await r.json().catch(() => ({}));
+  if (r.status === 404) return fail('Leave saving is not switched on yet', 'The leave service has not been published. Ask Chetan to deploy it, then try again.');
+  if (r.status === 429) return fail('Too many updates today', 'The daily limit for leave updates was reached. Try again tomorrow, or ask Chetan.');
+  if (!r.ok) return fail('Leave was not saved', info.detail || ('The leave service answered ' + r.status + '.'));
+  const match = j => { const f = flatLeave(j); return changes.every(c => { const h = (f.find(x => x.name === who && x.date === c.date) || {}).hours || 0; return +h === c.hours; }); };
+  setLeave(lvApply(LEAVE_SRC, changes)); lvSel = []; lvLast = '';          // shown at once; confirmed below when the saved file shows it
+  let confirmed = false; renderLeave();
+  for (let i = 0; i < 24 && !confirmed; i++) { await new Promise(res => setTimeout(res, 4000)); try { const j = await (await fetch(LEAVE_FILE + '?v=' + Date.now(), { cache: 'no-store' })).json(); if (match(j)) { confirmed = true; setLeave(j); } } catch (e) {} }
+  lvBusy = false; if (tab === 'leave') renderLeave(); else if (tab === 'people') renderPeople();
+  const verb = remove ? 'removed' : 'saved';
+  notify(confirmed ? { kind: 'success', title: remove ? 'Leave removed' : 'Leave saved', text: who + ': ' + changes.length + (changes.length === 1 ? ' day ' : ' days ') + verb + '.' } : { kind: 'info', title: 'Leave sent, not confirmed yet', text: 'It can take a minute to reach the saved file. Open the Leave page again shortly to check.' });
+}
+const lvRange = (a, b) => { const out = []; for (let ms = Math.min(dUTC(a), dUTC(b)); ms <= Math.max(dUTC(a), dUTC(b)); ms += 864e5) { const g = new Date(ms).getUTCDay(); if (g > 0 && g < 6) out.push(dStr(ms)); } return out; };
+$('#v-leave').addEventListener('click', e => {
+  if (lvBusy) return;
+  const d = e.target.closest('[data-d]');
+  if (d && !d.disabled) {
+    const ds = d.dataset.d;
+    if (e.shiftKey && lvLast) { lvRange(lvLast, ds).forEach(x => { if (!lvSel.includes(x)) lvSel.push(x); }); }
+    else if (lvSel.includes(ds)) lvSel = lvSel.filter(x => x !== ds); else lvSel.push(ds);
+    lvLast = ds; lvPreset(); return renderLeave();
+  }
+  const m = e.target.closest('[data-lvm]'); if (m && !m.disabled) { const [Y, M] = lvMonth.split('-').map(Number), n = new Date(Date.UTC(Y, M - 1 + +m.dataset.lvm, 1)); lvMonth = n.getUTCFullYear() + '-' + String(n.getUTCMonth() + 1).padStart(2, '0'); return renderLeave(); }
+  const md_ = e.target.closest('[data-lvmode]'); if (md_ && !md_.disabled) { lvMode = md_.dataset.lvmode; return renderLeave(); }
+  if (e.target.closest('#lvclear')) { lvSel = []; lvLast = ''; return renderLeave(); }
+  if (e.target.closest('#lvsave') && !e.target.closest('#lvsave').disabled) lvSave(false);
+  if (e.target.closest('#lvremove') && !e.target.closest('#lvremove').disabled) lvSave(true);
+});
+$('#v-leave').addEventListener('input', e => { if (e.target.id === 'lvh') { lvHours = e.target.value; const v = lvValid(); $('#lvsave').disabled = !v || !lvSel.length || !lvMe; $('#lvwarn').textContent = v ? '' : 'Enter 0.5 to 8 hours, in steps of half an hour.'; } });
+$('#v-leave').addEventListener('change', e => { if (e.target.id === 'lvme') { lvMe = e.target.value; lvSel = []; lvLast = ''; try { localStorage.setItem('sd_me', lvMe); } catch (x) {} renderLeave(); } });
 
 /* ---------- how it works ---------- */
 const ARW = '<div class="arr"><svg viewBox="0 0 30 14"><path d="M2 7h24"/><path d="m21 2 5 5-5 5"/></svg></div>';
@@ -1598,14 +1823,14 @@ $('#map').addEventListener('mouseleave', () => document.querySelectorAll('#lines
 
 function show() {
   const dead = LOADFAIL && !(D.stories || []).length; $('#loaderr').hidden = !dead;
-  if (dead) { ['map', 'cap', 'bd', 'leave', 'log', 'how'].forEach(x => $('#v-' + x).hidden = true); $('#bar').style.display = 'none'; document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab)); return; }
+  if (dead) { ['map', 'people', 'cap', 'bd', 'leave', 'log', 'how'].forEach(x => $('#v-' + x).hidden = true); $('#bar').style.display = 'none'; document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab)); return; }
   document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   if (tab !== 'bd') { bdFull = false; document.body.classList.remove('fsopen'); }
-  ['map', 'cap', 'bd', 'leave', 'log', 'how'].forEach(t => $('#v-' + t).hidden = t !== tab);
-  const sp = ['map', 'cap', 'bd', 'leave'].includes(tab);
+  ['map', 'people', 'cap', 'bd', 'leave', 'log', 'how'].forEach(t => $('#v-' + t).hidden = t !== tab);
+  const sp = ['map', 'people', 'cap', 'bd'].includes(tab);
   $('#fsprint').hidden = !sp; $('#fasof').hidden = tab !== 'bd'; $('#legend').style.display = tab === 'map' ? '' : 'none'; $('#bar').style.display = sp ? '' : 'none';
   ddLabel();
-  ({ map: renderMap, cap: renderCap, bd: renderBd, leave: renderLeave, log: renderLog, how: renderHow })[tab]();
+  ({ map: renderMap, people: renderPeople, cap: renderCap, bd: renderBd, leave: renderLeave, log: renderLog, how: renderHow })[tab]();
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; closeD(); show(); } });
 window.addEventListener('resize', () => { if (tab === 'map') lines(); });
@@ -1804,7 +2029,7 @@ async function fetchAll() {   // data of the wrong shape (a half-written or dama
   if (!validMap(d) || !m || typeof m.refreshedAt !== 'string') throw new Error('The data files are not in the expected shape');
   return [d, (bd && typeof bd === 'object' && !Array.isArray(bd)) ? bd : {}, m, Array.isArray(r) ? r : [], (lv && typeof lv === 'object' && !Array.isArray(lv)) ? lv : {}];
 }
-function apply(d, bd, m, r, lv) { LOADFAIL = false; D = d; BD = bd; META = m; RUNS = r; LEAVE = lv || {}; ingest(); paintScope(); selMap = selMap.filter(i => isShown(i)); fixSel(); closeD(); show(); showMeta(); }
+function apply(d, bd, m, r, lv) { LOADFAIL = false; D = d; BD = bd; META = m; RUNS = r; setLeave(lv); ingest(); paintScope(); selMap = selMap.filter(i => isShown(i)); fixSel(); closeD(); show(); showMeta(); }
 async function loadData() { apply(...await fetchAll()); }
 const limitToast = (n, resetAt) => ({ kind: 'error', title: 'Daily refresh limit reached', text: n + ' of ' + LIMIT + ' refreshes were used in the last 24 hours. The limit comes from the free Vercel plan, and ' + RESERVE + ' are kept for the scheduled pulls.', meta: (resetAt ? 'You can refresh again after ' + tfmt(resetAt) + '. ' : '') + 'The backup copy at ckvcanary.github.io/sprint-dashboard always shows the latest data.', ms: 15000 });
 // What a refresh is compared with: one line per ticket (title, owner, status, estimate, time logged, labels, due date, reporter, links and comment count) from the data the page shows right now.
@@ -1944,29 +2169,34 @@ rfb.onclick = startRefresh;
 const GUIDE = [
   { t: 'Welcome', x: 'A short tour of the dashboard. Use Next to move on, or Leave guide to go back to where you were.' },
   { sel: '.rfcard', t: 'Last refreshed', x: 'When Jira was last read. Press Refresh to read it again.' },
-  { tab: 'map', sel: '#fsprint', t: 'Choose a sprint', x: 'Every page follows the sprint you choose here.' },
-  { sel: '#tabs', t: 'Pages', x: 'Map, Capacity, Burndown, Leave, Pull log and How it works.' },
+  { tab: 'map', sel: '#fsprint', t: 'Choose a sprint', x: 'Map, People, Capacity and Burndown follow the sprint you choose here. Leave does not, it is a calendar.' },
+  { sel: '#tabs', t: 'Pages', x: 'Map, People, Capacity, Burndown, Leave, Pull log and How it works.' },
   { tab: 'map', sel: '#v-map', t: 'Map', x: 'Epics with their user stories, sprint by sprint. Open a card for its details.' },
+  { tab: 'people', pview: 'tree', sel: '.pplbar2', t: 'People: choose a person and a view', x: 'Pick a person, then list Epics, User stories, Tasks, or All levels. Epics are pink, user stories green, tasks blue.' },
+  { tab: 'people', pview: 'tree', sel: '.pfold', t: 'Open all and Close all', x: 'In All levels, open every epic and user story, or close them all to see the epics only.' },
+  { tab: 'people', pview: 'tree', sel: '.pplstats', t: 'Work against capacity', x: 'The person\'s original estimate against their capacity. Leave in the sprint lowers the capacity.' },
   { tab: 'cap', sel: '.capgrid', t: 'Capacity', x: 'Each person\'s original estimate against their capacity, after leave.' },
   { tab: 'bd', view: 'overall', sel: '#daywidgets', t: 'Timeline, sprint day, capacity day and success', x: 'The timeline gives the first and last working day. Sprint Planning days carry no capacity, so capacity day runs behind sprint day.' },
   { tab: 'bd', view: 'overall', sel: '#capov', t: 'Capacity bars', x: 'Capacity used, capacity left and the remaining estimate. Remaining above left means the work will not fit.' },
   { tab: 'bd', view: 'person', sel: '#cw', t: 'Remaining work and ideal pace', x: 'The blue line is the work left. The dashed line is the ideal pace. Hover or tap a day for details.' },
-  { tab: 'bd', view: 'person', sel: '#tplan', t: 'Can the work be finished?', x: 'The remaining estimate against the time left gives the verdict.' },
-  { tab: 'bd', view: 'person', sel: '#tlog', t: 'Time logging', x: 'Hours logged against the log expected by now. Equal or more is on track.' },
-  { tab: 'leave', sel: '#lvcap', t: 'Leave', x: 'Leave lowers capacity and nothing else.' },
+  { tab: 'bd', view: 'person', sel: '#tplan', t: 'Can the work be finished?', x: 'The remaining estimate against the time left gives the verdict. Leave lowers the time left.' },
+  { tab: 'bd', view: 'person', sel: '#tlog', t: 'Logging pace', x: 'Hours logged against the pace target by now. Leave days are taken out of the target.' },
+  { tab: 'leave', sel: '#lvedit .lvrow', t: 'Leave: your name and the month', x: 'Choose your name. Click the days you will be away. Hold Shift to select a range.' },
+  { tab: 'leave', sel: '#lvdet', t: 'Leave: full day, half day or hours', x: 'Choose the length, then Save leave. Remove leave clears the selected days.' },
+  { tab: 'leave', sel: '#lvlist', t: 'Leave: who is away', x: 'Everyone\'s leave in the month. Capacity, People and Burndown use it for the sprint that holds those days.' },
   { tab: 'log', sel: '.sched3', t: 'Pull log', x: 'When the dashboard last read Jira and when the next scheduled pull is due.' },
   { tab: 'how', sel: '.flow', t: 'How it works', x: 'Jira to GitHub Actions to Vercel. Two timers and the Refresh button start it.' },
 ];
 let GD = null;
 function startGuide() {
   if (GD || !D.stories.length) return; closeD(); hideTip();
-  GD = { i: 0, save: { tab, bdView, bdWho, y: window.scrollY } };
+  GD = { i: 0, save: { tab, bdView, bdWho, pplView, y: window.scrollY } };
   const o = document.createElement('div'); o.id = 'gd'; o.className = 'gdo'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Guided tour');
   o.innerHTML = '<div class="gdh" id="gdh"></div><div class="gdp" id="gdp"></div>'; document.body.appendChild(o); guideGo(0);
 }
 function guideGo(i) {
   const st = GUIDE[i]; GD.i = i;
-  if (st.tab) { tab = st.tab; if (st.view) bdView = st.view; closeD(); show(); }
+  if (st.tab) { tab = st.tab; if (st.view) bdView = st.view; if (st.pview) pplView = st.pview; closeD(); show(); }
   requestAnimationFrame(() => requestAnimationFrame(() => guidePlace(st)));
 }
 function guidePlace(st) {
@@ -1990,7 +2220,7 @@ function guidePlace(st) {
 }
 function endGuide() {
   if (!GD) return; const sv = GD.save; GD = null; const o = $('#gd'); if (o) o.remove();
-  tab = sv.tab; bdView = sv.bdView; bdWho = sv.bdWho; closeD(); show(); window.scrollTo({ top: sv.y, behavior: 'instant' });
+  tab = sv.tab; bdView = sv.bdView; bdWho = sv.bdWho; pplView = sv.pplView; closeD(); show(); window.scrollTo({ top: sv.y, behavior: 'instant' });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-gd]'); if (!b || !GD) return; const a = b.dataset.gd; if (a === 'leave') return endGuide(); if (a === 'back' && GD.i > 0) return guideGo(GD.i - 1); if (a === 'next') return GD.i >= GUIDE.length - 1 ? endGuide() : guideGo(GD.i + 1); });
 document.addEventListener('keydown', e => { if (!GD) return; if (e.key === 'Escape') { e.preventDefault(); endGuide(); } else if (e.key === 'ArrowRight') { e.preventDefault(); GD.i < GUIDE.length - 1 ? guideGo(GD.i + 1) : endGuide(); } else if (e.key === 'ArrowLeft' && GD.i > 0) { e.preventDefault(); guideGo(GD.i - 1); } });

@@ -69,14 +69,14 @@ def test_overall_has_the_overview_three_bars_hours_by_person_and_leave(page):
     assert page.locator("#bdwho").count() == 0 and page.locator("#cw").count() == 0 and page.locator("#tplan").count() == 0
 
 
-def test_overview_has_one_fact_per_row_with_no_dot_separated_lines(page):
-    open_bd(page, "overall"); grid = page.locator(".tgrid.ov"); keys = grid.locator(".tk").all_inner_texts(); vals = grid.locator(".tv").all_inner_texts()
-    assert [k.rstrip("i").strip().lower() for k in keys] == ["sprint", "dates", "length", "sprint planning", "working time", "hours a day", "working days", "capacity per person"]
-    assert all(" · " not in v for v in vals), vals
-    d = dict(zip([k.rstrip("i").strip().lower() for k in keys], vals))
-    assert d["sprint"] == "Sprint 24" and d["dates"] == "9 Nov to 23 Nov" and d["length"] == "10 working days"
-    assert d["sprint planning"] == "Days 1 to 2 (Mon 9 Nov and Tue 10 Nov), no capacity counted" and d["working time"] == "11:00 to 19:00 IST" and d["hours a day"] == "8 hours"
-    assert d["working days"] == "8 (days 3 to 10)" and d["capacity per person"] == "64 hours = (8 days) × (8 hours)"
+def test_overview_shows_the_sprint_as_a_strip_of_days_and_four_fact_tiles(page):
+    open_bd(page, "overall"); t = page.locator(".term")
+    assert t.locator(".sph h3").inner_text() == "Sprint 24" and "9 Nov to 23 Nov" in t.locator(".sph span").inner_text() and "10 working days" in t.locator(".sph span").inner_text()
+    cells = t.locator(".sdc"); assert cells.count() == 10 and t.locator(".sdc.plan").count() == 2 and t.locator(".sdc.cap").count() == 8
+    assert [" ".join(c.split()) for c in cells.all_inner_texts()][:3] == ["MON 9 Planning", "TUE 10 Planning", "WED 11 Day 1"] and t.locator(".sdc.now").count() == 1
+    tiles = {" ".join(x.split()) for x in t.locator(".sfc").all_inner_texts()}
+    assert tiles == {"CAPACITY PER PERSON 64 h 8 days × 8 h", "WORKING TIME 11:00 – 19:00 IST, every working day", "WORKING DAYS 8 Days 3 to 10", "SPRINT PLANNING 2 days Days 1 to 2, no capacity"}, tiles
+    assert t.locator(".tgrid").count() == 0, "no long list of facts"
 
 
 def test_two_widgets_show_the_sprint_day_and_the_capacity_day(page):
@@ -88,7 +88,7 @@ def test_two_widgets_show_the_sprint_day_and_the_capacity_day(page):
         a, b = sp.bounding_box(), cp.bounding_box(); assert abs(a["y"] - b["y"]) <= 1 and abs(a["height"] - b["height"]) <= 1 and abs(a["width"] - b["width"]) <= 2, "two equal widgets side by side"
         assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('#wsprint b')).fontSize)") >= 30, "big and highlighted"
     open_bd(page, "overall"); t = page.locator(".term").inner_text().lower()
-    assert "10 working days" in t and "days 1 to 2" in t and "mon 9 nov" in t and "sprint day" not in t, "the rest of the facts sit below the two widgets"
+    assert "10 working days" in t and "days 1 to 2" in t and "9 nov" in t, "the rest of the facts sit below the two widgets"
     assert page.locator("#daywidgets").bounding_box()["y"] < page.locator(".term").bounding_box()["y"]
 
 

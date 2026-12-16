@@ -3,7 +3,7 @@ import pytest
 
 pytestmark = pytest.mark.guard
 
-TABS = ["map", "cap", "bd", "leave", "log", "how"]
+TABS = ["map", "people", "cap", "bd", "leave", "log", "how"]
 
 
 @pytest.mark.parametrize("w", [390, 820, 1440])

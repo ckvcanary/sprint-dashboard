@@ -30,6 +30,17 @@ SCEN = {
                                         Aditi=(16, {"2026-11-11": 2}, {"2026-11-11": 2}))),
     "leave": dict(people=BASE, leave=[{"name": "Sumit", "date": "2026-11-12", "hours": 4}, {"name": "Sumit", "date": "2026-11-13", "hours": 6},
                                       {"name": "Aditi", "date": "2026-11-11", "hours": 8}, {"name": "Aditi", "date": "2026-11-12", "hours": 8}, {"name": "Aditi", "date": "2026-11-13", "hours": 8}]),
+    # leave written by the Leave page lives in one "_all" list (the page puts each date into its sprint); the numbers must equal the older per-sprint form
+    "leave_calendar": dict(people=BASE, leave_form="calendar", leave=[{"name": "Sumit", "date": "2026-11-12", "hours": 4}, {"name": "Sumit", "date": "2026-11-13", "hours": 6},
+                                      {"name": "Aditi", "date": "2026-11-11", "hours": 8}, {"name": "Aditi", "date": "2026-11-12", "hours": 8}, {"name": "Aditi", "date": "2026-11-13", "hours": 8}]),
+    "leave_partial": dict(people=BASE, leave_form="calendar", leave=[{"name": "Sumit", "date": "2026-11-17", "hours": 3}, {"name": "Sumit", "date": "2026-11-18", "hours": 2.5}, {"name": "Sumit", "date": "2026-11-19", "hours": 1.5},
+                                      {"name": "Nikita", "date": "2026-11-19", "hours": 8}, {"name": "Aditi", "date": "2026-11-20", "hours": 4}]),
+    # leave on a Sprint Planning day (no capacity), after the sprint, and on a weekend never changes capacity
+    "leave_outside_capacity": dict(people=BASE, leave_form="calendar", leave=[{"name": "Sumit", "date": "2026-11-09", "hours": 8}, {"name": "Sumit", "date": "2026-11-10", "hours": 8}, {"name": "Aditi", "date": "2026-11-24", "hours": 8}]),
+    # the same person and the same work, with and without leave on three future days: leave alone moves the verdict
+    "no_leave_45h": dict(people=people(Nikita=(45, {"2026-11-11": 5, "2026-11-12": 5}, {"2026-11-11": 5, "2026-11-12": 5}), Sumit=(16, {"2026-11-11": 8, "2026-11-12": 8}, {"2026-11-11": 8, "2026-11-12": 8}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5}))),
+    "leave_flips_the_verdict": dict(people=people(Nikita=(45, {"2026-11-11": 5, "2026-11-12": 5}, {"2026-11-11": 5, "2026-11-12": 5}), Sumit=(16, {"2026-11-11": 8, "2026-11-12": 8}, {"2026-11-11": 8, "2026-11-12": 8}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5})),
+                                    leave_form="calendar", leave=[{"name": "Nikita", "date": "2026-11-17", "hours": 8}, {"name": "Nikita", "date": "2026-11-18", "hours": 8}, {"name": "Nikita", "date": "2026-11-19", "hours": 8}]),
     "not_achievable": dict(people=people(Nikita=(70, {"2026-11-11": 5, "2026-11-12": 5}, {"2026-11-11": 5, "2026-11-12": 5}), Sumit=(16, {"2026-11-11": 8, "2026-11-12": 8}, {"2026-11-11": 8, "2026-11-12": 8}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5}))),
     "sprint_over": dict(asof="2026-11-24T05:00:00Z", people=people(Nikita=(18, {"2026-11-11": 9, "2026-11-12": 9}, {"2026-11-11": 9, "2026-11-12": 9}),
                                                                    Sumit=(16, {"2026-11-11": 8, "2026-11-12": 4}, {"2026-11-11": 8, "2026-11-12": 4}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5}))),
@@ -97,7 +108,7 @@ def load(ctx_factory, mock, name, width=1440):
     def bd(route):
         r = route.fetch(); d = r.json(); d["S24"]["people"] = sc["people"]; route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
     pg.route("**/data/burndown.json*", bd)
-    if "leave" in sc: pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps({"S24": sc["leave"]}), content_type="application/json"))
+    if "leave" in sc: pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps({"_all": sc["leave"]} if sc.get("leave_form") == "calendar" else {"S24": sc["leave"]}), content_type="application/json"))
     if "asof" in sc:
         def meta(route):
             r = route.fetch(); d = r.json(); d["refreshedAt"] = sc["asof"]; route.fulfill(response=r, body=json.dumps(d), content_type="application/json")

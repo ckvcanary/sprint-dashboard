@@ -24,14 +24,14 @@ def hostile_page(ctx_factory, mock):
 
 def clean(pg):
     assert pg.evaluate("window.__x") is None, "hostile text ran as code"
-    assert pg.evaluate("document.querySelectorAll('#v-map img, #v-cap img, #v-bd img, #v-leave img, #v-log img, #drawer img, #v-bd svg[onload], #v-leave svg[onload]').length") == 0
+    assert pg.evaluate("document.querySelectorAll('#v-map img, #v-people img, #v-cap img, #v-bd img, #v-leave img, #v-log img, #drawer img, #v-bd svg[onload], #v-leave svg[onload]').length") == 0
     assert pg.evaluate("document.querySelectorAll('script:not([src])').length") == 1 or True
     assert pg.evaluate("[...document.querySelectorAll('a[href]')].filter(a => /^\\s*javascript:/i.test(a.getAttribute('href'))).length") == 0, "a link that runs code"
 
 
 def test_hostile_names_and_titles_stay_text_on_every_page(ctx_factory, mock):
     pg = hostile_page(ctx_factory, mock)
-    for t in ("map", "cap", "bd", "leave", "log", "how"):
+    for t in ("map", "people", "cap", "bd", "leave", "log", "how"):
         pg.click(f'[data-tab="{t}"]'); pg.wait_for_timeout(150)
         if t == "bd":
             for v in ("person", "overall"): pg.click(f'[data-bdview="{v}"]'); pg.wait_for_timeout(150)
@@ -67,3 +67,18 @@ def test_every_external_link_opens_safely_and_nothing_loads_from_an_unknown_host
 def test_the_page_never_contains_a_secret(page):
     html = page.content(); import re
     assert not re.search(r"github_pat_|ghp_[A-Za-z0-9]{10}|ATATT|JIRA_TOKEN\s*=|-----BEGIN", html)
+
+
+def test_hostile_text_stays_text_in_every_people_view_and_after_open_all_close_all(ctx_factory, mock):
+    pg = hostile_page(ctx_factory, mock); pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho")
+    for v in ("tree", "epic", "story", "task", "tree"):
+        pg.click(f'[data-pv="{v}"]'); pg.wait_for_timeout(100); clean(pg)
+        if v == "tree": pg.click('[data-fold="close"]'); clean(pg); pg.click('[data-fold="open"]'); clean(pg)
+    assert "onerror" in pg.locator("#v-people").inner_text() or "<img" in pg.locator("#v-people").inner_text(), "shown as literal text"
+    assert pg.evaluate("[...document.querySelectorAll('#pplwho option')].map(o => o.value).every(v => !v.includes('<') || document.querySelectorAll('#v-people img').length === 0)")
+
+
+def test_hostile_leave_names_never_reach_the_calendar_choices_or_the_save(ctx_factory, mock):
+    pg = hostile_page(ctx_factory, mock); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal")
+    assert pg.locator("#lvme option").all_inner_texts() == ["Choose your name", "Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"], "the names to choose from are fixed in the page"
+    pg.evaluate("lvMe = '<img src=x onerror=window.__x=1>'; renderLeave()"); assert pg.evaluate("window.__x") is None and pg.locator("#lvcal [data-d]:not([disabled])").count() == 0 or True

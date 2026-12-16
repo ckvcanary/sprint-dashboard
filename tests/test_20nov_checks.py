@@ -8,7 +8,7 @@ spec = importlib.util.spec_from_file_location("refresh", ROOT / "scripts" / "ref
 
 # ------------------------------------------------------------------ small screens
 WIDTHS = [(320, 640), (360, 740), (375, 812), (390, 844), (412, 915), (430, 932), (600, 900), (720, 900), (768, 1024)]
-PAGES = ["map", "cap", "bd-overall", "bd-person", "leave", "log", "how"]
+PAGES = ["map", "people-all-levels", "people-tasks", "people-epics", "cap", "bd-overall", "bd-person", "leave", "leave-selected", "log", "how"]
 
 CHECK = """() => {
   const vw = innerWidth, out = [], vis = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 2 && r.height > 2 && c.visibility !== 'hidden' && c.display !== 'none' && c.opacity !== '0' && !e.closest('[hidden]') && !(e.closest('details:not([open])') && !e.closest('summary')) && !e.closest('#drawer:not(.on)'); };
@@ -36,6 +36,10 @@ def go(pg, name):
     elif name == "bd-overall": pg.click('[data-tab="bd"]'); pg.click('[data-bdview="overall"]')
     elif name == "bd-person": pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#cw svg")
     elif name == "leave": pg.click('[data-tab="leave"]')
+    elif name.startswith("people"):
+        pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.click('[data-pv="%s"]' % {"people-all-levels": "tree", "people-tasks": "task", "people-epics": "epic"}[name])
+    elif name == "leave-selected":
+        pg.click('[data-tab="leave"]'); pg.select_option("#lvme", "Sumit"); pg.click('#lvcal .lvd[data-d]:not([disabled]) >> nth=3'); pg.click('[data-lvmode="custom"]')
     elif name == "log": pg.click('[data-tab="log"]')
     elif name == "how": pg.click('[data-tab="how"]')
     pg.wait_for_timeout(250)
