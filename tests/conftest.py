@@ -48,6 +48,15 @@ def ctx_factory(browser, mock):
         pg.on("pageerror", lambda e: pg.errors.append(str(e)))
         pg.on("console", lambda m: pg.errors.append(m.text) if m.type == "error" and "favicon" not in m.text and "ERR_NETWORK_CHANGED" not in m.text and "ERR_INTERNET_DISCONNECTED" not in m.text else None)
         if now: pg.clock.install(time=now)
+        _click, _tap = pg.click, pg.tap      # on a phone, Map, Capacity, Retrospectives, Pull log and How it works live under the More tab: reach them the way a person does
+        def via_more(fn):
+            def go(sel, *a, **k):
+                m = re.fullmatch(r"\[data-tab=[\"']?(\w+)[\"']?\]", sel) if isinstance(sel, str) else None
+                if m and m.group(1) in ("map", "cap", "retro", "log", "how") and pg.evaluate("innerWidth") <= 720:
+                    pg.evaluate("document.querySelector('#tabmore').click()"); pg.wait_for_selector("#moresheet.on", state="attached"); return fn(f'#moresheet [data-mt="{m.group(1)}"]')
+                return fn(sel, *a, **k)
+            return go
+        pg.click, pg.tap = via_more(_click), via_more(_tap)
         made.append(c); return pg
     mock.reset()
     yield make

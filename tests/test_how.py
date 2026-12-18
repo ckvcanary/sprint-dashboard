@@ -13,14 +13,14 @@ INVENTED = re.compile(r"copy job|saved copy|access pass|website host|timetable|p
 
 
 def test_flow_uses_the_real_names_with_arrowheads(page):
-    open_how(page); t = page.locator(".flow").inner_text()
+    open_how(page); t = page.locator(".flow").first.inner_text()
     for w in ["Jira", "GitHub Actions", "Reads the Jira REST API", "GitHub repository", "Commits JSON data", "Vercel", "Deploys the page", "Dashboard"]: assert w in t, w
-    arr = page.locator(".arr svg"); assert arr.count() == 4
+    arr = page.locator(".flow").first.locator(".arr svg"); assert arr.count() == 4
     for a in arr.all(): assert a.locator("path").count() == 2, "each arrow needs a shaft and a head"
 
 
 def test_what_starts_github_actions_is_two_short_cards(page):
-    open_how(page); s = page.locator(".startsec"); t = s.inner_text().lower()
+    open_how(page); s = page.locator("#hwstart"); t = s.inner_text().lower()
     assert "what starts github actions" in t and "github actions schedule" in t and "cron-job.org timer" in t and t.count("every day at 10:50 am and 6:50 pm ist") == 2 and "10:45" not in t and "refresh button" in t and "anyone on the team" in t and s.locator("p").count() == 0
     assert s.locator(".chipc").count() == 3 and s.locator(".or").count() == 2
 
@@ -39,7 +39,7 @@ def test_accounts_and_renewal_use_real_terms_and_say_who_owns_what(page):
 
 
 def test_info_buttons_show_a_tooltip_on_hover_and_never_expand_the_cards(page):
-    open_how(page); btns = page.locator(".hw [data-tip]:visible"); assert btns.count() == 8
+    open_how(page); btns = page.locator(".hw [data-tip]:visible"); assert btns.count() == 16
     h0 = [n.bounding_box()["height"] for n in page.locator(".node").all()]
     btns.nth(1).hover(); tip = page.locator("#gtip"); tip.wait_for(); assert "GitHub's servers" in tip.inner_text() and "Atlassian API token" in tip.inner_text() and page.locator("#gtip .ttr").count() == 1
     assert [n.bounding_box()["height"] for n in page.locator(".node").all()] == h0, "the cards must not grow"
@@ -61,7 +61,7 @@ def test_tooltip_also_opens_from_the_keyboard(page):
 
 def test_sections_are_collapsed_and_rows_have_room(page):
     open_how(page); assert page.locator(".acc details[open]").count() == 0
-    flow = page.locator(".flow").bounding_box(); st = page.locator(".startsec h3").bounding_box()
+    flow = page.locator(".flow").first.bounding_box(); st = page.locator("#hwstart h3").bounding_box()
     assert st["y"] - (flow["y"] + flow["height"]) >= 32
     chips = page.locator(".sc").bounding_box(); nxt = page.locator(".acc details").first.bounding_box(); assert nxt["y"] - (chips["y"] + chips["height"]) >= 24
 
@@ -113,3 +113,16 @@ def test_cron_and_vercel_facts_sit_under_the_info_buttons(page):
     assert "10:50 AM and 6:50 PM IST" in c3 and "A second timer outside GitHub" in c3 and "If one timer pulled, the other is skipped" in c3
     page.locator(".hw [data-tip]").nth(3).hover(); tip = page.locator("#gtip").inner_text()
     assert "Hosts this page." in tip and "Team link" in tip and page.locator("#gtip .ttr").count() == 1
+
+
+def test_it_explains_where_retrospective_files_and_leave_are_kept(page):
+    open_how(page)
+    r = page.locator("#hwfiles"); t = r.inner_text(); assert "where retrospective files are kept" in t.lower()
+    for w in ["Dashboard", "Vercel function", "Vercel Blob", "Private store in Mumbai", "Everyone sees the same list"]: assert w in t, w
+    assert r.locator(".arr svg").count() == 3 and all(a.locator("path").count() == 2 for a in r.locator(".arr svg").all()), "arrows have shafts and heads"
+    l = page.locator("#hwleave").inner_text(); assert "how leave is saved" in l.lower() and "GitHub Actions" in l and "Vercel function" in l
+    page.click("summary:has-text('Accounts and renewal')"); acc = page.locator(".hw").inner_text(); assert "Vercel Blob store" in acc and "Blob token" in acc
+    page.click("summary:has-text('Refresh limits')"); assert "5 MB each, 60 changes a day" in page.locator(".hw").inner_text()
+    for tip in ("r1", "r2", "r3", "r4", "l1", "l2", "l3", "l4"):
+        b = page.locator(f'.hw [data-tip="@{tip}"]'); assert b.count() == 1; b.hover(); page.wait_for_timeout(150); assert len(page.evaluate("document.querySelector('.tt.ttc').innerText")) > 25, tip
+    assert not INVENTED.search(page.locator(".hw").inner_text())

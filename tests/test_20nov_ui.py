@@ -102,9 +102,9 @@ def test_story_and_epic_panels_add_up_their_tasks(page):
 
 
 def test_linked_work_items_are_listed_in_the_panel(page):
-    d = story_panel(page); lk = d.locator(".item.lkd"); assert lk.count() == 1 and "PROD-9102" in lk.inner_text() and "blocks" in lk.inner_text() and "In Testing" in lk.inner_text()
+    d = story_panel(page); lk = d.locator(".item.lkd"); assert lk.count() == 1 and "PROD-9102" in lk.inner_text() and "Linked" in lk.inner_text() and "block" not in lk.inner_text().lower() and "In Testing" in lk.inner_text()
     assert lk.get_attribute("href").endswith("/browse/PROD-9102") and lk.get_attribute("target") == "_blank" and "linked work items (1)" in d.inner_text().lower()
-    d = task_panel(page, "PROD-9111"); assert "is blocked by" in d.locator(".item.lkd").inner_text()
+    d = task_panel(page, "PROD-9111"); assert "Linked" in d.locator(".item.lkd").inner_text() and "block" not in d.locator(".item.lkd").inner_text().lower()
     d = task_panel(page, "PROD-9113"); assert "linked work items (0)" in d.inner_text().lower() and "No linked work items in Jira" in d.inner_text()
     order = d.evaluate("() => [...document.querySelectorAll('#drawer .sec .lb')].map(x => x.textContent.replace(/ \\(\\d+\\)$/, ''))")
     assert order.index("Linked work items") < order.index("Comments"), order      # linked items come before the comments

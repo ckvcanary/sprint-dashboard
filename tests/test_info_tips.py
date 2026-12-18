@@ -44,7 +44,7 @@ def test_hours_by_person_has_an_info_button_for_expected_log_by_now(page):
 
 def test_sprint_day_and_capacity_day_widgets_explain_themselves(page):
     page.click('[data-tab="bd"]'); page.wait_for_selector("#daywidgets")
-    t = hover(page, page.locator("#wsprint .ibtn")); assert names(t) == ["Not started", "Day N of 10", "Complete"] and "The first 2 are Sprint Planning" in t.inner_text()
+    t = hover(page, page.locator("#wsprint .ibtn")); assert names(t) == ["Not started", "Day N of 10", "Complete"] and "The first one is Sprint Planning" in t.inner_text()
     t = hover(page, page.locator("#wcap .ibtn")); x = t.inner_text(); assert "(sprint day) − (planning days)" in x and "calculation" in x.lower() and arith_ok(x)
 
 
@@ -71,8 +71,8 @@ def test_status_pop_up_has_two_buttons_with_the_real_jira_statuses(page):
     heads = [x.strip().lower() for x in g.locator(".ttgl").all_inner_texts()]; assert heads == ["epic", "user story", "sub-task, story sub-task, new feature sub-task", "bug sub-task"], heads
     chips = lambda i: g.nth(i).locator(".tchip").all_inner_texts()
     assert chips(0) == ["Backlog", "In Progress", "In Testing", "In Documentation"]      # Done closes an epic
-    st_all = ["Backlog", "Research", "Spec_Completed", "Accepted by Developer", "Ready for Development", "In Progress", "Code_Review", "In Testing", "Technical Review", "In Documentation", "Deployed to UAT", "Deployed to Prod", "Done", "On-Hold"]
-    story = [x for x in st_all if x not in ("Deployed to UAT", "Deployed to Prod")]; task = [x for x in story if x != "Done"]      # what is NOT closed for each kind
+    st_all = ["Backlog", "Research", "Spec_Completed", "Accepted by Developer", "Ready for Development", "In Progress", "Code_Review", "In Testing", "Technical Review", "In Documentation", "Deployed to Test", "Deployed to UAT", "Deployed to Prod", "Done", "On-Hold"]
+    story = [x for x in st_all if x not in ("Done", "Deployed to Test", "Deployed to UAT", "Deployed to Prod")]; task = [x for x in story if x != "Done"]      # what is NOT closed for each kind
     assert chips(1) == story and chips(2) == task and len(chips(3)) == 9 and {"New", "Triaged", "Won't Fix"} <= set(chips(3)) and not {"Fixed", "Invalid", "Deferred", "Done"} & set(chips(3))
     assert "Technical Review" in chips(2) and "In Documentation" in chips(2)      # both stay open for a sub-task
     assert "stays open" not in tip.inner_text().lower() and tip.locator("p").count() == 0, "no explanatory paragraphs"
@@ -80,8 +80,8 @@ def test_status_pop_up_has_two_buttons_with_the_real_jira_statuses(page):
     box = tip.bounding_box(); page.mouse.move(box["x"] + 30, box["y"] + 20); page.wait_for_timeout(300); assert tip.is_visible()
     tip.locator(".jtabs button", has_text="Counted as closed").click(); page.wait_for_timeout(100); assert tip.is_visible()
     g = tip.locator(".ttg"); assert g.count() == 3 and tip.locator(".jtabs button[aria-selected=true]").inner_text() == "Counted as closed"
-    assert g.nth(0).locator(".tchip").all_inner_texts() == ["Done"] and g.nth(1).locator(".tchip").all_inner_texts() == ["Deployed to UAT", "Deployed to Prod"]
-    assert g.nth(2).locator(".tchip").all_inner_texts() == ["Done", "Fixed", "Deployed to UAT", "Deployed to Prod", "Invalid", "Deferred"]
+    assert g.nth(0).locator(".tchip").all_inner_texts() == ["Done"] and g.nth(1).locator(".tchip").all_inner_texts() == ["Done", "Deployed to Test", "Deployed to UAT", "Deployed to Prod"]
+    assert g.nth(2).locator(".tchip").all_inner_texts() == ["Done", "Fixed", "Deployed to Test", "Deployed to UAT", "Deployed to Prod", "Invalid", "Deferred"]
     tip.locator(".jtabs button", has_text="Counted as open").click(); assert tip.locator(".ttg").count() == 4
     page.keyboard.press("Escape"); assert not tip.is_visible()
 
@@ -95,7 +95,7 @@ def test_every_status_on_the_page_is_one_the_popup_lists(page):
 
 
 def test_the_closed_tip_next_to_the_day_has_no_sentences(page):
-    open_day(page); t = hover(page, page.locator("#dayd .dh .ibtn")); assert t.locator(".tth").inner_text() == "Counted as closed" and t.locator("p").count() == 0 and t.locator(".ttnote").count() == 1 and "documentation-task" in t.inner_text() and "In Documentation is never counted as closed" in t.inner_text()
+    open_day(page); t = hover(page, page.locator("#dayd .dh .ibtn")); assert t.locator(".tth").inner_text() == "Counted as closed" and t.locator("p").count() == 0 and t.locator(".ttnote").count() == 1 and "documentation-task" in t.inner_text() and "does not involve any deployment" in t.inner_text()
     assert [x.strip().lower() for x in t.locator(".ttgl").all_inner_texts()] == ["epic", "user story", "sub-task, story sub-task, bug sub-task, new feature sub-task"] and "first entered" not in t.inner_text()
 
 

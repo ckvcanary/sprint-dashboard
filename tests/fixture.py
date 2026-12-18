@@ -51,6 +51,6 @@ def build(dest):
     runs = [{"at": "2026-11-12T14:10:01Z", "trigger": "manual", "ok": True, "issues": 1064, "sprint": "Sprint 24", "by": "tester"},
             {"at": "2026-11-13T05:16:10Z", "trigger": "schedule", "ok": True, "issues": 1066, "sprint": "Sprint 24", "by": "Scheduler"},
             {"at": ASOF, "trigger": "manual", "ok": True, "issues": 1066, "sprint": "Sprint 24", "by": "tester"}]
-    for n, o in (("map", m), ("burndown", bd), ("meta", meta), ("runs", runs), ("leave", {})):
+    for n, o in (("map", m), ("burndown", bd), ("meta", meta), ("runs", runs), ("leave", {}), ("backlog", {"asOf": ASOF, "from": 20, "sprints": {"22": "closed", "23": "closed", "24": "closed"}, "items": [{"k": "PROD-9501", "t": "Fixture story that left Sprint 23", "ty": "Story", "ep": "PROD-9001", "epT": "Fixture epic", "a": "Nikita", "sp": 3, "s": "Backlog", "cr": "2026-10-20", "lab": [], "left": 23, "leftOn": "2026-11-06", "now": [], "tasks": [{"k": "PROD-9502", "t": "Fixture task", "a": "Nikita", "s": "Backlog", "h": 8, "l": 2, "r": 6}], "nt": 1, "eo": 8, "lg": 2, "rem": 6}]}), ("backlog_notes", {})):
         (d / f"{n}.json").write_text(json.dumps(o))
     return d

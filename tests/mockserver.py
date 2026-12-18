@@ -41,6 +41,7 @@ class Mock:
                 s._send(404, {})
             def do_GET(s):
                 if s.path.startswith("/__posts"): return s._send(200, {"n": len(mock.posts)})
+                if s.path.startswith("/api/retro"): return s._send(200, {"files": [], "maxBytes": 4000000})      # the retrospectives list: empty
                 super().do_GET()
 
         self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)

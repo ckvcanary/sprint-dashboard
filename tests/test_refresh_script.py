@@ -18,14 +18,14 @@ TASK_TYPES = [("Sub-task", True), ("Story sub-task", True), ("Bug sub-task", Tru
 
 @pytest.mark.parametrize("kind,sub", TASK_TYPES)
 def test_every_task_type_closes_on_the_six_task_statuses(kind, sub):
-    for st in ("Done", "Fixed", "Deployed to UAT", "Deployed to Prod", "Invalid", "Deferred"): assert R.finished(issue(kind, st, sub, summary="Update the documentation")), (kind, st)
-    for st in ("Technical Review", "In Documentation"): assert not R.finished(issue(kind, st, sub, summary="Update the documentation")), (kind, st)      # open unless labelled documentation-task
+    for st in ("Done", "Fixed", "Deployed to Test", "Deployed to UAT", "Deployed to Prod", "Invalid", "Deferred"): assert R.finished(issue(kind, st, sub, summary="Update the documentation")), (kind, st)
+    for st in ("Technical Review", "In Documentation"): assert not R.finished(issue(kind, st, sub, summary="Update the documentation")), (kind, st)      # never closing, label or not
     for st in ("Backlog", "In Progress", "In Testing", "Code_Review", "Research", "On-Hold", "Spec_Completed", "Accepted by Developer", "Ready for Development", "New", "Triaged", "Reopened", "Verified", "ACTIVE"): assert not R.finished(issue(kind, st, sub)), (kind, st)
 
 
-def test_user_stories_close_only_when_deployed():
-    for st in ("Deployed to UAT", "Deployed to Prod"): assert R.finished(issue("Story", st))
-    for st in ("Technical Review", "Done", "Fixed", "In Documentation", "In Testing", "Backlog"): assert not R.finished(issue("Story", st)), st
+def test_user_stories_close_only_at_done_or_deployed():
+    for st in ("Done", "Deployed to Test", "Deployed to UAT", "Deployed to Prod"): assert R.finished(issue("Story", st)), st
+    for st in ("Technical Review", "Fixed", "In Documentation", "Invalid", "Deferred", "In Testing", "Backlog"): assert not R.finished(issue("Story", st)), st
 
 
 def test_epics_close_only_in_done_because_their_workflow_has_no_deployed_status():
@@ -39,8 +39,8 @@ def moves(*pairs):   # (when, to_status)
 
 def test_closed_date_is_when_the_ticket_entered_its_closed_state():
     h = moves(("2026-11-10T09:00:00.000+0530", "In Progress"), ("2026-11-12T16:00:00.000+0530", "Technical Review"), ("2026-11-13T11:00:00.000+0530", "Deployed to UAT"))
-    assert R.done_date(issue("Story sub-task", "Deployed to UAT", True, h, summary="Release documentation", labels=["documentation-task"])) == "2026-11-12", "first day of the closed streak, not the last move"
-    assert R.done_date(issue("Story sub-task", "Deployed to UAT", True, h, summary="Release documentation")) == "2026-11-13", "without the label Technical Review is only a step"
+    assert R.done_date(issue("Story sub-task", "Deployed to UAT", True, h, summary="Release documentation", labels=["documentation-task"])) == "2026-11-13", "Technical Review is only a step, with or without the label"
+    assert R.done_date(issue("Story sub-task", "Deployed to UAT", True, h, summary="Release documentation")) == "2026-11-13"
 
 
 def test_a_ticket_that_was_reopened_uses_the_new_closing_date():
@@ -54,8 +54,9 @@ def test_open_tickets_have_no_closed_date_and_late_night_uses_india_time():
     assert R.done_date(issue("Sub-task", "Done", True, h)) == "2026-11-13"
 
 
-def test_a_story_in_technical_review_is_not_closed_even_though_a_task_would_be():
-    assert R.done_date(issue("Story", "Technical Review")) is None and R.done_date(issue("Task", "Technical Review", summary="Jira clean-up", labels=["documentation-task"])) is not None and R.done_date(issue("Task", "Technical Review", summary="Jira clean-up")) is None
+def test_nothing_in_technical_review_is_closed_and_done_with_the_label_is():
+    assert R.done_date(issue("Story", "Technical Review")) is None and R.done_date(issue("Task", "Technical Review", summary="Jira clean-up", labels=["documentation-task"])) is None and R.done_date(issue("Task", "Technical Review", summary="Jira clean-up")) is None
+    assert R.done_date(issue("Task", "Done", summary="Jira clean-up", labels=["documentation-task"])) is not None
 
 
 # ---------- the timetable retries
@@ -104,9 +105,40 @@ def test_retries_stand_down_after_a_cron_job_org_pull(monkeypatch, tmp_path):
     assert R.scheduled_pull_done_recently() and R.is_scheduled()
 
 
-def test_technical_review_closes_only_with_the_documentation_task_label():
+def test_technical_review_never_closes_and_done_closes_audit_and_report_work():
     for t in ["Write the documentation for onboarding", "U.S. team demo of the registration flow", "Jira clean-up and maintenance", "Sprint retrospective deck"]:
         assert not R.finished(issue("Sub-task", "Technical Review", True, summary=t)), t       # the title no longer decides
-        assert R.finished(issue("Sub-task", "Technical Review", True, summary=t, labels=["documentation-task"])), t
+        assert not R.finished(issue("Sub-task", "Technical Review", True, summary=t, labels=["documentation-task"])), t      # the label no longer decides either
+        assert R.finished(issue("Sub-task", "Done", True, summary=t, labels=["documentation-task"])), t       # Done with the label: an audit or report that is finished
     assert not R.finished(issue("Sub-task", "Technical Review", True, summary="Anything", assignee={"displayName": "Chetan Kumar Verma"})), "the assignee no longer decides"
     assert R.finished(issue("Sub-task", "Done", True, summary="Build the phone sign-in service")), "Done always closes"
+
+
+def wl(started, hours, who="Sumit Patil"):
+    return {"started": started, "timeSpentSeconds": int(hours * 3600), "author": {"displayName": who}}
+
+
+def test_work_logged_after_the_sprint_end_counts_while_jira_still_lists_the_sprint_as_active():
+    logs = [wl("2026-12-04T10:00:00.000+0530", 2), wl("2026-12-12T11:00:00.000+0530", 28), wl("2026-12-17T10:15:00.000+0530", 6)]
+    pre, inwin, late = R.split_logs(logs, "2026-12-01", "2026-12-11", False)      # closed sprint: only logs up to its end count
+    assert pre == 0 and sum(h for d, h, a in inwin) == 2 and late == 34
+    pre, inwin, late = R.split_logs(logs, "2026-12-01", "2026-12-11", True)       # active sprint: every log to date counts, so all 36 h logged count and nothing logged is left out
+    assert pre == 0 and sum(h for d, h, a in inwin) == 36 and late == 0
+    pre, inwin, late = R.split_logs([wl("2026-11-20T10:00:00.000+0530", 3)] + logs, "2026-12-01", "2026-12-11", True)
+    assert pre == 3, "time logged before the sprint start still belongs to the earlier sprint"
+
+
+def test_time_belongs_to_the_sprint_of_its_ticket_not_the_sprint_running_on_the_day_it_was_logged():
+    logs = [wl("2026-12-10T10:00:00.000+0530", 2), wl("2026-12-14T10:00:00.000+0530", 3), wl("2026-12-17T10:00:00.000+0530", 6)]
+    # a ticket only in Sprint 25 (still active in Jira): the log of 17 Dec, a Sprint 26 day, is Sprint 25 time
+    pre, inwin, late = R.split_logs(logs, "2026-12-01", "2026-12-11", True, None); assert sum(h for d, h, a in inwin) == 11 and late == 0
+    # a ticket carried over, so it also sits in Sprint 26 (starts 16 Dec): logs from 16 Dec belong to Sprint 26 and are not counted twice
+    pre, inwin, late = R.split_logs(logs, "2026-12-01", "2026-12-11", True, "2026-12-16"); assert sum(h for d, h, a in inwin) == 5 and late == 6
+    s26 = [{"id": 1229, "startDate": "2026-11-30T05:30:00.000+0000"}, {"id": 1261, "startDate": "2026-12-16T05:30:00.000+0000"}]
+    assert R.later_start(s26, "2026-11-30") == "2026-12-16" and R.later_start(s26, "2026-12-16") is None and R.later_start(None, "2026-11-30") is None
+    assert R.later_start([{"id": 5}], "2026-11-30") is None, "a sprint without dates is ignored"
+
+
+def test_jira_writes_the_new_status_in_capitals_and_the_dashboard_normalises_it():
+    x = {"fields": {"status": {"name": "DEPLOYED TO TEST"}}, "changelog": {"histories": [{"items": [{"field": "status", "fromString": "In Testing", "toString": "DEPLOYED TO TEST"}, {"field": "Sprint", "toString": "DEPLOYED TO TEST"}]}]}}
+    R.fix_status(x); assert x["fields"]["status"]["name"] == "Deployed to Test" and x["changelog"]["histories"][0]["items"][0]["toString"] == "Deployed to Test" and x["changelog"]["histories"][0]["items"][1]["toString"] == "DEPLOYED TO TEST", "only status changes are renamed"

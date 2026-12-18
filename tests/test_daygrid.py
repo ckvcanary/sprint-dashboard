@@ -71,3 +71,19 @@ def test_phone_grid_fits_without_sideways_scroll(ctx_factory, mock):
     pg = open_person_view(ctx_factory, mock, weekend=True, width=390, touch=True); pg.wait_for_timeout(300)
     assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     assert pg.evaluate("[...document.querySelectorAll('#dgrid *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1); }).length") == 0
+
+
+def test_every_row_adds_up_to_its_total_including_the_planning_day(ctx_factory, mock):
+    """17 Dec: Sprint 26 showed 3 h and 4 h logged in the total while every cell was blank, because the hours were logged on the Sprint Planning day."""
+    pg = ctx_factory(width=1440)
+    def bd(route):
+        r = route.fetch(); d = r.json(); p = d["S24"]["people"]; p["Sumit"]["logs"]["2026-11-10"] = 3.0; p["Nikita"]["logs"]["2026-11-09"] = 1.5; p["Nikita"]["logs"]["2026-11-07"] = 2.0
+        route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
+    pg.route("**/data/burndown.json*", bd)
+    pg.goto(mock.url + "/index.html"); pg.wait_for_selector("[data-tab=bd]", state="attached"); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('[data-tab=bd]').click()"); pg.click("[data-bdview=person]"); pg.wait_for_selector("#dgrid")
+    rows = pg.evaluate("[...document.querySelectorAll('#dgrid .dgr:not(.dgh)')].map(r => [r.querySelector('.dgn').innerText.trim(), [...r.querySelectorAll('.dgc')].map(c => c.innerText.trim()), r.querySelector('.dgt').innerText.trim()])")
+    assert rows
+    for name, cells, total in rows:
+        s = sum(float(c) for c in cells if c.replace('.', '', 1).isdigit()); assert abs(s - float(total)) < .06, (name, cells, total)
+    sumit = [r for r in rows if r[0] == "Sumit"][0]; assert "3" in sumit[1], "the planning day cell shows the 3 h"

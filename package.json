@@ -1,0 +1,11 @@
+{
+  "name": "sprint-dashboard",
+  "private": true,
+  "description": "Sprint dashboard. The functions in api/ run on Vercel; api/retro.js stores sprint retrospective PDFs in a private Vercel Blob store.",
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

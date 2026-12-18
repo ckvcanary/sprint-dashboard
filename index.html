@@ -15,17 +15,17 @@
 :root{
   --bg:#ffffff;--soft:#f7f7f8;--ink:#0d0d0d;--muted:#6b6b72;--faint:#9a9aa2;--line:#ececf0;--lineStrong:#d9d9e0;
   --epic:#fdeef5;--epicInk:#a0205f;--epicLine:#f3c3d9;--story:#e9f6ee;--storyInk:#137333;--storyLine:#bfe3cb;--task:#e8f0fe;--taskInk:#1967d2;--taskLine:#c4d6fb;
-  --blue:#1967d2;--green:#2e9e6b;--red:#c5221f;--amber:#c85a00;--amberBg:#fdebd9;--redBg:#fce8e6;--greenBg:#e6f4ec;
+  --blue:#1967d2;--green:#2e9e6b;--red:#c5221f;--amber:#c85a00;--amberBg:#fdebd9;--orBg:#fbd9b8;--orInk:#8a3d00;--todayBg:#d6e6ff;--todayBg2:#c3dbff;--todayLine:#7fb0f5;--wkBg:#ece6ff;--wkLine:#c9bdf5;--wkInk:#5b49a8;--redBg:#fce8e6;--greenBg:#e6f4ec;
   --shadow:0 10px 30px rgba(0,0,0,.14);--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#141416;--soft:#1d1d20;--ink:#f3f3f5;--muted:#a3a3ab;--faint:#7c7c85;--line:#2a2a2f;--lineStrong:#3a3a42;
   --epic:#3a2230;--epicInk:#f5b9d6;--epicLine:#5a3248;--story:#1f3326;--storyInk:#a8dab5;--storyLine:#2f4d39;--task:#1f2e46;--taskInk:#aecbfa;--taskLine:#2f4670;
-  --blue:#8ab4f8;--green:#5cc796;--red:#f28b82;--amber:#ff9f0a;--amberBg:#3d2a12;--redBg:#3d2423;--greenBg:#1f3326;--shadow:0 10px 30px rgba(0,0,0,.55);color-scheme:dark}}
+  --blue:#8ab4f8;--green:#5cc796;--red:#f28b82;--amber:#ff9f0a;--amberBg:#3d2a12;--orBg:#5c3a0c;--orInk:#ffc46b;--todayBg:#1f3a63;--todayBg2:#274a7e;--todayLine:#4c7fd0;--wkBg:#2c2650;--wkLine:#41397a;--wkInk:#b9acf5;--redBg:#3d2423;--greenBg:#1f3326;--shadow:0 10px 30px rgba(0,0,0,.55);color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141416;--soft:#1d1d20;--ink:#f3f3f5;--muted:#a3a3ab;--faint:#7c7c85;--line:#2a2a2f;--lineStrong:#3a3a42;
   --epic:#3a2230;--epicInk:#f5b9d6;--epicLine:#5a3248;--story:#1f3326;--storyInk:#a8dab5;--storyLine:#2f4d39;--task:#1f2e46;--taskInk:#aecbfa;--taskLine:#2f4670;
-  --blue:#8ab4f8;--green:#5cc796;--red:#f28b82;--amber:#ff9f0a;--amberBg:#3d2a12;--redBg:#3d2423;--greenBg:#1f3326;--shadow:0 10px 30px rgba(0,0,0,.55);color-scheme:dark}
+  --blue:#8ab4f8;--green:#5cc796;--red:#f28b82;--amber:#ff9f0a;--amberBg:#3d2a12;--orBg:#5c3a0c;--orInk:#ffc46b;--todayBg:#1f3a63;--todayBg2:#274a7e;--todayLine:#4c7fd0;--wkBg:#2c2650;--wkLine:#41397a;--wkInk:#b9acf5;--redBg:#3d2423;--greenBg:#1f3326;--shadow:0 10px 30px rgba(0,0,0,.55);color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
@@ -418,8 +418,9 @@ table.fit{table-layout:fixed;width:100%}.fit th,.fit td{white-space:normal;overf
 @media (max-width:720px){
   body{padding-block:14px calc(86px + env(safe-area-inset-bottom,0px))}
   .top{margin-bottom:12px;gap:10px}
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;height:auto;max-width:none;border-radius:0;border-width:1px 0 0;background:var(--bg);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));gap:2px;overflow:visible;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
-  .tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:6px 2px;font-size:0;border-radius:10px}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;height:auto;max-width:none;border-radius:0;border-width:1px 0 0;background:var(--bg);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 max(44px,calc((100% - 12px) / 7.5));min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:6px 2px;font-size:0;border-radius:10px}
   .tab .ti{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .tab .tl{font-size:0}.tab .tl::after{content:attr(data-s);font-size:9.5px;font-weight:500;letter-spacing:-.01em}
   .tab[aria-selected=true]{background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blue);box-shadow:none}
@@ -561,7 +562,7 @@ h2.pgtitle{margin-bottom:14px}
 .rc h4{margin:0 0 6px;font:600 14px var(--sans)}.rc p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--muted)}
 .rc .ttmt td{font-size:12.5px}.rc .ttmt td:first-child{opacity:.75}
 @media (max-width:1100px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.dw{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:1fr}.dwc b{font-size:30px}.dwc.tl b{font-size:20px;line-height:1.4;white-space:normal}.dwc{padding:14px 14px;min-width:0}.dwc .fl{white-space:normal;line-height:1.35;overflow-wrap:anywhere}.dwc b,.dwc em{overflow-wrap:anywhere}}
+@media (max-width:720px){.dw{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:1fr}.dwc b,.dwc.tl b{font-size:24px;line-height:1.2}.dwc.tl b{white-space:normal}.dwc{padding:14px 14px;min-width:0}.dwc .fl{white-space:normal;line-height:1.35;overflow-wrap:anywhere}.dwc b,.dwc em{overflow-wrap:anywhere}}
 
 /* ---------- visual pass: grey page, white cards for what matters, quiet tinted cards for the rest (clarity, depth, deference) ---------- */
 :root{--page:#f5f5f7;--card:#ffffff;--track:#e8e8ed;--cardShadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.05);--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter',system-ui,'Segoe UI',Roboto,sans-serif}
@@ -576,8 +577,9 @@ body{background:var(--page);letter-spacing:-.003em;-webkit-font-smoothing:antial
 select.ctl,.ctl,input.ctl{background-color:var(--card)}.ctl.ro{background-color:var(--soft)}
 .calc{background:var(--soft)}
 .dwc{background:var(--card);box-shadow:var(--cardShadow)}.dwc.sp,.dwc.cp{background:var(--card)}
-.dwc b{font-size:clamp(24px,2.6vw,40px)}.dwc.tl b{font-size:clamp(17px,1.65vw,24px);white-space:nowrap;line-height:1.7}
-@media (max-width:1100px){.dw{grid-template-columns:repeat(2,minmax(0,1fr))}.dwc b{font-size:36px}.dwc.tl b{font-size:26px;line-height:1.35}}
+.dwc b,.dwc.tl b{font-size:clamp(22px,1.9vw,34px);line-height:1.15}.dwc.tl b{white-space:nowrap}
+@media (max-width:1100px){.dw{grid-template-columns:repeat(2,minmax(0,1fr))}.dwc b,.dwc.tl b{font-size:24px}}
+@media (max-width:720px){.dwc b,.dwc.tl b{font-size:21px;line-height:1.2}.dwc.tl b{white-space:normal}}
 .sched3 .s1{background:color-mix(in srgb,var(--blue) 8%,var(--card))}.sched3 .s2{background:color-mix(in srgb,var(--green) 9%,var(--card))}.sched3 .s3{background:color-mix(in srgb,var(--amber) 9%,var(--card))}.sched3 .s4{background:var(--card)}
 .cnt .stat.up{background:color-mix(in srgb,var(--blue) 8%,var(--card))}
 .fit.hd thead th,.fit thead th,.plt thead th,.hwt thead th,.dsum thead th{background:color-mix(in srgb,var(--blue) 7%,var(--card));color:var(--ink);border-bottom-color:var(--lineStrong)}
@@ -915,10 +917,12 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .kb{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:96px;height:24px;font:700 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;border-radius:7px;white-space:nowrap}
 .kb.e{background:var(--epic);color:var(--epicInk);border:1px solid var(--epicLine)}.kb.s{background:var(--story);color:var(--storyInk);border:1px solid var(--storyLine)}.kb.t{background:var(--task);color:var(--taskInk);border:1px solid var(--taskLine)}
 .pe{border:1px solid var(--epicLine);background:var(--epic);border-radius:14px;margin:0 0 12px;overflow:hidden}
-.pe>summary,.ps>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:14px 96px minmax(0,1fr) auto;gap:12px;align-items:center}
+.pe>summary,.ps>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:14px 96px minmax(0,1fr) auto auto;gap:12px;align-items:center}
 .pe>summary::-webkit-details-marker,.ps>summary::-webkit-details-marker{display:none}
 .pe>summary{padding:12px 16px;color:var(--epicInk)}.ps>summary{padding:10px 14px;color:var(--storyInk)}
 .pe>summary .tt,.ps>summary .tt{font:600 14px/1.35 var(--sans);min-width:0}
+.kk{display:inline-block;margin-right:10px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.8;white-space:nowrap}
+.pdet{height:28px;padding:0 12px;border-radius:9px;border:1px solid currentColor;background:transparent;color:inherit;font:600 12px var(--sans);cursor:pointer;opacity:.85}.pdet:hover,.pdet:focus-visible{opacity:1;background:rgba(127,127,127,.14)}
 .pe>summary::before,.ps>summary::before{content:"›";font:600 16px var(--sans);text-align:center;transition:transform .15s}
 .pe[open]>summary::before,.ps[open]>summary::before{transform:rotate(90deg)}
 .pbody{padding:0 12px 12px;background:var(--bg);border-top:1px solid var(--epicLine)}
@@ -939,7 +943,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .pst i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
 .pst.ok{background:var(--greenBg);color:var(--green)}.pst.wk{background:var(--task);color:var(--taskInk)}.pst.pl{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
 @media (max-width:720px){.pplstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pdepth{margin-left:0}.pplbar2 .seg{width:100%;overflow-x:auto}.pplbar2 .seg button{flex:1;padding:8px 10px;white-space:nowrap}
-  .pe>summary,.ps>summary{grid-template-columns:14px 1fr;grid-template-areas:"c b" ". t" ". m"}.pe>summary::before,.ps>summary::before{grid-area:c}.pe>summary .kb,.ps>summary .kb{grid-area:b}.pe>summary .tt,.ps>summary .tt{grid-area:t}.pm{grid-area:m;text-align:left}
+  .pe>summary,.ps>summary{grid-template-columns:14px 1fr auto;grid-template-areas:"c b d" ". t t" ". m m"}.pdet{grid-area:d}.pe>summary::before,.ps>summary::before{grid-area:c}.pe>summary .kb,.ps>summary .kb{grid-area:b}.pe>summary .tt,.ps>summary .tt{grid-area:t}.pm{grid-area:m;text-align:left}
 }
 /* sprint strip on Burndown */
 .strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:14px 0 0}
@@ -958,6 +962,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .lvrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin:0 0 12px}
 .lvmonth{display:flex;align-items:center;gap:6px}.lvmonth b{min-width:140px;text-align:center;font:600 15px var(--sans)}
 .lvmonth button{width:36px;height:36px;border-radius:9px;border:1px solid var(--lineStrong);background:var(--bg);color:var(--ink);font:600 18px var(--sans);cursor:pointer}.lvmonth button:disabled{opacity:.35;cursor:default}
+#lvfs{height:36px;border-radius:9px;padding:0 14px 0 11px;border-color:var(--lineStrong);background:var(--bg);font-weight:600}#lvfs svg{width:16px;height:16px}
 .lvgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .lvgrid .dn{font:600 11px var(--sans);color:var(--muted);text-align:center;padding:2px 0;letter-spacing:.04em;text-transform:uppercase}
 .lvd{position:relative;min-height:56px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px var(--sans);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6px 8px;cursor:pointer;text-align:left}
@@ -965,20 +970,167 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .lvd .o{position:absolute;right:6px;top:6px;font:600 10px var(--sans);color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 6px;line-height:15px}
 .lvd:hover:not(:disabled){background:var(--soft)}
 .lvd:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.lvd:disabled{background:var(--soft);color:var(--faint);cursor:default;border-style:dashed}
+.lvd:disabled{background:var(--soft);color:var(--faint);cursor:default;border-style:dashed}.lvd.we:disabled{background:var(--wkBg);color:var(--wkInk);border-color:var(--wkLine)}.lvd.today:disabled{background:var(--todayBg);color:var(--ink)}
 .lvd.pad{visibility:hidden}
-.lvd.today{background:color-mix(in srgb,var(--ink) 11%,var(--bg))}.lvd.today .n{font-weight:700}.lvd.today:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 16%,var(--bg))}
+@media (max-width:720px){.lvd .o{top:auto;bottom:4px;right:4px;padding:0;min-width:14px;height:14px;line-height:12px;text-align:center;font-size:9px}.lvd .h{font-size:10px}.lvd{padding:4px 5px}}
+
+.lvd.we{background:var(--wkBg);border-color:var(--wkLine);color:var(--wkInk)}
+.lvd.today{background:var(--todayBg);border-color:var(--todayLine)}.lvd.today .n{font-weight:700}.lvd.today:hover:not(:disabled){background:var(--todayBg2)}
 .lvd.sel{outline:2px solid var(--ink);outline-offset:-2px}
-.lvd.on:hover:not(:disabled){background:var(--amberBg)}
-.lvd.on{background:var(--amberBg);border-color:var(--amber);color:var(--amber)}
+
+.lvd.on,.lvd.oth{background:var(--orBg);border-color:var(--amber);color:var(--orInk)}.lvd.on .o,.lvd.oth .o{background:var(--amber);border-color:var(--amber);color:var(--bg)}
 .lvleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:12px 0 0}.lvleg span{display:inline-flex;align-items:center;gap:6px}.lvleg i{width:12px;height:12px;border-radius:4px;border:1px solid var(--lineStrong)}
-.lvleg i.on{background:var(--amberBg);border-color:var(--amber)}.lvleg i.td{background:color-mix(in srgb,var(--ink) 11%,var(--bg))}.lvleg i.sel{border:2px solid var(--ink)}
+.lvleg i.on{background:var(--orBg);border-color:var(--amber)}.lvleg i.td,.lvleg i.tdy{background:var(--todayBg);border-color:var(--todayLine)}.lvleg i.wk,.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine)}.lvleg i.sel{border:2px solid var(--ink)}
 .lvdet{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.lvsum{font:500 14px var(--sans);margin:0 0 12px}.lvctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.lvctl .seg{margin:0}.lvhrs{display:block}.lvhrs input{min-width:0;width:120px}
 .lvwarn{color:var(--red);font-size:13px}
 #lvedit .ctl:focus,#lvedit .ctl:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .lvfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
 .lvmsg{color:var(--muted);font-size:13px;padding:14px 0}
 @media (max-width:720px){.lvctl .seg{display:flex;width:100%}.lvctl .seg button{flex:1 1 0;min-width:0;white-space:normal;padding:8px 4px;font-size:13px;line-height:1.25}.lvfoot .btn{flex:1 1 40%}.lvd{min-height:48px;padding:5px 6px}.lvmonth b{min-width:110px}.lvrow .field{width:100%}}
+
+.lvpick{margin:16px 0 0}.lvteam{margin-top:12px}.lvteam .cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.tmwrap{display:flex;flex-direction:column;gap:6px;padding:4px 0 8px}
+.tmr{display:grid;gap:4px;align-items:center}
+.tmn{font:600 14px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tmd{font:600 12px var(--sans);text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:2px 0;border-radius:6px}.tmd i{font-style:normal;font-weight:500;font-size:10px;opacity:.8}
+.tmd.we{background:var(--wkBg);color:var(--wkInk)}.tmd.tdy{background:var(--todayBg);color:var(--ink);box-shadow:inset 0 -2px 0 var(--blue)}
+
+.tmc{height:34px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
+.tmc.we{background:var(--wkBg);border-color:var(--wkLine)}.tmc.tdy{background:var(--todayBg);border-color:var(--todayLine)}
+.tmc.on{background:var(--amber);border-color:var(--amber)}
+.tmc.part{background:repeating-linear-gradient(135deg,var(--amberBg) 0 4px,color-mix(in srgb,var(--amber) 55%,var(--amberBg)) 4px 8px);border-color:var(--amber)}
+.lvleg i.part{background:repeating-linear-gradient(135deg,var(--amberBg) 0 3px,color-mix(in srgb,var(--amber) 55%,var(--amberBg)) 3px 6px);border-color:var(--amber)}.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine);border-style:solid}
+.lvscroll{max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+.lvscroll table{margin:0}.lvscroll thead th{position:sticky;top:0;z-index:1;background:var(--soft)}
+.lvl th:nth-child(2),.lvl td:nth-child(2){text-align:left}.lvl th:nth-child(3),.lvl td:nth-child(3){text-align:center}
+#lvlist{margin-top:16px}
+.lvl td small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+@media (max-width:720px){.lvteam{display:none}.lvscroll{max-height:none;border:0}}
+
+.tmhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}.tmtools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.tmfsel{display:none}.tmtools .lvmonth b{min-width:130px}
+body.lvs{overflow:hidden}
+.lvteam.lvfull{position:fixed;inset:0;z-index:300;margin:0;border-radius:0;overflow:auto;padding:26px clamp(18px,4vw,56px);background:var(--bg);border:0}
+.lvfull .tmfsel{display:block}.lvfull .tmhead h3{font-size:22px}
+.lvfull .tmr{gap:6px}.lvfull .tmwrap{gap:10px;padding-top:12px}.lvfull .tmc{height:clamp(40px,6.2vh,64px);border-radius:9px}
+.lvfull .tmn{font-size:16px}.lvfull .tmd{font-size:14px;padding:6px 0}.lvfull .tmd i{font-size:12px}.lvfull .lvleg{font-size:14px;margin-top:20px}
+.lvfull .tmr{grid-template-columns:150px repeat(var(--dim),minmax(0,1fr))!important}
+@media (max-width:720px){.lvteam.lvfull{display:none}body.lvs{overflow:auto}}
+
+/* Backlog page */
+.pgtitle .ibtn{vertical-align:middle;margin-left:10px}
+.bkbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 18px}
+.bkh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:26px 0 10px;font-size:16px;font-weight:600}
+.bkh small{font-weight:400;color:var(--muted);font-size:13px}
+.bkt .bkwhy{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-weight:400}
+.bkt .bkep{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+.bkt .bkopen{background:none;border:0;padding:0;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.bkt .bkopen:hover{text-decoration:underline}
+.bst{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:var(--soft2,var(--soft));border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.bst.pl{background:var(--todayBg);border-color:var(--todayLine);color:var(--ink)}
+tr.bkx>td{background:var(--soft);padding:8px 10px;font-size:13px;color:var(--muted)}
+tr.bkx>td:nth-child(2){padding-left:10px}
+.bkt2{width:100%;table-layout:auto}
+.bkt2 td{text-align:left!important;vertical-align:top}.bkt2 th{text-align:left!important;vertical-align:middle}
+.bkt2 th,.bkt2 td{padding-left:10px;padding-right:12px!important}
+.bkt2 th .ibtn{position:static!important;transform:none!important;margin:-6px 0 -6px 8px!important;vertical-align:middle!important;top:0!important}
+.bkt2 td:nth-child(1),.bkt2 td:nth-child(3),.bkt2 td:nth-child(4),.bkt2 td:nth-child(5),.bkt2 td:nth-child(6),.bkt2 td:nth-child(7),.bkt2 td:nth-child(8),.bkt2 td:nth-child(9){white-space:nowrap}
+.bkt2 td:nth-child(2){min-width:200px;width:42%}
+.bkt2 td{padding-top:12px;padding-bottom:12px}
+@media (max-width:1100px){.bkt2 td:nth-child(n){white-space:normal}.bkt2 td:nth-child(2){min-width:0;width:auto}
+.bkt2 td:first-child{display:block!important;text-align:left!important}.bkt2 td:first-child::before{content:none!important}
+.bkt2 td.bkt{display:block!important;text-align:left!important}.bkt2 td.bkt::before{content:none!important}.bkt2 td.bkt span{text-align:left}
+.bkt2 td.bke{display:none!important}
+tr.bkx{margin-top:-6px}}
+
+/* tablets and small laptops: six columns plus the side panel must still fit */
+@media (min-width:1101px) and (max-width:1360px){
+#tplan th,#tplan td,#tlog th,#tlog td{padding-left:6px;padding-right:30px}#tplan th,#tlog th{font-size:10.5px;letter-spacing:.02em}
+.bkt2 th,.bkt2 td{padding-left:8px;padding-right:8px!important}.bkt2 th{font-size:10.5px;letter-spacing:.02em}
+.bkt2 td:nth-child(2){min-width:150px;width:36%}.bkt2 .bst{padding:2px 8px}
+}
+@media (min-width:1101px) and (max-width:1250px){#tplan th,#tplan td,#tlog th,#tlog td{padding-left:4px;padding-right:24px}#tplan th,#tlog th{font-size:10px;letter-spacing:0}#tplan th .ibtn,#tlog th .ibtn{right:6px}}
+
+/* Retrospectives page */
+.rtup{display:grid;grid-template-columns:repeat(2,minmax(0,220px)) minmax(0,1fr);gap:14px;align-items:end}
+.rtdrop{display:flex;align-items:center;gap:12px;min-height:40px;padding:8px 14px;border:1px dashed var(--lineStrong);border-radius:10px;background:var(--bg);color:var(--muted);font-size:13px;cursor:pointer}
+.rtdrop.over{border-color:var(--todayLine);background:var(--todayBg);color:var(--ink)}.rtdrop input{position:absolute;opacity:0;width:1px;height:1px}
+.rtdrop b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.rtfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.rtmsg{font-size:13px;color:var(--muted)}.rtmsg.err{color:var(--red)}.rtmsg.ok{color:var(--green)}
+.rtt td{vertical-align:middle}.rtt td:first-child{text-align:left!important}
+.rtt .rtn a{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.rtact{display:inline-flex;gap:8px;align-items:center;justify-content:flex-end}
+.rtdel{background:none;border:1px solid var(--lineStrong);color:var(--ink);border-radius:9px;height:32px;padding:0 12px;font:500 13px var(--sans);cursor:pointer}.rtdel:hover{border-color:var(--red);color:var(--red)}
+.rtdel.yes{background:var(--red);border-color:var(--red);color:#fff}
+.rtpick{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 18px}
+@media (max-width:900px){.rtup{grid-template-columns:minmax(0,1fr)}}
+
+.rtdel.plain{display:inline-flex;align-items:center;text-decoration:none}.rtdel.plain:hover{border-color:var(--blue,#2563eb);color:var(--ink)}
+.rtdel.close{background:var(--todayBg);border-color:var(--todayLine);color:var(--ink)}.rtdel.close:hover{border-color:var(--ink);color:var(--ink)}
+.rtv{position:fixed;inset:0;z-index:400;background:var(--bg);display:flex;flex-direction:column}
+.rtvh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px clamp(14px,2.4vw,28px);border-bottom:1px solid var(--line);background:var(--soft)}
+.rtvh b{font-size:15px;overflow-wrap:anywhere}.rtvh small{color:var(--muted);font-size:12px}.rtvs{flex:1}
+.rtvf{flex:1;width:100%;border:0;background:#fff}
+body.rtvopen{overflow:hidden}
+
+.lvd:disabled{pointer-events:none}
+.lvtip{position:fixed;z-index:520;pointer-events:none;min-width:150px;max-width:260px;padding:10px 12px;border-radius:11px;background:var(--ink);color:var(--bg);font:500 13px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.lvtip b{display:block;font-weight:700;margin-bottom:5px}.lvtip div{display:flex;justify-content:space-between;gap:16px;padding:1px 0}.lvtip div span{opacity:.8;white-space:nowrap}
+.lvtip small{display:block;margin-top:5px;opacity:.7;font-size:11.5px}
+
+/* ---------- phone redesign (17 Dec 2026): five bottom tabs, a More sheet, tables as short cards that open for the rest, and the long pages folded ---------- */
+#tabmore,#moresheet,.mshead{display:none}
+@media (max-width:720px){
+  .tabs{overflow:visible;gap:2px}
+  .tab{flex:1 1 0;min-width:0}
+  .tab[data-tab=map],.tab[data-tab=cap],.tab[data-tab=retro],.tab[data-tab=log],.tab[data-tab=how]{display:none}
+  .tab[data-tab=bd]{order:1}.tab[data-tab=people]{order:2}.tab[data-tab=backlog]{order:3}.tab[data-tab=leave]{order:4}#tabmore{order:5}
+  #tabmore{display:flex}
+  #moresheet{display:block;position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--bg);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:10px 12px 14px;box-shadow:0 -10px 30px rgba(0,0,0,.25);transform:translateY(110%);visibility:hidden;transition:transform .18s ease,visibility 0s .18s}
+  #moresheet.on{transform:none;visibility:visible;transition:transform .18s ease}
+  #moresheet .msh{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 6px 8px}
+  #moresheet button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:500 16px var(--sans);text-align:left}
+  #moresheet button:active,#moresheet button[aria-current=true]{background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+  #moresheet svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  #moresheet hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+  /* a table row is a short card: the name, the number that matters and the verdict; a tap opens the rest */
+  .fit tr.pcc{position:relative;padding:12px 40px 12px 14px;cursor:pointer}
+  .fit tr.pcc::after{content:"›";position:absolute;right:14px;top:10px;font:600 22px/1 var(--sans);color:var(--muted);transform:rotate(90deg);transition:transform .15s}
+  .fit tr.pcc.open::after{transform:rotate(-90deg)}
+  .fit tr.pcc td.psec{display:none!important}
+  .fit tr.pcc.open td.psec{display:flex!important}
+  .fit tr.pcc td{padding:3px 0}
+  .fit tr.pcc td:first-child{font-size:15px}
+  .fit tr.pcc.open{border-color:var(--lineStrong)}
+  .fit tr.pcc.open td.psec:first-of-type{margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+  .fit tr.tot td{padding:3px 0}
+  /* long pages are folded */
+  details.pfd{border:1px solid var(--line);border-radius:12px;background:var(--soft);margin:12px 0;overflow:hidden}
+  details.pfd>summary{list-style:none;cursor:pointer;padding:14px 16px;font:600 14px var(--sans);display:flex;justify-content:space-between;align-items:center;min-height:48px}
+  details.pfd>summary::-webkit-details-marker{display:none}
+  details.pfd>summary::after{content:"›";font:600 20px/1 var(--sans);color:var(--muted);transform:rotate(90deg)}
+  details.pfd[open]>summary::after{transform:rotate(-90deg)}
+  details.pfd>.pfdb{padding:0 14px 14px}
+  .dgs{--cell:26px}
+  body.phoneok .stat b{font-size:20px}
+}
+
+@media (max-width:1100px){
+  .ptr .t{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px;line-height:1.35}
+  .ptr .t small{white-space:normal;font-size:12px}
+  .ptr .h{grid-area:h;justify-self:end;white-space:nowrap}.ptr .who{grid-area:w}.ptr .pst{grid-area:s;justify-self:end}
+  .ptr,.ptr.noa{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t t" "k h" "w s"!important;row-gap:6px;padding:11px 14px}.ptr.noa{grid-template-areas:"t t" "k h" "s s"!important}
+}
+@media (max-width:720px){
+  .fit tr.pcc:not(.open) .bkep,.fit tr.pcc:not(.open) .bkwhy{display:none}
+  #fasof{display:flex;flex-direction:row;align-items:center;gap:8px;margin:-4px 0 10px}
+  #fasof .fl{margin:0;font-size:12px}#fasof .ctl.ro{min-height:0;height:auto;border:0;background:none;padding:0;font-size:13px;color:var(--muted);min-width:0}
+}
+
+.sdc .l i{font-style:normal}.sdc .l .ls{display:none}
+@media (max-width:720px){.sdc .l .lf{display:none}.sdc .l .ls{display:inline}}
+@media (max-width:420px){.sdc{padding:8px 3px}.sdc .l{font-size:10px;letter-spacing:-.01em}.sdc .n{font-size:20px}}
 </style>
 
 <script>
@@ -1030,7 +1182,9 @@ body{padding:0}.wrap{max-width:none;margin:0}
       <div class="sidesec">Workflow</div>
       <div class="tabs" role="tablist" id="tabs">
       <button class="tab" role="tab" data-tab="map" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tl" data-s="Map">Map</span></button>
-      <button class="tab" role="tab" data-tab="people" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18.5 14.9c1.7.8 2.7 2.4 3 5.1"/></svg><span class="tl" data-s="People">People</span></button>
+      <button class="tab" role="tab" data-tab="people" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18.5 14.9c1.7.8 2.7 2.4 3 5.1"/></svg><span class="tl" data-s="Scrum">Scrum</span></button>
+      <button class="tab" role="tab" data-tab="backlog" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg><span class="tl" data-s="Backlog">Backlog</span></button>
+      <button class="tab" role="tab" data-tab="retro" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="tl" data-s="Retrospectives">Retrospectives</span></button>
       <button class="tab" role="tab" data-tab="cap" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="tl" data-s="Capacity">Capacity</span></button>
       <button class="tab" role="tab" data-tab="bd" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18"/><path d="m6 9 4 4 3-3 5 5"/></svg><span class="tl" data-s="Burndown">Burndown</span></button>
       <button class="tab" role="tab" data-tab="leave" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tl" data-s="Leave">Leave</span></button>
@@ -1055,6 +1209,8 @@ body{padding:0}.wrap{max-width:none;margin:0}
   <div class="loaderr" id="loaderr" role="alert" hidden><b>Could not load the dashboard data</b><p>Check your connection, then press Refresh or reload the page.</p><p class="hint">If it keeps happening, the latest scheduled update may have failed. The Pull log shows every update.</p></div>
   <section id="v-map">    <div class="scopebar" id="scopebar"></div><div class="mapwrap"><div class="map" id="map"></div><div class="mlist" id="mlist"></div><div class="mm" id="mm"></div></div></section>
   <section id="v-people" hidden></section>
+  <section id="v-backlog" hidden></section>
+  <section id="v-retro" hidden></section>
   <section id="v-cap" hidden></section>
   <section id="v-bd" hidden></section>
   <section id="v-leave" hidden></section>
@@ -1078,8 +1234,9 @@ function normLeave(raw) { const out = {}; Object.keys(raw || {}).forEach(k => { 
 let LEAVE_FLAT = flatLeave(LEAVE); LEAVE = normLeave(LEAVE);
 function setLeave(raw) { LEAVE_SRC = raw || {}; LEAVE_FLAT = flatLeave(LEAVE_SRC); LEAVE = normLeave(LEAVE_SRC); }
 const REFRESH_URL = 'https://sprint-dashboard-umber.vercel.app/api/refresh';   // address of the refresh relay (relay/worker.js); it holds the GitHub token, the page holds none
+const REFRESH_CALL = /github\.io$/.test(location.hostname) ? REFRESH_URL : '/api/refresh';      // on Vercel and on a local preview the relay is next to the page; only the GitHub Pages copy needs the full address
 const isShown = id => /^S\d+$/.test(id) && +id.slice(1) >= 20;          // Sprint 20 and every later sprint the board has is offered in the dashboard
-const CAP = 64, WH0 = 11, DH = 8, SCHED_START = '2026-11-13', SLOTS = [[10, 50], [18, 50]];
+let CAP = 64; const WH0 = 11, DH = 8, SCHED_START = '2026-11-13', SLOTS = [[10, 50], [18, 50]];
 const TEAM = ['Nikita', 'Sumit', 'Aditi', 'Abhishek', 'Rushikesh', 'Chetan', 'Nitin', 'Rujin'];
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const J = k => 'https://canaryai.atlassian.net/browse/' + k;
@@ -1090,7 +1247,12 @@ const cst = d => d > 0.05 ? 'over capacity' : d < -0.05 ? 'under capacity' : 'at
 const sg = d => d > 0.05 ? '+' + f1(d) : d < -0.05 ? '−' + f1(-d) : '0';
 const ini = n => n && n !== 'Unassigned' ? n.slice(0, 2).toUpperCase() : '–';
 let SP = [], IDX = {}, E = {}, S = {}, T = {}, TK = {};
+let BK = null, BKN = {};      // the backlog list and its reasons
+let TYC = null;      // issue type of every task: Sub-task, Story sub-task, Bug sub-task or New Feature sub-task (from the map data, else from the burndown data)
+function typeOf(k) { if (!TYC) { TYC = {}; Object.values(BD || {}).forEach(b => ((b && b.tasks) || []).forEach(t => { if (t.ty) TYC[t.k] = t.ty; })); } return (T[k] && T[k].ty) || TYC[k] || ''; }
+const fixSt = x => { if (x && /^deployed to test$/i.test(x.s || '')) x.s = 'Deployed to Test'; if (x && /^deployed to test$/i.test(x.st || '')) x.st = 'Deployed to Test'; };
 function ingest() {
+  TYC = null; (D.epics || []).forEach(fixSt); (D.stories || []).forEach(s => { fixSt(s); (s.tasks || []).forEach(fixSt); }); Object.values(BD || {}).forEach(b => ((b && b.tasks) || []).forEach(fixSt)); if (BK) BK.items.forEach(i => { fixSt(i); (i.tasks || []).forEach(fixSt); });
   SP = D.sprints.filter(s => isShown(s.id)); IDX = {}; D.sprints.forEach((s, i) => IDX[s.id] = i);
   E = {}; S = {}; T = {}; TK = {}; D.epics.forEach(e => E[e.key] = e); D.epics.forEach(e => TK[e.key] = { t: e.title, s: e.s || '', h: null, a: e.a, k: 'Epic' });
   D.stories.filter(s => isShown(s.sprint)).forEach(s => { S[s.key] = s; TK[s.key] = { t: s.title, s: s.s || '', h: s.tasks.length ? null : (s.own || 0), a: s.a, k: 'Story' }; s.tasks.forEach(t => { T[t.key] = Object.assign({ story: s.key }, t); TK[t.key] = { t: t.t, s: t.s, h: t.h, a: t.a, k: 'Task' }; }); });
@@ -1237,6 +1399,7 @@ const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const dayName = s => DAYN[new Date(dUTC(s)).getUTCDay()];
 const asOfMs = () => META ? Date.parse(META.refreshedAt) : Date.now();
 const asOfIST = () => new Date(asOfMs() + 5.5 * 3600e3).toISOString().slice(0, 16);
+const capOf = sp => { const b = BD[sp]; return b && b.win && /^S\d+$/.test(sp) && +sp.slice(1) >= 25 ? workDays(b.win).length * DH : 64; };      // Sprint 25 onwards: capacity per person = working days x 8 h, Sprint Planning (the first day) carries none (9 days = 72 h). Older sprints keep 64 h
 function workDays(w) { const a = []; for (let ms = dUTC(w[0]); ms <= dUTC(w[1]); ms += 864e5) { const g = new Date(ms).getUTCDay(); if (g > 0 && g < 6) a.push(dStr(ms)); } return a; }
 function sprintDays(s) { const a = []; for (let ms = dUTC(s.start && s.start < s.win[0] ? s.start : s.win[0]); a.length < 10; ms += 864e5) { const g = new Date(ms).getUTCDay(); if (g > 0 && g < 6) a.push(dStr(ms)); } return a; }   // a sprint has 10 working days
 function elapsed(days, at) { const d = at.slice(0, 10), hh = +at.slice(11, 13) + (+at.slice(14, 16)) / 60; let e = 0; days.forEach(x => { if (x < d) e += DH; else if (x === d) e += Math.max(0, Math.min(DH, hh - WH0)); }); return e; }
@@ -1246,10 +1409,12 @@ function person(name, p, days, at, today, leave) {
   const lv = {}; (leave || []).forEach(x => { if (days.includes(x.date)) lv[x.date] = Math.min(DH, (lv[x.date] || 0) + (+x.hours || 0)); });   // hours of leave per working day
   const avail = days.map(d => Math.max(0, DH - (lv[d] || 0)) * k), capP = avail.reduce((a, b) => a + b, 0), leaveH = Object.values(lv).reduce((a, b) => a + b, 0);
   const usedAt = h => { let u = 0, rest = Math.max(0, h); for (let i = 0; i < avail.length && rest > 1e-9; i++) { const t = Math.min(DH, rest); u += avail[i] * t / DH; rest -= t; } return u; };   // capacity hours passed after h working hours
-  const ent = Object.entries(p.logs).filter(([d]) => d <= ad), logged = ent.reduce((a, [, h]) => a + h, 0);
-  const be = Object.entries(bn).filter(([d]) => d <= ad).sort(), burned = be.reduce((a, [, h]) => a + h, 0);
+  const lim = today || ad;      // time counts up to the real as-of day, even when it was logged after the sprint's last working day (work logged late is still done)
+  const ent = Object.entries(p.logs).filter(([d]) => d <= lim), logged = ent.reduce((a, [, h]) => a + h, 0);
+  const be = Object.entries(bn).filter(([d]) => d <= lim).sort(), burned = be.reduce((a, [, h]) => a + h, 0);
   let cum = be.filter(([d]) => d < days[0]).reduce((a, [, h]) => a + h, 0); const pts = [[0, Math.max(0, p.E - cum)]];
   days.forEach((d, i) => { if (d > ad) return; cum += be.filter(([x]) => x > (days[i - 1] || '0000') && x <= d && x >= days[0]).reduce((a, [, h]) => a + h, 0); pts.push([d === ad ? el : (i + 1) * DH, Math.max(0, p.E - cum)]); });
+  const lastD = days[days.length - 1], lateB = be.filter(([x]) => x > lastD).reduce((a, [, h]) => a + h, 0); if (lateB > 0 && pts.length) pts[pts.length - 1][1] = Math.max(0, p.E - cum - lateB);      // hours logged after the last working day lower the end of the line, so the chart ends where the table does
   const used = usedAt(el), exp = capP > 0 ? p.E * used / capP : 0, miss = Math.max(0, exp - logged),   // expected log = (original estimate / capacity days) x capacity days passed; leave days are not capacity days
     dayH = CAP / days.length, capDays = capP / dayH, daysPassed = used / dayH, dailyT = capDays > 0 ? p.E / capDays : 0, remain = Math.max(0, p.E - burned), over = Math.max(0, logged - burned), left = Math.max(0, capP - used), late = (today || ad) > days[days.length - 1];
   let st = 'On pace', cl = 'ok';
@@ -1264,13 +1429,21 @@ let CHW = 1000, CHH = 330;   // width of the chart area in pixels, measured when
 const chartW = (el, pad, cap = 1000) => Math.max(300, Math.min(cap, Math.floor((el.clientWidth || 1000) - pad)));
 let BDV = null, bdDay = null, bdFull = false, bdFilt = { today: true, closed: false, open: false }, bdFiltOpen = false;   // chart data for the hover, the day that is pinned, the tab of the day panel
 
+// Time logged after the sprint's end date (Jira's own end date): who, which day, how many hours and on which ticket, so the exception is visible
+function lateNote(s, names) {
+  const L = ((s && s.lateLogs) || []).filter(x => !names || names.includes(x.a)); if (!L.length) return '';
+  const rows = L.map(x => `<tr>${cl('Person', '', `<b>${esc(x.a)}</b>`)}${cl('Day logged', '', esc(dayName(x.d) + ' ' + fmtD(x.d)))}${cl('Hours', '', f1(x.h))}${cl('Ticket', '', `<a class="link" target="_blank" rel="noopener" href="${J(x.k)}">${esc(x.k)}</a>`)}${cl('Counted', '', x.c ? 'Yes' : 'No')}</tr>`).join('');
+  const tot = L.reduce((a, x) => a + x.h, 0), nc = L.filter(x => x.c).length;
+  return `<div class="panel" id="latelog" style="margin-top:16px"><div class="cardhead"><h3>Logged after the sprint ended${tip('late')}</h3></div><p class="empty" style="padding:0 0 10px">${esc(s.name || 'The sprint')} ended on ${esc(dayName(s.end) + ' ' + fmtD(s.end))}. ${f1(tot)} h ${tot === 1 ? 'was' : 'were'} logged on its tickets after that day. Time belongs to the sprint its ticket is in, so it is shown here and not in the sprint running now.</p>
+    <table class="fit" id="tlate"><thead><tr><th>Person</th><th>Day logged</th><th>Hours</th><th>Ticket</th><th>${lab('Counted', 'late')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
 function dayGrid(sel, sd, wd, plan, ad, s) {
   const dn = sd.length, wk = d => [0, 6].includes(new Date(dUTC(d)).getUTCDay()), rows = sel.map(r => {
     const logs = (s.people[r.name] || {}).logs || {}, odd = Object.keys(logs).filter(d => !sd.includes(d) && d <= ad).sort(), other = odd.reduce((a, d) => a + logs[d], 0);
     const cells = sd.map((d, i) => { const lg = logs[d] || 0, lvh = (r.lv || {})[d] || 0;
-      if (d < wd[0]) return { c: 'na', t: '', tt: 'Sprint Planning' };
+      if (d < wd[0]) return { c: 'na', t: lg ? f1(lg) : '', tt: lg ? 'Sprint Planning day: ' + f1(lg) + ' h logged (not judged)' : 'Sprint Planning' };      // time logged on the planning day is shown, so the row adds up to its total
       if (d > ad) return { c: 'na', t: '', tt: 'Not yet' };
-      if (lvh >= DH) return { c: 'na', t: 'L', tt: 'Leave' };
+      if (lvh >= DH) return { c: 'na', t: lg ? f1(lg) : 'L', tt: lg ? 'Leave day: ' + f1(lg) + ' h logged' : 'Leave' };
       const tg = r.dailyT * (DH - lvh) / DH;
       if (d === ad) return { c: 'now', t: lg ? f1(lg) : '', tt: 'Today, in progress: ' + f1(lg) + ' h so far, daily pace target ' + f1(tg) + ' h' };   // today is never judged: outline only
       if (lg + 0.05 >= tg) return { c: 'ok', t: f1(lg), tt: f1(lg) + ' h logged, daily pace target ' + f1(tg) + ' h' };
@@ -1282,7 +1455,7 @@ function dayGrid(sel, sd, wd, plan, ad, s) {
   const cols = `minmax(96px,128px) repeat(${dn},minmax(0,1fr))${per ? ` repeat(${allOdd.length},minmax(0,1fr))` : anyOther ? ' minmax(64px,1fr)' : ''} minmax(56px,.9fr)`;
   const oLab = !allOdd.length ? '' : (allOdd.every(wk) ? 'Weekend' : 'Other days'), oSub = !allOdd.length ? '' : allOdd.length === 1 ? fmtD(allOdd[0]) : fmtD(allOdd[0]).split(' ')[0] + '–' + fmtD(allOdd[allOdd.length - 1]);
   const head = `<div class="dgr dgh" style="grid-template-columns:${cols}"><span></span>${sd.map(d => `<span title="${dayName(d)} ${fmtD(d)}"><b><i class="wf">${dayName(d)}</i><i class="wl">${dayName(d).slice(0, 1)}</i></b><small><i class="dnn">${fmtD(d).split(' ')[0]}</i><i class="mn"> ${fmtD(d).split(' ')[1]}</i></small></span>`).join('')}${per ? allOdd.map(d => `<span class="dgxh" title="${dayName(d)} ${fmtD(d)}: not a sprint working day"><b>${dayName(d)}</b><small>${esc(fmtD(d))}</small></span>`).join('') : anyOther ? `<span title="Time logged on days that are not sprint working days, by log date"><b>${oLab}</b><small>${oSub}</small></span>` : ''}<span><b>Total</b><small>logged</small></span></div>`;
-  return `<div class="panel dgrid" id="dgrid"><div class="cardhead"><h3>Time logged each day${tip('dgrid')}</h3></div><div class="dgs" style="--dn:${dn}">${head}${rows.map(x => `<div class="dgr" style="grid-template-columns:${cols}"><span class="dgn"><b>${esc(x.r.name)}</b></span>${x.cells.map(c => `<span class="dgc ${c.c}" title="${esc(c.tt)}">${c.t}</span>`).join('')}${per ? allOdd.map(d => { const h = lgOf(x.r, d); return `<span class="dgc xtra${h > 0.04 ? ' has' : ''}" title="${esc(h > 0.04 ? f1(h) + ' h logged on ' + dayName(d) + ' ' + fmtD(d) + ' (not a sprint working day)' : 'Nothing logged')}">${h > 0.04 ? f1(h) : ''}</span>`; }).join('') : anyOther ? `<span class="dgo" title="${esc(oLab)}">${x.other > 0.04 ? f1(x.other) : ''}</span>` : ''}${per && allOdd.some(d => lgOf(x.r, d) > 0.04) ? `<span class="dgnote">Also logged: ${allOdd.filter(d => lgOf(x.r, d) > 0.04).map(d => dayName(d) + ' ' + esc(fmtD(d)) + ' ' + f1(lgOf(x.r, d)) + ' h').join(', ')}</span>` : ''}<span class="dgt">${f1(x.tot)}</span></div>`).join('')}</div></div>`;
+  return `<div class="panel dgrid" id="dgrid"><div class="cardhead"><h3>Time logged each day${tip('dgrid')}</h3></div><p class="empty dgnote" style="padding:0 0 10px">Only time logged on ${esc(s.name || 'this sprint')} tickets. Time logged on a ticket of another sprint shows in that sprint, even if it was logged today.</p><div class="dgs" style="--dn:${dn}">${head}${rows.map(x => `<div class="dgr" style="grid-template-columns:${cols}"><span class="dgn"><b>${esc(x.r.name)}</b></span>${x.cells.map(c => `<span class="dgc ${c.c}" title="${esc(c.tt)}">${c.t}</span>`).join('')}${per ? allOdd.map(d => { const h = lgOf(x.r, d); return `<span class="dgc xtra${h > 0.04 ? ' has' : ''}" title="${esc(h > 0.04 ? f1(h) + ' h logged on ' + dayName(d) + ' ' + fmtD(d) + ' (not a sprint working day)' : 'Nothing logged')}">${h > 0.04 ? f1(h) : ''}</span>`; }).join('') : anyOther ? `<span class="dgo" title="${esc(oLab)}">${x.other > 0.04 ? f1(x.other) : ''}</span>` : ''}${per && allOdd.some(d => lgOf(x.r, d) > 0.04) ? `<span class="dgnote">Also logged: ${allOdd.filter(d => lgOf(x.r, d) > 0.04).map(d => dayName(d) + ' ' + esc(fmtD(d)) + ' ' + f1(lgOf(x.r, d)) + ' h').join(', ')}</span>` : ''}<span class="dgt">${f1(x.tot)}</span></div>`).join('')}</div></div>`;
 }
 // Where the "Now · 12.5 h" label goes: the first spot beside the end dot that stays inside the plot and touches neither the two lines nor a caption.
 function placeNowLabel(nx, ny, tw, fs, box, lines, obst) {
@@ -1492,7 +1665,7 @@ function renderBd() {
     BDV = null;
     const first = s.start || sd[0], last = s.end || sd[sd.length - 1], wkd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const cells = sd.map((d, i) => { const isPlan = i < plan, st = d < ad ? 'past' : d === ad ? 'now' : '', lab = d === ad ? 'Today' : isPlan ? 'Planning' : 'Day ' + (i - plan + 1);
-      return `<div class="sdc ${isPlan ? 'plan' : 'cap'} ${st}" title="${esc(dayName(d) + ' ' + fmtD(d) + (isPlan ? ', Sprint Planning, no capacity' : ''))}"><span class="w">${wkd[new Date(dUTC(d)).getUTCDay()]}</span><span class="n">${+d.slice(8)}</span><span class="l">${lab}</span></div>`; }).join('');
+      return `<div class="sdc ${isPlan ? 'plan' : 'cap'} ${st}" title="${esc(dayName(d) + ' ' + fmtD(d) + (isPlan ? ', Sprint Planning, no capacity' : ''))}"><span class="w">${wkd[new Date(dUTC(d)).getUTCDay()]}</span><span class="n">${+d.slice(8)}</span><span class="l"><i class="lf">${lab}</i><i class="ls">${({ Planning: 'Plan', Today: 'Now' })[lab] || lab}</i></span></div>`; }).join('');
     const tiles = [['Capacity per person', CAP + ' h', `${wd.length} days × ${DH} h`], ['Working time', '11:00 – 19:00', 'IST, every working day'], ['Working days', String(wd.length), plan ? `Days ${plan + 1} to ${plan + wd.length}` : `Days 1 to ${wd.length}`], ['Sprint Planning', plan ? plan + (plan > 1 ? ' days' : ' day') : 'None', plan ? `Days 1${plan > 1 ? ' to ' + plan : ''}, no capacity` : 'Capacity from day 1']]
       .map(([k, v, sub]) => `<div class="sfc"><span class="fl">${k}</span><b>${v}</b><small>${sub}</small></div>`).join('');
     body = dayWidgets(sd, wd, plan, ad, s) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtD(first))} to ${esc(fmtD(last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="sfacts">${tiles}</div></div>
@@ -1506,11 +1679,11 @@ function renderBd() {
     const vcell = r => `<span class="tag ${r.vc}">${r.vd}</span><small class="vsm">${r.vd === 'Completed' ? 'No work left' : r.vd === 'No work planned' ? 'No estimate' : r.gap > .05 ? 'Short by ' + f1(r.gap) + ' h' : 'Room of ' + f1(-r.gap) + ' h'}</small>`;
     body = dayWidgets(sd, wd, plan, ad, s) + `<div class="pick"><label class="field"><span class="fl">Person</span><select id="bdwho" class="ctl" aria-label="Person">${['Team'].concat(rs.map(r => r.name)).map(x => `<option value="${esc(x)}" ${x === bdWho ? 'selected' : ''}>${x === 'Team' ? 'Everyone' : esc(x)}</option>`).join('')}</select></label></div>
     <div class="panel" id="capper" style="margin-top:14px">${capBars(nm, n === 1 ? '1 person' : n + ' people', aggOf(sel), wd.length)}</div>
-    <div style="margin-top:16px">${dayGrid(sel, sd, wd, plan, ad, s)}</div>
+    <div style="margin-top:16px">${dayGrid(sel, sd, wd, plan, ad, s)}</div>${lateNote(s, sel.map(r => r.name))}
     <div class="panel${bdFull ? ' fs' : ''}" id="lcpanel" style="margin-top:16px"><div class="lchead"><div class="cardhead"><h3>Remaining work vs ideal pace · ${esc(nm)}${tip('chart')}</h3></div><button type="button" class="fsbtn" id="fsbtn" data-fs aria-pressed="${bdFull}"><svg viewBox="0 0 24 24" aria-hidden="true">${bdFull ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg><span class="fst">${bdFull ? 'Exit full screen' : 'Full screen'}</span></button></div><div class="key" style="margin-bottom:6px"><span><i class="ln b"></i>Remaining estimate${tip('remaining')}</span><span><i class="ln d"></i>Ideal pace${tip('ideal')}</span></div>${lineChart(sel, { sd, plan, wd, s, tasks, stories, epics, el, tot, ad, at, late })}<div class="dayd" id="dayd" hidden></div></div>
-    <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Can the work be finished?</h3></div><table class="fit" id="tplan"><thead><tr><th>Name</th><th>Original estimate (h)</th><th>${lab('Remaining estimate (h)', 'remaining')}</th><th>${lab('Time left in the sprint (h)', 'left')}</th><th>${lab('Verdict', 'verdict')}</th></tr></thead><tbody>
-    ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Original estimate (h)', '', f1(r.E))}${cl('Remaining estimate (h)', 'remaining', f1(r.remain))}${cl('Time left in the sprint (h)', 'left', f1(r.left))}${cl('Verdict', 'verdict', vcell(r), 'vd')}</tr>`).join('')}
-    ${tot_ ? `<tr class="tot"><td>Everyone</td>${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remaining', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const g = sum('remain') - sum('left'); return late ? '' : `<span class="tag ${g > .05 ? 'bad' : 'ok'}">${g > .05 ? 'Not achievable' : 'Achievable'}</span><small class="vsm">${g > .05 ? 'Short by ' + f1(g) + ' h' : 'Room of ' + f1(-g) + ' h'}</small>`; })(), 'vd')}</tr>` : ''}</tbody></table></div>
+    <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Can the work be finished?</h3></div><table class="fit" id="tplan"><thead><tr><th>Name</th><th>${lab('Capacity (h)', 'capcol')}</th><th>Original estimate (h)</th><th>${lab('Remaining estimate (h)', 'remaining')}</th><th>${lab('Time left in the sprint (h)', 'left')}</th><th>${lab('Verdict', 'verdict')}</th></tr></thead><tbody>
+    ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Capacity (h)', 'capcol', f1(r.capP))}${cl('Original estimate (h)', '', f1(r.E))}${cl('Remaining estimate (h)', 'remaining', f1(r.remain))}${cl('Time left in the sprint (h)', 'left', f1(r.left))}${cl('Verdict', 'verdict', vcell(r), 'vd')}</tr>`).join('')}
+    ${tot_ ? `<tr class="tot"><td>Everyone</td>${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remaining', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const g = sum('remain') - sum('left'); return late ? '' : `<span class="tag ${g > .05 ? 'bad' : 'ok'}">${g > .05 ? 'Not achievable' : 'Achievable'}</span><small class="vsm">${g > .05 ? 'Short by ' + f1(g) + ' h' : 'Room of ' + f1(-g) + ' h'}</small>`; })(), 'vd')}</tr>` : ''}</tbody></table></div>
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Logging pace</h3></div><table class="fit" id="tlog"><thead><tr><th>Name</th><th>Logged (h)</th><th>${lab('Over estimate (h)', 'over')}</th><th>${lab('Pace target by now (h)', 'expected')}</th><th>${lab('Pace gap (h)', 'missing')}</th><th>${lab('Leave (h)', 'leave')}</th><th>${lab('Flag', 'flag')}</th></tr></thead><tbody>
     ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Logged (h)', '', f1(r.logged))}${cl('Over estimate (h)', 'over', r.over > .05 ? f1(r.over) : '0')}${cl('Pace target by now (h)', 'expected', f1(r.exp))}${cl('Pace gap (h)', 'missing', r.miss > .05 ? f1(r.miss) : '0', r.cl)}${cl('Leave (h)', 'leave', r.leaveH > .05 ? f1(r.leaveH) : '0')}${cl('Flag', 'flag', `<span class="tag ${r.cl === 'ok' && r.st === 'Not started' ? 'nil' : r.cl}">${esc(r.st)}</span>`, 'fg')}</tr>`).join('')}
     ${tot_ ? `<tr class="tot"><td>Everyone</td>${cl('Logged (h)', '', f1(sum('logged')))}${cl('Over estimate (h)', 'over', f1(sum('over')))}${cl('Pace target by now (h)', 'expected', f1(sum('exp')))}${cl('Pace gap (h)', 'missing', f1(sum('miss')))}${cl('Leave (h)', 'leave', f1(sum('leaveH')))}<td></td></tr>` : ''}</tbody></table></div>${leavePanel(sel)}`;
@@ -1538,18 +1711,68 @@ $('#v-bd').addEventListener('click', e => {
 });
 $('#v-bd').addEventListener('mouseleave', () => { const t = $('#tip'); if (t) t.hidden = true; if (BDV) setGuide(bdDay == null ? 0 : bdDay, bdDay != null); });
 /* ---------- leave page: pick a person, see only the days they were on leave, and how leave changes the numbers ---------- */
-let lvWho = 'Team';
+let lvWho = 'Team', lvFull = false;
+const nextWD = d => { const ms = dUTC(d) + 864e5, g = new Date(ms).getUTCDay(); return dStr(ms + (g === 6 ? 2 : g === 0 ? 1 : 0) * 864e5); };
+function leavePeriods(list) {      // consecutive working days with the same hours become one period, so 50 leave days read as a handful of rows
+  const by = {}; list.forEach(x => (by[x.name] = by[x.name] || []).push(x)); const out = [];
+  Object.keys(by).forEach(n => { let cur = null; by[n].sort((p, q) => p.date.localeCompare(q.date)).forEach(x => {
+    if (cur && x.date === nextWD(cur.to) && +x.hours === cur.per) { cur.to = x.date; cur.days++; cur.hours += +x.hours; } else { cur = { name: n, from: x.date, to: x.date, days: 1, per: +x.hours, hours: +x.hours }; out.push(cur); } }); });
+  return out.sort((a, b) => a.from.localeCompare(b.from) || a.name.localeCompare(b.name));
+}
 function renderLeave() {
-  const box = $('#v-leave'), ed = lvEditor(), [Y, M] = lvMonth.split('-').map(Number), mname = MONTHS[M - 1] + ' ' + Y;
-  const list = LEAVE_FLAT.filter(x => x.date.startsWith(lvMonth) && (lvWho === 'Team' || x.name === lvWho)).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  const box = $('#v-leave'), ed = lvEditor(), [Y, M] = lvMonth.split('-').map(Number), mname = MONTHS[M - 1] + ' ' + Y, dim = new Date(Date.UTC(Y, M, 0)).getUTCDate(), today = todayIST();
+  const list = LEAVE_FLAT.filter(x => x.date.startsWith(lvMonth) && (lvWho === 'Team' || x.name === lvWho)), per = leavePeriods(list);
   const people = new Set(list.map(x => x.name)).size, hrsT = list.reduce((a, x) => a + (+x.hours || 0), 0);
   const pick = `<label class="field"><span class="fl">Show</span><select id="lvwho" class="ctl" aria-label="Show leave of"><option value="Team">Everyone</option>${LV_PEOPLE.map(n => `<option value="${n}" ${n === lvWho ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  const mlo = dStr(dUTC(today) - 60 * 864e5).slice(0, 7), mhi = dStr(dUTC(today) + 400 * 864e5).slice(0, 7);
+  document.body.classList.toggle('lvs', lvFull);
+  const rows = lvWho === 'Team' ? LV_PEOPLE : [lvWho], at = {}; list.forEach(x => at[x.name + '|' + x.date] = +x.hours);
+  const ds = i => `${lvMonth}-${String(i).padStart(2, '0')}`, wend = i => { const g = new Date(dUTC(ds(i))).getUTCDay(); return g === 0 || g === 6; };
+  const grid = `grid-template-columns:104px repeat(${dim},minmax(0,1fr));--dim:${dim}`;
+  const head = `<div class="tmr tmh" style="${grid}"><span></span>${Array.from({ length: dim }, (_, k) => k + 1).map(i => `<span class="tmd${wend(i) ? ' we' : ''}${ds(i) === today ? ' tdy' : ''}" title="${esc(dayName(ds(i)) + ' ' + fmtD(ds(i)))}"><i>${'SMTWTFS'[new Date(dUTC(ds(i))).getUTCDay()]}</i>${i}</span>`).join('')}</div>`;
+  const body = rows.map(n => `<div class="tmr" style="${grid}"><span class="tmn">${esc(n)}</span>${Array.from({ length: dim }, (_, k) => k + 1).map(i => { const h = at[n + '|' + ds(i)]; return `<span class="tmc${wend(i) ? ' we' : ''}${ds(i) === today ? ' tdy' : ''}${h ? (h >= DH ? ' on' : ' part') : ''}" data-d="${ds(i)}" aria-label="${esc(n + ', ' + dayName(ds(i)) + ' ' + fmtD(ds(i)) + (h ? ': ' + f1(h) + ' h' : ''))}"></span>`; }).join('')}</div>`).join('');
+  const lenTxt = x => x.per >= DH ? 'Full days' : f1(x.per) + ' h a day';
   box.innerHTML = `<h2 class="pgtitle">Leave</h2>${ed}
-    <div class="panel acc-amber" id="lvlist"><div class="cardhead"><h3>Leave in ${esc(mname)}</h3>${pick}</div>
+    <div class="lvpick">${pick}</div>
+    <div class="panel acc-amber lvteam${lvFull ? ' lvfull' : ''}" id="lvteam"><div class="cardhead tmhead"><h3>Team calendar · ${esc(mname)}</h3>
+      <div class="tmtools"><div class="lvmonth"><button type="button" data-lvm="-1" aria-label="Previous month" ${lvMonth <= mlo ? 'disabled' : ''}>‹</button><b>${esc(mname)}</b><button type="button" data-lvm="1" aria-label="Next month" ${lvMonth >= mhi ? 'disabled' : ''}>›</button></div>
+      <label class="field tmfsel"><span class="fl">Show</span><select id="lvwho2" class="ctl" aria-label="Show leave of">${['Team'].concat(LV_PEOPLE).map(n => `<option value="${n}" ${n === lvWho ? 'selected' : ''}>${n === 'Team' ? 'Everyone' : n}</option>`).join('')}</select></label>
+      <button type="button" class="fsbtn" id="lvfs" aria-pressed="${lvFull}"><svg viewBox="0 0 24 24" aria-hidden="true">${lvFull ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg><span class="fst">${lvFull ? 'Exit full screen' : 'Full screen'}</span></button></div></div>
+      <div class="tmwrap" role="img" aria-label="Who is on leave on each day of ${esc(mname)}">${head}${body}</div>
+      <div class="lvleg"><span><i class="on"></i>Full day</span><span><i class="part"></i>Part day</span><span><i class="we"></i>Weekend</span><span><i class="tdy"></i>Today</span></div></div>
+    <div class="panel acc-amber" id="lvlist"><div class="cardhead"><h3>Leave in ${esc(mname)}</h3></div>
       <div class="pplstats" style="margin:0 0 14px;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><span class="fl">Days on leave</span><b>${list.length}</b></div><div class="stat"><span class="fl">People</span><b>${people}</b></div><div class="stat"><span class="fl">Hours on leave</span><b>${f1(hrsT)} h</b></div></div>
-      ${list.length ? `<table class="fit hd lvl"><colgroup><col style="width:30%"><col style="width:30%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>Person</th><th>Date</th><th>Length</th><th>Hours</th></tr></thead><tbody>${list.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Date">${esc(dayName(x.date) + ' ' + fmtD(x.date))}</td><td data-l="Length">${+x.hours >= DH ? 'Full day' : 'Part day'}</td><td data-l="Hours" class="lv">${f1(x.hours)} h</td></tr>`).join('')}</tbody></table>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(mname)}</div>`}</div>`;
+      ${per.length ? `<div class="lvscroll"><table class="fit hd lvl"><colgroup><col style="width:24%"><col style="width:36%"><col style="width:14%"><col style="width:26%"></colgroup><thead><tr><th>Person</th><th>Leave period</th><th>Days</th><th>Hours</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period">${esc(x.from === x.to ? dayName(x.from) + ' ' + fmtD(x.from) : dayName(x.from) + ' ' + fmtD(x.from) + ' – ' + dayName(x.to) + ' ' + fmtD(x.to))}</td><td data-l="Days">${x.days}</td><td data-l="Hours" class="lv">${f1(x.hours)} h <small>${esc(lenTxt(x))}</small></td></tr>`).join('')}</tbody></table></div>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(mname)}</div>`}</div>`;
 }
-$('#v-leave').addEventListener('change', e => { if (e.target.id === 'lvwho') { lvWho = e.target.value; renderLeave(); } });
+$('#v-leave').addEventListener('change', e => { if (e.target.id === 'lvwho' || e.target.id === 'lvwho2') { lvWho = e.target.value; renderLeave(); const f = $('#' + e.target.id); if (f) f.focus({ preventScroll: true }); } });
+
+// Leave: pointing at a day shows at once who is on leave that day and for how many hours (no browser tooltip delay).
+// The day buttons that cannot be clicked ignore the pointer, so the page finds the day under the pointer from its position.
+let lvTipEl = null, lvTipFor = '';
+const lvDayTip = d => { const L = LEAVE_FLAT.filter(x => x.date === d && +x.hours > 0).sort((a, b) => a.name.localeCompare(b.name)); return L; };
+function lvTipHide() { if (lvTipEl) { lvTipEl.remove(); lvTipEl = null; } lvTipFor = ''; }
+function lvTipShow(cell, d) {
+  const L = lvDayTip(d); if (!L.length) return lvTipHide();
+  const key = d + '|' + L.map(x => x.name + x.hours).join(','); if (!lvTipEl) { lvTipEl = document.createElement('div'); lvTipEl.className = 'lvtip'; lvTipEl.setAttribute('role', 'tooltip'); lvTipEl.id = 'lvtip'; document.body.appendChild(lvTipEl); }
+  if (lvTipFor !== key) { lvTipFor = key; lvTipEl.innerHTML = `<b>${esc(dayName(d) + ' ' + fmtD(d))}</b>${L.map(x => `<div>${esc(x.name)}<span>${f1(+x.hours)} h</span></div>`).join('')}<small>${L.length} ${L.length === 1 ? 'person' : 'people'} on leave</small>`; }
+  const r = cell.getBoundingClientRect(), t = lvTipEl.getBoundingClientRect();
+  let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8; if (y < 8) y = r.bottom + 8; x = Math.max(8, Math.min(innerWidth - t.width - 8, x));
+  lvTipEl.style.left = x + 'px'; lvTipEl.style.top = y + 'px';
+}
+const lvCellAt = (root, x, y) => { for (const c of root.querySelectorAll('.lvd[data-d]')) { const r = c.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return c; } return null; };
+$('#v-leave').addEventListener('mousemove', e => {
+  const t = e.target.closest ? e.target : null; if (!t) return;
+  const team = t.closest('.tmc[data-d]'); if (team) return lvTipShow(team, team.dataset.d);
+  const cal = t.closest('#lvcal'); if (cal) { const c = lvCellAt(cal, e.clientX, e.clientY); return c ? lvTipShow(c, c.dataset.d) : lvTipHide(); }
+  lvTipHide();
+});
+$('#v-leave').addEventListener('mouseleave', lvTipHide);
+$('#v-leave').addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.lvd[data-d]'); if (c) lvTipShow(c, c.dataset.d); });
+$('#v-leave').addEventListener('focusout', lvTipHide);
+['scroll', 'wheel', 'touchmove'].forEach(ev => window.addEventListener(ev, lvTipHide, { passive: true }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lvTipHide(); });
+$('#v-leave').addEventListener('click', e => { if (e.target.closest('#lvfs')) { lvFull = !lvFull; renderLeave(); const b = $('#lvfs'); if (b) b.focus({ preventScroll: true }); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lvFull && !GD) { lvFull = false; if (tab === 'leave') renderLeave(); else document.body.classList.remove('lvs'); } });
 document.addEventListener('click', e => { const g = e.target.closest('[data-gotab]'); if (g) { e.preventDefault(); tab = g.dataset.gotab; closeD(); show(); window.scrollTo(0, 0); } });
 
 /* ---------- pull log: scheduled runs only, sprint by sprint ---------- */
@@ -1592,7 +1815,7 @@ function renderLog() {
 
 
 /* ---------- people: epic, user story and task for each person ---------- */
-let pplWho = 'Everyone', pplView = 'tree', pplAll = true;      // pplAll: whether the epics and user stories of All levels start open
+let pplWho = 'Everyone', pplView = 'tree', pplAll = !matchMedia('(max-width:720px)').matches;      // pplAll: whether the epics and user stories of All levels start open
 const WORKING = ['In Progress', 'Code_Review', 'In Testing', 'ACTIVE', 'Reopened', 'Verified'];
 const stCls = (st, kind) => (kind === 'e' ? EPIC_CLOSED : kind === 't' ? TASK_CLOSED : STORY_CLOSED).includes(st) ? 'ok' : WORKING.includes(st) ? 'wk' : 'pl';
 const stChip = (st, kind) => `<span class="pst ${stCls(st, kind)}"><i></i>${esc(st || 'No status')}</span>`;
@@ -1611,7 +1834,7 @@ const tk = s => s.tasks.filter(t => !PPL_HIDE.includes(t.a)), whoP = a => PPL_HI
 const sumH = rs => rs.reduce((a, r) => a + r.items.reduce((b, i) => b + i.h, 0), 0);
 function renderPeople() {
   const sp = selOne, box = $('#v-people'), all = D.stories.filter(s => s.sprint === sp);
-  if (!all.length) { box.innerHTML = `<h2 class="pgtitle">People</h2><div class="empty">No user stories in ${esc(spName(sp))} yet.</div>`; return; }
+  if (!all.length) { box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="empty">No user stories in ${esc(spName(sp))} yet.</div>`; return; }
   const cnt = {}; all.forEach(s => { if (s.tasks.length) tk(s).forEach(t => { if (t.a) cnt[t.a] = (cnt[t.a] || 0) + 1; }); else if (s.a && !PPL_HIDE.includes(s.a)) cnt[s.a] = (cnt[s.a] || 0) + 1; });
   const names = Object.keys(cnt).sort(); if (pplWho !== 'Everyone' && !names.includes(pplWho)) pplWho = 'Everyone';
   const g = pplModel(sp, pplWho), many = pplWho === 'Everyone', flat = g.flatMap(x => x.stories.flatMap(r => r.items)), closed = flat.filter(i => (i.task ? TASK_CLOSED : STORY_CLOSED).includes(i.s)).length, hours = flat.reduce((a, i) => a + i.h, 0);
@@ -1625,20 +1848,210 @@ function renderPeople() {
   if (pplView === 'epic') body = `<div class="plist">${hdr(['Epic', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.map(x => { const nt = x.stories.reduce((a, r) => a + r.items.length, 0), pp = x.stories.reduce((a, r) => a + (r.s.sp || 0), 0);
       return row('e', x.key, x.epic ? x.epic.title : 'Stories without an epic', `${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${nt} ${nt === 1 ? 'task' : 'tasks'}${pp ? ' · ' + pp + ' pts' : ''}`, x.epic && x.epic.a, x.epic && x.epic.s, sumH(x.stories)); }).join('')}</div>`;
   else if (pplView === 'story') body = `<div class="plist">${hdr(['User story', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.flatMap(x => x.stories.map(r => row('s', r.s.key, r.s.title, (x.epic ? x.epic.title : 'No epic') + (pts(r.s) ? ' · ' + pts(r.s) : '') + ` · ${r.items.length}${r.s.tasks.length ? ' of ' + tk(r.s).length : ''} ${r.items.length === 1 && !r.s.tasks.length ? 'task' : 'tasks'}`, r.s.a, r.s.s, sumH([r])))).join('')}</div>`;
-  else if (pplView === 'task') body = `<div class="plist">${hdr(['Task', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.flatMap(x => x.stories.flatMap(r => r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, r.s.title, i.a, i.s, i.h, 't')))).join('')}</div>`;
+  else if (pplView === 'task') body = `<div class="plist">${hdr(['Task', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.flatMap(x => x.stories.flatMap(r => r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, (i.task ? (typeOf(i.key) || 'Sub-task') : 'User story') + ' · ' + r.s.title, i.a, i.s, i.h, 't')))).join('')}</div>`;
   else body = g.map(x => { const it = x.stories.reduce((a, r) => a + r.items.length, 0);
-    return `<details class="pe" ${pplAll ? 'open' : ''}><summary><span class="kb e">Epic</span><span class="tt">${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span><span class="pm">${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span></summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
-      return `<details class="ps" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt">${esc(st.title)}</span><span class="pm">${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span></summary><div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, '', i.a, i.s, i.h, 't')).join('')}</div></details>`; }).join('')}</div></details>`; }).join('');
-  box.innerHTML = `<h2 class="pgtitle">People</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every epic and user story"><button type="button" data-fold="open">Open all</button><button type="button" data-fold="close">Close all</button></div>` : ''}</div>
+    return `<details class="pe" ${pplAll ? 'open' : ''}><summary><span class="kb e">Epic</span><span class="tt">${x.key ? `<span class="kk">${esc(x.key)}</span>` : ''}${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span><span class="pm">${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span>${x.key ? `<button type="button" class="pdet" data-pk="e" data-pkey="${esc(x.key)}" aria-label="Details of epic ${esc(x.key)}">Details</button>` : ``}</summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
+      return `<details class="ps" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span><span class="pm">${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary><div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div></details>`; }).join('')}</div></details>`; }).join('');
+  box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every epic and user story"><button type="button" data-fold="open">Open all</button><button type="button" data-fold="close">Close all</button></div>` : ''}</div>
     <div class="pplstats"><div class="stat"><span class="fl">Epics</span><b>${ne}</b></div><div class="stat"><span class="fl">User stories</span><b>${nst}</b></div><div class="stat"><span class="fl">Tasks closed</span><b>${closed} of ${flat.length}</b></div>
     <div class="stat"><span class="fl">Original estimate</span><b>${f1(hours)} h</b><small>of ${f1(capH)} h capacity${lvH > 0 ? ' after leave' : ''}</small><div class="pplbar"><i class="${pc > 100.05 ? 'over' : ''}" style="width:${Math.min(100, pc)}%"></i></div></div></div>
     ${body || '<div class="empty">No work is assigned to ' + esc(pplWho) + ' in ' + esc(spName(sp)) + '.</div>'}`;
 }
+
+// ---------- Backlog: stories that left a sprint unfinished and are still open (data/backlog.json, written by refresh.py from Jira's change log)
+let bkSprint = 'All', bkWho = 'Everyone', bkWhere = 'All', bkOpen = new Set();
+const bkIdea = i => !i.nt && !(i.eo > 0);                 // no open tasks and no estimate: listed last in its group
+const bkWhy = i => { const n = BKN[i.k] || {}; return n['S' + i.left] || ''; };
+const bkPeople = i => { const o = {}; (i.tasks.length ? i.tasks : [{ a: i.a, r: i.rem }]).forEach(t => { const a = t.a || i.a || 'Unassigned'; o[a] = (o[a] || 0) + (t.r || 0); }); return o; };
+const repD = iso => { if (!iso) return '–'; const d = new Date(dUTC(iso.slice(0, 10))); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+function renderBacklog() {
+  const box = $('#v-backlog');
+  if (!BK) { box.innerHTML = '<h2 class="pgtitle">Backlog</h2><div class="empty">The backlog list is not in the data yet. Press Refresh to read it from Jira.</div>'; return; }
+  const all = BK.items;
+  const owners = [...new Set(all.flatMap(i => Object.keys(bkPeople(i))))].sort(); if (bkWho !== 'Everyone' && !owners.includes(bkWho)) bkWho = 'Everyone';
+  const lefts = [...new Set(all.map(i => i.left))].sort((a, b) => b - a); if (bkSprint !== 'All' && !lefts.includes(+bkSprint)) bkSprint = 'All';
+  const list = all.filter(i => (bkSprint === 'All' || i.left === +bkSprint) && (bkWho === 'Everyone' || (bkPeople(i)[bkWho] != null)) && (bkWhere === 'All' || (bkWhere === 'backlog' ? !i.now.length : i.now.length)));
+  const nt = list.reduce((a, i) => a + i.nt, 0), hrs = list.reduce((a, i) => a + i.rem, 0), planned = list.filter(i => i.now.length).length;
+  const sel = (id, label, opts, cur) => `<label class="field"><span class="fl">${label}</span><select id="${id}" class="ctl" aria-label="${label}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+  const bar = `<div class="bkbar">${sel('bksp', 'Moved out of', [['All', 'All sprints']].concat(lefts.map(n => [n, 'Sprint ' + n])), bkSprint)}${sel('bkwho', 'Person', [['Everyone', 'Everyone']].concat(owners.map(n => [n, n])), bkWho)}${sel('bkwh', 'Where it is now', [['All', 'Anywhere'], ['backlog', 'In the backlog'], ['sprint', 'Already in a sprint']], bkWhere)}</div>`;
+  const stats = `<div class="pplstats"><div class="stat"><span class="fl">User stories</span><b>${list.length}</b></div><div class="stat"><span class="fl">Open tasks</span><b>${nt}</b></div><div class="stat"><span class="fl">${lab('Remaining hours', 'bkrem')}</span><b>${f1(hrs)} h</b></div><div class="stat"><span class="fl">${lab('Already in a sprint', 'bkin')}</span><b>${planned}</b></div></div>`;
+  const row = i => {
+    const why = bkWhy(i), open = bkOpen.has(i.k), cols = 9;
+    const tr = `<tr data-bkr="${esc(i.k)}">${cl('Ticket', '', `<b>${esc(i.k)}</b>`)}<td data-l="User story" class="bkt"><button type="button" class="bkopen" data-bko="${esc(i.k)}" aria-expanded="${open}">${esc(i.t)}</button>${i.epT ? `<span class="bkep">${esc(i.ep)} (${esc(i.epT)})</span>` : ''}${why ? `<span class="bkwhy">${esc(why)}</span>` : ''}</td>
+      ${cl('Owner', '', esc(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(i.nt))}${cl('Remaining (h)', 'bkrem', f1(i.rem))}${cl('Points', '', i.sp != null ? String(i.sp) : '–')}${cl('Status', '', `<span class="bst">${esc(i.s)}</span>`)}${cl('Where now', '', i.now.length ? `<span class="bst pl">${i.now.map(n => 'Sprint ' + n).join(', ')}</span>` : '<span class="bst">Backlog</span>')}</tr>`;
+    const tasks = open ? (i.tasks.length ? i.tasks.map(t => `<tr class="bkx">${cl('Task', '', esc(t.k))}${cl('Title', '', esc(t.t))}${cl('Owner', '', esc(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', f1(t.r))}<td class="bke" data-l="Points"></td>${cl('Status', '', `<span class="bst">${esc(t.s)}</span>`)}<td class="bke" data-l="Where now"></td></tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no open tasks. Its own estimate is ${f1(i.eo)} h.</span></td></tr>`) : '';
+    return tr + tasks;
+  };
+  const groups = lefts.filter(n => list.some(i => i.left === n)).map(n => { const g = list.filter(i => i.left === n).sort((x, y) => bkIdea(x) - bkIdea(y) || x.k.localeCompare(y.k)), h = g.reduce((a, i) => a + i.rem, 0), t = g.reduce((a, i) => a + i.nt, 0);
+    return `<h3 class="bkh">Moved out of Sprint ${n}<small>${g.length} user ${g.length === 1 ? 'story' : 'stories'} · ${t} open ${t === 1 ? 'task' : 'tasks'} · ${f1(h)} h remaining</small></h3>
+    <table class="fit bkt2"><thead><tr><th>Ticket</th><th>User story</th><th>Owner</th><th>Reported</th><th>Tasks</th><th>${lab('Remaining (h)', 'bkrem')}</th><th>Points</th><th>Status</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
+  box.innerHTML = `<h2 class="pgtitle">Backlog${tip('bkdef')}</h2>${bar}${stats}${groups || '<div class="empty">Nothing matches these choices.</div>'}`;
+}
+$('#v-backlog').addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'bksp') bkSprint = t.value; else if (t.id === 'bkwho') bkWho = t.value; else if (t.id === 'bkwh') bkWhere = t.value; else return;
+  renderBacklog();
+});
+$('#v-backlog').addEventListener('click', e => {
+  const o = e.target.closest('[data-bko]'); if (o) { const k = o.dataset.bko; bkOpen.has(k) ? bkOpen.delete(k) : bkOpen.add(k); return renderBacklog(); }
+});
+
+// ---------- Retrospectives: PDFs the team uploads, kept in a private Vercel Blob store (api/retro.js) and shown to everyone
+const RETRO_URL = /github\.io$/.test(location.hostname) ? 'https://sprint-dashboard-umber.vercel.app/api/retro' : '/api/retro';
+let RT = { files: [], max: 5000000, loaded: false, err: '', busy: false, msg: '', msgKind: '' }, rtFilter = 'All', rtUpSprint = '', rtBy = '', rtFile = null, rtConfirm = '';
+try { rtBy = localStorage.getItem('sd_rt_by') || ''; } catch (e) {}
+const rtLink = (id, dl) => RETRO_URL + '?file=' + encodeURIComponent(id) + (dl ? '&download=1' : '');
+let rtView = '';
+const rtSize = n => n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1000)) + ' KB';
+const rtWhen = iso => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }) + ' IST';
+async function loadRetro() {
+  try {
+    const r = await fetch(RETRO_URL + '?list=1', { cache: 'no-store' });
+    if (r.status === 404 || r.status === 405) { RT.err = 'off'; RT.loaded = true; return; }
+    if (!r.ok) throw new Error('status ' + r.status);
+    const j = await r.json(); RT.files = Array.isArray(j.files) ? j.files : []; RT.max = j.maxBytes || RT.max; RT.err = ''; RT.loaded = true;
+  } catch (e) { if (!RT.loaded) RT.err = 'error'; }
+}
+const rtSprints = () => (D.sprints || []).map(x => x.id).filter(id => /^S\d+$/.test(id)).sort((a, b) => +b.slice(1) - +a.slice(1));
+function renderRetro() {
+  const box = $('#v-retro'); if (!rtUpSprint) rtUpSprint = /^S\d+$/.test(selOne) ? selOne : (rtSprints()[0] || '');
+  const sprints = rtSprints(); if (rtUpSprint && !sprints.includes(rtUpSprint)) sprints.unshift(rtUpSprint);
+  const sel = (id, label, opts, cur) => `<label class="field"><span class="fl">${label}</span><select id="${id}" class="ctl" aria-label="${label}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+  const msg = RT.msg ? `<span class="rtmsg ${RT.msgKind}" id="rtmsg" role="status">${esc(RT.msg)}</span>` : '<span class="rtmsg" id="rtmsg" role="status"></span>';
+  const up = `<div class="panel acc-blue" id="rtup"><div class="cardhead"><h3>Add a retrospective</h3></div><div class="rtup">
+    ${sel('rtsp', 'Sprint', sprints.map(id => [id, spName(id)]), rtUpSprint)}${sel('rtby', 'Your name', [['', 'Choose your name']].concat(LV_PEOPLE.map(n => [n, n])), rtBy)}
+    <label class="rtdrop" id="rtdrop" for="rtfile"><input id="rtfile" type="file" accept="application/pdf,.pdf"><span id="rtfn">${rtFile ? '<b>' + esc(rtFile.name) + '</b> · ' + rtSize(rtFile.size) : 'Choose a PDF or drop it here'}</span></label></div>
+    <div class="rtfoot"><button type="button" class="btn" id="rtgo" ${rtFile && rtBy && rtUpSprint && !RT.busy ? '' : 'disabled'}>${RT.busy ? 'Adding…' : 'Add'}</button>${msg}<span class="rtmsg">PDF only, up to ${rtSize(RT.max)}.</span></div></div>`;
+  let list;
+  if (RT.err === 'off') list = '<div class="empty">Retrospectives are not switched on yet.</div>';
+  else if (RT.err === 'error' && !RT.loaded) list = '<div class="empty">The list could not be loaded. Try again in a minute.</div>';
+  else if (!RT.loaded) list = '<div class="empty">Loading…</div>';
+  else {
+    const ids = [...new Set(RT.files.map(f => f.sprint))].sort((a, b) => +b.slice(1) - +a.slice(1)); if (rtFilter !== 'All' && !ids.includes(rtFilter)) rtFilter = 'All';
+    const pick = `<div class="rtpick">${sel('rtfl', 'Show', [['All', 'All sprints']].concat(ids.map(id => [id, spName(id)])), rtFilter)}</div>`;
+    const shown = RT.files.filter(f => rtFilter === 'All' || f.sprint === rtFilter);
+    const group = id => { const g = shown.filter(f => f.sprint === id); if (!g.length) return '';
+      return `<h3 class="bkh">${esc(spName(id))}<small>${g.length} ${g.length === 1 ? 'file' : 'files'}</small></h3><table class="fit rtt" id="rtt-${id}"><thead><tr><th>File</th><th>Added by</th><th>Added</th><th>Size</th><th></th></tr></thead><tbody>${g.map(f => `<tr>
+        <td data-l="File" class="rtn"><button type="button" class="bkopen" data-rtv="${esc(f.id)}" aria-label="View ${esc(f.name)}.pdf">${esc(f.name)}.pdf</button></td>${cl('Added by', '', esc(f.by))}${cl('Added', '', esc(rtWhen(f.at)))}${cl('Size', '', rtSize(f.size))}
+        <td data-l="" class="rtact">${rtConfirm === f.id ? `<span class="rtmsg">Delete this file?</span><button type="button" class="rtdel yes" data-rtyes="${esc(f.id)}">Yes, delete</button><button type="button" class="rtdel" data-rtno="1">Keep</button>` : `<button type="button" class="rtdel plain" data-rtv="${esc(f.id)}" aria-label="View ${esc(f.name)}.pdf">View</button><a class="rtdel plain" href="${esc(rtLink(f.id, true))}" download="${esc(f.name)}.pdf" aria-label="Download ${esc(f.name)}.pdf">Download</a><button type="button" class="rtdel" data-rtd="${esc(f.id)}" aria-label="Delete ${esc(f.name)}.pdf">Delete</button>`}</td></tr>`).join('')}</tbody></table>`; };
+    list = pick + (shown.length ? ids.map(group).join('') : '<div class="empty">No retrospectives yet.</div>');
+  }
+  const keep = document.activeElement && document.activeElement.id;
+  box.innerHTML = `<h2 class="pgtitle">Retrospectives</h2><p class="empty" style="padding:0 0 14px;font-size:14px">Read the retrospectives of earlier sprints.</p><div id="rtlist">${list}</div><div style="margin-top:26px">${up}</div>`;
+  if (keep && $('#' + keep)) $('#' + keep).focus({ preventScroll: true });
+}
+const rtSay = (msg, kind) => { RT.msg = msg; RT.msgKind = kind || ''; if (tab === 'retro') { const m = $('#rtmsg'); if (m) { m.textContent = msg; m.className = 'rtmsg ' + (kind || ''); } else renderRetro(); } };
+async function rtPick(f) {
+  if (!f) return;
+  if (!/\.pdf$/i.test(f.name)) { rtFile = null; rtSay('Only PDF files can be added.', 'err'); return renderRetro(); }
+  if (f.size > RT.max) { rtFile = null; rtSay('That file is ' + rtSize(f.size) + '. The limit is ' + rtSize(RT.max) + '.', 'err'); return renderRetro(); }
+  let head = ''; try { head = await f.slice(0, 5).text(); } catch (e) {}
+  if (head !== '%PDF-') { rtFile = null; rtSay('That does not look like a PDF.', 'err'); return renderRetro(); }
+  rtFile = f; RT.msg = ''; renderRetro();
+}
+const RT_PART = 3000000;      // a Vercel function accepts a request of up to 4.5 MB, so a bigger file is sent in parts of 3 MB
+async function rtUpload() {
+  if (!rtFile || !rtBy || !rtUpSprint || RT.busy) return; RT.busy = true; rtSay(''); renderRetro();
+  try {
+    const base = RETRO_URL + '?sprint=' + encodeURIComponent(rtUpSprint) + '&by=' + encodeURIComponent(rtBy) + '&name=' + encodeURIComponent(rtFile.name), hd = { 'Content-Type': 'application/octet-stream' };
+    const n = Math.max(1, Math.ceil(rtFile.size / RT_PART)), id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6); let r, j = {};
+    for (let i = 1; i <= n; i++) {
+      r = await fetch(n === 1 ? base : base + '&id=' + id + '&part=' + i + '&of=' + n, { method: 'POST', headers: hd, body: rtFile.slice((i - 1) * RT_PART, i * RT_PART) });
+      j = await r.json().catch(() => ({})); if (!r.ok) break;
+    }
+    if (r.ok && j.state === 'saved') { rtFile = null; RT.msg = 'Added. Everyone can see it now.'; RT.msgKind = 'ok'; await loadRetro(); }
+    else RT.msg = r.status === 404 ? 'Retrospectives are not switched on yet.' : r.status === 429 ? 'The daily limit of 60 changes was reached. Try again tomorrow.' : (j.detail || 'The file could not be added. Try again.'), RT.msgKind = 'err';
+  } catch (e) { RT.msg = 'The service could not be reached. Try again.'; RT.msgKind = 'err'; }
+  RT.busy = false; renderRetro();
+}
+async function rtDelete(id) {
+  if (!rtBy) { rtConfirm = ''; rtSay('Choose your name first.', 'err'); return renderRetro(); }
+  rtConfirm = '';
+  try {
+    const r = await fetch(RETRO_URL + '?file=' + encodeURIComponent(id) + '&by=' + encodeURIComponent(rtBy), { method: 'DELETE' });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.state === 'deleted') { RT.msg = 'Deleted.'; RT.msgKind = 'ok'; await loadRetro(); } else { RT.msg = r.status === 429 ? 'The daily limit of 60 changes was reached. Try again tomorrow.' : (j.detail || 'The delete did not work. Try again.'); RT.msgKind = 'err'; }
+  } catch (e) { RT.msg = 'The service could not be reached. Try again.'; RT.msgKind = 'err'; }
+  renderRetro();
+}
+
+function rtOpenView(id) {
+  const f = RT.files.find(x => x.id === id); if (!f) return; rtCloseView(); rtView = id;
+  const o = document.createElement('div'); o.className = 'rtv'; o.id = 'rtv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', f.name + '.pdf');
+  o.innerHTML = `<div class="rtvh"><b>${esc(f.name)}.pdf</b><small>${esc(spName(f.sprint))} · ${esc(f.by)} · ${esc(rtWhen(f.at))}</small><span class="rtvs"></span><a class="rtdel plain" href="${esc(rtLink(id, true))}" download="${esc(f.name)}.pdf">Download</a><a class="rtdel plain" target="_blank" rel="noopener" href="${esc(rtLink(id))}">Open in a new tab</a><button type="button" class="rtdel yes close" id="rtvx" aria-label="Close the viewer">Close</button></div><iframe class="rtvf" title="${esc(f.name)}.pdf" src="${esc(rtLink(id))}#view=FitH"></iframe>`;
+  document.body.appendChild(o); document.body.classList.add('rtvopen'); $('#rtvx').focus();
+}
+function rtCloseView() { const o = $('#rtv'); if (o) o.remove(); document.body.classList.remove('rtvopen'); rtView = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rtView) { e.stopPropagation(); rtCloseView(); } }, true);
+document.addEventListener('click', e => { if (e.target.closest('#rtvx')) rtCloseView(); });
+$('#v-retro').addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'rtfile') return rtPick(t.files && t.files[0]);
+  if (t.id === 'rtsp') rtUpSprint = t.value; else if (t.id === 'rtby') { rtBy = t.value; try { localStorage.setItem('sd_rt_by', rtBy); } catch (x) {} } else if (t.id === 'rtfl') rtFilter = t.value; else return;
+  renderRetro();
+});
+$('#v-retro').addEventListener('click', e => {
+  if (e.target.closest('#rtgo')) return rtUpload();
+  const vw = e.target.closest('[data-rtv]'); if (vw) return rtOpenView(vw.dataset.rtv);
+  const d = e.target.closest('[data-rtd]'); if (d) { rtConfirm = d.dataset.rtd; return renderRetro(); }
+  const y = e.target.closest('[data-rtyes]'); if (y) return rtDelete(y.dataset.rtyes);
+  if (e.target.closest('[data-rtno]')) { rtConfirm = ''; renderRetro(); }
+});
+['dragover', 'dragenter'].forEach(ev => $('#v-retro').addEventListener(ev, e => { if (e.target.closest('#rtdrop')) { e.preventDefault(); e.target.closest('#rtdrop').classList.add('over'); } }));
+['dragleave', 'drop'].forEach(ev => $('#v-retro').addEventListener(ev, e => { const z = e.target.closest('#rtdrop'); if (z) { e.preventDefault(); z.classList.remove('over'); if (ev === 'drop' && e.dataTransfer && e.dataTransfer.files[0]) rtPick(e.dataTransfer.files[0]); } }));
+// everyone sees the same list: it is read when the page opens, every minute while it is showing, and when the tab comes back into view
+const rtRefresh = async () => { await loadRetro(); if (tab === 'retro' && !document.activeElement.closest('#rtup')) renderRetro(); };
+setInterval(() => { if (tab === 'retro' && !document.hidden && !RT.busy && !rtConfirm) rtRefresh(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tab === 'retro' && !RT.busy) rtRefresh(); });
+
+
+// ---------- phone: five bottom tabs plus a More sheet, tables as short cards, long panels folded ----------
+const PH = () => matchMedia('(max-width:720px)').matches;
+const MORE_TABS = [['map', 'Map', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'], ['cap', 'Capacity', '<path d="M5 20V10M12 20V4M19 20v-7"/>'], ['retro', 'Retrospectives', '<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'], ['log', 'Pull log', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['how', 'How it works', '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>']];
+(function buildMore() {
+  const bar = $('#tabs'); if (!bar || $('#tabmore')) return;
+  const b = document.createElement('button'); b.className = 'tab'; b.id = 'tabmore'; b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'moresheet');
+  b.innerHTML = '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="tl" data-s="More">More</span>'; bar.appendChild(b);
+  const sh = document.createElement('div'); sh.id = 'moresheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'More pages');
+  sh.innerHTML = '<div class="msh">More</div>' + MORE_TABS.map(m => `<button type="button" data-mt="${m[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${m[2]}</svg>${m[1]}</button>`).join('') + '<hr><button type="button" data-mx="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Light or dark theme</button><button type="button" data-mx="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Guide</button>';
+  document.body.appendChild(sh);
+  const close = () => { sh.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); };
+  b.addEventListener('click', e => { e.stopPropagation(); const on = !sh.classList.contains('on'); sh.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); });
+  sh.addEventListener('click', e => { const m = e.target.closest('[data-mt]'), x = e.target.closest('[data-mx]'); if (m) { tab = m.dataset.mt; closeD(); close(); show(); } else if (x) { close(); const t = x.dataset.mx === 'theme' ? $('#themebtn') : $('#guidebtn'); if (t) t.click(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('#moresheet, #tabmore')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  window.phoneMoreClose = close;
+})();
+function phoneMoreSync() {
+  const more = $('#tabmore'); if (!more) return; const sec = MORE_TABS.some(m => m[0] === tab);
+  more.setAttribute('aria-selected', String(sec)); document.querySelectorAll('#moresheet [data-mt]').forEach(x => x.toggleAttribute('aria-current', x.dataset.mt === tab)); if (window.phoneMoreClose) window.phoneMoreClose();
+}
+// which cells of a table row stay visible on a phone (by column number); every other cell opens with a tap on the row
+const PH_CFG = { '#tplan': [0, 3, 5], '#tlog': [0, 1, 6], '.bkt2': [0, 1, 5, 8], '.rtt': [0, 3, 4], '#leavecap': [0, 4], '.lvg': [0, 1, 3], '.lvl': [0, 1, 3], '.capx': [0, 3, 4] };
+function phoneCompact() {
+  document.querySelectorAll('section:not([hidden]) table.fit').forEach(tb => {
+    if (tb.dataset.cc) return; tb.dataset.cc = '1';
+    const key = Object.keys(PH_CFG).find(k => tb.matches(k)); tb.querySelectorAll('tbody tr').forEach(tr => {
+      if (tr.classList.contains('bkx') || tr.classList.contains('tot') || tr.cells.length < 3) return;
+      const n = tr.cells.length, keep = new Set((key ? PH_CFG[key] : [0, n - 1]).filter(i => i < n)); tr.classList.add('pcc');
+      [...tr.cells].forEach((c, i) => c.classList.toggle('psec', !keep.has(i)));
+    });
+  });
+  document.querySelectorAll('section:not([hidden]) .calc:not([data-pf])').forEach(el => foldPhone(el, 'How this is worked out'));
+}
+function foldPhone(el, title) { if (!PH() || el.closest('details.pfd')) return; el.dataset.pf = '1'; const d = document.createElement('details'); d.className = 'pfd'; d.innerHTML = '<summary>' + esc(title) + '</summary><div class="pfdb"></div>'; el.parentNode.insertBefore(d, el); d.querySelector('.pfdb').appendChild(el); }
+document.addEventListener('click', e => {
+  const tr = e.target.closest('tr.pcc'); if (!tr || !PH() || e.target.closest('a, button, input, select, textarea, .ibtn')) return;
+  if (e.target !== tr && !e.target.closest('td:first-child')) return;      // a tap on the name or on the arrow opens the card; a tap on a label inside it shows what the label means
+  tr.classList.toggle('open');
+});
+new MutationObserver(() => { clearTimeout(window.__pc); window.__pc = setTimeout(() => { phoneCompact(); }, 30); }).observe(document.body, { childList: true, subtree: true });
+
 const pplOpen = el => { if (!el.dataset.pkey) return; stack = []; openItem(el.dataset.pk, el.dataset.pkey); };
 $('#v-people').addEventListener('click', e => {
   const v = e.target.closest('[data-pv]'); if (v) { pplView = v.dataset.pv; return renderPeople(); }
   const f = e.target.closest('[data-fold]'); if (f) { pplAll = f.dataset.fold === 'open'; return renderPeople(); }
-  const r = e.target.closest('[data-pk]'); if (r) pplOpen(r);
+  const r = e.target.closest('[data-pk]'); if (r) { if (r.classList.contains('pdet')) { e.preventDefault(); e.stopPropagation(); } pplOpen(r); }
 });
 $('#v-people').addEventListener('change', e => { if (e.target.id === 'pplwho') { pplWho = e.target.value; renderPeople(); } });
 $('#v-people').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-pk]')) { e.preventDefault(); pplOpen(e.target); } });
@@ -1674,14 +2087,14 @@ function lvEditor() {
   let cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<div class="dn">${x}</div>`).join('') + '<span class="lvd pad"></span>'.repeat(lead);
   for (let d = 1; d <= len; d++) {
     const ds = `${lvMonth}-${String(d).padStart(2, '0')}`, wd = (lead + d - 1) % 7, off = wd > 4 || ds < lo || ds > hi || !lvMe || lvBusy;
-    const sv = lvMe ? lvSaved(lvMe, ds) : 0, picked = lvSel.includes(ds), others = LEAVE_FLAT.filter(x => x.date === ds && x.name !== lvMe).map(x => x.name);
-    cells += `<button type="button" class="lvd${sv > 0 ? ' on' : ''}${picked ? ' sel' : ''}${ds === today ? ' today' : ''}" data-d="${ds}" ${off ? 'disabled' : ''} aria-pressed="${picked}" aria-label="${esc(dayName(ds) + ' ' + fmtD(ds) + (sv > 0 ? ', on leave ' + f1(sv) + ' hours' : ', available') + (picked ? ', selected' : ''))}"><span class="n">${d}</span><span class="h">${sv > 0 ? lvHrs(sv) : ''}</span>${others.length ? `<span class="o" title="Also on leave: ${esc(others.join(', '))}">${others.length}</span>` : ''}</button>`;
+    const we = wd > 4, sv = lvMe ? lvSaved(lvMe, ds) : 0, picked = lvSel.includes(ds), others = LEAVE_FLAT.filter(x => x.date === ds && x.name !== lvMe), awayAll = LEAVE_FLAT.filter(x => x.date === ds && +x.hours > 0), awayN = new Set(awayAll.map(x => x.name)).size, awayTxt = awayAll.map(x => x.name + ' ' + f1(+x.hours) + ' h').join(', ');
+    cells += `<button type="button" class="lvd${we ? ' we' : ''}${sv > 0 ? ' on' : ''}${sv <= 0 && others.length ? ' oth' : ''}${picked ? ' sel' : ''}${ds === today ? ' today' : ''}" data-d="${ds}" ${off ? 'disabled' : ''} aria-pressed="${picked}" aria-label="${esc(dayName(ds) + ' ' + fmtD(ds) + (sv > 0 ? ', on leave ' + f1(sv) + ' hours' : ', available') + (awayTxt ? '. On leave that day: ' + awayTxt : '') + (picked ? ', selected' : ''))}"><span class="n">${d}</span><span class="h">${sv > 0 ? lvHrs(sv) : ''}</span>${awayN ? `<span class="o" aria-hidden="true">${awayN}</span>` : ''}</button>`;
   }
   const n = lvSel.length, hasSaved = lvSel.some(d => lvSaved(lvMe, d) > 0), can = !!lvMe && n > 0 && !lvBusy;
   const seg = `<div class="seg lvseg" role="tablist" aria-label="Length of leave">${[['full', 'Full day · 8 h'], ['half', 'Half day · 4 h'], ['custom', 'Choose hours']].map(([k, l]) => `<button type="button" role="tab" data-lvmode="${k}" aria-selected="${lvMode === k}" ${can ? '' : 'disabled'}>${l}</button>`).join('')}</div>`;
   const custom = lvMode === 'custom' ? `<label class="lvhrs"><span class="fl">Hours per day</span><input id="lvh" class="ctl" type="number" min="0.5" max="8" step="0.5" value="${esc(lvHours)}" inputmode="decimal" ${can ? '' : 'disabled'}></label>` : '';
   return `<div class="panel acc-blue" id="lvedit"><div class="cardhead"><h3>Update your leave</h3></div><div class="lvrow">${sel}${nav}</div><div class="lvgrid" id="lvcal">${cells}</div>
-    <div class="lvleg"><span><i class="on"></i>On leave</span><span><i class="sel"></i>Selected</span><span><i class="td"></i>Today</span></div>
+    <div class="lvleg"><span><i class="on"></i>On leave</span><span><i class="sel"></i>Selected</span><span><i class="wk"></i>Weekend</span><span><i class="td"></i>Today</span></div>
     <div class="lvdet" id="lvdet"><div class="lvsum" id="lvsum">${esc(lvSummary())}</div>
       <div class="lvctl">${seg}${custom}</div>
       <div class="lvfoot"><button type="button" class="btn" id="lvsave" ${can && lvValid() ? '' : 'disabled'}>${lvBusy ? 'Saving…' : 'Save leave'}</button><button type="button" class="btn ghost" id="lvremove" ${can && hasSaved ? '' : 'disabled'}>Remove leave</button><button type="button" class="btn ghost" id="lvclear" ${n && !lvBusy ? '' : 'disabled'}>Clear selection</button><span class="lvwarn" id="lvwarn">${lvMode === 'custom' && !lvValid() ? 'Enter 0.5 to 8 hours, in steps of half an hour.' : ''}</span></div></div></div>`;
@@ -1737,25 +2150,30 @@ const infoBtn = k => `<button type="button" class="ibtn" data-tip="@${k}" aria-l
 const node = (n, h, s, d) => `<div class="node"><div class="nh"><span class="n">${n}</span>${infoBtn(d)}</div><b>${h}</b><span class="s">${s}</span></div>`;
 const chip = (h, s, d) => `<div class="chipc"><div class="nh"><b>${h}</b>${infoBtn(d)}</div><span class="s">${s}</span></div>`;
 const LINKS = [['Use', [['Team dashboard (Vercel)', 'https://sprint-dashboard-umber.vercel.app/'], ['Jira board', 'https://canaryai.atlassian.net/jira/software/c/projects/PROD/boards/243']]],
-  ['Behind the scenes', [['GitHub repository', 'https://github.com/ckvcanary/sprint-dashboard'], ['GitHub Actions runs', 'https://github.com/ckvcanary/sprint-dashboard/actions/workflows/refresh.yml'], ['Vercel project', 'https://vercel.com/chetan-3565/sprint-dashboard']]],
+  ['Behind the scenes', [['GitHub repository', 'https://github.com/ckvcanary/sprint-dashboard'], ['Vercel storage', 'https://vercel.com/chetan-3565/sprint-dashboard/stores'], ['GitHub Actions runs', 'https://github.com/ckvcanary/sprint-dashboard/actions/workflows/refresh.yml'], ['Vercel project', 'https://vercel.com/chetan-3565/sprint-dashboard']]],
   ['Backup', [['GitHub Pages copy', 'https://ckvcanary.github.io/sprint-dashboard/']]]];
 function renderHow() {
   const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
   $('#v-how').innerHTML = `<div class="hw"><h2>How it works</h2><p class="sub">Jira to this dashboard, with no one needed.</p>
     <div class="feat glance"><div><b>Two timers</b>GitHub Actions and cron-job.org, every day at <span class="tnw">10:50 AM and 6:50 PM IST</span></div><div><b>Refresh button</b>Anyone, any time</div><div><b>Hosted on Vercel</b>No laptop needs to be on</div></div>
     <div class="flow" style="margin-top:18px">${node(1, 'Jira', 'Tickets', 'n1')}${ARW}${node(2, 'GitHub Actions', 'Reads the Jira REST API', 'n2')}${ARW}${node(3, 'GitHub repository', 'Commits JSON data', 'n3')}${ARW}${node(4, 'Vercel', 'Deploys the page', 'n4')}${ARW}${node(5, 'Dashboard', 'Your browser', 'n5')}</div>
-    <section class="startsec"><h3>What starts GitHub Actions</h3><div class="sc">${chip('GitHub Actions schedule', 'Every day at <span class="tnw">10:50 AM and 6:50 PM IST</span>', 'c1')}<span class="or">or</span>${chip('cron-job.org timer', 'Every day at <span class="tnw">10:50 AM and 6:50 PM IST</span>', 'c3')}<span class="or">or</span>${chip('Refresh button', 'Anyone on the team', 'c2')}</div></section>
+    <section class="startsec" id="hwstart"><h3>What starts GitHub Actions</h3><div class="sc">${chip('GitHub Actions schedule', 'Every day at <span class="tnw">10:50 AM and 6:50 PM IST</span>', 'c1')}<span class="or">or</span>${chip('cron-job.org timer', 'Every day at <span class="tnw">10:50 AM and 6:50 PM IST</span>', 'c3')}<span class="or">or</span>${chip('Refresh button', 'Anyone on the team', 'c2')}</div></section>
+    <section class="startsec" id="hwfiles"><h3>Where retrospective files are kept</h3><div class="flow" style="margin-top:10px">${node(1, 'Dashboard', 'A PDF is added', 'r1')}${ARW}${node(2, 'Vercel function', 'Checks the file and your name', 'r2')}${ARW}${node(3, 'Vercel Blob', 'Private store in Mumbai', 'r3')}${ARW}${node(4, 'Dashboard', 'Everyone sees the same list', 'r4')}</div></section>
+    <section class="startsec" id="hwleave"><h3>How leave is saved</h3><div class="flow" style="margin-top:10px">${node(1, 'Dashboard', 'You save your leave', 'l1')}${ARW}${node(2, 'Vercel function', 'Checks the days and hours', 'l2')}${ARW}${node(3, 'GitHub Actions', 'Writes the leave file', 'l3')}${ARW}${node(4, 'Dashboard', 'Everyone sees the same leave', 'l4')}</div></section>
     <div class="acc"><details><summary>Accounts and renewal</summary><div><table class="hwt"><thead><tr><th>What</th><th>What it does</th><th>Account</th><th>${lab('Renew by', 'renew')}</th></tr></thead><tbody>
       <tr><td><b>GitHub Actions schedule</b></td><td data-l="What it does">Starts the pull on a timer</td><td data-l="Account">GitHub: ckvcanary</td><td data-l="Renew by">No expiry</td></tr>
       <tr><td><b>cron-job.org timer</b></td><td data-l="What it does">Starts the same pull from outside GitHub</td><td data-l="Account">cron-job.org: dashboard owner</td><td data-l="Renew by">No expiry</td></tr>
       <tr><td><b>Atlassian API token</b> (read-only)</td><td data-l="What it does">Lets the pull read Jira tickets and time logs</td><td data-l="Account">Atlassian: dashboard owner</td><td data-l="Renew by"><b>12 Nov 2027</b></td></tr>
       <tr><td><b>GitHub token, Refresh button</b></td><td data-l="What it does">Lets the Vercel refresh relay start a GitHub Actions run</td><td data-l="Account">GitHub: ckvcanary</td><td data-l="Renew by">No expiry</td></tr>
       <tr><td><b>GitHub token, publishing</b></td><td data-l="What it does">Lets the dashboard owner publish changes to the GitHub repository</td><td data-l="Account">GitHub: ckvcanary</td><td data-l="Renew by">No expiry</td></tr>
+      <tr><td><b>Vercel Blob store</b></td><td data-l="What it does">Keeps the retrospective PDFs</td><td data-l="Account">Vercel: chetan-3565 (free plan, 1 GB)</td><td data-l="Renew by">No expiry</td></tr>
+      <tr><td><b>Blob token</b></td><td data-l="What it does">Lets the dashboard save and remove PDFs</td><td data-l="Account">Vercel: chetan-3565</td><td data-l="Renew by">No expiry</td></tr>
       <tr><td><b>Hosting</b></td><td data-l="What it does">Vercel serves this page</td><td data-l="Account">Vercel: chetan-3565 (free plan)</td><td data-l="Renew by">No expiry</td></tr></tbody></table></div></details>
       <details><summary>Refresh limits</summary><div class="lim"><div class="capb" style="padding:12px 0 4px"><div class="capt"><b>Team refreshes, last 24 hours</b><span>${u.n} of ${LIMIT}</span></div><div class="meter2" role="img" aria-label="${u.n} of ${LIMIT} refreshes used"><i class="u" style="width:${pu}%"></i><i class="l" style="width:${100 - pu}%"></i></div></div>
         <div class="scroll"><table><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody>
         <tr><td><b>Refresh button</b>${tip('budget')}</td><td>Stops at ${LIMIT - RESERVE} of ${LIMIT} pulls a day</td></tr>
         <tr><td><b>Pressing twice</b></td><td>Ignored while your refresh is running</td></tr>
+        <tr><td><b>Retrospective files</b></td><td>5 MB each, 60 changes a day</td></tr>
         <tr><td><b>GitHub Actions</b></td><td>No limit (public repository)</td></tr>
         <tr><td><b>GitHub API</b></td><td>5,000 requests an hour</td></tr></tbody></table></div></div></details>
       <details><summary>Links</summary><div class="lgrp">${LINKS.map(g => `<div><h4>${g[0]}</h4>${g[1].map(l => `<a target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a>`).join('')}</div>`).join('')}</div></details></div></div>`;
@@ -1781,13 +2199,14 @@ const taskTime = ts => ts.reduce((a, t) => { const i = INFO(t.key); return [a[0]
 function infoBlocks(key, est, lg) {
   if (!D.info) return `<div class="sec"><div class="lb">Time</div><span class="nodesc">Reporter, labels, time logged and linked work items appear after the next refresh.</span></div>`;
   const i = INFO(key) || { lb: [], lk: [] };
-  const lbl = i.lb.length ? `<div class="lbls">${i.lb.map(l => `<span class="lbl${isDocLabel(l) ? ' doc' : ''}"${isDocLabel(l) ? ' title="In Technical Review this counts as closed"' : ''}>${esc(l)}</span>`).join('')}</div>` : '<span class="nodesc">No labels.</span>';
+  const lbl = i.lb.length ? `<div class="lbls">${i.lb.map(l => `<span class="lbl${isDocLabel(l) ? ' doc' : ''}"${isDocLabel(l) ? ' title="Documentation, reporting or audit work"' : ''}>${esc(l)}</span>`).join('')}</div>` : '<span class="nodesc">No labels.</span>';
   return `<div class="sec"><div class="lb">Time logged against the original estimate</div>${timeBlock(est, lg)}</div><div class="sec"><div class="lb">Labels</div>${lbl}</div>`;
 }
+const linkWord = t => /block/i.test(t || '') ? 'Linked' : (t || 'Linked');      // the dashboard never says blocks or is blocked by: Jira's link wording is shown as Linked
 function linkBlock(key) {
   if (!D.info) return '';
   const lk = (INFO(key) || { lk: [] }).lk;
-  return `<div class="sec"><div class="lb">Linked work items (${lk.length})</div>${lk.length ? `<div class="list">${lk.map(l => `<a class="item lkd" target="_blank" rel="noopener" href="${J(l.k)}"><span class="k">${esc(l.k)}</span><span class="t">${esc(l.s)}</span><span class="h">${esc(l.t)}</span><span class="s">${esc(l.st || '')}</span></a>`).join('')}</div>` : '<span class="nodesc">No linked work items in Jira.</span>'}</div>`;
+  return `<div class="sec"><div class="lb">Linked work items (${lk.length})</div>${lk.length ? `<div class="list">${lk.map(l => `<a class="item lkd" target="_blank" rel="noopener" href="${J(l.k)}"><span class="k">${esc(l.k)}</span><span class="t">${esc(l.s)}</span><span class="h">${esc(linkWord(l.t))}</span><span class="s">${l.st ? 'Status: ' + esc(l.st) : ''}${l.sp != null ? ' · ' + (l.sp ? 'In ' + esc(l.sp) : 'Not in an active or coming sprint') : ''}</span></a>`).join('')}</div>` : '<span class="nodesc">No linked work items in Jira.</span>'}</div>`;
 }
 const whereLine = () => { const c = SCOPE(); return `<div class="where"><span>Space <b>${esc(c.space)}</b></span><span>Board <b>${esc(c.board)}</b></span></div>`; };
 const whoFacts = key => { const i = INFO(key); return (D.info ? fact(esc((i && i.rp) || 'Unknown'), 'Reporter') + fact(esc(dueFmt(i && i.du)), 'Due date') : ''); };
@@ -1831,15 +2250,20 @@ $('#map').addEventListener('mouseleave', () => document.querySelectorAll('#lines
 /* ---------- tabs ---------- */
 
 function show() {
+  CAP = capOf(selOne);
   const dead = LOADFAIL && !(D.stories || []).length; $('#loaderr').hidden = !dead;
-  if (dead) { ['map', 'people', 'cap', 'bd', 'leave', 'log', 'how'].forEach(x => $('#v-' + x).hidden = true); $('#bar').style.display = 'none'; document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab)); return; }
-  document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  if (dead) { ['map', 'people', 'backlog', 'retro', 'cap', 'bd', 'leave', 'log', 'how'].forEach(x => $('#v-' + x).hidden = true); $('#bar').style.display = 'none'; document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab)); return; }
+  document.querySelectorAll('#tabs .tab').forEach(b => { b.setAttribute('aria-selected', b.dataset.tab === tab); if (b.dataset.tab === tab && innerWidth <= 720) try { b.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} });
   if (tab !== 'bd') { bdFull = false; document.body.classList.remove('fsopen'); }
-  ['map', 'people', 'cap', 'bd', 'leave', 'log', 'how'].forEach(t => $('#v-' + t).hidden = t !== tab);
+  if (tab !== 'leave') document.body.classList.remove('lvs');
+  ['map', 'people', 'backlog', 'retro', 'cap', 'bd', 'leave', 'log', 'how'].forEach(t => $('#v-' + t).hidden = t !== tab);
   const sp = ['map', 'people', 'cap', 'bd'].includes(tab);
   $('#fsprint').hidden = !sp; $('#fasof').hidden = tab !== 'bd'; $('#legend').style.display = tab === 'map' ? '' : 'none'; $('#bar').style.display = sp ? '' : 'none';
+  if (tab !== 'retro') rtCloseView();
+  if (tab === 'retro' && !RT.loaded) loadRetro().then(() => { if (tab === 'retro') renderRetro(); });
+  phoneMoreSync();
   ddLabel();
-  ({ map: renderMap, people: renderPeople, cap: renderCap, bd: renderBd, leave: renderLeave, log: renderLog, how: renderHow })[tab]();
+  ({ map: renderMap, people: renderPeople, backlog: renderBacklog, retro: renderRetro, cap: renderCap, bd: renderBd, leave: renderLeave, log: renderLog, how: renderHow })[tab]();
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; closeD(); show(); } });
 window.addEventListener('resize', () => { if (tab === 'map') lines(); });
@@ -1847,18 +2271,23 @@ let lastW = innerWidth, rzT = null; window.addEventListener('resize', () => { cl
 window.matchMedia('(max-width:720px)').addEventListener('change', () => { if (tab === 'bd' && D.stories.length) renderBd(); });
 
 /* ---------- what each status word means (shown by the (i) next to the column or label) ---------- */
-const TASK_CLOSED = ['Done', 'Fixed', 'Deployed to UAT', 'Deployed to Prod', 'Invalid', 'Deferred'], STORY_CLOSED = ['Deployed to UAT', 'Deployed to Prod'], EPIC_CLOSED = ['Done'];
+const TASK_CLOSED = ['Done', 'Fixed', 'Deployed to Test', 'Deployed to UAT', 'Deployed to Prod', 'Invalid', 'Deferred'], STORY_CLOSED = ['Done', 'Deployed to Test', 'Deployed to UAT', 'Deployed to Prod'], EPIC_CLOSED = ['Done'];
 const OPEN_STATUSES = ['Backlog', 'Research', 'Spec_Completed', 'Accepted by Developer', 'Ready for Development', 'In Progress', 'Code_Review', 'In Testing', 'On-Hold', 'New', 'Triaged', 'Reopened', 'Verified', 'ACTIVE', 'Duplicate', "Won't Fix"];
 const TT = {   // every (i): one short line, then a formula and a worked example laid out as rows
-  dgrid: { h: 'Time logged each day', mk: 'tag', p: 'Each cell is the hours a person logged that day, by log date.', rows: [['ok', 'On pace', 'At or above the daily pace target'], ['warn', 'Behind pace', 'Some time logged, under the daily pace target'], ['bad', 'Nothing logged', 'No time logged on a working day'], ['na', 'Grey', 'Sprint Planning, leave, or a day that has not come yet'], ['now', 'Outline', 'Today, still in progress']], math: [{ h: 'Example', rows: [['Original estimate', '48 h'], ['Capacity days', '8'], ['Daily pace target', '(48 h) / (8) = 6 h']] }] },
+  dgrid: { h: 'Time logged each day', mk: 'tag', p: 'Each cell is the hours a person logged that day, by log date, on the tickets of this sprint only.', rows: [['ok', 'On pace', 'At or above the daily pace target'], ['warn', 'Behind pace', 'Some time logged, under the daily pace target'], ['bad', 'Nothing logged', 'No time logged on a working day'], ['na', 'Grey', 'Sprint Planning, leave, or a day that has not come yet'], ['now', 'Outline', 'Today, still in progress']], math: [{ h: 'Example', rows: [['Original estimate', '48 h'], ['Capacity days', '8'], ['Daily pace target', '(48 h) / (8) = 6 h']] }] },
   flag: { h: 'Flag', mk: 'tag', p: 'The pace target is a prediction from the original estimates, not a count of missed work.', rows: [['nil', 'Not started', 'Work has not begun'], ['ok', 'On pace', 'Logged is at or above the pace target'], ['warn', 'Behind pace', 'Up to 8 h under the pace target'], ['bad', 'Well behind pace', 'More than 8 h under the pace target']] },
   verdict: { h: 'Verdict', mk: 'tag', p: 'Can the remaining work fit in the time left?', rows: [['blue', 'Formula', '(remaining estimate) − (time left)'], ['ok', 'Achievable', 'Result is 0 or less'], ['bad', 'Not achievable', 'Result is above 0'], ['ok', 'Completed', 'Remaining estimate is 0: no work left'], ['bad', 'Not completed', 'Sprint over, work left'], ['nil', 'No work planned', 'No estimate for this person']], math: [{ h: 'Example', rows: [['Remaining estimate', '36 h'], ['Time left', '33.5 h'], ['Short by', '(36 h) − (33.5 h) = 2.5 h']] }] },
-  left: { h: 'Time left in the sprint (h)', p: 'Working hours still to come, after leave.', rows: [['blue', 'Formula', '(capacity) − (hours passed)']], math: [{ h: 'Example', rows: [['Capacity', '64 h'], ['Hours passed', '40 h'], ['Time left', '(64 h) − (40 h) = 24 h']] }] },
-  leave: { h: 'Leave (h)', p: 'Hours away. Lowers capacity only.', rows: [['blue', 'Formula', '(capacity) − (leave)']], math: [{ h: 'Example', rows: [['Capacity', '64 h'], ['Leave', '6 h'], ['After leave', '(64 h) − (6 h) = 58 h']] }] },
+  left: { h: 'Time left in the sprint (h)', p: 'Working hours still to come, after leave.', rows: [['blue', 'Formula', '(capacity) − (hours passed)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Hours passed', '40 h'], ['Time left', '(72 h) − (40 h) = 32 h']] }] },
+  leave: { h: 'Leave (h)', p: 'Hours away. Lowers capacity only.', rows: [['blue', 'Formula', '(capacity) − (leave)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Leave', '6 h'], ['After leave', '(72 h) − (6 h) = 66 h']] }] },
   missing: { h: 'Pace gap (h)', p: 'How far logged time is under the pace target. The target is a prediction from the original estimates.', mk: 'tag', rows: [['blue', 'Formula', '(pace target) − (logged)'], ['warn', 'Up to 8 h', 'Behind pace'], ['bad', 'More than 8 h', 'Well behind pace']], math: [{ h: 'Example', rows: [['Pace target', '24 h'], ['Logged', '18 h'], ['Pace gap', '(24 h) − (18 h) = 6 h']] }] },
   expected: { h: 'Pace target by now (h)', p: 'Hours the original estimate predicts should be logged by now. A prediction, not a count.', sym: 1, rows: [['blue', 'Formula', 'Pace target = (E / D) × d'], ['blue', 'E', 'Original estimate'], ['blue', 'D', 'Capacity days: working days − leave days'], ['blue', 'd', 'Capacity days passed']], math: [{ h: 'Example', rows: [['Original estimate (E)', '48 h'], ['Capacity days (D)', '7.5 = 8 − 0.5'], ['Daily target (E / D)', '6.4 h'], ['Days passed (d)', '4'], ['Pace target (E / D) × d', '25.6 h']] }] },
   over: { h: 'Over estimate (h)', p: 'Hours logged beyond the original estimate.', rows: [['blue', 'Formula', '(logged) − (counted against estimates)']], math: [{ h: 'Example', rows: [['Original estimate', '10 h'], ['Logged', '14 h'], ['Over estimate', '(14 h) − (10 h) = 4 h']] }] },
   ideal: { h: 'Ideal pace', p: 'Dashed line: every capacity day covers one equal chunk of the original estimate.', rows: [['blue', 'Formula', '(total) − ((total / capacity days) × days passed)'], ['warn', 'Leave', 'Days on leave carry no planned work']], math: [{ h: 'Example', rows: [['Original estimate', '10 h'], ['Capacity days', '5'], ['Chunk per day', '(10 h) / (5) = 2 h'], ['Left after day 3', '(10 h) − (2 h × 3) = 4 h']] }] },
+  capcol: { h: 'Capacity (h)', p: 'Working hours the person has in the sprint, after leave.', rows: [['blue', 'Formula', '(capacity) − (leave)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Leave', '6 h'], ['Capacity', '(72 h) − (6 h) = 66 h']] }] },
+  bkrem: { h: 'Remaining hours', p: 'The work still to do on the open tasks of a story.', rows: [['blue', 'Formula', '(original estimate) − (logged), per task, never below 0']], math: [{ h: 'Example', rows: [['Task A', '(6 h) − (2 h) = 4 h'], ['Task B', '(3 h) − (5 h) = 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
+  bkdef: { h: 'What counts as backlog', p: 'An item is in the backlog when it is in no active or coming sprint. This page lists the ones that left a sprint unfinished.', rows: [['', 'Listed here', 'Stories that were in Sprint 20 or later, left it before they were finished, and still have work open'], ['', 'Where now: Backlog', 'The story is in no active or coming sprint'], ['', 'Where now: Sprint N', 'The story has since been put into that sprint, so it is no longer waiting'], ['', 'Not listed', 'Finished stories (Done or Deployed) and items that never sat in a sprint']] },
+  bkin: { h: 'Already in a sprint', p: 'Stories that left a sprint unfinished and have since been put into the current or a coming sprint. The rest are still in the backlog.', rows: [['blue', 'Formula', '(stories listed) − (stories with no sprint) = stories already in a sprint']], math: [{ h: 'Example', rows: [['Stories listed', '16'], ['Stories with no sprint', '13'], ['Already in a sprint', '(16) − (13) = 3']] }] },
+  late: { h: 'Logged after the sprint ended', p: 'Time logged on a sprint ticket after the sprint end date in Jira. The day is the day the work was logged for.', rows: [['ok', 'Yes', 'The sprint is still active in Jira, so the hours reduce the remaining estimate'], ['bad', 'No', 'The sprint is closed in Jira, so the hours stay out of this sprint']] },
   remaining: { h: 'Remaining estimate', p: 'Blue line: the work still left.', rows: [['blue', 'Formula', '(original estimate) − (logged), never below 0']], math: [{ h: 'Example', rows: [['Sub-task A', '(6 h) − (2 h) = 4 h'], ['Sub-task B', '(3 h) − (5 h) = 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
   slot: { h: 'Pull status', mk: 'chip', rows: [['ok', 'Pulled', 'The pull ran'], ['bad', 'Failed', 'Could not read Jira'], ['warn', 'Missed', 'No pull within 3 hours'], ['up', 'Upcoming', 'Not yet'], ['nil', 'Not scheduled', 'Before 13 Nov']] },
   pulled: { h: 'Pulled', p: 'The scheduled pull ran.' }, failed: { h: 'Failed', p: 'The pull ran but could not read Jira.' },
@@ -1867,16 +2296,24 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   next: { h: 'Next scheduled pull', p: 'The next timer slot, in India time.' },
   type: { h: 'Type', rows: [['blue', 'Epic', 'Holds user stories'], ['ok', 'User story', 'Holds sub-tasks'], ['nil', 'Sub-task', 'Sub-task, Story sub-task, Bug sub-task, New Feature sub-task']] },
   timeline: { h: 'Sprint timeline', p: 'From the first to the last working day of the sprint.', rows: [['blue', 'Starts', 'Day 1, the first working day'], ['blue', 'Ends', 'Day 10, the last working day. The Monday after belongs to the next sprint.']] },
-  day: { h: 'Sprint day', p: 'Working days since the sprint started. The first 2 are Sprint Planning.', rows: [['nil', 'Not started', 'Before day 1'], ['blue', 'Day N of 10', 'Counts every working day'], ['ok', 'Complete', 'After day 10']] },
-  success: { h: 'Sprint success', p: 'Share of committed tasks that are closed.', rows: [['blue', 'Formula', 'Success rate = C / T'], ['blue', 'C', 'Tasks closed'], ['blue', 'T', 'Tasks committed in the sprint'], ['blue', 'Epic is closed in', EPIC_CLOSED.join(', ')], ['blue', 'User story is closed in', STORY_CLOSED.join(', ')], ['blue', 'Sub-task is closed in', TASK_CLOSED.join(', ')], ['blue', 'Technical Review', 'Closes a sub-task only when it carries the label documentation-task. Without the label it stays open.']], sym: 1, math: [{ h: 'Example', rows: [['Tasks closed (C)', '81'], ['Tasks committed (T)', '85'], ['Success rate (C / T)', '81 / 85 = 0.953 = 95.3%']] }] },
-  capday: { h: 'Capacity day', p: 'Working days that carry capacity. Sprint Planning days are not counted.', rows: [['blue', 'Formula', '(sprint day) − (planning days)']], math: [{ h: 'Example', rows: [['Sprint day', '6'], ['Planning days', '2'], ['Capacity day', '(6) − (2) = 4 of 8']] }] },
+  day: { h: 'Sprint day', p: 'Working days since the sprint started. The first one is Sprint Planning (Sprint 24 and earlier: the first two).', rows: [['nil', 'Not started', 'Before day 1'], ['blue', 'Day N of 10', 'Counts every working day'], ['ok', 'Complete', 'After day 10']] },
+  success: { h: 'Sprint success', p: 'Share of committed tasks that are closed.', rows: [['blue', 'Formula', 'Success rate = C / T'], ['blue', 'C', 'Tasks closed'], ['blue', 'T', 'Tasks committed in the sprint'], ['blue', 'Epic is closed in', EPIC_CLOSED.join(', ')], ['blue', 'User story is closed in', STORY_CLOSED.join(', ')], ['blue', 'Sub-task is closed in', TASK_CLOSED.join(', ')], ['blue', 'Done (user story, sub-task)', 'Means the work does not involve any deployment.'], ['blue', 'Done (epic)', 'Closes the epic. An epic can include deployments, which sit in its user stories.'], ['blue', 'Label \u201cdocumentation-task\u201d', 'Documentation, reporting or audit work.']], sym: 1, math: [{ h: 'Example', rows: [['Tasks closed (C)', '81'], ['Tasks committed (T)', '85'], ['Success rate (C / T)', '81 / 85 = 0.953 = 95.3%']] }] },
+  capday: { h: 'Capacity day', p: 'Working days that carry capacity. Sprint Planning days are not counted.', rows: [['blue', 'Formula', '(sprint day) − (planning days)']], math: [{ h: 'Example', rows: [['Sprint day', '6'], ['Planning days', '1'], ['Capacity day', '(6) − (1) = 5 of 9']] }] },
   renew: { h: 'Renew by', rows: [['ok', 'No expiry', 'Nothing to renew'], ['warn', 'A date', 'Renew before that day']] },
-  closed: { h: 'Counted as closed', note: 'A sub-task in Technical Review counts as closed only when it carries the Jira label documentation-task. Without the label, Technical Review is just a step on the way and the ticket stays open. In Documentation is never counted as closed.', groups: [['Epic', EPIC_CLOSED], ['User story', STORY_CLOSED], ['Sub-task, Story sub-task, Bug sub-task, New Feature sub-task', TASK_CLOSED]] },
+  closed: { h: 'Counted as closed', note: 'For user stories and sub-tasks, Done means the work does not involve any deployment. An epic is also closed at Done, but an epic can include deployments: they sit in its user stories. A ticket with the label \u201cdocumentation-task\u201d is documentation, reporting or audit work.', groups: [['Epic', EPIC_CLOSED], ['User story', STORY_CLOSED], ['Sub-task, Story sub-task, Bug sub-task, New Feature sub-task', TASK_CLOSED]] },
   n1: { h: 'Jira', p: 'Where tickets and time logs live.', rows: [['ok', 'Read-only', 'The dashboard never writes to Jira']] },
   n2: { h: 'GitHub Actions', p: 'Reads Jira with an Atlassian API token.', rows: [['blue', 'Runs on', "GitHub's servers"]] },
   n3: { h: 'GitHub repository', p: 'Keeps the data as JSON files.', rows: [['ok', 'History', 'Every update is a commit']] },
   n4: { h: 'Vercel', p: 'Hosts this page.', rows: [['blue', 'Team link', 'The Vercel address']] },
   n5: { h: 'This dashboard', p: 'The page in your browser.', rows: [['ok', 'Sign-in', 'Team password']] },
+  r1: { h: 'Dashboard', p: 'Pick the sprint and your name, then a PDF up to 5 MB.', rows: [['blue', 'Allowed', 'PDF files up to 5 MB']] },
+  r2: { h: 'Vercel function', p: 'Checks the page address, your name, the file type and the size.', rows: [['warn', 'Limit', '60 changes a day'], ['ok', 'Log', 'Every upload and delete is recorded with a name']] },
+  r3: { h: 'Vercel Blob', p: 'Keeps the PDFs in a private store.', rows: [['ok', 'Private', 'A file opens only through the dashboard'], ['blue', 'Space', '1 GB on the free plan']] },
+  r4: { h: 'Everyone', p: 'The list is read when the page opens and every minute.', rows: [['ok', 'View', 'Opens inside the dashboard'], ['blue', 'Download', 'Saves the PDF to your computer']] },
+  l1: { h: 'Dashboard', p: 'Select days on the Leave page and press Save leave.', rows: [['blue', 'Length', 'Full day, half day or your own hours']] },
+  l2: { h: 'Vercel function', p: 'Checks the name, the days and the hours.', rows: [['warn', 'Limit', '40 updates a day'], ['ok', 'Weekends', 'Refused: they are not working days']] },
+  l3: { h: 'GitHub Actions', p: 'Writes the leave file in the GitHub repository.', rows: [['ok', 'Then', 'Vercel publishes the new file']] },
+  l4: { h: 'Everyone', p: 'Capacity, Scrum and Burndown use the same leave.', rows: [['blue', 'Planning day', 'Carries no capacity']] },
   c1: { h: 'GitHub Actions schedule', rows: [['blue', 'When', 'Every day, 10:50 AM and 6:50 PM IST'], ['warn', 'If skipped', 'Retries 30 and 60 minutes later']] },
   c3: { h: 'cron-job.org timer', rows: [['blue', 'When', 'Every day, 10:50 AM and 6:50 PM IST'], ['ok', 'Why', 'A second timer outside GitHub'], ['nil', 'Same pull', 'If one timer pulled, the other is skipped']] },
   c2: { h: 'Refresh button', rows: [['blue', 'Does', 'Starts a pull now'], ['ok', 'No waiting', 'Every click starts a new pull'], ['warn', 'Ignored while', 'Your own refresh is still running']] },
@@ -1884,14 +2321,14 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   cron: { h: 'Who runs the timers', rows: [['blue', 'GitHub account', 'ckvcanary'], ['ok', 'cron-job.org account', 'Dashboard owner'], ['ok', 'Owner email', 'chetan@canaryai.com'], ['warn', 'Claude', 'No Claude job runs the timers']] }
 };
 const ST_EPIC = ['Backlog', 'In Progress', 'In Testing', 'In Documentation', 'Done'];
-const ST_STORY = ['Backlog', 'Research', 'Spec_Completed', 'Accepted by Developer', 'Ready for Development', 'In Progress', 'Code_Review', 'In Testing', 'Technical Review', 'In Documentation', 'Deployed to UAT', 'Deployed to Prod', 'Done', 'On-Hold'];
+const ST_STORY = ['Backlog', 'Research', 'Spec_Completed', 'Accepted by Developer', 'Ready for Development', 'In Progress', 'Code_Review', 'In Testing', 'Technical Review', 'In Documentation', 'Deployed to Test', 'Deployed to UAT', 'Deployed to Prod', 'Done', 'On-Hold'];
 const ST_BUG = ['New', 'Triaged', 'ACTIVE', 'Reopened', 'Code_Review', 'Fixed', 'Verified', 'Deferred', 'Duplicate', "Won't Fix", 'Invalid', 'On-Hold', 'Done'];
 let jiraTab = 'open';
 const chips = a => `<span class="tchips">${a.map(x => `<span class="tchip">${esc(x)}</span>`).join('')}</span>`;
 function jiraPop() {
   const tabs = `<div class="jtabs" role="tablist"><button type="button" role="tab" data-jtab="open" aria-selected="${jiraTab === 'open'}">Counted as open</button><button type="button" role="tab" data-jtab="closed" aria-selected="${jiraTab === 'closed'}">Counted as closed</button></div>`;
   const notIn = (all, closed) => all.filter(x => !closed.includes(x)), groups = jiraTab === 'open' ? [['Epic', notIn(ST_EPIC, EPIC_CLOSED)], ['User story', notIn(ST_STORY, STORY_CLOSED)], ['Sub-task, Story sub-task, New Feature sub-task', notIn(ST_STORY, TASK_CLOSED)], ['Bug sub-task', notIn(ST_BUG, TASK_CLOSED)]] : [['Epic', EPIC_CLOSED], ['User story', STORY_CLOSED], ['Sub-task, Story sub-task, Bug sub-task, New Feature sub-task', TASK_CLOSED]];
-  return `<div class="tt jp"><div class="tth">Jira status</div>${tabs}${groups.map(g => `<div class="ttg"><div class="ttgl">${esc(g[0])}</div>${chips(g[1])}</div>`).join('')}${jiraTab === 'closed' ? '<p class="ttnote">A sub-task in Technical Review counts as closed only when it carries the Jira label documentation-task. Without the label, Technical Review is just a step on the way and the ticket stays open. In Documentation is never counted as closed.</p>' : ''}</div>`;
+  return `<div class="tt jp"><div class="tth">Jira status</div>${tabs}${groups.map(g => `<div class="ttg"><div class="ttgl">${esc(g[0])}</div>${chips(g[1])}</div>`).join('')}${jiraTab === 'closed' ? '<p class="ttnote">For user stories and sub-tasks, Done means the work does not involve any deployment. An epic is also closed at Done, but an epic can include deployments: they sit in its user stories. A ticket with the label “documentation-task” is documentation, reporting or audit work.</p>' : ''}</div>`;
 }
 // Colour appears in a legend only as the same tag or chip the page draws (Flag, Verdict, Pull status) or the same dot beside the time; every other row is a plain grey bullet. A marker appears only when the page really shows it: a coloured tag (Flag, Verdict), a chip with a dot (Pull status), or nothing.
 const mark = (mk, c, t) => mk === 'tag' && ['na', 'now'].includes(c) ? `<span class="swc dgc ${c}"></span><span class="swl">${esc(t)}</span>` : mk === 'tag' && ['ok', 'bad', 'warn', 'nil'].includes(c) ? `<span class="tag ${c}">${esc(t)}</span>` : mk === 'chip' ? `<span class="chip ${c === 'nil' ? 'na' : c}"><i></i>${esc(t)}</span>` : `<i class="bl"></i>${esc(t)}`;      // a plain grey bullet where colour would mean nothing
@@ -1902,6 +2339,7 @@ function calcFor(key) {
   const rs = CALC.who === 'Team' ? CALC.rs : CALC.rs.filter(r => r.name === CALC.who); if (!rs.length) return null;
   const who = CALC.who === 'Team' ? 'Everyone' : CALC.who, one = rs.length === 1, Sm = k => rs.reduce((a, r) => a + r[k], 0), h = v => f1(v) + ' h', burned = Sm('E') - Sm('remain');
   const rows = {
+    capcol: () => [['Capacity before leave', h(CAP * rs.length)], ['Leave', h(CAP * rs.length - Sm('capP'))], ['Capacity', `(${h(CAP * rs.length)}) − (${h(CAP * rs.length - Sm('capP'))}) = ${h(Sm('capP'))}`]],
     left: () => [['Capacity', h(Sm('capP'))], ['Hours passed', h(Sm('used'))], ['Time left', `(${h(Sm('capP'))}) − (${h(Sm('used'))}) = ${h(Sm('left'))}`]],
     leave: () => [['Capacity', h(CAP * rs.length)], ['Leave', h(CAP * rs.length - Sm('capP'))], ['After leave', `(${h(CAP * rs.length)}) − (${h(CAP * rs.length - Sm('capP'))}) = ${h(Sm('capP'))}`]],
     missing: () => [['Pace target', h(Sm('exp'))], ['Logged', h(Sm('logged'))], ['Pace gap', Sm('exp') - Sm('logged') > .05 ? `(${h(Sm('exp'))}) − (${h(Sm('logged'))}) = ${h(Sm('exp') - Sm('logged'))}` : '0 h (logged is ahead)']],
@@ -2036,6 +2474,7 @@ const validMap = d => !!d && typeof d === 'object' && Array.isArray(d.sprints) &
 async function fetchAll() {   // data of the wrong shape (a half-written or damaged file) is refused before it can reach the page
   const [d, bd, m, r, lv] = await Promise.all([getJ('map.json'), getOpt('burndown.json', {}), getJ('meta.json'), getOpt('runs.json', []), getOpt('leave.json', {})]);
   if (!validMap(d) || !m || typeof m.refreshedAt !== 'string') throw new Error('The data files are not in the expected shape');
+  const [bk, bn] = await Promise.all([getOpt('backlog.json', null), getOpt('backlog_notes.json', {})]); BK = bk && Array.isArray(bk.items) ? bk : null; BKN = bn && typeof bn === 'object' ? bn : {};
   return [d, (bd && typeof bd === 'object' && !Array.isArray(bd)) ? bd : {}, m, Array.isArray(r) ? r : [], (lv && typeof lv === 'object' && !Array.isArray(lv)) ? lv : {}];
 }
 function apply(d, bd, m, r, lv) { LOADFAIL = false; D = d; BD = bd; META = m; RUNS = r; setLeave(lv); ingest(); paintScope(); selMap = selMap.filter(i => isShown(i)); fixSel(); closeD(); show(); showMeta(); }
@@ -2085,7 +2524,7 @@ async function startRefresh() {
     ps.textContent = joined ? 'Another refresh is already running. Waiting for it to finish.' : s > RF.expect ? 'Still reading Jira. This can take a little longer.' : 'Reading Jira, publishing the data, then checking it.'; };
   placeStack(); prog.hidden = false; paint(); tick = setInterval(paint, 500);
   let info = {}, since = 0;
-  try { const r = await fetch(REFRESH_URL, { method: 'POST' }); info = await r.json().catch(() => ({})); if (info.state === 'limit') { end(); return notify(limitToast(info.used, usage().resetAt)); } if (!r.ok) throw new Error('The refresh service answered ' + r.status); }
+  try { const r = await fetch(REFRESH_CALL, { method: 'POST' }); info = await r.json().catch(() => ({})); if (info.state === 'limit') { end(); return notify(limitToast(info.used, usage().resetAt)); } if (!r.ok) throw new Error('The refresh service answered ' + r.status); }
   catch (e) { end(); return notify({ kind: 'error', title: 'Could not start the refresh', text: String(e.message || e) + '. Try again in a minute.', meta: 'Still showing data from ' + was }); }
   since = Number(info.since) || 0;      // server time of the click: only a pull that started after it can contain what was logged before it
   joined = info.state === 'running'; paint();
@@ -2177,24 +2616,37 @@ rfb.onclick = startRefresh;
 /* ---------- guided tour: step by step, leave at any time and return to where you were ---------- */
 const GUIDE = [
   { t: 'Welcome', x: 'A short tour of the dashboard. Use Next to move on, or Leave guide to go back to where you were.' },
-  { sel: '.rfcard', t: 'Last refreshed', x: 'When Jira was last read. Press Refresh to read it again.' },
-  { tab: 'map', sel: '#fsprint', t: 'Choose a sprint', x: 'Map, People, Capacity and Burndown follow the sprint you choose here. Leave does not, it is a calendar.' },
-  { sel: '#tabs', t: 'Pages', x: 'Map, People, Capacity, Burndown, Leave, Pull log and How it works.' },
+  { sel: '.rfcard', t: 'Last refreshed', x: 'When Jira was last read. The (i) says how fresh the data is.' },
+  { sel: '#rfbtn', t: 'Refresh', x: 'Reads Jira now. A message then says what changed, or that nothing did. There are 95 refreshes a day.' },
+  { tab: 'map', sel: '#fsprint', t: 'Choose a sprint', x: 'Map, Scrum, Capacity and Burndown follow the sprint you choose here. Leave and Backlog do not.' },
+  { sel: '#tabs', t: 'Pages', x: 'Map, Scrum, Backlog, Retrospectives, Capacity, Burndown, Leave, Pull log and How it works.' },
+  { sel: '#sidefoot', t: 'Theme, panel and sign out', x: 'Switch between light and dark, slide the panel to icons only, or sign out.' },
   { tab: 'map', sel: '#v-map', t: 'Map', x: 'Epics with their user stories, sprint by sprint. Open a card for its details.' },
-  { tab: 'people', pview: 'tree', sel: '.pplbar2', t: 'People: choose a person and a view', x: 'Pick a person, then list Epics, User stories, Tasks, or All levels. Epics are pink, user stories green, tasks blue.' },
+  { tab: 'people', pview: 'tree', sel: '.pplbar2', t: 'Scrum: choose a person and a view', x: 'Pick a person, then list Epics, User stories, Tasks, or All levels. Epics are pink, user stories green, tasks blue.' },
   { tab: 'people', pview: 'tree', sel: '.pfold', t: 'Open all and Close all', x: 'In All levels, open every epic and user story, or close them all to see the epics only.' },
+  { tab: 'people', pview: 'tree', sel: '.pdet', t: 'Details of an epic or user story', x: 'Press Details to open its panel. Clicking the title only opens or closes the list.' },
   { tab: 'people', pview: 'tree', sel: '.pplstats', t: 'Work against capacity', x: 'The person\'s original estimate against their capacity. Leave in the sprint lowers the capacity.' },
+  { tab: 'backlog', sel: '.bkbar', t: 'Backlog: choose what to see', x: 'Stories that left a sprint unfinished. The (i) by the title says what counts as backlog. Filter by sprint, person and where it is now.' },
+  { tab: 'backlog', sel: '.bkt2', t: 'Backlog: the stories', x: 'Owner, date reported, open tasks, remaining hours, points and why it moved. Click a title for its open tasks.' },
+  { tab: 'retro', sel: '#rtlist', t: 'Retrospectives', x: 'Read the retrospectives of earlier sprints. Click a file to read it here, or press Download.' },
+  { tab: 'retro', sel: '#rtup', t: 'Retrospectives: add a file', x: 'Pick the sprint and your name, then a PDF. Everyone sees it.' },
   { tab: 'cap', sel: '.capgrid', t: 'Capacity', x: 'Each person\'s original estimate against their capacity, after leave.' },
+  { tab: 'bd', view: 'overall', sel: '[aria-label="Burndown view"]', t: 'Overall or per person', x: 'Overall is the whole team. Per person is one developer, with the chart and the two tables.' },
   { tab: 'bd', view: 'overall', sel: '#daywidgets', t: 'Timeline, sprint day, capacity day and success', x: 'The timeline gives the first and last working day. Sprint Planning days carry no capacity, so capacity day runs behind sprint day.' },
   { tab: 'bd', view: 'overall', sel: '#capov', t: 'Capacity bars', x: 'Capacity used, capacity left and the remaining estimate. Remaining above left means the work will not fit.' },
   { tab: 'bd', view: 'person', sel: '#cw', t: 'Remaining work and ideal pace', x: 'The blue line is the work left. The dashed line is the ideal pace. Hover or tap a day for details.' },
-  { tab: 'bd', view: 'person', sel: '#tplan', t: 'Can the work be finished?', x: 'The remaining estimate against the time left gives the verdict. Leave lowers the time left.' },
+  { tab: 'bd', view: 'person', sel: '#fsbtn', t: 'Full screen chart', x: 'Opens the chart over the whole screen. Escape or the same button closes it.' },
+  { tab: 'bd', view: 'person', sel: '#dgrid', t: 'Time logged each day', x: 'Each day\'s hours, by log date. Hours logged after the sprint ended are listed under the grid.' },
+  { tab: 'bd', view: 'person', sel: '#tplan', t: 'Can the work be finished?', x: 'Capacity, original estimate and remaining estimate against the time left give the verdict. Leave lowers the capacity.' },
+  { tab: 'bd', view: 'person', sel: '#tplan .ibtn', t: 'The (i) buttons', x: 'Every number with an (i) has a formula and a worked example. Hover or tap it.' },
   { tab: 'bd', view: 'person', sel: '#tlog', t: 'Logging pace', x: 'Hours logged against the pace target by now. Leave days are taken out of the target.' },
   { tab: 'leave', sel: '#lvedit .lvrow', t: 'Leave: your name and the month', x: 'Choose your name. Click the days you will be away. Hold Shift to select a range.' },
   { tab: 'leave', sel: '#lvdet', t: 'Leave: full day, half day or hours', x: 'Choose the length, then Save leave. Remove leave clears the selected days.' },
-  { tab: 'leave', sel: '#lvlist', t: 'Leave: who is away', x: 'Everyone\'s leave in the month. Capacity, People and Burndown use it for the sprint that holds those days.' },
+  { tab: 'leave', sel: '#lvteam', t: 'Team calendar', x: 'Everyone\'s leave by day. Hover a day for who is away and for how many hours.' },
+  { tab: 'leave', sel: '#lvfs', t: 'Team calendar full screen', x: 'Opens the team calendar over the whole screen. Escape closes it.' },
+  { tab: 'leave', sel: '#lvlist', t: 'Leave: who is away', x: 'Everyone\'s leave in the month. Capacity, Scrum and Burndown use it for the sprint that holds those days.' },
   { tab: 'log', sel: '.sched3', t: 'Pull log', x: 'When the dashboard last read Jira and when the next scheduled pull is due.' },
-  { tab: 'how', sel: '.flow', t: 'How it works', x: 'Jira to GitHub Actions to Vercel. Two timers and the Refresh button start it.' },
+  { tab: 'how', sel: '.flow', t: 'How it works', x: 'Jira to GitHub Actions to Vercel. It also shows where retrospective files and leave are kept.' },
 ];
 let GD = null;
 function startGuide() {

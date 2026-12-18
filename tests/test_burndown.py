@@ -1,5 +1,6 @@
 """Burndown page: Overall and Per person (layout, wording, hover card, day list). The numbers are checked in test_burndown_math.py."""
 import re
+import pytest
 
 
 def open_bd(page, view="person"):
@@ -86,7 +87,7 @@ def test_two_widgets_show_the_sprint_day_and_the_capacity_day(page):
         assert sp.inner_text().replace("\n", " ").upper().startswith("SPRINT DAY") and "5 of 10" in sp.inner_text().replace("\n", " ") and "Fri 13 Nov" in sp.inner_text()
         assert cp.inner_text().replace("\n", " ").upper().startswith("CAPACITY DAY") and "3 of 8" in cp.inner_text().replace("\n", " ") and "Fri 13 Nov" in cp.inner_text()
         a, b = sp.bounding_box(), cp.bounding_box(); assert abs(a["y"] - b["y"]) <= 1 and abs(a["height"] - b["height"]) <= 1 and abs(a["width"] - b["width"]) <= 2, "two equal widgets side by side"
-        assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('#wsprint b')).fontSize)") >= 30, "big and highlighted"
+        assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('#wsprint b')).fontSize)") >= 24, "big and highlighted"
     open_bd(page, "overall"); t = page.locator(".term").inner_text().lower()
     assert "10 working days" in t and "days 1 to 2" in t and "9 nov" in t, "the rest of the facts sit below the two widgets"
     assert page.locator("#daywidgets").bounding_box()["y"] < page.locator(".term").bounding_box()["y"]
@@ -155,7 +156,7 @@ def test_tables_follow_the_selection(page):
 def test_time_is_split_into_two_tables_that_fit_without_sideways_scrolling(page):
     open_bd(page)
     h = lambda sel: [x.lower().rstrip("i").strip() for x in page.locator(f"{sel} thead th").all_inner_texts()]
-    assert h("#tplan") == ["name", "original estimate (h)", "remaining estimate (h)", "time left in the sprint (h)", "verdict"]
+    assert h("#tplan") == ["name", "capacity (h)", "original estimate (h)", "remaining estimate (h)", "time left in the sprint (h)", "verdict"]
     assert h("#tlog") == ["name", "logged (h)", "over estimate (h)", "pace target by now (h)", "pace gap (h)", "leave (h)", "flag"]
     for t in ("#tplan", "#tlog"): assert page.evaluate("t => { const e = document.querySelector(t); return e.scrollWidth <= e.parentElement.clientWidth + 1 && !e.closest('.scroll') }", t)
     assert page.locator("#v-bd h3:has-text('Can the work be finished?')").count() == 1 and page.locator("#v-bd h3:has-text('Logging pace')").count() == 1
@@ -310,7 +311,7 @@ def test_day_list_columns_and_the_closed_definition(page):
     types = set(d.locator("table.dtab tbody tr:not(.dgrp):not(.rnone) td:nth-child(3)").all_inner_texts()); assert types <= {"Epic", "User story", "Sub-task", "Story sub-task", "Bug sub-task", "New Feature sub-task"} and "Task" not in types, types
     d.locator(".dh .ibtn").hover(); tip = page.locator("#gtip")
     assert tip.locator(".tth").inner_text() == "Counted as closed" and tip.locator("p").count() == 0
-    g = tip.locator(".ttg"); assert g.count() == 3 and [g.nth(i).locator(".tchip").count() for i in range(3)] == [1, 2, 6]
+    g = tip.locator(".ttg"); assert g.count() == 3 and [g.nth(i).locator(".tchip").count() for i in range(3)] == [1, 4, 7]
     assert [x.strip().lower() for x in g.locator(".ttgl").all_inner_texts()] == ["epic", "user story", "sub-task, story sub-task, bug sub-task, new feature sub-task"]
     assert g.nth(0).locator(".tchip").inner_text() == "Done" and "Invalid" in g.nth(2).inner_text() and "Deferred" in g.nth(2).inner_text()
 
@@ -378,3 +379,75 @@ def test_verdict_and_flag_chips_line_up_in_their_columns(page):
     for sel in ("#tplan td.vd .tag", "#tlog td.fg .tag"):
         b = page.locator(sel).evaluate_all("els => els.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.width)] })")
         assert len({x[0] for x in b}) == 1 and len({x[1] for x in b}) == 1, (sel, b)         # same left edge and same width, whatever the words
+
+
+def test_the_four_widgets_use_one_font_size_at_every_screen_width(ctx_factory, mock):
+    for w in (390, 768, 1100, 1280, 1440, 1920, 2576):
+        pg = ctx_factory(width=w, height=900); pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0")
+        for view in ("overall", "person"):
+            pg.evaluate("tab = 'bd'; bdView = '%s'; show()" % view); pg.wait_for_selector("#wtimeline")
+            sizes = pg.evaluate("['#wtimeline', '#wsprint', '#wcap', '#wsuccess'].map(s => { const b = document.querySelector(s + ' b'), c = getComputedStyle(b); return [c.fontSize, c.fontWeight, b.scrollWidth > b.clientWidth + 1]; })")
+            assert len({(a, b) for a, b, _ in sizes}) == 1, (w, view, sizes)
+            assert not any(o for _, _, o in sizes), (w, view, "a value runs out of its card", sizes)
+
+
+def test_can_the_work_be_finished_has_a_capacity_column(ctx_factory, mock):
+    from test_daygrid import open_person_view
+    page = open_person_view(ctx_factory, mock); page.wait_for_selector("#tplan")
+    heads = page.evaluate("[...document.querySelectorAll('#tplan thead th')].map(h => h.innerText.replace(/\\s+/g, ' ').trim().replace(/ i$/, ''))")
+    assert [h.lower() for h in heads[:3]] == ["name", "capacity (h)", "original estimate (h)"], heads
+    rows = page.evaluate("[...document.querySelectorAll('#tplan tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
+    assert all(float(r[1]) > 0 for r in rows), rows
+
+
+@pytest.mark.parametrize("w", [1101, 1150, 1180, 1220, 1280, 1366])
+def test_per_person_tables_and_backlog_fit_laptop_widths(ctx_factory, mock, w):
+    from test_daygrid import open_person_view
+    pg = open_person_view(ctx_factory, mock, width=w); pg.wait_for_selector("#tplan")
+    assert pg.evaluate("document.documentElement.scrollWidth") <= w + 1
+    assert pg.evaluate("['tplan', 'tlog'].every(i => { const t = document.getElementById(i); return t.getBoundingClientRect().right <= t.parentElement.getBoundingClientRect().right + 1 })"), "a table runs past its card"
+    pg.evaluate("tab = 'backlog'; show()"); pg.wait_for_selector(".bkt2"); pg.evaluate("document.querySelector('[data-bko]').click()")
+    assert pg.evaluate("document.documentElement.scrollWidth") <= w + 1 and pg.evaluate("[...document.querySelectorAll('.bkt2')].every(t => t.getBoundingClientRect().right <= t.parentElement.getBoundingClientRect().right + 1)")
+
+
+def test_time_logged_after_the_sprint_ended_is_listed_with_the_day_it_was_logged(ctx_factory, mock):
+    import json
+    from test_daygrid import open_person_view
+    pg = ctx_factory(width=1440)
+    def bd(route):
+        r = route.fetch(); d = r.json(); d["S24"]["lateLogs"] = [{"k": "PROD-9121", "a": "Sumit", "d": "2026-11-26", "h": 6.0, "c": True}, {"k": "PROD-9113", "a": "Nikita", "d": "2026-11-27", "h": 1.5, "c": False}]
+        route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
+    pg.route("**/data/burndown.json*", bd)
+    pg.goto(mock.url + "/index.html"); pg.wait_for_selector("[data-tab=bd]", state="attached"); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('[data-tab=bd]').click()"); pg.click("[data-bdview=person]"); pg.wait_for_selector("#latelog")
+    rows = pg.evaluate("[...document.querySelectorAll('#tlate tbody tr')].map(r => [...r.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))")
+    assert rows == [["Sumit", "Thu 26 Nov", "6", "PROD-9121", "Yes"], ["Nikita", "Fri 27 Nov", "1.5", "PROD-9113", "No"]], rows
+    assert "ended on" in pg.locator("#latelog p").inner_text() and "7.5 h were logged" in pg.locator("#latelog p").inner_text()
+    pg.select_option("#bdwho", "Sumit"); assert pg.locator("#tlate tbody tr").count() == 1, "one person shows only their own late logs"
+    assert pg.locator("#latelog a").first.get_attribute("href").endswith("/browse/PROD-9121")
+    pg.route("**/data/burndown.json*", lambda r: r.continue_()); pg.reload(); pg.wait_for_selector("[data-tab=bd]", state="attached")
+
+
+def test_hours_logged_after_the_last_working_day_still_count_on_the_page(ctx_factory, mock):
+    """The bug of 17 Dec: 40 h logged on 40 h of work, but 34 h of it dated after the sprint's last working day, and the table showed 34 h remaining and 6 h logged."""
+    import json
+    pg = ctx_factory(width=1440)
+    def bd(route):
+        r = route.fetch(); d = r.json(); logs = {"2026-11-12": 2.0, "2026-11-14": 4.0, "2026-11-21": 28.0, "2026-11-27": 6.0}
+        d["S24"]["people"]["Sumit"] = {"E": 40.0, "logs": logs, "burn": dict(logs), "over": 0.0}; route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
+    def meta(route):
+        r = route.fetch(); d = r.json(); d["refreshedAt"] = "2026-11-27T12:30:00Z"; route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
+    pg.route("**/data/burndown.json*", bd); pg.route("**/data/meta.json*", meta)
+    pg.goto(mock.url + "/index.html"); pg.wait_for_selector("[data-tab=bd]", state="attached"); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('[data-tab=bd]').click()"); pg.click("[data-bdview=person]"); pg.wait_for_selector("#tplan")
+    rows = lambda sel: {r[0]: r for r in pg.evaluate("s => [...document.querySelectorAll(s + ' tbody tr')].map(r => [...r.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))", sel)}
+    plan, log = rows("#tplan"), rows("#tlog")
+    assert plan["Sumit"][2] == "40" and plan["Sumit"][3] == "0" and plan["Sumit"][5].startswith("Completed"), plan["Sumit"]
+    assert log["Sumit"][1] == "40", log["Sumit"]      # all 40 h are logged hours, not only the 6 h dated inside the sprint days
+
+
+def test_the_daily_grid_says_it_shows_only_this_sprints_tickets(ctx_factory, mock):
+    from test_daygrid import open_person_view
+    pg = open_person_view(ctx_factory, mock); t = pg.locator("#dgrid .dgnote").inner_text()
+    assert "Only time logged on" in t and "tickets" in t and "another sprint shows in that sprint" in t, t
+    pg.locator("#dgrid .ibtn").hover(); pg.wait_for_timeout(200); assert "tickets of this sprint only" in pg.evaluate("document.querySelector('.tt.ttc').innerText")

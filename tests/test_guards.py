@@ -58,9 +58,9 @@ def statuses(name):
 
 
 def test_closed_statuses_follow_the_agreed_lists():
-    assert statuses("TASK_DONE") == {"Technical Review", "Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}
+    assert statuses("TASK_DONE") == {"Deployed to Test", "Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}
     assert statuses("EPIC_DONE") == {"Done"}, "the Epic workflow has no Deployed status"
-    assert statuses("STORY_DONE") == {"Deployed to UAT", "Deployed to Prod"}, "user stories close only when deployed"
+    assert statuses("STORY_DONE") == {"Done", "Deployed to Test", "Deployed to UAT", "Deployed to Prod"}, "a user story closes only at Done or Deployed (Test, UAT or Prod)"
 
 
 def test_page_size_is_reasonable():
@@ -96,3 +96,9 @@ def test_the_two_timers_agree_with_each_other_and_with_the_workflow():
     assert "SLOTS = [[10, 50], [18, 50]]" in j and "SLOTS = [[10, 50], [18, 50]]" in h and "10:45" not in h and "6:45 PM" not in h
     assert '- cron: "20 5 * * *"' in y and '- cron: "20 13 * * *"' in y        # 05:20 and 13:20 UTC are 10:50 AM and 6:50 PM IST
     assert "scheduled_pull_done_recently" in r and "is_scheduled() and scheduled_pull_done_recently()" in r
+
+
+def test_the_refresh_button_calls_the_relay_next_to_the_page_except_on_github_pages():
+    h = (ROOT / "index.html").read_text()
+    assert "const REFRESH_CALL = /github\\.io$/.test(location.hostname) ? REFRESH_URL : '/api/refresh';" in h and "fetch(REFRESH_CALL, { method: 'POST' })" in h and "fetch(REFRESH_URL" not in h
+    assert "const LEAVE_URL = /github\\.io$/.test(location.hostname)" in h

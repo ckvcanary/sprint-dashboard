@@ -39,8 +39,8 @@ def test_burndown_per_person_uses_the_same_leave_for_capacity_time_left_verdict_
     plan = {r[0]: r for r in cells(pg, "#tplan")}; log = {r[0]: r for r in cells(pg, "#tlog")}; lc = {r[0]: r for r in cells(pg, "#leavecap")} if pg.locator("#leavecap").count() else {}
     for n in NAMES:
         m = M[n]
-        assert near(num(plan[n][1]), m["E"]) and near(num(plan[n][2]), m["remain"]), "estimates are never changed by leave"
-        assert near(num(plan[n][3]), m["left"]) and plan[n][4].startswith(m["verdict"]), (name, n, plan[n], m["left"], m["verdict"])
+        assert near(num(plan[n][2]), m["E"]) and near(num(plan[n][3]), m["remain"]), "estimates are never changed by leave"
+        assert near(num(plan[n][4]), m["left"]) and plan[n][5].startswith(m["verdict"]), (name, n, plan[n], m["left"], m["verdict"])
         assert near(num(log[n][3]), m["exp"]) and near(num(log[n][5]), m["leave"]) and log[n][6] == m["flag"], (name, n, log[n])
         if m["leave"] > .05: assert near(num(lc[n][3]), m["leave"]) and near(num(lc[n][4]), CAP - m["leave"]), (name, n, lc.get(n))
         else: assert n not in lc
@@ -62,9 +62,9 @@ def test_leave_changes_the_verdict_and_nothing_else_about_the_estimates(ctx_fact
         pg, M, info = load(ctx_factory, mock, name); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tplan")
         results[name] = {r[0]: r for r in cells(pg, "#tplan")}["Nikita"]
     a, b = results["no_leave_45h"], results["leave_flips_the_verdict"]
-    assert a[4].startswith("Achievable") and b[4].startswith("Not achievable"), (a, b)
-    assert a[1] == b[1] and a[2] == b[2], "original and remaining estimate are the same with and without leave"
-    assert near(num(a[3]) - num(b[3]), 24), "three full days of leave take 24 hours off the time left"
+    assert a[5].startswith("Achievable") and b[5].startswith("Not achievable"), (a, b)
+    assert a[2] == b[2] and a[3] == b[3], "original and remaining estimate are the same with and without leave"
+    assert near(num(a[4]) - num(b[4]), 24), "three full days of leave take 24 hours off the time left"
 
 
 def test_leave_on_planning_days_after_the_sprint_and_weekends_changes_nothing(ctx_factory, mock):

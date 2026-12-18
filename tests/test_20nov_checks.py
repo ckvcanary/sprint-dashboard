@@ -38,6 +38,7 @@ def go(pg, name):
     elif name == "leave": pg.click('[data-tab="leave"]')
     elif name.startswith("people"):
         pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.click('[data-pv="%s"]' % {"people-all-levels": "tree", "people-tasks": "task", "people-epics": "epic"}[name])
+        if name == "people-all-levels": pg.click('[data-fold="open"]'); pg.wait_for_timeout(150)      # a phone starts with the epics closed: open them so every level is checked
     elif name == "leave-selected":
         pg.click('[data-tab="leave"]'); pg.select_option("#lvme", "Sumit"); pg.click('#lvcal .lvd[data-d]:not([disabled]) >> nth=3'); pg.click('[data-lvmode="custom"]')
     elif name == "log": pg.click('[data-tab="log"]')
@@ -76,8 +77,8 @@ def lists(page):
 
 def test_closed_lists_in_the_page_are_the_ones_the_data_script_uses(page):
     L = lists(page)
-    assert set(L["TASK_CLOSED"]) == R.TASK_DONE - {"Technical Review"} and set(L["STORY_CLOSED"]) == set(R.STORY_DONE) and set(L["EPIC_CLOSED"]) == set(R.EPIC_DONE), (L["TASK_CLOSED"], R.TASK_DONE)
-    assert "Technical Review" in R.TASK_DONE and "In Documentation" not in R.TASK_DONE      # Technical Review closes only with the label; In Documentation never
+    assert set(L["TASK_CLOSED"]) == set(R.TASK_DONE) and set(L["STORY_CLOSED"]) == set(R.STORY_DONE) and set(L["EPIC_CLOSED"]) == set(R.EPIC_DONE), (L["TASK_CLOSED"], R.TASK_DONE)
+    assert "Technical Review" not in R.TASK_DONE and "In Documentation" not in R.TASK_DONE and "Done" in R.STORY_DONE and "Technical Review" not in R.STORY_DONE      # Technical Review and In Documentation never close anything; a story closes at Done or Deployed
 
 
 def test_open_and_closed_lists_never_share_or_lose_a_status(page):
@@ -88,7 +89,7 @@ def test_open_and_closed_lists_never_share_or_lose_a_status(page):
     sub = [k for k in o if k.startswith("Sub-task")][0]; bug = o["Bug sub-task"]; task_closed = c[[k for k in c if k.startswith("Sub-task")][0]]
     assert not set(o[sub]) & set(task_closed) and not set(bug) & set(task_closed)
     assert set(o[sub]) | (set(task_closed) & set(L["ST_STORY"])) == set(L["ST_STORY"]) and set(bug) | (set(task_closed) & set(L["ST_BUG"])) == set(L["ST_BUG"])
-    assert "Technical Review" in o[sub] and "In Documentation" in o[sub] and "Technical Review" not in task_closed      # open in the list: the label decides, and the box says so
+    assert "Technical Review" in o[sub] and "In Documentation" in o[sub] and "Technical Review" not in task_closed      # open in the list: Technical Review never closes
 
 
 def test_every_status_in_the_data_is_one_the_info_boxes_know(page):
@@ -99,7 +100,7 @@ def test_every_status_in_the_data_is_one_the_info_boxes_know(page):
 
 def test_closed_and_open_groups_in_the_day_panel_agree_with_each_ticket_status(page):
     open_bd(page); r = page.evaluate("""() => { const x = BDV.days.find(d => d.d === '2026-11-13'), cl = dayRows(x, { today: false, closed: true, open: false }), op = dayRows(x, { today: false, closed: false, open: true });
-      const set = { Task: TASK_CLOSED, Story: STORY_CLOSED, Epic: EPIC_CLOSED }, doc = k => ((INFO(k) || { lb: [] }).lb).some(isDocLabel), closed = r => set[r.kind].includes(r.s) || (r.kind === 'Task' && r.s === 'Technical Review' && doc(r.key));
+      const set = { Task: TASK_CLOSED, Story: STORY_CLOSED, Epic: EPIC_CLOSED }, doc = k => ((INFO(k) || { lb: [] }).lb).some(isDocLabel), closed = r => set[r.kind].includes(r.s);
       return { n: [cl.length, op.length], wrongClosed: cl.filter(r => !closed(r)).map(r => r.key + ' ' + r.s), wrongOpen: op.filter(closed).map(r => r.key + ' ' + r.s) }; }""")
     assert r["n"][0] > 0 and r["n"][1] > 0 and not r["wrongClosed"] and not r["wrongOpen"], r      # nothing listed as closed is open in the map data, and the other way round
 
@@ -122,4 +123,4 @@ def test_sprint_success_box_lists_what_closes_each_kind_of_ticket(page):
     L = lists(page)
     assert "Epic is closed in" in x and ", ".join(L["EPIC_CLOSED"]) in x and "User story is closed in" in x and ", ".join(L["STORY_CLOSED"]) in x
     assert "Sub-task is closed in" in x and ", ".join(L["TASK_CLOSED"]) in x
-    assert "Technical Review" in x and "documentation-task" in x and "stays open" in x      # only a sub-task in Technical Review with the label counts as closed
+    assert "documentation-task" in x and "does not involve any deployment" in x and "audit work" in x and "Technical Review" not in x      # Done is the closing status; the label says what kind of work it was

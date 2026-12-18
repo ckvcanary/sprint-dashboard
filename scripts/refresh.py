@@ -6,7 +6,7 @@ import base64, collections, datetime as dt, json, os, pathlib, re, sys, time, ur
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SPRINT_IDS = {"S16": 1059, "S17": 1060, "S18": 1093, "S19": 1126, "S20": 1159, "S21": 1160, "S22": 1193, "S23": 1194, "S24": 1195}
-# working window per sprint for the burndown: Mon to Fri, 11:00 to 19:00 IST, 8 h a day, 64 h capacity
+# working window per sprint for the burndown: Mon to Fri, 11:00 to 19:00 IST, 8 h a day; capacity = working days x 8 h (Sprint Planning is the first day and carries none)
 WIN = {"S16": ("2026-06-21", "2026-07-06"), "S17": ("2026-07-07", "2026-07-21"), "S19": ("2026-08-24", "2026-09-07"), "S20": ("2026-09-08", "2026-09-22"),
        "S21": ("2026-09-28", "2026-10-09"), "S22": ("2026-10-12", "2026-10-23"), "S23": ("2026-10-26", "2026-11-06"), "S24": ("2026-11-11", "2026-11-20")}
 SPRINT_START = {"S24": "2026-11-09"}          # real sprint start, used to split time logged in earlier sprints; sprints the board adds later take it from the board
@@ -19,11 +19,11 @@ class FromSprint:
 
 
 def after_planning(start):
-    """Sprint Planning takes the first two working days of a sprint and carries no capacity, so work starts on the third working day."""
-    d, n = dt.date.fromisoformat(start[:10]), 0
-    while n < 2:
-        if d.weekday() < 5: n += 1
-        d += dt.timedelta(1)
+    """Sprint Planning takes the first working day of a sprint and carries no capacity, so work starts on the second working day (9 capacity days, 72 h per person, in a 10 day sprint).
+    Sprints up to Sprint 24 are fixed in WIN below (Sprint 24 had two planning days); every sprint the board adds later follows this one day rule."""
+    d = dt.date.fromisoformat(start[:10])
+    while d.weekday() > 4: d += dt.timedelta(1)          # a start on a weekend counts from Monday
+    d += dt.timedelta(1)
     while d.weekday() > 4: d += dt.timedelta(1)
     return d.isoformat()
 
@@ -34,8 +34,8 @@ BOARD = 243
 FIELDS = ["summary", "status", "assignee", "issuetype", "parent", "timeoriginalestimate", "worklog", "customfield_10044", "customfield_10020", "created", "updated", "statuscategorychangedate", "labels", "reporter", "duedate", "timespent", "issuelinks"]
 EXTRA_FIELDS = ["attachment", "comment"]       # names of attached files and the comment history, shown in the ticket drawer (names only, no files are stored)
 # What counts as closed (Chetan, 13 Nov 2026):
-TASK_DONE = {"Technical Review", "Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}   # tasks: every sub-task type and any top-level Task, Bug or New Feature
-STORY_DONE = {"Deployed to UAT", "Deployed to Prod"}                                                                                 # user stories
+TASK_DONE = {"Deployed to Test", "Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}   # tasks: every sub-task type and any top-level Task, Bug or New Feature
+STORY_DONE = {"Done", "Deployed to Test", "Deployed to UAT", "Deployed to Prod"}                                                                                 # user stories
 EPIC_DONE = {"Done"}                                                                                                                 # epics: the Epic workflow has no Deployed status, Done is its only closing status
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 CUR = {}                                       # issues read per sprint in this pull
@@ -71,6 +71,18 @@ def api(path, body=None, method=None):
             raise
 
 
+def fix_status(x):
+    """Jira names the new status DEPLOYED TO TEST in capitals; the dashboard writes it Deployed to Test, in the status and in the change log."""
+    st = ((x.get("fields") or {}).get("status") or {})
+    if str(st.get("name", "")).upper() == "DEPLOYED TO TEST": st["name"] = "Deployed to Test"
+    for h in (x.get("changelog") or {}).get("histories", []):
+        for it in h.get("items", []):
+            if it.get("field") == "status":
+                for k in ("fromString", "toString"):
+                    if str(it.get(k) or "").upper() == "DEPLOYED TO TEST": it[k] = "Deployed to Test"
+    return x
+
+
 def search(jql, fields, expand=None):
     out, tok = [], None
     while True:
@@ -80,7 +92,7 @@ def search(jql, fields, expand=None):
         if tok:
             body["nextPageToken"] = tok
         d = api("/rest/api/3/search/jql", body)
-        out += d.get("issues", [])
+        out += [fix_status(x) for x in d.get("issues", [])]
         tok = d.get("nextPageToken")
         if d.get("isLast", True) or not tok:
             return out
@@ -139,6 +151,8 @@ def adf_md(n, depth=0):
     if t in ("bulletList", "orderedList"):
         return "".join(("- " if t == "bulletList" else f"{i + 1}. ") + adf_md(li, depth + 1).strip() + "\n" for i, li in enumerate(n.get("content", []))) + "\n"
     if t == "listItem": return kids()
+    if t == "taskList": return "".join("- " + adf_md(li, depth + 1).strip() + "\n" for li in n.get("content", [])) + "\n"      # Jira checklists (acceptance criteria): one line each, never glued together
+    if t == "taskItem": return kids()
     if t == "codeBlock": return "```\n" + kids() + "\n```\n\n"
     if t in ("table", "tableRow"): return kids("\n" if t == "table" else " | ") + ("\n" if t == "table" else "")
     if t in ("tableCell", "tableHeader"): return kids().strip()
@@ -166,13 +180,15 @@ DOC_LABEL = "documentationtask"   # Jira labels cannot contain spaces: documenta
 
 
 def doc_task(x):
-    """A ticket carrying the label documentation-task: Technical Review is its last stage, so it counts as closed there."""
+    """A ticket carrying the label documentation-task: an audit or report. It closes at Done like any other task; the label only says what kind of work it was."""
     return any(re.sub(r"[\s_-]", "", str(l)).lower() == DOC_LABEL for l in (x["fields"].get("labels") or []))
 
 
 def done_set(x):
+    """Statuses that close a ticket (Chetan, 17 Dec 2026). A user story is finished only at Done or Deployed (Test, UAT or Prod). Done means the work needed no deployment;
+    a task with the label documentation-task closes at Done too (an audit or report). Technical Review and In Documentation never close anything. An epic closes at Done."""
     if is_story_like(x): return EPIC_DONE if x["fields"]["issuetype"]["name"] == "Epic" else STORY_DONE
-    return TASK_DONE if doc_task(x) else TASK_DONE - {"Technical Review"}      # Technical Review closes a ticket only with the documentation-task label; In Documentation never closes one
+    return TASK_DONE
 
 
 def finished(x):
@@ -236,7 +252,13 @@ def week_days(a, b):
     return [d + dt.timedelta(i) for i in range((e - d).days + 1) if (d + dt.timedelta(i)).weekday() < 5]
 
 
+ACTIVE = set()       # ids of the sprints Jira still lists as active: work logged after their end date still counts, because the work is not closed in Jira yet
+SPANS = []          # real start, end and name of every sprint on the board, read in this pull
+
+
 def sprint_label(date_str):
+    started = [x for x in sorted(SPANS) if x[0] <= date_str]      # the board's own dates first (the latest sprint that has started; days between two sprints belong to the earlier one); the two week rule below is only a fallback
+    if started: return started[-1][2]
     starts = [("S22", "2026-10-12"), ("S23", "2026-10-26"), ("S24", "2026-11-09"), ("S25", "2026-11-30")]
     n, s = 25, dt.date.fromisoformat("2026-11-30")
     while s < dt.date.fromisoformat(date_str):
@@ -247,27 +269,67 @@ def sprint_label(date_str):
     return lab.replace("S", "Sprint ")
 
 
+def split_logs(worklogs, start, end, active, cut=None):
+    """Splits a ticket's time logs by their date (IST): before the sprint start (pre), counted for the sprint (inwin) and left out (late hours).
+    Time belongs to the sprint its ticket is in, not to the sprint that happens to be running on the day it was logged: a sprint Jira still lists as active
+    counts every log to date, so work that is finished and logged is never shown as pending. When the ticket also sits in a later sprint (it was carried over),
+    logs from that sprint's start (cut) belong to the later sprint, so no hour is counted twice."""
+    pre, inwin, late = 0.0, [], 0.0
+    for l in worklogs:
+        d = log_date(l); h = l["timeSpentSeconds"] / 3600
+        if d < start: pre += h
+        elif cut and d >= cut: late += h
+        elif d <= end or active: inwin.append((d, h, first(l["author"])))
+        else: late += h
+    return pre, inwin, late
+
+
+def later_start(sprint_field, start):
+    """Start date (IST) of the earliest sprint on the ticket that begins after this sprint's start, or None."""
+    out = []
+    for sp in sprint_field or []:
+        try:
+            d = dt.datetime.strptime(sp["startDate"], "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat()
+        except Exception:
+            continue
+        if d > start: out.append(d)
+    return min(out) if out else None
+
+
+def board_sprints(sprints, names):
+    """Adds every sprint named "Sprint N" that the board lists as active or future, with or without dates, so a new sprint shows the moment it is created (a sprint without dates has no burndown window until its dates are set)."""
+    try:
+        at = 0
+        while True:
+            pg = api(f"/rest/agile/1.0/board/{BOARD}/sprint?state=active,future&startAt={at}&maxResults=50")
+            for sp in pg.get("values", []):
+                m = re.match(r"\s*Sprint\s+(\d+)\s*$", sp["name"])
+                if m and f"S{m.group(1)}" not in sprints:
+                    k = f"S{m.group(1)}"; sprints[k] = sp["id"]; names[k] = {"id": k, "name": f"Sprint {m.group(1)}", "r": ""}
+                    if sp.get("startDate") and sp.get("endDate"): WIN[k] = (after_planning(sp["startDate"]), sp["endDate"][:10])      # a sprint without dates has no burndown window until its dates are set
+            if pg.get("isLast", True) or not pg.get("values"): break
+            at += 50
+    except Exception as ex:
+        print("board lookup skipped:", ex)
+
+
 def main():
     me = api("/rest/api/3/myself")           # a bad or revoked token fails here (Jira would otherwise return empty results)
     print("signed in as", me.get("displayName"))
     old = json.loads((DATA / "map.json").read_text())
     sprints = {k: v for k, v in SPRINT_IDS.items()}
     names = {s["id"]: s for s in old["sprints"]}
-    try:  # pick up newer sprints automatically from the board
-        for sp in api(f"/rest/agile/1.0/board/{BOARD}/sprint?state=active,future&maxResults=50").get("values", []):
-            m = re.match(r"Sprint (\d+)$", sp["name"])
-            if m and f"S{m.group(1)}" not in sprints and sp.get("startDate"):
-                k = f"S{m.group(1)}"; sprints[k] = sp["id"]
-                WIN[k] = (after_planning(sp["startDate"]), sp["endDate"][:10]); names[k] = {"id": k, "name": sp["name"], "r": ""}
-    except Exception as ex:
-        print("board lookup skipped:", ex)
-    spdates = {}
+    board_sprints(sprints, names)
+    spdates = {}; SPANS.clear(); ACTIVE.clear()
     try:   # real start and end of every sprint, from the board
         at = 0
         while True:
             pg = api(f"/rest/agile/1.0/board/{BOARD}/sprint?state=active,future,closed&startAt={at}&maxResults=50")
             for sp in pg.get("values", []):
+                if sp.get("state") == "active": ACTIVE.add(sp["id"])
                 if sp.get("startDate") and sp.get("endDate"):
+                    mm = re.match(r"\s*Sprint\s+(\d+)\s*$", sp["name"])
+                    if mm: SPANS.append((dt.datetime.strptime(sp["startDate"], "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat(), dt.datetime.strptime(sp["endDate"], "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat(), "Sprint " + mm.group(1)))
                     spdates[sp["id"]] = (dt.datetime.strptime(sp["startDate"], "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat(),
                                          dt.datetime.strptime(sp["endDate"], "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat())
             if pg.get("isLast", True) or not pg.get("values"): break
@@ -291,18 +353,17 @@ def main():
         if sk in WIN:
             st, en = WIN[sk]; ss = SPRINT_START.get(sk, st)
             ppl = collections.defaultdict(lambda: {"E": 0.0, "logs": collections.defaultdict(float), "burn": collections.defaultdict(float), "over": 0.0})
-            tl = []
+            tl = []; late_list = []; endj = spdates.get(sid, (ss, en))[1]
             audit = {"noEstimate": [], "unassigned": [], "overrun": [], "afterWindow": 0.0}
             sl = [{"k": k, "a": first(x["fields"].get("assignee")), "d": done_date(x)} for k, x in sorted(iss.items()) if sk in SHOW_BD and is_story_like(x)]
             for k, x in iss.items():
                 if k in parents:
                     continue
-                f = x["fields"]; pre = 0.0; inwin = []
-                for l in full_worklogs(x):
-                    d = log_date(l); h = l["timeSpentSeconds"] / 3600
-                    if d < ss: pre += h
-                    elif d <= en: inwin.append((d, h, first(l["author"])))
-                    else: audit["afterWindow"] += h
+                f = x["fields"]
+                wls = full_worklogs(x); cut = later_start(f.get("customfield_10020"), ss); pre, inwin, late = split_logs(wls, ss, en, sid in ACTIVE, cut)
+                audit["afterWindow"] += late
+                for l in wls:                                    # time logged after the sprint's end date on Jira: listed on the page with the day it was logged
+                    if log_date(l) > endj and not (cut and log_date(l) >= cut): late_list.append({"k": k, "a": first(l["author"]), "d": log_date(l), "h": round(l["timeSpentSeconds"] / 3600, 2), "c": sid in ACTIVE})
                 raw = (f.get("timeoriginalestimate") or 0) / 3600
                 e_ = max(0.0, raw - pre)
                 if not f.get("assignee"):
@@ -322,7 +383,7 @@ def main():
             el_ = [{"k": e["key"], "a": first(e["fields"].get("assignee")), "d": done_date(e)} for e in (search("key in (%s)" % ",".join(eks), ["summary", "assignee", "status", "issuetype", "created", "updated", "statuscategorychangedate"], "changelog") if eks else [])]
             sd = spdates.get(sid, (ss, en))
             bd[sk] = {"name": names.get(sk, {}).get("name", sk.replace("S", "Sprint ")), "win": [st, en], "start": sd[0], "end": sd[1], "tasks": sorted(tl, key=lambda r: r["k"]), "stories": sl, "epics": sorted(el_, key=lambda r: r["k"]),
-                      "audit": {**audit, "afterWindow": round(audit["afterWindow"], 2)},
+                      "audit": {**audit, "afterWindow": round(audit["afterWindow"], 2)}, "lateLogs": sorted(late_list, key=lambda x: (x["d"], x["a"], x["k"])),
                       "people": {p: {"E": round(v["E"], 2), "logs": {d: round(h, 2) for d, h in sorted(v["logs"].items())}, "burn": {d: round(h, 2) for d, h in sorted(v["burn"].items())}, "over": round(v["over"], 2)} for p, v in ppl.items() if v["E"] > 0 or v["logs"]}}
             if sk not in ("S24", "S25"): bd[sk]["note"] = "Shows only work still attached to the sprint in Jira; tasks moved out at closure are not included."
         else:
@@ -343,7 +404,7 @@ def main():
                 if sk in ROLLOVER_SPRINTS:
                     pre = sum(l["timeSpentSeconds"] / 3600 for l in full_worklogs(s) if log_date(l) < SPRINT_START.get(sk, "0000"))
                     oe = max(0.0, oe - pre)
-                tasks.append({"key": s["key"], "t": sf["summary"], "a": first(sf.get("assignee")), "h": round(oe, 2), "s": sf["status"]["name"]})
+                tasks.append({"key": s["key"], "t": sf["summary"], "a": first(sf.get("assignee")), "h": round(oe, 2), "s": sf["status"]["name"], "ty": sf["issuetype"]["name"]})
                 if sk in DESC_SPRINTS and sf.get("description"): desc[s["key"]] = adf_md(sf["description"]).strip()
                 if sk in SHOW_BD and extras(s): extra[s["key"]] = extras(s)
                 info[s["key"]] = infox(s)
@@ -374,6 +435,7 @@ def main():
         if e["key"] not in epics and any(s.get("epic") == e["key"] for s in stories.values()): epics[e["key"]] = e
     merged_desc = {k: v for k, v in old["desc"].items() if k in stories or k in epics or any(k == t["key"] for s in stories.values() for t in s["tasks"])}
     merged_desc.update(desc)
+    link_sprints(info)
     sp_list = [names[k] if k in names else {"id": k, "name": k.replace("S", "Sprint "), "r": ""} for k in keys] + [names.get("NEXT", {"id": "NEXT", "name": "Sprint 25 and backlog", "r": "To be planned"})]
     out = {"sprints": sp_list, "epics": sorted(epics.values(), key=lambda e: e["key"]), "stories": sorted(stories.values(), key=lambda s: (s["sprint"], s["key"])), "desc": merged_desc}
     keep = {k: v for k, v in (old.get("extra") or {}).items() if k in stories or k in epics or any(k == tk["key"] for s in stories.values() for tk in s["tasks"])}
@@ -386,6 +448,100 @@ def main():
     (DATA / "map.json").write_text(json.dumps(out, separators=(",", ":")))
     (DATA / "burndown.json").write_text(json.dumps(bd, separators=(",", ":")))
     return total
+
+BACKLOG_FROM = 20                    # Backlog section: work that left Sprint 20 or any later sprint without being finished
+BL_CLOSED = set()      # since 17 Dec 2026 Technical Review and In Documentation do not finish anything, so those tickets are listed like any other open work
+BL_FIELDS = ["summary", "status", "assignee", "issuetype", "parent", "timeoriginalestimate", "timespent", "customfield_10044", "customfield_10020", "labels", "created"]
+
+
+def link_sprints(info):
+    """Each linked work item shows where it is: the active or coming sprint it sits in, read live from Jira, so a ticket in Sprint 26 whose Jira status is Backlog is never mistaken for a backlog ticket."""
+    keys = sorted({l["k"] for i in info.values() for l in i.get("lk", []) if l.get("k")})
+    where = {}
+    for j in range(0, len(keys), 60):
+        try:
+            for x in search("key in (%s)" % ",".join(keys[j:j + 60]), ["customfield_10020"]):
+                where[x["key"]] = ", ".join("Sprint %d" % n for n in sorted({sprint_no(sp.get("name")) for sp in (x["fields"].get("customfield_10020") or []) if sp.get("state") in ("active", "future")} - {None}))
+        except Exception as e:
+            print("link sprints skipped:", e)
+    for i in info.values():
+        for l in i.get("lk", []):
+            if l.get("k") in where: l["sp"] = where[l["k"]]
+
+
+def sprint_no(name):
+    m = re.search(r"Sprint\s+(\d+)", name or "")
+    return int(m.group(1)) if m else None
+
+
+def build_backlog():
+    """data/backlog.json: user stories (and stand-alone tasks) that were in Sprint 20 or later, left it unfinished and are still open.
+    The sprint field of an issue loses its history when the sprint is cleared, so the history is read from the change log (JQL 'Sprint was in')."""
+    ids, names, at = {}, {}, 0
+    while True:
+        pg = api(f"/rest/agile/1.0/board/{BOARD}/sprint?state=active,future,closed&startAt={at}&maxResults=50")
+        for sp in pg.get("values", []):
+            n = sprint_no(sp.get("name"))
+            if n is not None and n >= BACKLOG_FROM: ids[sp["id"]] = n; names[n] = sp.get("state")
+        if pg.get("isLast", True) or not pg.get("values"): break
+        at += 50
+    if not ids: raise RuntimeError("no sprints found for the backlog list")
+    for n in range(BACKLOG_FROM, max(names) + 1): names.setdefault(n, "closed")      # Sprint 20 and 21 are not on this board: they are closed
+    ign_p = DATA / "backlog_ignore.json"
+    ign = json.loads(ign_p.read_text()) if ign_p.exists() else {}
+    ignore, exclude = set(ign.get("sprint25", [])), set(ign.get("exclude", []))   # ignore: issues that sat in Sprint 25 by mistake and were cleared on 11 Dec 2026; exclude: tickets that are not shown at all
+    # Jira's "Sprint was in" search returns nothing on this site, so every open top-level ticket created since Sprint 20 started is read with its change log
+    jql = "project = PROD AND issuetype in standardIssueTypes() AND issuetype != Epic AND statusCategory != Done AND created >= 2026-08-24"
+    top = [x for x in search(jql, BL_FIELDS, "changelog") if not x["fields"]["issuetype"].get("subtask")]
+    keys = [x["key"] for x in top]
+    subs = []
+    for i in range(0, len(keys), 60):
+        subs += search("parent in (%s)" % ",".join(keys[i:i + 60]), BL_FIELDS)
+    by_par = {}
+    for y in subs: by_par.setdefault((y["fields"].get("parent") or {}).get("key"), []).append(y)
+    epic_keys = sorted({(x["fields"].get("parent") or {}).get("key") for x in top} - {None})
+    epic_t = {}
+    for i in range(0, len(epic_keys), 60):
+        for e in search("key in (%s)" % ",".join(epic_keys[i:i + 60]), ["summary", "status"]):
+            epic_t[e["key"]] = clean(e["fields"]["summary"])
+    items = []
+    for x in top:
+        f, k = x["fields"], x["key"]
+        cur = {sprint_no(sp["name"]) for sp in (f.get("customfield_10020") or []) if sp.get("state") in ("active", "future")} - {None}
+        have, last = set(), None                          # walk the Sprint changes in time order
+        for h in sorted((x.get("changelog") or {}).get("histories", []), key=lambda h: h["created"]):
+            for it in h.get("items", []):
+                if it.get("field") != "Sprint": continue
+                before = {sprint_no(n) for n in (it.get("fromString") or "").split(",")} - {None}
+                after = {sprint_no(n) for n in (it.get("toString") or "").split(",")} - {None}
+                for n in before - after:
+                    if n < BACKLOG_FROM or names.get(n) == "future": continue          # a sprint that never started is only re-planning
+                    if k in ignore and h["created"][:10] == "2026-12-11":               # the clean-up of Sprint 25: the date and Sprint 25 itself are not the real move
+                        if n != 25: last = (n, "")
+                    else: last = (n, h["created"][:10])
+        if not last:
+            m = re.search(r"--\s*Sprint\s+(\d+)\s+Backlog\s*$", f["summary"])
+            if m and int(m.group(1)) >= BACKLOG_FROM: last = (int(m.group(1)), f["created"][:10])
+        if not last: continue
+        left_no, left_on = last
+        if left_no in cur and len(cur) == 1: continue      # back in the sprint it left: not a backlog item
+        kids = by_par.get(k, [])
+        opens = [y for y in kids if not finished(y) and y['fields']['status']['name'] not in BL_CLOSED]
+        if kids and not opens: continue                   # every task is closed: nothing left to do
+        if finished(x) or k in exclude or f["status"]["name"] in BL_CLOSED: continue
+        def hrs(y):
+            oe = (y["fields"].get("timeoriginalestimate") or 0) / 3600; lg = (y["fields"].get("timespent") or 0) / 3600
+            return round(oe, 2), round(lg, 2), round(max(0.0, oe - lg), 2)
+        tasks = [{"k": y["key"], "t": clean(y["fields"]["summary"]), "a": first(y["fields"].get("assignee")), "s": y["fields"]["status"]["name"], "h": hrs(y)[0], "l": hrs(y)[1], "r": hrs(y)[2]} for y in sorted(opens, key=lambda y: y["key"])]
+        if not kids: oe, lg, rem = hrs(x)
+        else: oe, lg, rem = [round(sum(t[c] for t in tasks), 2) for c in ("h", "l", "r")]
+        par = (f.get("parent") or {}).get("key"); sp = f.get("customfield_10044")
+        items.append({"k": k, "t": clean(f["summary"]), "ty": f["issuetype"]["name"], "ep": par, "epT": epic_t.get(par, ""), "a": first(f.get("assignee")), "sp": int(sp) if sp else None,
+                      "s": f["status"]["name"], "cr": f["created"][:10], "lab": f.get("labels") or [], "left": left_no, "leftOn": left_on, "now": sorted(cur), "tasks": tasks, "nt": len(tasks), "eo": oe, "lg": lg, "rem": rem})
+    items.sort(key=lambda i: (-i["left"], i["k"]))
+    (DATA / "backlog.json").write_text(json.dumps({"asOf": STAMP, "from": BACKLOG_FROM, "sprints": {str(n): st for n, st in sorted(names.items())}, "items": items}, separators=(",", ":")))
+    return len(items)
+
 
 
 def scheduled_pull_done_recently(minutes=150, now=None):
@@ -435,5 +591,7 @@ if __name__ == "__main__":
             print("pull missed", len(miss), "worklog(s); reading Jira again"); time.sleep(15); SEEN_LOGS.clear(); SCANNED.clear(); n = main()
     except Exception as ex:
         record(False, None, str(ex)); raise
+    try: print('backlog list:', build_backlog(), 'items')
+    except Exception as ex: print('backlog list skipped:', ex)      # never stops the main pull
     LATEST_LOG[0] = newest; record(True, n)
     print("refreshed, issues pulled:", n)

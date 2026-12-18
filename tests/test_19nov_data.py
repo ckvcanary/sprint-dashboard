@@ -29,22 +29,28 @@ def issue(status, labels=None, kind="Sub-task", sub=True):
 
 
 @pytest.mark.parametrize("label", ["documentation-task", "documentation_task", "DocumentationTask", "Documentation-Task", "documentationtask"])
-def test_label_makes_technical_review_closed(label): assert R.finished(issue("Technical Review", [label]))
+def test_the_label_does_not_close_technical_review_but_done_with_the_label_is_closed(label):
+    assert not R.finished(issue("Technical Review", [label])), "Technical Review never closes anything, label or not"
+    assert R.finished(issue("Done", [label])) and R.doc_task(issue("Done", [label])), "Done with the label: an audit or report that is finished"
 
 
 @pytest.mark.parametrize("labels", [[], ["documentation"], ["task"], ["documentation", "task"], ["docs"], ["demo"]])
-def test_without_the_label_technical_review_is_open(labels): assert not R.finished(issue("Technical Review", labels))     # even for Chetan, even with 'documentation' in the title
+def test_technical_review_is_open_without_the_label(labels): assert not R.finished(issue("Technical Review", labels))     # even for Chetan, even with 'documentation' in the title
 
 
 @pytest.mark.parametrize("labels", [[], ["documentation-task"]])
 def test_in_documentation_is_never_closed(labels): assert not R.finished(issue("In Documentation", labels))
 
 
-@pytest.mark.parametrize("st", ["Done", "Fixed", "Deployed to UAT", "Deployed to Prod", "Invalid", "Deferred"])
+@pytest.mark.parametrize("st", ["Done", "Fixed", "Deployed to Test", "Deployed to UAT", "Deployed to Prod", "Invalid", "Deferred"])
 def test_other_closing_statuses_unchanged(st): assert R.finished(issue(st))
 
 
 def test_label_does_not_close_a_story_in_technical_review(): assert not R.finished(issue("Technical Review", ["documentation-task"], "Story", False))
+
+
+@pytest.mark.parametrize("st,closed", [("Done", True), ("Deployed to Test", True), ("Deployed to UAT", True), ("Deployed to Prod", True), ("Technical Review", False), ("In Documentation", False), ("Fixed", False), ("Invalid", False), ("Deferred", False), ("In Testing", False), ("Backlog", False)])
+def test_a_user_story_is_finished_only_at_done_or_deployed(st, closed): assert R.finished(issue(st, [], "Story", False)) is closed
 
 
 def test_worklog_safety_net_finds_the_missed_log(monkeypatch):

@@ -12,7 +12,7 @@ for p in (ROOT / ".env", ROOT.parent / ".env"):
 BASE, AUTH = env["JIRA_BASE"].rstrip("/"), base64.b64encode(f"{env['JIRA_EMAIL']}:{env['JIRA_TOKEN']}".encode()).decode()
 PREVIEW = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8767").rstrip("/").replace("/index.html", "")
 SPRINT, SPRINT_START, ROLL = 1195, "2026-11-09", {"PROD-3913", "PROD-3977", "PROD-3978", "PROD-3979"}
-TASK_DONE = {"Technical Review", "In Documentation", "Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}; STORY_DONE = {"Deployed to UAT", "Deployed to Prod"}; EPIC_DONE = {"Done"}
+TASK_DONE = {"Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}; STORY_DONE = {"Done", "Deployed to UAT", "Deployed to Prod"}; EPIC_DONE = {"Done"}      # 17 Dec 2026: Technical Review and In Documentation never close anything
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 first = lambda a: a["displayName"].split()[0] if a else None
 
@@ -104,8 +104,6 @@ _ND = _re.compile(r"\b(document|documentation|docs?|demos?|jira|reporting|retros
 nondev = lambda x: (x["fields"].get("assignee") or {}).get("displayName", "").split(" ")[0] == "Chetan" or bool(_ND.search(x["fields"].get("summary") or ""))      # Technical Review closes only Jira management, U.S. team demos, reporting and documentation
 task_done = {x["key"] for x in search(f"project = PROD AND sprint = {SPRINT} AND issuetype in subTaskIssueTypes() AND status in ({q(TASK_DONE)})", ["status"])} | {x["key"] for x in search(f"project = PROD AND sprint = {SPRINT} AND issuetype in (Task, Bug, \"New Feature\") AND status in ({q(TASK_DONE)})", ["status"])}
 story_done = {x["key"] for x in search(f"project = PROD AND sprint = {SPRINT} AND issuetype = Story AND status in ({q(STORY_DONE)})", ["status"])}
-_tr = search(f"project = PROD AND sprint = {SPRINT} AND issuetype != Epic AND status = \"Technical Review\"", ["summary", "assignee"])
-task_done -= {x["key"] for x in _tr if not nondev(x)}      # a development, QA, infrastructure or cloud ticket in Technical Review is still open
 done_j = task_done & leaf     # tasks: every sub-task type and any top-level Task, Bug or New Feature without sub-tasks
 done_d = {k for k, t in bt.items() if t["d"] and not t.get("y")}
 check("Tasks the dashboard counts as closed equal Jira's list for the agreed statuses", done_d == done_j, f"dashboard {len(done_d)}, Jira {len(done_j)}" + ("" if done_d == done_j else f"; differences {sorted(done_d ^ done_j)}"))
@@ -122,7 +120,7 @@ for k in done_d:
     since = None
     for h in sorted(iss[k].get("changelog", {}).get("histories", []), key=lambda h: h["created"]):
         for it in h["items"]:
-            if it.get("field") == "status": since = (since or h["created"]) if it.get("toString") in ((TASK_DONE if nondev(_m[k]) else TASK_DONE - {"Technical Review"}) if k in subs else STORY_DONE) else None
+            if it.get("field") == "status": since = (since or h["created"]) if it.get("toString") in (TASK_DONE if k in subs else STORY_DONE) else None
     want = dt.datetime.strptime(since, "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat() if since else None
     if want and bt[k]["d"] != want: wrong.append((k, bt[k]["d"], want))
 check("Closed-on date of every finished task matches Jira's status history", not wrong, f"{len(done_d)} compared" + (f"; differences {wrong[:5]}" if wrong else ""))

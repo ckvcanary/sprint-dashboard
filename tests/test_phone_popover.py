@@ -61,7 +61,7 @@ def test_escape_closes_and_the_touch_target_is_44px(ctx_factory, mock):
 
 
 def test_a_label_tap_on_a_card_also_gets_an_arrow(ctx_factory, mock):
-    pg = open_phone(ctx_factory, mock); cell = pg.locator("#tlog tbody tr:first-child td[data-tip]").nth(1); cell.scroll_into_view_if_needed(); cell.tap()
+    pg = open_phone(ctx_factory, mock); pg.locator("#tlog tbody tr:first-child td:first-child").scroll_into_view_if_needed(); pg.locator("#tlog tbody tr:first-child td:first-child").tap(); cell = pg.locator("#tlog tbody tr:first-child td[data-tip]").nth(1); cell.scroll_into_view_if_needed(); cell.tap()
     tip = pg.locator("#gtip"); tip.wait_for(); pg.wait_for_timeout(260); assert pg.locator("#gtipA").is_visible() and "pop" in tip.get_attribute("class")
     pg.mouse.click(5, 440 if tip.bounding_box()['y'] < 400 else 120); pg.wait_for_timeout(150); assert not tip.is_visible() and not pg.locator("#gtipA").is_visible()
 

@@ -20,7 +20,7 @@ URL = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 CAP, DH, WH0 = 64, 8, 11
 SPRINT_ID, START, WIN = 1195, "2026-11-09", ("2026-11-11", "2026-11-20")
-TASK_DONE = {"Technical Review", "Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}; STORY_DONE = {"Deployed to UAT", "Deployed to Prod"}; EPIC_DONE = {"Done"}      # In Documentation never closes; Technical Review closes a sub-task only with the label documentation-task
+TASK_DONE = {"Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}; STORY_DONE = {"Done", "Deployed to UAT", "Deployed to Prod"}; EPIC_DONE = {"Done"}      # Technical Review and In Documentation never close anything (17 Dec 2026)
 first = lambda a: a["displayName"].split()[0] if a else None
 res = []
 
@@ -106,7 +106,7 @@ for k in leaf:
         c = min(h, left); left -= c; P[who]["burn"][d] += c
     if lg > e + .005: P[who]["over"] += lg - e; over.append(k)
     P[who]["E"] += e
-    if not is_story(x): task_close[k] = closed_day(x, TASK_DONE if nondev(x) else TASK_DONE - {"Technical Review"})
+    if not is_story(x): task_close[k] = closed_day(x, TASK_DONE)
 story_close = {k: closed_day(iss[k], STORY_DONE) for k in iss if is_story(iss[k])}
 eps = {iss[k]["fields"]["parent"]["key"] for k in iss if is_story(iss[k]) and (iss[k]["fields"].get("parent") or {}).get("fields", {}).get("issuetype", {}).get("name") == "Epic"}
 epic_close = {e["key"]: closed_day(e, EPIC_DONE) for e in (search("key in (%s)" % ",".join(sorted(eps)), ["status", "issuetype", "created", "updated", "statuscategorychangedate"], "changelog") if eps else [])}
@@ -212,8 +212,8 @@ with sync_playwright() as pw:
     wsp, wcp = pg.locator("#wsprint").inner_text().replace("\n", " "), pg.locator("#wcap").inner_text().replace("\n", " ")
     check("Widget: sprint day equals the count of working days from the start", (f"{dayno} of 10" in wsp) if dayno <= 10 else "Complete" in wsp, f"expected {dayno} of 10, page {wsp}")
     check("Widget: capacity day equals the working days passed, planning days not counted", (f"{capno} of {len(WD)}" in wcp) if capno and asof.date().isoformat() <= WD[-1] else True, f"expected {capno} of {len(WD)}, page {wcp}")
-    check("Overview: capacity line says 64 hours = (8 days) x (8 hours)", "64 hours = (8 days) × (8 hours)" in ov)
-    check("Overview: one fact per row (no dot-separated lines)", " · " not in ov)
+    check(f"Overview: the capacity tile says {len(WD) * 8} h = {len(WD)} days x 8 h", f"{len(WD) * 8} h" in ov and f"{len(WD)} days × 8 h" in ov)
+    check("Overview: one fact per tile (the date range is the only dot-separated line)", ov.count(" · ") <= 1)
     n = len(people); b = bars("#capov")
     capT = tot("cap"); usedT = tot("used"); leftT = tot("left"); remT = tot("remain")
     check(f"Whole-team bars: used {usedT:.1f} h, left {leftT:.1f} h, remaining estimate {remT:.1f} h of {capT:.1f} h", close(b["Capacity used"][0], usedT, .15) and close(b["Capacity left"][0], leftT, .15) and close(b["Remaining estimate"][0], remT, .15) and all(close(v[1], capT, .15) for v in b.values()), f"page {b}")
@@ -230,12 +230,12 @@ with sync_playwright() as pw:
     plan_, log_ = table("#tplan"), table("#tlog")
     for nm, m in M.items():
         r, l = plan_.get(nm), log_.get(nm)
-        good = bool(r) and close(num(r[1]), m["E"]) and close(num(r[2]), m["remain"]) and close(num(r[3]), m["left"]) and r[4].startswith(m["vd"])
-        check(f"{nm}: plan table equals the rules (original, remaining, time left, verdict {m['vd']})", good, f"page {r[1:5] if r else None}  rules {[round(m[c], 1) for c in ('E', 'remain', 'left')] + [m['vd']]}")
+        good = bool(r) and close(num(r[1]), m["cap"], .1) and close(num(r[2]), m["E"]) and close(num(r[3]), m["remain"]) and close(num(r[4]), m["left"]) and r[5].startswith(m["vd"])
+        check(f"{nm}: plan table equals the rules (capacity, original, remaining, time left, verdict {m['vd']})", good, f"page {r[1:6] if r else None}  rules {[round(m[c], 1) for c in ('cap', 'E', 'remain', 'left')] + [m['vd']]}")
         good = bool(l) and all(close(num(l[1 + i]), m[c]) for i, c in enumerate(["logged", "over", "exp", "miss", "leave"])) and l[6] == m["st"]
         check(f"{nm}: logging table equals the rules (logged, over, expected, missing, leave, flag)", good, f"page {l[1:7] if l else None}  rules {[round(m[c], 1) for c in ['logged', 'over', 'exp', 'miss', 'leave']] + [m['st']]}")
     ev, el_ = plan_.get("Everyone"), log_.get("Everyone")
-    check("Everyone rows are the sum of the people rows", bool(ev) and all(close(num(ev[1 + i]), tot(c), .25) for i, c in enumerate(["E", "remain", "left"])) and all(close(num(el_[1 + i]), tot(c), .25) for i, c in enumerate(["logged", "over", "exp", "miss", "leave"])), f"{ev} {el_}")
+    check("Everyone rows are the sum of the people rows", bool(ev) and all(close(num(ev[2 + i]), tot(c), .25) for i, c in enumerate(["E", "remain", "left"])) and close(num(ev[1]), tot("cap"), .25) and all(close(num(el_[1 + i]), tot(c), .25) for i, c in enumerate(["logged", "over", "exp", "miss", "leave"])), f"{ev} {el_}")
     chk = pg.text_content("#nowlbl"); check("Chart: the label at the end of the blue line equals the team remaining estimate", close(num(chk.split("·")[1]), remT, .1), chk)
     check("Chart: exactly one dot on the lines (the latest pull)", pg.locator("#cw svg circle:visible").count() == 1)
 
@@ -284,7 +284,7 @@ with sync_playwright() as pw:
     for nm, m in M.items():
         pg.select_option("#bdwho", nm); bb = bars("#capper")
         check(f"{nm}: capacity bars equal the rules (used {m['used']:.1f}, left {m['left']:.1f}, remaining {m['remain']:.1f} of {m['cap']:.1f} h)", close(bb["Capacity used"][0], m["used"], .1) and close(bb["Capacity left"][0], m["left"], .1) and close(bb["Remaining estimate"][0], m["remain"], .1) and close(bb["Capacity used"][1], m["cap"], .1), f"page {bb}")
-        r = table("#tplan").get(nm); check(f"{nm}: single-person plan table matches the rules", bool(r) and close(num(r[1]), m["E"]) and close(num(r[2]), m["remain"]) and r[4].startswith(m["vd"]))
+        r = table("#tplan").get(nm); check(f"{nm}: single-person plan table matches the rules", bool(r) and close(num(r[1]), m["cap"], .1) and close(num(r[2]), m["E"]) and close(num(r[3]), m["remain"]) and r[5].startswith(m["vd"]))
     check("No JavaScript errors on the Burndown page", not pg.errors, pg.errors[:2])
 
     # ---------------- C. edge cases on older sprints: the axis must start on the sprint's first working day
@@ -298,9 +298,9 @@ with sync_playwright() as pw:
         dates = [x for x in labs if re.fullmatch(r"\d+ [A-Z][a-z]{2}", x)]
         want0 = (dt.date.fromisoformat(wd[0])).strftime("%-d %b"); check(f"{sp}: first date label equals the first working day {want0}", dates and dates[0] == want0, f"{dates[:3]}")
         pe = bsp["people"]; tt = [r for r in q.evaluate("() => [...document.querySelectorAll('#tplan tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")]
-        bad = [r[0] for r in tt if r[0] in pe and not (close(num(r[1]), pe[r[0]]["E"], .06))]
+        bad = [r[0] for r in tt if r[0] in pe and not (close(num(r[2]), pe[r[0]]["E"], .06))]
         check(f"{sp}: every person's original estimate in the table equals the data", not bad, bad)
-        check(f"{sp}: remaining estimate is never above original estimate", all(num(r[2]) <= num(r[1]) + .06 for r in tt if r[0] in pe))
+        check(f"{sp}: remaining estimate is never above original estimate", all(num(r[3]) <= num(r[2]) + .06 for r in tt if r[0] in pe))
         q.context.close()
     br.close()
 

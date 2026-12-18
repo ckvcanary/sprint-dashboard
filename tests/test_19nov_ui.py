@@ -12,7 +12,7 @@ def rect(pg, sel): return pg.evaluate("s => { const e = document.querySelector(s
 
 def test_roles_page_is_gone(page):
     assert page.locator('[data-tab="who"]').count() == 0 and page.locator("#v-who").count() == 0
-    assert [t.strip() for t in page.locator("#tabs .tab").all_inner_texts()] == ["Map", "People", "Capacity", "Burndown", "Leave", "Pull log", "How it works"]
+    assert [t.strip() for t in page.locator("#tabs .tab:not(#tabmore)").all_inner_texts()] == ["Map", "Scrum", "Backlog", "Retrospectives", "Capacity", "Burndown", "Leave", "Pull log", "How it works"]
     assert "Stakeholders" not in page.content()
 
 

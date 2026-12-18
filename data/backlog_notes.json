@@ -1,0 +1,14 @@
+{
+"PROD-3918":{"S24":"The team focused on Care Advantage (PROD-3981) and on supporting their employees with technical difficulties in I-9, Remote I-9 and Onboarding."},
+"PROD-3977":{"S25":"Not completed in Sprint 25. First carried over from Sprint 24, when the team focused on Care Advantage (PROD-3981)."},
+"PROD-3978":{"S25":"Not completed in Sprint 25. First carried over from Sprint 24, when the team focused on Care Advantage (PROD-3981)."},
+"PROD-3979":{"S25":"Not completed in Sprint 25. First carried over from Sprint 24, when the team focused on Care Advantage (PROD-3981)."},
+"PROD-4037":{"S25":"Left Sprint 25 on 11 Dec with the whole Remote I-9 in Onboarding epic (PROD-3911)."},
+"PROD-3957":{"S25":"Registration flow release readiness was not completed in Sprint 25. Planned for Sprint 26."},
+"PROD-4039":{"S25":"Reassigned from Sumit to Abhishek, with a knowledge transfer from Sumit. Planned for Sprint 26."},
+"PROD-4140":{"S25":"CADC fallback sign-in for shift-based workers without email (reported by Sunil Vatave) was not completed in Sprint 25."},
+"PROD-3640":{"S23":"Parked until further notice. Remote I-9 is delivered; the E-Verify gate has no spec yet, which is not a gap on the India team's side."},
+"PROD-3506":{"S22":"Not picked in Sprint 22 and parked until further notice. In Sprint 21 the developers moved to custom email templates for Onboarding and Remote I-9 bugs."},
+"PROD-3542":{"S22":"Not picked in Sprint 22 and parked until further notice. In Sprint 21 the developers moved to custom email templates for Onboarding and Remote I-9 bugs."},
+"PROD-3767":{"S23":"Requests piled up while Zippy ATS had one developer, who was focused on the registration flow and Proliant."}
+}

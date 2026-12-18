@@ -143,13 +143,13 @@ def test_per_person_tables_match_the_model(ctx_factory, mock, name):
     assert set(plan) - {"Everyone"} == set(NAMES) and set(log) - {"Everyone"} == set(NAMES)
     for n in NAMES:
         m = M[n]; r, l = plan[n], log[n]
-        assert near(num(r[1]), m["E"]) and near(num(r[2]), m["remain"]) and near(num(r[3]), m["left"]), (name, n, r, m["remain"], m["left"])
-        assert r[4].startswith(m["verdict"]), (name, n, r, m["verdict"])
+        assert near(num(r[1]), m["cap"]) and near(num(r[2]), m["E"]) and near(num(r[3]), m["remain"]) and near(num(r[4]), m["left"]), (name, n, r, m["cap"], m["remain"], m["left"])      # Name, Capacity, Original estimate, Remaining estimate, Time left, Verdict
+        assert r[5].startswith(m["verdict"]), (name, n, r, m["verdict"])
         assert near(num(l[1]), m["logged"]) and near(num(l[2]), m["over"]) and near(num(l[3]), m["exp"]) and near(num(l[4]), m["miss"]) and near(num(l[5]), m["leave"]), (name, n, l, {k: m[k] for k in ("logged", "over", "exp", "miss", "leave")})
         assert l[6] == m["flag"], (name, n, l, m["flag"])
     # the totals row is the sum of the rows above it, in both tables
     for tbl in (plan, log):
-        for c in range(1, 4 if tbl is plan else 6):
+        for c in range(1, 5 if tbl is plan else 6):
             assert near(num(tbl["Everyone"][c]), sum(num(tbl[n][c]) for n in NAMES), .25), (name, c, tbl["Everyone"])
 
 
@@ -237,14 +237,14 @@ def test_verdict_and_gap_wording(ctx_factory, mock):
 def test_overtime_shows_the_extra_hours_and_does_not_hide_open_work(ctx_factory, mock):
     pg, M, info = load(ctx_factory, mock, "overtime"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tlog")
     log = {r[0]: r for r in cells(pg, "#tlog")}; plan = {r[0]: r for r in cells(pg, "#tplan")}
-    assert num(log["Nikita"][1]) == 30 and num(log["Nikita"][2]) == 12 and num(plan["Nikita"][2]) == 0       # 30 h logged on 18 h of tasks: 12 h over, nothing left
-    assert num(plan["Sumit"][2]) == 24 and num(log["Sumit"][2]) == 0                                        # Sumit's open work is untouched by Nikita's extra hours
+    assert num(log["Nikita"][1]) == 30 and num(log["Nikita"][2]) == 12 and num(plan["Nikita"][3]) == 0       # 30 h logged on 18 h of tasks: 12 h over, nothing left
+    assert num(plan["Sumit"][3]) == 24 and num(log["Sumit"][2]) == 0                                        # Sumit's open work is untouched by Nikita's extra hours
 
 
 def test_sprint_over_uses_completed_wording(ctx_factory, mock):
     pg, M, info = load(ctx_factory, mock, "sprint_over"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tplan")
     plan = {r[0]: r for r in cells(pg, "#tplan")}
-    assert plan["Nikita"][4].startswith("Completed") and plan["Sumit"][4].startswith("Not completed") and "Achievable" not in pg.locator("#tplan").inner_text()
+    assert plan["Nikita"][5].startswith("Completed") and plan["Sumit"][5].startswith("Not completed") and "Achievable" not in pg.locator("#tplan").inner_text()
     assert pg.locator("#nowlbl").text_content().startswith("End ·")
 
 
@@ -331,5 +331,5 @@ def test_leave_in_the_future_lowers_time_left_but_not_the_log_expected_now(ctx_f
         pg, M, info = load(ctx_factory, mock, "future_leave"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tplan")
         plan = {r[0]: r for r in cells(pg, "#tplan")}; log = {r[0]: r for r in cells(pg, "#tlog")}
         assert near(num(log["Nikita"][3]), 18 * 21.5667 / 52, .06) and near(num(log["Nikita"][5]), 12)         # 12 h of future leave leave 52 h of capacity, so each capacity day covers a bigger chunk
-        assert near(num(plan["Nikita"][3]), 64 - 12 - 21.57, .06)                                  # 12 h of future leave come off the time left
+        assert near(num(plan["Nikita"][4]), 64 - 12 - 21.57, .06)                                  # 12 h of future leave come off the time left
     finally: SCEN.pop("future_leave", None)
