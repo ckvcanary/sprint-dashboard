@@ -1059,7 +1059,13 @@ tr.bkx{margin-top:-6px}}
 .rtmsg{font-size:13px;color:var(--muted)}.rtmsg.err{color:var(--red)}.rtmsg.ok{color:var(--green)}
 .rtt td{vertical-align:middle}.rtt td:first-child{text-align:left!important}
 .rtt .rtn a{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
-.rtact{display:inline-flex;gap:0;align-items:center;justify-content:flex-end}.rtact .rtdel+.rtdel,.rtact .rtmsg+.rtdel{margin-left:12px}.rtact .rtdel.plain+.rtdel{margin-left:12px}
+.rtact{text-align:right;white-space:nowrap}.rtbtns{display:inline-flex;gap:10px;align-items:center;justify-content:flex-end}
+#rtgo{position:relative;overflow:hidden;min-width:96px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+#rtgo.busy,#rtgo.busy:disabled{opacity:1;cursor:progress;background:var(--ink);color:var(--bg)}
+.rtspin{width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:rtsp .7s linear infinite;flex:none}
+@keyframes rtsp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rtspin{animation-duration:1.4s}}
+#rtgo .rtbar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#4f7bff,#a46bff,#2fc6ff);transition:width .25s ease}
 .rtdel{background:none;border:1px solid var(--lineStrong);color:var(--ink);border-radius:9px;height:32px;padding:0 12px;font:500 13px var(--sans);cursor:pointer}.rtdel:hover{border-color:var(--red);color:var(--red)}
 .rtdel.yes{background:var(--red);border-color:var(--red);color:#fff}
 .rtpick{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 18px}
@@ -1938,7 +1944,7 @@ function renderRetro() {
   const up = `<div class="panel acc-blue" id="rtup"><div class="cardhead"><h3>Add a retrospective</h3></div><div class="rtup">
     ${sel('rtsp', 'Sprint', sprints.map(id => [id, spName(id)]), rtUpSprint)}${sel('rtby', 'Your name', [['', 'Choose your name']].concat(LV_PEOPLE.map(n => [n, n])), rtBy)}
     <label class="rtdrop" id="rtdrop" for="rtfile"><input id="rtfile" type="file" accept="application/pdf,.pdf"><span id="rtfn">${rtFile ? '<b>' + esc(rtFile.name) + '</b> · ' + rtSize(rtFile.size) : 'Choose a PDF or drop it here'}</span></label></div>
-    <div class="rtfoot"><button type="button" class="btn" id="rtgo" ${rtFile && rtBy && rtUpSprint && !RT.busy ? '' : 'disabled'}>${RT.busy ? 'Adding…' : 'Add'}</button>${msg}<span class="rtmsg">PDF only, up to ${rtSize(RT.max)}.</span></div></div>`;
+    <div class="rtfoot"><button type="button" class="btn${RT.busy ? ' busy' : ''}" id="rtgo" ${rtFile && rtBy && rtUpSprint && !RT.busy ? '' : 'disabled'} ${RT.busy ? 'aria-busy="true"' : ''}>${RT.busy ? `<span class="rtspin" aria-hidden="true"></span><span class="rtpct">Adding ${RT.pct || 0}%</span><i class="rtbar" style="width:${RT.pct || 0}%"></i>` : 'Add'}</button>${msg}<span class="rtmsg">PDF only, up to ${rtSize(RT.max)}.</span></div></div>`;
   let list;
   if (RT.err === 'off') list = '<div class="empty">Retrospectives are not switched on yet.</div>';
   else if (RT.err === 'error' && !RT.loaded) list = '<div class="empty">The list could not be loaded. Try again in a minute.</div>';
@@ -1950,7 +1956,7 @@ function renderRetro() {
     const group = id => { const g = shown.filter(f => f.sprint === id); if (!g.length) return '';
       return `<h3 class="bkh">${esc(spName(id))}<small>${g.length} ${g.length === 1 ? 'file' : 'files'}</small></h3><table class="fit rtt" id="rtt-${id}"><thead><tr><th>File</th><th>Added by</th><th>Added</th><th>Size</th><th></th></tr></thead><tbody>${g.map(f => `<tr>
         <td data-l="File" class="rtn"><button type="button" class="bkopen" data-rtv="${esc(f.id)}" aria-label="View ${esc(f.name)}.pdf">${esc(f.name)}.pdf</button></td>${cl('Added by', '', esc(f.by))}${cl('Added', '', esc(rtWhen(f.at)))}${cl('Size', '', rtSize(f.size))}
-        <td data-l="" class="rtact">${rtConfirm === f.id ? `<span class="rtmsg">Delete this file?</span><button type="button" class="rtdel yes" data-rtyes="${esc(f.id)}">Yes, delete</button><button type="button" class="rtdel" data-rtno="1">Keep</button>` : `<button type="button" class="rtdel plain" data-rtv="${esc(f.id)}" aria-label="View ${esc(f.name)}.pdf">View</button><a class="rtdel plain" href="${esc(rtLink(f.id, true))}" download="${esc(f.name)}.pdf" aria-label="Download ${esc(f.name)}.pdf">Download</a><button type="button" class="rtdel" data-rtd="${esc(f.id)}" aria-label="Delete ${esc(f.name)}.pdf">Delete</button>`}</td></tr>`).join('')}</tbody></table>`; };
+        <td data-l="" class="rtact"><div class="rtbtns">${rtConfirm === f.id ? `<span class="rtmsg">Delete this file?</span><button type="button" class="rtdel yes" data-rtyes="${esc(f.id)}">Yes, delete</button><button type="button" class="rtdel" data-rtno="1">Keep</button>` : `<button type="button" class="rtdel plain" data-rtv="${esc(f.id)}" aria-label="View ${esc(f.name)}.pdf">View</button><a class="rtdel plain" href="${esc(rtLink(f.id, true))}" download="${esc(f.name)}.pdf" aria-label="Download ${esc(f.name)}.pdf">Download</a><button type="button" class="rtdel" data-rtd="${esc(f.id)}" aria-label="Delete ${esc(f.name)}.pdf">Delete</button>`}</div></td></tr>`).join('')}</tbody></table>`; };
     list = pick + (shown.length ? ids.map(group).join('') : '<div class="empty">No retrospectives yet.</div>');
   }
   const keep = document.activeElement && document.activeElement.id;
@@ -1967,14 +1973,23 @@ async function rtPick(f) {
   rtFile = f; RT.msg = ''; renderRetro();
 }
 const RT_PART = 3000000;      // a Vercel function accepts a request of up to 4.5 MB, so a bigger file is sent in parts of 3 MB
+// sends one part and reports how many bytes have gone, so the Add button can show a real percentage
+function rtSend(url, body, onSent) {
+  return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', url); x.setRequestHeader('Content-Type', 'application/octet-stream');
+    x.upload.onprogress = e => { if (e.lengthComputable) onSent(e.loaded); };
+    x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch (e) {} ok({ ok: x.status >= 200 && x.status < 300, status: x.status, json: j }); };
+    x.onerror = () => bad(new Error('network')); x.send(body); });
+}
+function rtProgress(p) { RT.pct = p; const b = $('#rtgo'); if (!b) return; const s = b.querySelector('.rtpct'), bar = b.querySelector('.rtbar'); if (s) s.textContent = 'Adding ' + p + '%'; if (bar) bar.style.width = p + '%'; }
 async function rtUpload() {
-  if (!rtFile || !rtBy || !rtUpSprint || RT.busy) return; RT.busy = true; rtSay(''); renderRetro();
+  if (!rtFile || !rtBy || !rtUpSprint || RT.busy) return; RT.busy = true; RT.pct = 0; rtSay(''); renderRetro();
   try {
     const base = RETRO_URL + '?sprint=' + encodeURIComponent(rtUpSprint) + '&by=' + encodeURIComponent(rtBy) + '&name=' + encodeURIComponent(rtFile.name), hd = { 'Content-Type': 'application/octet-stream' };
     const n = Math.max(1, Math.ceil(rtFile.size / RT_PART)), id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6); let r, j = {};
     for (let i = 1; i <= n; i++) {
-      r = await fetch(n === 1 ? base : base + '&id=' + id + '&part=' + i + '&of=' + n, { method: 'POST', headers: hd, body: rtFile.slice((i - 1) * RT_PART, i * RT_PART) });
-      j = await r.json().catch(() => ({})); if (!r.ok) break;
+      const part = rtFile.slice((i - 1) * RT_PART, i * RT_PART), done = (i - 1) * RT_PART;
+      r = await rtSend(n === 1 ? base : base + '&id=' + id + '&part=' + i + '&of=' + n, part, sent => rtProgress(Math.min(99, Math.round((done + sent) / rtFile.size * 100))));
+      j = r.json; if (!r.ok) break;
     }
     if (r.ok && j.state === 'saved') { rtFile = null; RT.msg = ''; RT.msgKind = ''; notify({ kind: 'success', title: 'Retrospective added', text: 'Everyone can see it now.' }); await loadRetro(); }
     else RT.msg = r.status === 404 ? 'Retrospectives are not switched on yet.' : r.status === 429 ? 'The daily limit of 60 changes was reached. Try again tomorrow.' : (j.detail || 'The file could not be added. Try again.'), RT.msgKind = 'err';

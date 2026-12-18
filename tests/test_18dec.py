@@ -102,3 +102,22 @@ def test_scrum_tiles_fit_every_screen(ctx_factory, mock, width, view):
     scrum(pg, view)
     r = pg.evaluate("() => { const out = []; for (const s of document.querySelectorAll('#v-people .pplstats .stat')) { const b = s.getBoundingClientRect(); if (b.right > innerWidth + 1 || b.left < -1) out.push('outside'); if (s.scrollWidth > s.clientWidth + 1) out.push('overflow ' + s.innerText.slice(0, 20)); for (const c of s.children) if (c.getBoundingClientRect().right > b.right + 1) out.push('child out ' + c.className); } if (document.documentElement.scrollWidth > innerWidth + 1) out.push('page scrolls'); return out; }")
     assert r == [], r
+
+
+def test_retro_action_cell_is_a_real_table_cell_so_rows_line_up_with_the_header(ctx_factory, mock):
+    from test_retro import open_retro, Service, F
+    pg, svc = open_retro(ctx_factory, mock, Service([F("S24", "Sumit", "Sprint24_Retro", "2026-11-24T10:00:00.000Z")]))
+    r = pg.evaluate("""() => { const td = document.querySelector('.rtact'), tr = td.closest('tr'), th = td.closest('table').querySelector('thead tr');
+        return { disp: getComputedStyle(td).display, rowR: Math.round(tr.getBoundingClientRect().right), headR: Math.round(th.getBoundingClientRect().right), tdR: Math.round(td.getBoundingClientRect().right) }; }""")
+    assert r["disp"] == "table-cell" and abs(r["rowR"] - r["headR"]) <= 1 and abs(r["tdR"] - r["headR"]) <= 1, r
+
+
+def test_retro_add_button_shows_a_spinner_and_real_progress_while_adding(ctx_factory, mock):
+    from test_retro import open_retro
+    pg, svc = open_retro(ctx_factory, mock)
+    pg.evaluate("RT.busy = true; RT.pct = 0; renderRetro(); rtProgress(42)")
+    b = pg.locator("#rtgo")
+    assert b.locator(".rtspin").count() == 1 and "Adding 42%" in b.inner_text() and b.get_attribute("aria-busy") == "true"
+    assert pg.evaluate("getComputedStyle(document.querySelector('#rtgo .rtspin')).animationName") == "rtsp"
+    assert pg.evaluate("document.querySelector('#rtgo .rtbar').style.width") == "42%"
+    pg.evaluate("RT.busy = false; renderRetro()"); assert b.inner_text().strip() == "Add" and b.locator(".rtspin").count() == 0
