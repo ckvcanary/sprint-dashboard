@@ -39,7 +39,7 @@ def test_accounts_and_renewal_use_real_terms_and_say_who_owns_what(page):
 
 
 def test_info_buttons_show_a_tooltip_on_hover_and_never_expand_the_cards(page):
-    open_how(page); btns = page.locator(".hw [data-tip]:visible"); assert btns.count() == 16
+    open_how(page); btns = page.locator(".hw [data-tip]:visible"); assert btns.count() == 20
     h0 = [n.bounding_box()["height"] for n in page.locator(".node").all()]
     btns.nth(1).hover(); tip = page.locator("#gtip"); tip.wait_for(); assert "GitHub's servers" in tip.inner_text() and "Atlassian API token" in tip.inner_text() and page.locator("#gtip .ttr").count() == 1
     assert [n.bounding_box()["height"] for n in page.locator(".node").all()] == h0, "the cards must not grow"
@@ -63,7 +63,7 @@ def test_sections_are_collapsed_and_rows_have_room(page):
     open_how(page); assert page.locator(".acc details[open]").count() == 0
     flow = page.locator(".flow").first.bounding_box(); st = page.locator("#hwstart h3").bounding_box()
     assert st["y"] - (flow["y"] + flow["height"]) >= 32
-    chips = page.locator(".sc").bounding_box(); nxt = page.locator(".acc details").first.bounding_box(); assert nxt["y"] - (chips["y"] + chips["height"]) >= 24
+    chips = page.locator(".sc:not(.rules)").bounding_box(); nxt = page.locator(".acc details").first.bounding_box(); assert nxt["y"] - (chips["y"] + chips["height"]) >= 24
 
 
 def test_usage_limits_use_a_short_table_and_a_live_team_wide_meter(page):
@@ -102,7 +102,7 @@ def test_no_secret_values_are_shown(page):
 def test_intro_is_three_short_cards_and_the_page_is_short(page):
     open_how(page); g = page.locator(".glance > div"); assert g.count() == 3 and "Two timers" in g.nth(0).inner_text() and "GitHub Actions and cron-job.org, every day at 10:50 AM and 6:50 PM IST" in g.nth(0).inner_text()
     assert "Refresh button" in g.nth(1).inner_text() and "Hosted on Vercel" in g.nth(2).inner_text()
-    t = page.locator(".hw").inner_text(); assert "Jira to this dashboard, with no one needed." in t and len(t) < 1000, len(t)
+    t = page.locator(".hw").inner_text(); assert "Jira to this dashboard, with no one needed." in t and len(t) < 1400, len(t)      # the rules section (18 Dec 2026) adds four short cards
     assert page.locator(".gk, .gloss").count() == 0, "no extra bullet list or glossary"
 
 

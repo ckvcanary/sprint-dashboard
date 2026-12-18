@@ -108,7 +108,7 @@ def story(k, status="Backlog", moves=(), cur=None, summary="A story", sub=False,
 def run(monkeypatch, tmp_path, tops, kids=(), ignore=None):
     (tmp_path / "x").mkdir(exist_ok=True); monkeypatch.setattr(R, "DATA", tmp_path)
     if ignore is not None: (tmp_path / "backlog_ignore.json").write_text(json.dumps(ignore))
-    monkeypatch.setattr(R, "api", lambda path, body=None, method=None: {"values": [{"id": 1, "name": "Sprint 24", "state": "closed"}, {"id": 2, "name": "Sprint 25", "state": "active"}, {"id": 3, "name": "Sprint 26", "state": "future"}], "isLast": True})
+    monkeypatch.setattr(R, "api", lambda path, body=None, method=None: {"values": [{"id": 1, "name": "Sprint 24", "state": "closed"}, {"id": 2, "name": "Sprint 25", "state": "active"}, {"id": 3, "name": "Sprint 26", "state": "future", "startDate": "2026-12-16T16:00:00.000Z"}], "isLast": True})
     def fake(jql, fields, expand=None):
         if jql.startswith("parent in"): return list(kids)
         if jql.startswith("key in"): return []
@@ -203,3 +203,12 @@ def test_the_heading_explains_what_counts_as_backlog(ctx_factory, mock):
     assert 0 <= r[0] <= 16 and r[1] <= 4, ("the (i) sits next to the heading", r)
     b.hover(); pg.wait_for_timeout(250); tt = pg.evaluate("document.querySelector('.tt.ttc').innerText")
     assert "no active or coming sprint" in tt and "Listed here" in tt and "Where now: Backlog" in tt, tt
+
+
+def test_a_removal_from_a_sprint_jira_still_calls_future_counts_once_its_start_date_has_passed(monkeypatch, tmp_path):
+    # Sprint 26 was never started with Jira's Start button, but its planned start (16 Dec) is past: taking a story out of it on 18 Dec is a real move to the backlog
+    moves = [("2026-12-16", "Sprint 25", "Sprint 26"), ("2026-12-18", "Sprint 26", "")]
+    out = run(monkeypatch, tmp_path, [story("PROD-1", moves=moves)])
+    assert [(i["k"], i["left"], i["now"]) for i in out] == [("PROD-1", 26, [])]
+    out = run(monkeypatch, tmp_path, [story("PROD-2", moves=[("2026-12-10", "Sprint 25", "Sprint 26"), ("2026-12-12", "Sprint 26", "")])])
+    assert [i["left"] for i in out] == [25], "a removal before the planned start is still only re-planning"

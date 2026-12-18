@@ -335,6 +335,7 @@ body.fsopen{overflow:hidden}
 .hw h2{font:600 20px var(--sans);margin:0 0 4px}
 .hw .sub{color:var(--muted);margin:0 0 20px;font-size:14px}
 .flow{display:flex;align-items:flex-start;gap:0}
+.sc.rules{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.sc.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.sc.rules{grid-template-columns:1fr}}
 .node,.chipc{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .node{flex:1 1 0;min-width:0}
 .nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.chipc .nh{margin-bottom:2px}
@@ -910,6 +911,9 @@ body{padding:0}.wrap{max-width:none;margin:0}
 @media (max-width:1100px){#v-people .pplstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pplstats .stat{min-width:0}.pplstats .stat .fl{white-space:normal;overflow-wrap:anywhere}.ptr,.ptr.noa{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "k h" "w s";row-gap:6px}.ptr.noa{grid-template-areas:"t t" "k h" "s s"}.ptr .k{grid-area:k}.ptr .t{grid-area:t;white-space:normal}.ptr .who{grid-area:w;min-width:0}.ptr .pst{grid-area:s;justify-self:end}.ptr.noa .pst{justify-self:start}.ptr .h{grid-area:h}.ptr.hd{display:none}}
 .pfold{display:inline-flex;gap:8px;margin-left:auto}.pfold button{font:600 13px var(--sans);height:36px;padding:0 16px;border-radius:9px;border:1px solid var(--lineStrong);background:var(--bg);color:var(--ink);cursor:pointer}.pfold button:hover{background:var(--soft)}
 @media (max-width:720px){.pfold{margin-left:0;width:100%}.pfold button{flex:1}}
+.pplstats.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.pplstats.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){#v-people .pplstats.c3,#v-people .pplstats.c5{grid-template-columns:repeat(2,minmax(0,1fr))}#v-people .pplstats.c3 .stat:last-child,#v-people .pplstats.c5 .stat:last-child{grid-column:1/-1}}
+@media (max-width:720px){#v-people .pplstats.c3,#v-people .pplstats.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.pplstats.c3 .stat,.pplstats.c5 .stat{min-width:0}}
 .pplstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .pplstats .stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .pplstats .stat b{font:600 24px var(--sans)}.pplstats .stat small{color:var(--muted);font-size:12px}
@@ -1060,7 +1064,7 @@ tr.bkx{margin-top:-6px}}
 .rtmsg{font-size:13px;color:var(--muted)}.rtmsg.err{color:var(--red)}.rtmsg.ok{color:var(--green)}
 .rtt td{vertical-align:middle}.rtt td:first-child{text-align:left!important}
 .rtt .rtn a{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
-.rtact{display:inline-flex;gap:8px;align-items:center;justify-content:flex-end}
+.rtact{display:inline-flex;gap:0;align-items:center;justify-content:flex-end}.rtact .rtdel+.rtdel,.rtact .rtmsg+.rtdel{margin-left:12px}.rtact .rtdel.plain+.rtdel{margin-left:12px}
 .rtdel{background:none;border:1px solid var(--lineStrong);color:var(--ink);border-radius:9px;height:32px;padding:0 12px;font:500 13px var(--sans);cursor:pointer}.rtdel:hover{border-color:var(--red);color:var(--red)}
 .rtdel.yes{background:var(--red);border-color:var(--red);color:#fff}
 .rtpick{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 18px}
@@ -1832,6 +1836,25 @@ function pplModel(sp, who) {
 const PPL_HIDE = ['Edgar'];      // people who are not part of this team's work view: never listed or counted on the People page
 const tk = s => s.tasks.filter(t => !PPL_HIDE.includes(t.a)), whoP = a => PPL_HIDE.includes(a) ? '' : who(a);
 const sumH = rs => rs.reduce((a, r) => a + r.items.reduce((b, i) => b + i.h, 0), 0);
+// Closed and open counts for the Scrum page: one tile per level, named for what the page lists (Epics closed, User stories closed, Tasks closed, All levels closed)
+let SCR = null;
+function scTiles(g, flat, hours, capH, lvH, pc) {
+  const eps = g.filter(x => x.key && x.epic), sts = g.flatMap(x => x.stories.map(r => r.s));
+  const lv = {
+    scEpic: { name: 'Epics', c: eps.filter(x => EPIC_CLOSED.includes(x.epic.s)).length, n: eps.length },
+    scStory: { name: 'User stories', c: sts.filter(s => STORY_CLOSED.includes(s.s)).length, n: sts.length },
+    scTask: { name: 'Tasks', c: flat.filter(i => (i.task ? TASK_CLOSED : STORY_CLOSED).includes(i.s)).length, n: flat.length }
+  };
+  const all = { name: 'All levels', c: lv.scEpic.c + lv.scStory.c + lv.scTask.c, n: lv.scEpic.n + lv.scStory.n + lv.scTask.n }; lv.scAll = all;
+  const who = pplWho === 'Everyone' ? 'Everyone' : pplWho; SCR = { who };
+  Object.keys(lv).forEach(k => { const x = lv[k]; SCR[k] = k === 'scAll' ? [['Epics closed', String(lv.scEpic.c)], ['User stories closed', String(lv.scStory.c)], ['Tasks closed', String(lv.scTask.c)], ['All levels closed', `(${lv.scEpic.c}) + (${lv.scStory.c}) + (${lv.scTask.c}) = ${x.c} of ${x.n}`]] : [[x.name + ' in this view', String(x.n)], [x.name + ' closed', String(x.c)], ['Open', `(${x.n}) − (${x.c}) = ${x.n - x.c}`]]; });
+  const tile = (k, label) => `<div class="stat"><span class="fl">${lab(label + ' closed', k)}</span><b>${lv[k].c} of ${lv[k].n}</b></div>`;
+  const open = k => `<div class="stat"><span class="fl">${lab(lv[k].name + ' open', k)}</span><b>${lv[k].n - lv[k].c}</b></div>`;
+  const est = `<div class="stat"><span class="fl">Original estimate</span><b>${f1(hours)} h</b><small>of ${f1(capH)} h capacity${lvH > 0 ? ' after leave' : ''}</small><div class="pplbar"><i class="${pc > 100.05 ? 'over' : ''}" style="width:${Math.min(100, pc)}%"></i></div></div>`;
+  const one = { epic: 'scEpic', story: 'scStory', task: 'scTask' }[pplView];
+  if (one) return `<div class="pplstats c3">${tile(one, lv[one].name)}${open(one)}${est}</div>`;
+  return `<div class="pplstats c5">${tile('scEpic', 'Epics')}${tile('scStory', 'User stories')}${tile('scTask', 'Tasks')}${tile('scAll', 'All levels')}${est}</div>`;
+}
 function renderPeople() {
   const sp = selOne, box = $('#v-people'), all = D.stories.filter(s => s.sprint === sp);
   if (!all.length) { box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="empty">No user stories in ${esc(spName(sp))} yet.</div>`; return; }
@@ -1853,8 +1876,7 @@ function renderPeople() {
     return `<details class="pe" ${pplAll ? 'open' : ''}><summary><span class="kb e">Epic</span><span class="tt">${x.key ? `<span class="kk">${esc(x.key)}</span>` : ''}${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span><span class="pm">${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span>${x.key ? `<button type="button" class="pdet" data-pk="e" data-pkey="${esc(x.key)}" aria-label="Details of epic ${esc(x.key)}">Details</button>` : ``}</summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
       return `<details class="ps" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span><span class="pm">${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary><div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div></details>`; }).join('')}</div></details>`; }).join('');
   box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every epic and user story"><button type="button" data-fold="open">Open all</button><button type="button" data-fold="close">Close all</button></div>` : ''}</div>
-    <div class="pplstats"><div class="stat"><span class="fl">Epics</span><b>${ne}</b></div><div class="stat"><span class="fl">User stories</span><b>${nst}</b></div><div class="stat"><span class="fl">Tasks closed</span><b>${closed} of ${flat.length}</b></div>
-    <div class="stat"><span class="fl">Original estimate</span><b>${f1(hours)} h</b><small>of ${f1(capH)} h capacity${lvH > 0 ? ' after leave' : ''}</small><div class="pplbar"><i class="${pc > 100.05 ? 'over' : ''}" style="width:${Math.min(100, pc)}%"></i></div></div></div>
+    ${scTiles(g, flat, hours, capH, lvH, pc)}
     ${body || '<div class="empty">No work is assigned to ' + esc(pplWho) + ' in ' + esc(spName(sp)) + '.</div>'}`;
 }
 
@@ -1959,7 +1981,7 @@ async function rtUpload() {
       r = await fetch(n === 1 ? base : base + '&id=' + id + '&part=' + i + '&of=' + n, { method: 'POST', headers: hd, body: rtFile.slice((i - 1) * RT_PART, i * RT_PART) });
       j = await r.json().catch(() => ({})); if (!r.ok) break;
     }
-    if (r.ok && j.state === 'saved') { rtFile = null; RT.msg = 'Added. Everyone can see it now.'; RT.msgKind = 'ok'; await loadRetro(); }
+    if (r.ok && j.state === 'saved') { rtFile = null; RT.msg = ''; RT.msgKind = ''; notify({ kind: 'success', title: 'Retrospective added', text: 'Everyone can see it now.' }); await loadRetro(); }
     else RT.msg = r.status === 404 ? 'Retrospectives are not switched on yet.' : r.status === 429 ? 'The daily limit of 60 changes was reached. Try again tomorrow.' : (j.detail || 'The file could not be added. Try again.'), RT.msgKind = 'err';
   } catch (e) { RT.msg = 'The service could not be reached. Try again.'; RT.msgKind = 'err'; }
   RT.busy = false; renderRetro();
@@ -1970,7 +1992,7 @@ async function rtDelete(id) {
   try {
     const r = await fetch(RETRO_URL + '?file=' + encodeURIComponent(id) + '&by=' + encodeURIComponent(rtBy), { method: 'DELETE' });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.state === 'deleted') { RT.msg = 'Deleted.'; RT.msgKind = 'ok'; await loadRetro(); } else { RT.msg = r.status === 429 ? 'The daily limit of 60 changes was reached. Try again tomorrow.' : (j.detail || 'The delete did not work. Try again.'); RT.msgKind = 'err'; }
+    if (r.ok && j.state === 'deleted') { RT.msg = ''; RT.msgKind = ''; notify({ kind: 'success', title: 'Retrospective deleted' }); await loadRetro(); } else { RT.msg = r.status === 429 ? 'The daily limit of 60 changes was reached. Try again tomorrow.' : (j.detail || 'The delete did not work. Try again.'); RT.msgKind = 'err'; }
   } catch (e) { RT.msg = 'The service could not be reached. Try again.'; RT.msgKind = 'err'; }
   renderRetro();
 }
@@ -2159,6 +2181,7 @@ function renderHow() {
     <div class="flow" style="margin-top:18px">${node(1, 'Jira', 'Tickets', 'n1')}${ARW}${node(2, 'GitHub Actions', 'Reads the Jira REST API', 'n2')}${ARW}${node(3, 'GitHub repository', 'Commits JSON data', 'n3')}${ARW}${node(4, 'Vercel', 'Deploys the page', 'n4')}${ARW}${node(5, 'Dashboard', 'Your browser', 'n5')}</div>
     <section class="startsec" id="hwstart"><h3>What starts GitHub Actions</h3><div class="sc">${chip('GitHub Actions schedule', 'Every day at <span class="tnw">10:50 AM and 6:50 PM IST</span>', 'c1')}<span class="or">or</span>${chip('cron-job.org timer', 'Every day at <span class="tnw">10:50 AM and 6:50 PM IST</span>', 'c3')}<span class="or">or</span>${chip('Refresh button', 'Anyone on the team', 'c2')}</div></section>
     <section class="startsec" id="hwfiles"><h3>Where retrospective files are kept</h3><div class="flow" style="margin-top:10px">${node(1, 'Dashboard', 'A PDF is added', 'r1')}${ARW}${node(2, 'Vercel function', 'Checks the file and your name', 'r2')}${ARW}${node(3, 'Vercel Blob', 'Private store in Mumbai', 'r3')}${ARW}${node(4, 'Dashboard', 'Everyone sees the same list', 'r4')}</div></section>
+    <section class="startsec" id="hwrules"><h3>Rules every page follows</h3><div class="sc rules">${chip('Closed', 'Epics at Done. User stories at Done or Deployed. Sub-tasks also at Fixed, Invalid or Deferred', 'closed')}${chip('Backlog', 'In no active or coming sprint, after leaving a sprint unfinished', 'bkdef')}${chip('Time logged', 'Counts for the sprint of its ticket, even when logged later', 'late')}${chip('Capacity', 'Working days × 8 h, minus leave. Sprint Planning carries none', 'capcol')}</div></section>
     <section class="startsec" id="hwleave"><h3>How leave is saved</h3><div class="flow" style="margin-top:10px">${node(1, 'Dashboard', 'You save your leave', 'l1')}${ARW}${node(2, 'Vercel function', 'Checks the days and hours', 'l2')}${ARW}${node(3, 'GitHub Actions', 'Writes the leave file', 'l3')}${ARW}${node(4, 'Dashboard', 'Everyone sees the same leave', 'l4')}</div></section>
     <div class="acc"><details><summary>Accounts and renewal</summary><div><table class="hwt"><thead><tr><th>What</th><th>What it does</th><th>Account</th><th>${lab('Renew by', 'renew')}</th></tr></thead><tbody>
       <tr><td><b>GitHub Actions schedule</b></td><td data-l="What it does">Starts the pull on a timer</td><td data-l="Account">GitHub: ckvcanary</td><td data-l="Renew by">No expiry</td></tr>
@@ -2285,7 +2308,7 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   ideal: { h: 'Ideal pace', p: 'Dashed line: every capacity day covers one equal chunk of the original estimate.', rows: [['blue', 'Formula', '(total) − ((total / capacity days) × days passed)'], ['warn', 'Leave', 'Days on leave carry no planned work']], math: [{ h: 'Example', rows: [['Original estimate', '10 h'], ['Capacity days', '5'], ['Chunk per day', '(10 h) / (5) = 2 h'], ['Left after day 3', '(10 h) − (2 h × 3) = 4 h']] }] },
   capcol: { h: 'Capacity (h)', p: 'Working hours the person has in the sprint, after leave.', rows: [['blue', 'Formula', '(capacity) − (leave)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Leave', '6 h'], ['Capacity', '(72 h) − (6 h) = 66 h']] }] },
   bkrem: { h: 'Remaining hours', p: 'The work still to do on the open tasks of a story.', rows: [['blue', 'Formula', '(original estimate) − (logged), per task, never below 0']], math: [{ h: 'Example', rows: [['Task A', '(6 h) − (2 h) = 4 h'], ['Task B', '(3 h) − (5 h) = 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
-  bkdef: { h: 'What counts as backlog', p: 'An item is in the backlog when it is in no active or coming sprint. This page lists the ones that left a sprint unfinished.', rows: [['', 'Listed here', 'Stories that were in Sprint 20 or later, left it before they were finished, and still have work open'], ['', 'Where now: Backlog', 'The story is in no active or coming sprint'], ['', 'Where now: Sprint N', 'The story has since been put into that sprint, so it is no longer waiting'], ['', 'Not listed', 'Finished stories (Done or Deployed) and items that never sat in a sprint']] },
+  bkdef: { h: 'What counts as backlog', p: 'An item is in the backlog when it is in no active or coming sprint. This page lists the ones that left a sprint unfinished.', rows: [['', 'Listed here', 'Stories that were in Sprint 20 or later, left it before they were finished, and still have work open'], ['', 'Where now: Backlog', 'The story is in no active or coming sprint'], ['', 'Where now: Sprint N', 'The story has since been put into that sprint, so it is no longer waiting'], ['', 'Moved out of Sprint N', 'The last sprint it was taken out of. A sprint counts from its planned start date, even if Jira still lists it as future'], ['', 'Not listed', 'Finished stories (Done or Deployed) and items that never sat in a sprint']] },
   bkin: { h: 'Already in a sprint', p: 'Stories that left a sprint unfinished and have since been put into the current or a coming sprint. The rest are still in the backlog.', rows: [['blue', 'Formula', '(stories listed) − (stories with no sprint) = stories already in a sprint']], math: [{ h: 'Example', rows: [['Stories listed', '16'], ['Stories with no sprint', '13'], ['Already in a sprint', '(16) − (13) = 3']] }] },
   late: { h: 'Logged after the sprint ended', p: 'Time logged on a sprint ticket after the sprint end date in Jira. The day is the day the work was logged for.', rows: [['ok', 'Yes', 'The sprint is still active in Jira, so the hours reduce the remaining estimate'], ['bad', 'No', 'The sprint is closed in Jira, so the hours stay out of this sprint']] },
   remaining: { h: 'Remaining estimate', p: 'Blue line: the work still left.', rows: [['blue', 'Formula', '(original estimate) − (logged), never below 0']], math: [{ h: 'Example', rows: [['Sub-task A', '(6 h) − (2 h) = 4 h'], ['Sub-task B', '(3 h) − (5 h) = 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
@@ -2332,8 +2355,13 @@ function jiraPop() {
 }
 // Colour appears in a legend only as the same tag or chip the page draws (Flag, Verdict, Pull status) or the same dot beside the time; every other row is a plain grey bullet. A marker appears only when the page really shows it: a coloured tag (Flag, Verdict), a chip with a dot (Pull status), or nothing.
 const mark = (mk, c, t) => mk === 'tag' && ['na', 'now'].includes(c) ? `<span class="swc dgc ${c}"></span><span class="swl">${esc(t)}</span>` : mk === 'tag' && ['ok', 'bad', 'warn', 'nil'].includes(c) ? `<span class="tag ${c}">${esc(t)}</span>` : mk === 'chip' ? `<span class="chip ${c === 'nil' ? 'na' : c}"><i></i>${esc(t)}</span>` : `<i class="bl"></i>${esc(t)}`;      // a plain grey bullet where colour would mean nothing
+TT.scEpic = { h: 'Epics closed', p: 'Epics that reached their closing status. Every other status counts as open.', groups: [['Closed in', EPIC_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog or In Progress'], ['blue', 'Formula', '(epics) − (closed) = open']], note: 'An epic can include deployments. They sit in its user stories.' };
+TT.scStory = { h: 'User stories closed', p: 'User stories that reached a closing status. Every other status counts as open.', groups: [['Closed in', STORY_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog, In Progress, Technical Review or In Documentation'], ['blue', 'Formula', '(user stories) − (closed) = open']] };
+TT.scTask = { h: 'Tasks closed', p: 'Sub-tasks, plus user stories that have no sub-tasks (each counts as one task). Every other status counts as open.', groups: [['Sub-tasks closed in', TASK_CLOSED], ['A user story with no sub-tasks closed in', STORY_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog, In Progress, Technical Review or In Documentation'], ['blue', 'Formula', '(tasks) − (closed) = open']] };
+TT.scAll = { h: 'All levels closed', p: 'Epics, user stories and tasks added together. Each level uses its own closing statuses.', groups: [['Epics closed in', EPIC_CLOSED], ['User stories closed in', STORY_CLOSED], ['Tasks closed in', TASK_CLOSED]], rows: [['nil', 'Open', 'Any other status'], ['blue', 'Formula', '(epics closed) + (user stories closed) + (tasks closed)']] };
 let CALC = null;   // the numbers behind the Burndown page right now, so a formula can be shown with the real calculation
 function calcFor(key) {
+  if (key.startsWith('sc')) return SCR && SCR[key] ? { who: SCR.who, rows: SCR[key] } : null;
   if (key === 'dgrid') { const r = CALC && CALC.rs.find(x => x.name === CALC.who) || (CALC && CALC.rs[0]); if (!r || !(r.capDays > 0)) return null; return { who: r.name, rows: [['Original estimate', f1(r.E) + ' h'], ['Capacity days', f1(r.capDays)], ['Daily pace target', `(${f1(r.E)} h) / (${f1(r.capDays)}) = ${f1(r.dailyT)} h`]] }; }
   if (!CALC || !CALC.rs.length) return null;
   const rs = CALC.who === 'Team' ? CALC.rs : CALC.rs.filter(r => r.name === CALC.who); if (!rs.length) return null;
@@ -2625,7 +2653,7 @@ const GUIDE = [
   { tab: 'people', pview: 'tree', sel: '.pplbar2', t: 'Scrum: choose a person and a view', x: 'Pick a person, then list Epics, User stories, Tasks, or All levels. Epics are pink, user stories green, tasks blue.' },
   { tab: 'people', pview: 'tree', sel: '.pfold', t: 'Open all and Close all', x: 'In All levels, open every epic and user story, or close them all to see the epics only.' },
   { tab: 'people', pview: 'tree', sel: '.pdet', t: 'Details of an epic or user story', x: 'Press Details to open its panel. Clicking the title only opens or closes the list.' },
-  { tab: 'people', pview: 'tree', sel: '.pplstats', t: 'Work against capacity', x: 'The person\'s original estimate against their capacity. Leave in the sprint lowers the capacity.' },
+  { tab: 'people', pview: 'tree', sel: '.pplstats', t: 'Closed counts and capacity', x: 'Tiles show what is closed at the level you chose, and the (i) says what closed and open mean. The last tile is estimate against capacity.' },
   { tab: 'backlog', sel: '.bkbar', t: 'Backlog: choose what to see', x: 'Stories that left a sprint unfinished. The (i) by the title says what counts as backlog. Filter by sprint, person and where it is now.' },
   { tab: 'backlog', sel: '.bkt2', t: 'Backlog: the stories', x: 'Owner, date reported, open tasks, remaining hours, points and why it moved. Click a title for its open tasks.' },
   { tab: 'retro', sel: '#rtlist', t: 'Retrospectives', x: 'Read the retrospectives of earlier sprints. Click a file to read it here, or press Download.' },
@@ -2646,7 +2674,7 @@ const GUIDE = [
   { tab: 'leave', sel: '#lvfs', t: 'Team calendar full screen', x: 'Opens the team calendar over the whole screen. Escape closes it.' },
   { tab: 'leave', sel: '#lvlist', t: 'Leave: who is away', x: 'Everyone\'s leave in the month. Capacity, Scrum and Burndown use it for the sprint that holds those days.' },
   { tab: 'log', sel: '.sched3', t: 'Pull log', x: 'When the dashboard last read Jira and when the next scheduled pull is due.' },
-  { tab: 'how', sel: '.flow', t: 'How it works', x: 'Jira to GitHub Actions to Vercel. It also shows where retrospective files and leave are kept.' },
+  { tab: 'how', sel: '.flow', t: 'How it works', x: 'Jira to GitHub Actions to Vercel, where files and leave are kept, and the rules every page follows.' },
 ];
 let GD = null;
 function startGuide() {

@@ -474,15 +474,25 @@ def sprint_no(name):
     return int(m.group(1)) if m else None
 
 
+def began(start, when):
+    """True when a change made at `when` happened on or after the planned start of a sprint (both are Jira timestamps)."""
+    try:
+        f = lambda v: dt.datetime.fromisoformat(re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", v.replace("Z", "+00:00")))
+        return bool(start) and f(when) >= f(start)
+    except Exception:
+        return False
+
+
 def build_backlog():
     """data/backlog.json: user stories (and stand-alone tasks) that were in Sprint 20 or later, left it unfinished and are still open.
     The sprint field of an issue loses its history when the sprint is cleared, so the history is read from the change log (JQL 'Sprint was in')."""
-    ids, names, at = {}, {}, 0
+    ids, names, starts, at = {}, {}, {}, 0
     while True:
         pg = api(f"/rest/agile/1.0/board/{BOARD}/sprint?state=active,future,closed&startAt={at}&maxResults=50")
         for sp in pg.get("values", []):
             n = sprint_no(sp.get("name"))
             if n is not None and n >= BACKLOG_FROM: ids[sp["id"]] = n; names[n] = sp.get("state")
+            if n is not None and sp.get("startDate"): starts[n] = sp["startDate"]
         if pg.get("isLast", True) or not pg.get("values"): break
         at += 50
     if not ids: raise RuntimeError("no sprints found for the backlog list")
@@ -515,7 +525,7 @@ def build_backlog():
                 before = {sprint_no(n) for n in (it.get("fromString") or "").split(",")} - {None}
                 after = {sprint_no(n) for n in (it.get("toString") or "").split(",")} - {None}
                 for n in before - after:
-                    if n < BACKLOG_FROM or names.get(n) == "future": continue          # a sprint that never started is only re-planning
+                    if n < BACKLOG_FROM or (names.get(n) == "future" and not began(starts.get(n), h["created"])): continue          # a sprint that never started is only re-planning; Jira can still call a sprint future after its planned start date has passed (nobody pressed Start), and then a removal is a real move
                     if k in ignore and h["created"][:10] == "2026-12-11":               # the clean-up of Sprint 25: the date and Sprint 25 itself are not the real move
                         if n != 25: last = (n, "")
                     else: last = (n, h["created"][:10])

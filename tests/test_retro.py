@@ -61,7 +61,7 @@ def test_adding_needs_a_file_and_a_name_then_everyone_sees_it(ctx_factory, mock)
     pg.select_option("#rtby", "Aditi"); pg.select_option("#rtsp", "S24"); assert pg.locator("#rtgo").is_enabled()
     pg.click("#rtgo"); pg.wait_for_function("document.querySelector('#rtlist table')"); t = pg.locator("#rtt-S24").inner_text()
     assert "Sprint25_Retro.pdf" in t and "Aditi" in t and "5 KB" in t and "IST" in t, t
-    assert "Added. Everyone can see it now." in pg.locator("#rtmsg").inner_text() and pg.locator("#rtgo").is_disabled(), "the file is cleared after upload"
+    assert "Retrospective added" in pg.locator("#toasts").inner_text() and pg.locator("#rtmsg").inner_text() == "" and pg.locator("#rtgo").is_disabled(), "the file is cleared after upload"
     post = [c for c in svc.calls if c[0] == "POST"]; assert len(post) == 1 and "sprint=S24" in post[0][1] and "by=Aditi" in post[0][1] and "name=Sprint25_Retro.pdf" in post[0][1]
     other = open_second(ctx_factory, mock, svc); assert "Sprint25_Retro.pdf" in other.locator("#rtlist").inner_text(), "a second person sees the same list"
 
@@ -99,7 +99,7 @@ def test_delete_asks_first_and_can_be_cancelled(ctx_factory, mock):
     pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); assert "Delete this file?" in pg.locator("#rtt-S24").inner_text()
     pg.click("[data-rtno]"); assert "Delete this file?" not in pg.locator("#rtlist").inner_text() and len(svc.files) == 2
     pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); pg.wait_for_function("!document.querySelector('#rtt-S24')")
-    assert [f["name"] for f in svc.files] == ["Sprint23_Retro"] and "Deleted." in pg.locator("#rtmsg").inner_text() and "Sprint23_Retro.pdf" in pg.locator("#rtlist").inner_text()
+    assert [f["name"] for f in svc.files] == ["Sprint23_Retro"] and "Retrospective deleted" in pg.locator("#toasts").inner_text() and pg.locator("#rtmsg").inner_text() == "" and "Sprint23_Retro.pdf" in pg.locator("#rtlist").inner_text()
     d = [c for c in svc.calls if c[0] == "DELETE"]; assert len(d) == 1 and "by=Chetan" in d[0][1]
 
 
@@ -243,7 +243,7 @@ def test_a_file_over_3_mb_is_sent_in_parts_and_added_as_one_file(ctx_factory, mo
     pg.set_input_files("#rtfile", pdf("Big_Retro.pdf", b"%PDF-" + b"0" * 4_200_000)); assert pg.locator("#rtgo").is_enabled()
     pg.click("#rtgo"); pg.wait_for_function("document.querySelector('#rtlist table')")
     assert [(p[1], p[2], p[3]) for p in svc.parts] == [(1, 2, 3_000_000), (2, 2, 1_200_005)] and len({p[0] for p in svc.parts}) == 1, svc.parts
-    assert "Big_Retro.pdf" in pg.locator("#rtt-S24").inner_text() and "4.2 MB" in pg.locator("#rtt-S24").inner_text() and "Added. Everyone can see it now." in pg.locator("#rtmsg").inner_text()
+    assert "Big_Retro.pdf" in pg.locator("#rtt-S24").inner_text() and "4.2 MB" in pg.locator("#rtt-S24").inner_text() and "Retrospective added" in pg.locator("#toasts").inner_text() and pg.locator("#rtmsg").inner_text() == ""
 
 
 def test_a_small_file_is_sent_in_one_request(ctx_factory, mock):

@@ -38,7 +38,7 @@ def test_capacity_page_and_people_page_use_72_hours(ctx_factory, mock):
     rows = {r[0]: r for r in cells(pg, ".capx")}
     assert all(num(rows[n][3]) == 72 for n in ("Nikita", "Sumit", "Aditi")), rows
     assert "72 h per person" in pg.locator(".keytop").inner_text()
-    pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Nikita"); assert "of 72 h capacity" in pg.locator(".pplstats .stat").nth(3).inner_text()
+    pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Nikita"); assert "of 72 h capacity" in pg.locator("#v-people .pplstats .stat:last-child").inner_text()
 
 
 def test_leave_on_the_planning_day_carries_nothing_and_leave_on_a_working_day_takes_hours_off_72(ctx_factory, mock):

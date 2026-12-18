@@ -13,7 +13,7 @@ def cap_rows(pg):
 
 def people_card(pg, who):
     pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", who)
-    return " ".join(pg.locator(".pplstats .stat").nth(3).inner_text().split())
+    return " ".join(pg.locator("#v-people .pplstats .stat:last-child").inner_text().split())
 
 
 @pytest.mark.parametrize("name", LEAVE_SCENARIOS)

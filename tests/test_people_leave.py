@@ -50,7 +50,7 @@ def test_edgar_is_never_listed_or_counted_on_the_people_page(ctx_factory, mock):
     pg.click('[data-pv="tree"]'); assert texts(pg, ".ptr .k") == ["PROD-9121", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"], "his task and his story are left out"
     assert "1 of 1 task" in pg.locator(".ps > summary .pm >> nth=0").inner_text() or "1 task" in pg.locator(".ps > summary .pm >> nth=0").inner_text()
     assert "of 2 tasks" not in pg.locator("#v-people").inner_text(), "the count of a story never includes his tasks"
-    assert texts(pg, ".pplstats .stat b")[:3] == ["2", "3", "2 of 5"]
+    assert texts(pg, ".pplstats .stat b")[:3] == ["1 of 2", "1 of 3", "2 of 5"]
 
 
 def test_all_levels_shows_every_epic_story_and_task(page):
@@ -59,7 +59,7 @@ def test_all_levels_shows_every_epic_story_and_task(page):
     assert nokey(texts(page, ".pe > summary .tt")) == ["Shared Microservices", "Zippy ATS Registration", "Stories without an epic"] and texts(page, ".pe > summary .tt")[0].startswith("PROD-")
     assert nokey(texts(page, ".ps > summary .tt")) == ["Login Microservice, Build and Deliver", "Free Plan, Usage Limits and Upgrade Flow", "Tracker story without points"] and all(x.startswith("PROD-") for x in texts(page, ".ps > summary .tt"))
     assert texts(page, ".ptr .k") == ["PROD-9121", "PROD-9122", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"]
-    assert texts(page, ".pplstats .stat b")[:3] == ["2", "3", "3 of 6"]
+    assert texts(page, ".pplstats .stat b")[:3] == ["1 of 2", "1 of 3", "3 of 6"]
 
 
 def test_epic_and_user_story_labels_have_one_size(page):
@@ -144,9 +144,9 @@ def test_one_person_sees_only_their_own_tasks_in_every_view(page):
     open_people(page, who="Sumit", view="tree")
     assert [re.sub(r"^PROD-\d+", "", x) for x in texts(page, ".ps > summary .tt")] == ["Login Microservice, Build and Deliver"] and texts(page, ".ptr .k") == ["PROD-9121"]
     assert "1 of 2 tasks" in page.locator(".ps > summary .pm").inner_text() and "16 h" in page.locator(".ps > summary .pm").inner_text()
-    assert texts(page, ".pplstats .stat b")[:3] == ["1", "1", "0 of 1"]
+    assert texts(page, ".pplstats .stat b")[:3] == ["1 of 1", "0 of 1", "0 of 1"]
     page.click('[data-pv="epic"]'); assert texts(page, ".plist .ptr:not(.hd) .k") == ["PROD-9002"]
-    open_people(page, who="Nikita", view="tree"); assert texts(page, ".ptr .k") == ["PROD-9111", "PROD-9112", "PROD-9113"] and texts(page, ".pplstats .stat b")[2:] == ["1 of 3", "18 h"]
+    open_people(page, who="Nikita", view="tree"); assert texts(page, ".ptr .k") == ["PROD-9111", "PROD-9112", "PROD-9113"] and texts(page, ".pplstats .stat b")[2:] == ["1 of 3", "1 of 5", "18 h"]
 
 
 def test_a_story_without_tasks_counts_as_one_task_of_its_owner(page):
@@ -182,7 +182,7 @@ def test_capacity_in_the_estimate_card_drops_with_leave(ctx_factory, mock):
     pg = ctx_factory()
     pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps({"_all": [{"name": "Nikita", "date": "2026-11-16", "hours": 8}]}), content_type="application/json"))
     pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card"); open_people(pg, "Nikita")
-    assert "of 56 h capacity after leave" in pg.locator(".pplstats .stat").nth(3).inner_text()
+    assert "of 56 h capacity after leave" in pg.locator("#v-people .pplstats .stat:last-child").inner_text()
 
 
 # ---------------- leave calendar: click to select, then set the length and save ----------------
@@ -559,7 +559,7 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
     win = pg.evaluate("BD[selOne].win"); start = pg.evaluate("BD[selOne].start"); assert win[0] == "2026-12-01" and start == "2026-11-30"
     row = lambda: {r[0]: r for r in pg.evaluate("[...document.querySelectorAll('.capx tbody tr')].map(r => [...r.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))")}
     before = row()["Aditi"]; est = before[1]
-    pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Aditi"); card0 = pg.locator(".pplstats .stat").nth(3).inner_text()
+    pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Aditi"); card0 = pg.locator("#v-people .pplstats .stat:last-child").inner_text()
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Aditi"); pg.wait_for_selector("#tplan")
     plan0 = [c for c in pg.evaluate("[...document.querySelectorAll('#tplan tbody tr')].map(r => [...r.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))") if c[0] == "Aditi"][0]
     # Mon 7 and Tue 8 Dec (capacity days, full) and Mon 30 Nov is a Sprint Planning day (no capacity)
@@ -570,7 +570,7 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
     pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx"); after = row()["Aditi"]
     assert after[1] == est and float(after[2]) == 16 and float(after[3]) == 56, ("capacity page: 16 h of leave on capacity days, the planning day does not count", before, after)
     assert float(row()["Team"][2]) >= 16
-    pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); card = " ".join(pg.locator(".pplstats .stat").nth(3).inner_text().split()); assert "of 56 h capacity after leave" in card and card.split("h")[0] == " ".join(card0.split()).split("h")[0], (card0, card)
+    pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); card = " ".join(pg.locator("#v-people .pplstats .stat:last-child").inner_text().split()); assert "of 56 h capacity after leave" in card and card.split("h")[0] == " ".join(card0.split()).split("h")[0], (card0, card)
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Aditi"); pg.wait_for_selector("#leavecap")
     plan1 = [c for c in pg.evaluate("[...document.querySelectorAll('#tplan tbody tr')].map(r => [...r.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))") if c[0] == "Aditi"][0]
     assert plan1[2] == plan0[2] and plan1[3] == plan0[3], "original and remaining estimate do not change with leave"
@@ -587,7 +587,7 @@ def test_removing_the_leave_puts_capacity_back_everywhere(live):
     pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx"); assert pg.evaluate("[...document.querySelectorAll('.capx tbody tr')].find(r => r.cells[0].innerText.trim() === 'Aditi').cells[3].innerText") == "64"      # 72 h less one full day of leave (8 h)
     pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.evaluate("lvMonth = '2026-12'; renderLeave()"); day(pg, "2026-12-09").click(); pg.click("#lvremove"); pg.wait_for_function("!lvBusy && !LEAVE_FLAT.some(x => x.date === '2026-12-09')", timeout=25000)
     pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx"); assert pg.evaluate("[...document.querySelectorAll('.capx tbody tr')].find(r => r.cells[0].innerText.trim() === 'Aditi').cells[3].innerText.trim()") == "72"
-    pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Aditi"); assert "of 72 h capacity" in pg.locator(".pplstats .stat").nth(3).inner_text() and "after leave" not in pg.locator(".pplstats .stat").nth(3).inner_text()
+    pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Aditi"); assert "of 72 h capacity" in pg.locator("#v-people .pplstats .stat:last-child").inner_text() and "after leave" not in pg.locator("#v-people .pplstats .stat:last-child").inner_text()
 
 
 def test_on_a_vercel_address_the_save_is_confirmed_from_the_github_api_not_the_cached_raw_file(live, browser):
