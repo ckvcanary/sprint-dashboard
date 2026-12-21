@@ -1,21 +1,31 @@
 """Pull Sprint data from Jira (REST) and write data/map.json, data/burndown.json, data/meta.json, data/runs.json.
 Credentials: JIRA_BASE, JIRA_EMAIL, JIRA_TOKEN from the environment, or from a .env file (../.env or ./.env).
 Run: python3 scripts/refresh.py            (stdlib only)"""
-import base64, collections, datetime as dt, json, os, pathlib, re, sys, time, urllib.error, urllib.request
+import base64, collections, datetime as dt, http.client, json, os, pathlib, re, socket, sys, time, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SPRINT_IDS = {"S16": 1059, "S17": 1060, "S18": 1093, "S19": 1126, "S20": 1159, "S21": 1160, "S22": 1193, "S23": 1194, "S24": 1195}
 # working window per sprint for the burndown: Mon to Fri, 11:00 to 19:00 IST, 8 h a day; capacity = working days x 8 h (Sprint Planning is the first day and carries none)
-WIN = {"S16": ("2026-06-21", "2026-07-06"), "S17": ("2026-07-07", "2026-07-21"), "S19": ("2026-08-24", "2026-09-07"), "S20": ("2026-09-08", "2026-09-22"),
+WIN = {"S16": ("2026-06-21", "2026-07-06"), "S17": ("2026-07-07", "2026-07-21"), "S19": ("2026-08-24", "2026-09-07"), "S20": ("2026-09-08", "2026-09-21"),
        "S21": ("2026-09-28", "2026-10-09"), "S22": ("2026-10-12", "2026-10-23"), "S23": ("2026-10-26", "2026-11-06"), "S24": ("2026-11-11", "2026-11-20")}
-SPRINT_START = {"S24": "2026-11-09"}          # real sprint start, used to split time logged in earlier sprints; sprints the board adds later take it from the board
+# Sprint 20 ends Mon 21 Sep: Tue 8 to Mon 21 Sep is its ten working days (22 Sep would make 11, so the capacity facts said 11 days in a 10 day sprint)
+SPRINT_START = {"S24": "2026-11-09"}         # real sprint start, used to split time logged in earlier sprints; sprints the board adds later take it from the board
 
 
 class FromSprint:
     """A rule by sprint number, so a new sprint on the board is picked up without editing this file."""
     def __init__(self, n): self.n = n
     def __contains__(self, k): return isinstance(k, str) and k[:1] == "S" and k[1:].isdigit() and int(k[1:]) >= self.n
+
+
+def end_day(end):
+    """The last working day of a sprint, in IST. Jira's end is a moment: an end before the working day starts (11:00 AM IST) means the sprint finished the day before
+    (Sprint 26 ends 30 Dec 05:30 IST, so its last day is Tue 29 Dec and it has 9 capacity days, 72 h a person)."""
+    t = dt.datetime.strptime(end, "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST)
+    d = t.date() - dt.timedelta(1) if t.hour < 11 else t.date()
+    while d.weekday() > 4: d -= dt.timedelta(1)
+    return d.isoformat()
 
 
 def after_planning(start):
@@ -69,6 +79,11 @@ def api(path, body=None, method=None):
                 time.sleep(int(ex.headers.get("Retry-After", 3 * (attempt + 1))))
                 continue
             raise
+        except (urllib.error.URLError, socket.timeout, ConnectionError, http.client.HTTPException) as ex:      # a dropped connection or a timeout is retried like a busy Jira (HTTPError is a URLError, but it is handled above)
+            if attempt < 5:
+                time.sleep(3 * (attempt + 1))
+                continue
+            raise
 
 
 def fix_status(x):
@@ -83,6 +98,21 @@ def fix_status(x):
     return x
 
 
+def full_changelog(x):
+    """Jira's search returns at most 40 change log entries per ticket (the newest). A busy ticket has more, and the oldest ones hold its first sprint and status moves, so the rest is read from the ticket's own change log (paged)."""
+    cl = x.get("changelog") or {}
+    have = cl.get("histories") or []
+    if not x.get("key") or cl.get("total", 0) <= len(have): return x
+    got, at = [], 0
+    while True:
+        pg = api(f"/rest/api/3/issue/{x['key']}/changelog?startAt={at}&maxResults=100")
+        vals = pg.get("values", [])
+        got += vals; at += len(vals)
+        if pg.get("isLast", True) or not vals: break
+    if len(got) >= len(have): cl["histories"] = got
+    return x
+
+
 def search(jql, fields, expand=None):
     out, tok = [], None
     while True:
@@ -92,7 +122,7 @@ def search(jql, fields, expand=None):
         if tok:
             body["nextPageToken"] = tok
         d = api("/rest/api/3/search/jql", body)
-        out += [fix_status(x) for x in d.get("issues", [])]
+        out += [fix_status(full_changelog(x)) for x in d.get("issues", [])]
         tok = d.get("nextPageToken")
         if d.get("isLast", True) or not tok:
             return out
@@ -101,11 +131,15 @@ def search(jql, fields, expand=None):
 SEEN_LOGS, SCANNED = set(), set()     # worklog ids and issue ids read in this pull, for the check against Jira's own worklog feed
 
 
+WL_CACHE = {}       # every worklog list is read from Jira once per pull, even when two parts of the pull need it
+
+
 def full_worklogs(x):
     w = x["fields"].get("worklog") or {}
     wl = w.get("worklogs", [])
     if w.get("total", 0) > len(wl):
-        wl = api(f"/rest/api/3/issue/{x['key']}/worklog?maxResults=1000").get("worklogs", [])
+        if x["key"] not in WL_CACHE: WL_CACHE[x["key"]] = api(f"/rest/api/3/issue/{x['key']}/worklog?maxResults=1000").get("worklogs", [])
+        wl = WL_CACHE[x["key"]]
     SCANNED.add(str(x.get("id", ""))); SEEN_LOGS.update(str(l["id"]) for l in wl)
     return wl
 
@@ -296,17 +330,20 @@ def later_start(sprint_field, start):
     return min(out) if out else None
 
 
+LAST_FIXED = max(int(k[1:]) for k in SPRINT_IDS)
+
+
 def board_sprints(sprints, names):
-    """Adds every sprint named "Sprint N" that the board lists as active or future, with or without dates, so a new sprint shows the moment it is created (a sprint without dates has no burndown window until its dates are set)."""
+    """Adds every sprint named "Sprint N" (after the last one in SPRINT_IDS) that the board lists as active, future or closed, with or without dates, so a new sprint shows the moment it is created (a sprint without dates has no burndown window until its dates are set)."""
     try:
         at = 0
         while True:
-            pg = api(f"/rest/agile/1.0/board/{BOARD}/sprint?state=active,future&startAt={at}&maxResults=50")
+            pg = api(f"/rest/agile/1.0/board/{BOARD}/sprint?state=active,future,closed&startAt={at}&maxResults=50")      # closed too: a sprint must not vanish the day it is completed in Jira
             for sp in pg.get("values", []):
                 m = re.match(r"\s*Sprint\s+(\d+)\s*$", sp["name"])
-                if m and f"S{m.group(1)}" not in sprints:
+                if m and int(m.group(1)) > LAST_FIXED and f"S{m.group(1)}" not in sprints:      # Sprint 16 to 24 are listed in SPRINT_IDS; older closed sprints stay out
                     k = f"S{m.group(1)}"; sprints[k] = sp["id"]; names[k] = {"id": k, "name": f"Sprint {m.group(1)}", "r": ""}
-                    if sp.get("startDate") and sp.get("endDate"): WIN[k] = (after_planning(sp["startDate"]), sp["endDate"][:10])      # a sprint without dates has no burndown window until its dates are set
+                    if sp.get("startDate") and sp.get("endDate"): WIN[k] = (after_planning(sp["startDate"]), end_day(sp["endDate"]))      # a sprint without dates has no burndown window until its dates are set
             if pg.get("isLast", True) or not pg.get("values"): break
             at += 50
     except Exception as ex:
@@ -351,27 +388,28 @@ def main():
         parents = {(x["fields"].get("parent") or {}).get("key") for x in iss.values()}
         # ---------- burndown
         if sk in WIN:
-            st, en = WIN[sk]; ss = SPRINT_START.get(sk, st)
+            st, en = WIN[sk]; ss = min(st, SPRINT_START.get(sk, st))      # one start for the chart window and the log split: Sprint 22 was started in Jira on 16 Oct but worked from 12 Oct, so its first days keep their logs
             ppl = collections.defaultdict(lambda: {"E": 0.0, "logs": collections.defaultdict(float), "burn": collections.defaultdict(float), "over": 0.0})
-            tl = []; late_list = []; endj = spdates.get(sid, (ss, en))[1]
+            tl = []; late_list = []
             audit = {"noEstimate": [], "unassigned": [], "overrun": [], "afterWindow": 0.0}
             sl = [{"k": k, "a": first(x["fields"].get("assignee")), "d": done_date(x)} for k, x in sorted(iss.items()) if sk in SHOW_BD and is_story_like(x)]
             for k, x in iss.items():
                 if k in parents:
                     continue
                 f = x["fields"]
-                wls = full_worklogs(x); cut = later_start(f.get("customfield_10020"), ss); pre, inwin, late = split_logs(wls, ss, en, sid in ACTIVE, cut)
+                wls = full_worklogs(x); cut = later_start(f.get("customfield_10020"), max(ss, SPRINT_START.get(sk, ss)));      # a later sprint starts after this sprint's own Jira start (Sprint 22 itself starts on the board after its window opens)
+                pre, inwin, late = split_logs(wls, ss, en, sid in ACTIVE, cut)
                 audit["afterWindow"] += late
-                for l in wls:                                    # time logged after the sprint's end date on Jira: listed on the page with the day it was logged
-                    if log_date(l) > endj and not (cut and log_date(l) >= cut): late_list.append({"k": k, "a": first(l["author"]), "d": log_date(l), "h": round(l["timeSpentSeconds"] / 3600, 2), "c": sid in ACTIVE})
+                for l in wls:                                    # time logged after the sprint's last working day (the end the chart shows): listed on the page with the day it was logged
+                    if log_date(l) > en and not (cut and log_date(l) >= cut): late_list.append({"k": k, "a": first(l["author"]), "d": log_date(l), "h": round(l["timeSpentSeconds"] / 3600, 2), "c": sid in ACTIVE})
                 raw = (f.get("timeoriginalestimate") or 0) / 3600
-                e_ = max(0.0, raw - pre)
+                e_ = max(0.0, raw - pre) if sk in ROLLOVER_SPRINTS else raw      # the rollover rule (minus time logged before the start) applies from Sprint 24, as on the Map and Capacity pages
                 if not f.get("assignee"):
                     audit["unassigned"].append({"k": k, "e": round(e_, 2)}); continue      # no owner, so no person line: listed under Data checks
                 if not raw: audit["noEstimate"].append(k)
                 who = first(f["assignee"]); left = e_; lg = 0.0
                 for d, h, au in sorted(inwin):
-                    ppl[au]["logs"][d] += h; lg += h                  # time logged: counted by author and log date
+                    ppl[who]["logs"][d] += h; lg += h                 # time logged: counted for the ticket's owner (sub-task assignee) and log date, like its estimate, burn and overrun, so a person's row adds up
                     cr = min(h, left); left -= cr                     # burn: hours that reduce this task's estimate; hours beyond the estimate do not reduce other tasks
                     ppl[who]["burn"][d] += cr
                 if lg > e_ + 0.005:
@@ -400,11 +438,12 @@ def main():
             ep = par.get("key") if (par.get("fields", {}).get("issuetype", {}).get("name") == "Epic") else None
             tasks = []
             for s in sorted((y for y in subs if (y["fields"].get("parent") or {}).get("key") == k), key=lambda y: y["key"]):
-                sf = s["fields"]; oe = (sf.get("timeoriginalestimate") or 0) / 3600
+                sf = s["fields"]; oe = (sf.get("timeoriginalestimate") or 0) / 3600; pre = 0.0
                 if sk in ROLLOVER_SPRINTS:
                     pre = sum(l["timeSpentSeconds"] / 3600 for l in full_worklogs(s) if log_date(l) < SPRINT_START.get(sk, "0000"))
                     oe = max(0.0, oe - pre)
-                tasks.append({"key": s["key"], "t": sf["summary"], "a": first(sf.get("assignee")), "h": round(oe, 2), "s": sf["status"]["name"], "ty": sf["issuetype"]["name"]})
+                tasks.append({"key": s["key"], "t": sf["summary"], "a": first(sf.get("assignee")), "h": round(oe, 2), "s": sf["status"]["name"], "ty": sf["issuetype"]["name"],
+                              **({"lp": round(pre, 2)} if pre > 0.004 else {})})      # lp: hours logged before this sprint started, so the ticket panel's time bar uses the same sprint figure as its estimate
                 if sk in DESC_SPRINTS and sf.get("description"): desc[s["key"]] = adf_md(sf["description"]).strip()
                 if sk in SHOW_BD and extras(s): extra[s["key"]] = extras(s)
                 info[s["key"]] = infox(s)
@@ -450,6 +489,7 @@ def main():
     return total
 
 BACKLOG_FROM = 20                    # Backlog section: work that left Sprint 20 or any later sprint without being finished
+MISMOVE_H = 2                         # hours: a sprint added and removed again within this time was a mistake put right (a real re-plan, such as PROD-3767 leaving Sprint 26 after 16 h, is longer)
 BL_CLOSED = set()      # since 17 Dec 2026 Technical Review and In Documentation do not finish anything, so those tickets are listed like any other open work
 BL_FIELDS = ["summary", "status", "assignee", "issuetype", "parent", "timeoriginalestimate", "timespent", "customfield_10044", "customfield_10020", "labels", "created"]
 
@@ -472,6 +512,18 @@ def link_sprints(info):
 def sprint_no(name):
     m = re.search(r"Sprint\s+(\d+)", name or "")
     return int(m.group(1)) if m else None
+
+
+def shift(when, days):
+    """A Jira timestamp moved on by a number of days, in the same format."""
+    t = dt.datetime.fromisoformat(re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", when.replace("Z", "+00:00"))) + dt.timedelta(days=days)
+    return t.isoformat()
+
+
+def ist_date_any(s):
+    """IST date of a Jira timestamp in either form (issue fields use 2026-11-23T11:12:00.000+0530, the sprint field 2026-11-23T05:42:00.000Z)."""
+    try: return dt.datetime.fromisoformat(re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", s.replace("Z", "+00:00"))).astimezone(IST).date().isoformat()
+    except Exception: return ""
 
 
 def began(start, when):
@@ -501,7 +553,8 @@ def build_backlog():
     ign = json.loads(ign_p.read_text()) if ign_p.exists() else {}
     ignore, exclude = set(ign.get("sprint25", [])), set(ign.get("exclude", []))   # ignore: issues that sat in Sprint 25 by mistake and were cleared on 11 Dec 2026; exclude: tickets that are not shown at all
     # Jira's "Sprint was in" search returns nothing on this site, so every open top-level ticket created since Sprint 20 started is read with its change log
-    jql = "project = PROD AND issuetype in standardIssueTypes() AND issuetype != Epic AND statusCategory != Done AND created >= 2026-08-24"
+    # only statuses that finish every ticket type are left out here; finished(x) decides the rest per type (Jira files In Documentation under Done, yet it is open work)
+    jql = 'project = PROD AND issuetype in standardIssueTypes() AND issuetype != Epic AND status not in (Done, "DEPLOYED TO TEST", "Deployed to UAT", "Deployed to Prod") AND created >= 2026-08-24'
     top = [x for x in search(jql, BL_FIELDS, "changelog") if not x["fields"]["issuetype"].get("subtask")]
     keys = [x["key"] for x in top]
     subs = []
@@ -518,20 +571,28 @@ def build_backlog():
     for x in top:
         f, k = x["fields"], x["key"]
         cur = {sprint_no(sp["name"]) for sp in (f.get("customfield_10020") or []) if sp.get("state") in ("active", "future")} - {None}
-        have, last = set(), None                          # walk the Sprint changes in time order
+        added, last = {}, None                            # walk the Sprint changes in time order
         for h in sorted((x.get("changelog") or {}).get("histories", []), key=lambda h: h["created"]):
             for it in h.get("items", []):
                 if it.get("field") != "Sprint": continue
                 before = {sprint_no(n) for n in (it.get("fromString") or "").split(",")} - {None}
                 after = {sprint_no(n) for n in (it.get("toString") or "").split(",")} - {None}
+                for n in after - before: added[n] = h["created"]
                 for n in before - after:
-                    if n < BACKLOG_FROM or (names.get(n) == "future" and not began(starts.get(n), h["created"])): continue          # a sprint that never started is only re-planning; Jira can still call a sprint future after its planned start date has passed (nobody pressed Start), and then a removal is a real move
-                    if k in ignore and h["created"][:10] == "2026-12-11":               # the clean-up of Sprint 25: the date and Sprint 25 itself are not the real move
+                    if n < BACKLOG_FROM or (names.get(n) == "future" and not began(starts.get(n), h["created"])): continue
+                    if added.get(n) and not began(shift(added[n], MISMOVE_H / 24), h["created"]): continue      # added and taken out again within two hours: a mis-move put right, not work leaving the sprint (PROD-3269: 9 minutes in Sprint 20 on 15 Sep)          # a sprint that never started is only re-planning; Jira can still call a sprint future after its planned start date has passed (nobody pressed Start), and then a removal is a real move
+                    if k in ignore and ist_date(h["created"]) == "2026-12-11":               # the clean-up of Sprint 25: the date and Sprint 25 itself are not the real move
                         if n != 25: last = (n, "")
-                    else: last = (n, h["created"][:10])
+                    else: last = (n, ist_date(h["created"]))
+        if not cur:                                       # in no active or coming sprint but still holding closed sprints (Complete sprint leaves them on the ticket): it left the last of them
+            done_sp = [(sprint_no(sp["name"]), sp.get("completeDate") or sp.get("endDate")) for sp in (f.get("customfield_10020") or []) if sp.get("state") == "closed"]
+            done_sp = [(n, d) for n, d in done_sp if n is not None and n >= BACKLOG_FROM]
+            if done_sp:
+                n, d = max(done_sp, key=lambda v: v[0])
+                if not last or n > last[0]: last = (n, ist_date_any(d) if d else "")
         if not last:
             m = re.search(r"--\s*Sprint\s+(\d+)\s+Backlog\s*$", f["summary"])
-            if m and int(m.group(1)) >= BACKLOG_FROM: last = (int(m.group(1)), f["created"][:10])
+            if m and int(m.group(1)) >= BACKLOG_FROM: last = (int(m.group(1)), ist_date(f["created"]))
         if not last: continue
         left_no, left_on = last
         if left_no in cur and len(cur) == 1: continue      # back in the sprint it left: not a backlog item
@@ -547,20 +608,28 @@ def build_backlog():
         else: oe, lg, rem = [round(sum(t[c] for t in tasks), 2) for c in ("h", "l", "r")]
         par = (f.get("parent") or {}).get("key"); sp = f.get("customfield_10044")
         items.append({"k": k, "t": clean(f["summary"]), "ty": f["issuetype"]["name"], "ep": par, "epT": epic_t.get(par, ""), "a": first(f.get("assignee")), "sp": int(sp) if sp else None,
-                      "s": f["status"]["name"], "cr": f["created"][:10], "lab": f.get("labels") or [], "left": left_no, "leftOn": left_on, "now": sorted(cur), "tasks": tasks, "nt": len(tasks), "eo": oe, "lg": lg, "rem": rem})
+                      "s": f["status"]["name"], "cr": ist_date(f["created"]), "lab": f.get("labels") or [], "left": left_no, "leftOn": left_on, "now": sorted(cur), "tasks": tasks, "nt": len(tasks), "eo": oe, "lg": lg, "rem": rem})
     items.sort(key=lambda i: (-i["left"], i["k"]))
     (DATA / "backlog.json").write_text(json.dumps({"asOf": STAMP, "from": BACKLOG_FROM, "sprints": {str(n): st for n, st in sorted(names.items())}, "items": items}, separators=(",", ":")))
     return len(items)
 
 
 
-def scheduled_pull_done_recently(minutes=150, now=None):
-    """The timetable tries each slot three times (GitHub can drop a run); once one scheduled pull has worked, the retries stand down."""
+PULL_SLOTS = [(10, 50), (18, 50)]      # the two daily slots, IST (GitHub crons 20 5 and 20 13 UTC, and the cron-job.org timer)
+
+
+def scheduled_pull_done_recently(now=None):
+    """The timetable tries each slot three times (GitHub can drop or delay a run); once one scheduled pull has worked since the current slot began, the retries stand down.
+    The slot is the latest one that began (10 minutes of slack for an early timer), so a retry that GitHub delays by hours finds the slot already pulled and does not become a third scheduled pull of the day."""
     p = DATA / "runs.json"
     if not p.exists(): return False
     now = now or dt.datetime.now(dt.timezone.utc)
+    ist = now.astimezone(IST)
+    slots = [ist.replace(hour=h, minute=m, second=0, microsecond=0) + dt.timedelta(days=d) for d in (-1, 0) for h, m in PULL_SLOTS]
+    begun = [x for x in slots if x - dt.timedelta(minutes=10) <= ist]
+    since = (max(begun) - dt.timedelta(minutes=10)) if begun else ist - dt.timedelta(hours=24)
     for r in json.loads(p.read_text()):
-        if r.get("trigger") == "schedule" and r.get("ok") and (now - dt.datetime.fromisoformat(r["at"].replace("Z", "+00:00"))).total_seconds() < minutes * 60: return True
+        if r.get("trigger") == "schedule" and r.get("ok") and dt.datetime.fromisoformat(r["at"].replace("Z", "+00:00")) >= since: return True
     return False
 
 
@@ -590,7 +659,7 @@ def record(ok, issues, err=""):
 if __name__ == "__main__":
     if not all(ENV.get(k) for k in ("JIRA_BASE", "JIRA_EMAIL", "JIRA_TOKEN")):
         sys.exit("Missing JIRA_BASE, JIRA_EMAIL or JIRA_TOKEN")
-    if is_scheduled() and scheduled_pull_done_recently():
+    if ENV.get("GITHUB_EVENT_NAME") == "schedule" and scheduled_pull_done_recently():      # only GitHub's own retries stand down; a run started through the relay (a click, or the cron-job.org timer that a click may have joined) always reads Jira
         print("skipped: this slot already has a scheduled pull"); sys.exit(0)
     try:
         n = main(); newest, tries = None, 0
@@ -598,7 +667,7 @@ if __name__ == "__main__":
             try: miss, newest = missing_logs()
             except Exception as ex: print("worklog check skipped:", ex); break
             if not miss: break
-            print("pull missed", len(miss), "worklog(s); reading Jira again"); time.sleep(15); SEEN_LOGS.clear(); SCANNED.clear(); n = main()
+            print("pull missed", len(miss), "worklog(s); reading Jira again"); time.sleep(15); SEEN_LOGS.clear(); SCANNED.clear(); WL_CACHE.clear(); n = main()
     except Exception as ex:
         record(False, None, str(ex)); raise
     try: print('backlog list:', build_backlog(), 'items')

@@ -27,9 +27,9 @@ def nine_day(ctx_factory, mock, leave=None, width=1440):
 def test_burndown_shows_one_planning_day_and_nine_capacity_days(ctx_factory, mock):
     pg = nine_day(ctx_factory, mock); pg.click('[data-tab="bd"]'); pg.click('[data-bdview="overall"]'); pg.wait_for_selector(".term")
     t = pg.locator(".term"); assert t.locator(".sdc").count() == 10 and t.locator(".sdc.plan").count() == 1 and t.locator(".sdc.cap").count() == 9
-    assert [" ".join(c.split()) for c in t.locator(".sdc").all_inner_texts()][:2] == ["MON 9 Planning", "TUE 10 Day 1"]
+    assert [" ".join(c.split()) for c in t.locator(".sdc").all_inner_texts()][:2] == ["MON 9 Planning", "TUE 10 Day 2"]
     tiles = {" ".join(x.split()) for x in t.locator(".sfc").all_inner_texts()}
-    assert tiles == {"CAPACITY PER PERSON 72 h 9 days × 8 h", "WORKING TIME 11:00 – 19:00 IST, every working day", "WORKING DAYS 9 Days 2 to 10", "SPRINT PLANNING 1 day Days 1, no capacity"}, tiles
+    assert tiles == {"CAPACITY PER PERSON 72 h 9 days × 8 h", "WORKING TIME 11:00 – 19:00 IST, every working day", "CAPACITY DAYS 9 Days 2 to 10", "SPRINT PLANNING 1 day Day 1, no capacity"}, tiles
     assert "of 9" in pg.locator("#wcap").inner_text() and "72 hours" in pg.locator("#capov").inner_text() and "216 hours" in pg.locator("#capov").inner_text()
 
 

@@ -118,7 +118,8 @@ def test_toast_compact_and_leaves_in_3_5_seconds(page):
 
 def test_error_toast_also_short(page):
     page.evaluate("notify({kind: 'error', title: 'Refresh failed', text: 'x', ms: 9000})"); page.wait_for_selector(".tst.on")
-    page.clock.run_for(4400); page.clock.run_for(400); assert page.locator(".tst").count() == 0       # an old 9 s request is capped at 4 s
+    page.clock.run_for(4400); page.clock.run_for(400); assert page.locator(".tst").count() == 1       # a message that asks for 9 s (the refresh limit notices do) keeps it, up to 15 s
+    page.clock.run_for(4400); page.clock.run_for(400); assert page.locator(".tst").count() == 0
 
 
 def test_hover_card_does_not_cover_the_details_just_opened(page):

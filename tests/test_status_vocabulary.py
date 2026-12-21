@@ -45,4 +45,4 @@ def test_the_page_lists_and_info_boxes_match(page):
     assert "Technical Review" not in str(tip) and "does not involve any deployment" in tip["note"] and "documentation-task" in tip["note"] and "documentation, reporting or audit work" in tip["note"]
     grp = dict(tip["groups"]); assert set(grp["User story"]) == set(R.STORY_DONE) and set(grp["Epic"]) == set(R.EPIC_DONE)
     assert [k for k in grp if k.startswith("Sub-task")] and set(grp[[k for k in grp if k.startswith("Sub-task")][0]]) == set(R.TASK_DONE)
-    s = page.evaluate("() => TT.success.rows.map(r => r.join(' ')).join(' | ')"); assert "Technical Review" not in s and "does not involve any deployment" in s
+    s = page.evaluate("() => TT.success.rows.map(r => r.join(' ')).join(' | ') + ' | ' + TT.success.note + ' | ' + JSON.stringify(TT.success.groups)"); assert "Technical Review" not in s and "does not involve any deployment" in s

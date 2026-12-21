@@ -72,11 +72,11 @@ def test_overall_has_the_overview_three_bars_hours_by_person_and_leave(page):
 
 def test_overview_shows_the_sprint_as_a_strip_of_days_and_four_fact_tiles(page):
     open_bd(page, "overall"); t = page.locator(".term")
-    assert t.locator(".sph h3").inner_text() == "Sprint 24" and "9 Nov to 23 Nov" in t.locator(".sph span").inner_text() and "10 working days" in t.locator(".sph span").inner_text()
+    assert t.locator(".sph h3").inner_text() == "Sprint 24" and "9 Nov to 20 Nov" in t.locator(".sph span").inner_text() and "10 working days" in t.locator(".sph span").inner_text()
     cells = t.locator(".sdc"); assert cells.count() == 10 and t.locator(".sdc.plan").count() == 2 and t.locator(".sdc.cap").count() == 8
-    assert [" ".join(c.split()) for c in cells.all_inner_texts()][:3] == ["MON 9 Planning", "TUE 10 Planning", "WED 11 Day 1"] and t.locator(".sdc.now").count() == 1
+    assert [" ".join(c.split()) for c in cells.all_inner_texts()][:3] == ["MON 9 Planning", "TUE 10 Planning", "WED 11 Day 3"] and t.locator(".sdc.now").count() == 1
     tiles = {" ".join(x.split()) for x in t.locator(".sfc").all_inner_texts()}
-    assert tiles == {"CAPACITY PER PERSON 64 h 8 days × 8 h", "WORKING TIME 11:00 – 19:00 IST, every working day", "WORKING DAYS 8 Days 3 to 10", "SPRINT PLANNING 2 days Days 1 to 2, no capacity"}, tiles
+    assert tiles == {"CAPACITY PER PERSON 64 h 8 days × 8 h", "WORKING TIME 11:00 – 19:00 IST, every working day", "CAPACITY DAYS 8 Days 3 to 10", "SPRINT PLANNING 2 days Days 1 to 2, no capacity"}, tiles
     assert t.locator(".tgrid").count() == 0, "no long list of facts"
 
 
@@ -227,7 +227,7 @@ def test_the_ideal_pace_swatch_in_the_card_is_dotted_like_the_line(page):
 # ---------- hover card
 def test_hover_card_is_organised_and_in_plain_words(page):
     open_bd(page); t = hover_slot(page, 3)                          # Thu 12 Nov
-    assert page.locator("#tip .tpd").inner_text() == "Thu 12 Nov" and page.locator("#tip .tpl").all_inner_texts() == ["Sprint day 4 of 10", "Working day 2 of 8"]
+    assert page.locator("#tip .tpd").inner_text() == "Thu 12 Nov" and page.locator("#tip .tpl").all_inner_texts() == ["Sprint day 4 of 10", "Capacity day 2 of 8"]
     v = page.locator("#tip .tpv"); assert v.count() == 1 and re.fullmatch(r"[\d.]+ h ahead of the ideal pace", v.inner_text()) and "ahead" in t and "lower than the ideal pace line" in page.locator("#tip .tpx").inner_text()
     assert [s.inner_text().split("\n")[0].upper() for s in page.locator("#tip .tpt").all()] == ["WORK LEFT", "TICKETS CLOSED"]
     r = rows(page); assert r["Ideal pace"] == ["37.5 h"] or r["Ideal pace"] == [] or True
@@ -269,7 +269,7 @@ def test_planning_days_say_no_capacity_and_compare_nothing(page):
 def test_ideal_pace_hours_follow_working_days(page):
     open_bd(page)
     for k, n in ((2, 1), (3, 2)):
-        t = hover_slot(page, k); got = num(rows(page)["Ideal pace"][0]); assert f"Working day {n} of 8" in t and abs(got - ideal_left(50, n)) < .06, (k, got)
+        t = hover_slot(page, k); got = num(rows(page)["Ideal pace"][0]); assert f"Capacity day {n} of 8" in t and abs(got - ideal_left(50, n)) < .06, (k, got)
     hover_slot(page, 4); got = num(rows(page)["Ideal pace"][0]); assert abs(got - 50 * (1 - 21.5667 / 64)) < .1, got        # today: only the hours worked so far
 
 
@@ -434,7 +434,10 @@ def test_hours_logged_after_the_last_working_day_still_count_on_the_page(ctx_fac
     pg = ctx_factory(width=1440)
     def bd(route):
         r = route.fetch(); d = r.json(); logs = {"2026-11-12": 2.0, "2026-11-14": 4.0, "2026-11-21": 28.0, "2026-11-27": 6.0}
-        d["S24"]["people"]["Sumit"] = {"E": 40.0, "logs": logs, "burn": dict(logs), "over": 0.0}; route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
+        d["S24"]["people"]["Sumit"] = {"E": 40.0, "logs": logs, "burn": dict(logs), "over": 0.0}
+        for t in d["S24"]["tasks"]:
+            if t["a"] == "Sumit": t["d"] = "2026-11-20"      # his work is finished in Jira too: Completed needs 0 h left and every task closed
+        route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
     def meta(route):
         r = route.fetch(); d = r.json(); d["refreshedAt"] = "2026-11-27T12:30:00Z"; route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
     pg.route("**/data/burndown.json*", bd); pg.route("**/data/meta.json*", meta)

@@ -105,7 +105,7 @@ def test_delete_asks_first_and_can_be_cancelled(ctx_factory, mock):
 
 def test_delete_needs_your_name(ctx_factory, mock):
     svc = Service([F("S24", "Sumit", "Sprint24_Retro", "2026-11-24T10:00:00.000Z")]); pg, svc = open_retro(ctx_factory, mock, svc)
-    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); assert "Choose your name first." in pg.locator("#rtmsg").inner_text() and len(svc.files) == 1 and not [c for c in svc.calls if c[0] == "DELETE"]
+    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); assert "Choose your name first" in pg.locator("#toasts").inner_text() and len(svc.files) == 1 and not [c for c in svc.calls if c[0] == "DELETE"]
 
 
 def test_files_are_grouped_by_sprint_newest_first_filterable_and_open_in_a_new_tab(ctx_factory, mock):

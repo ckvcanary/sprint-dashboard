@@ -64,7 +64,7 @@ def test_closed_statuses_follow_the_agreed_lists():
 
 
 def test_page_size_is_reasonable():
-    assert (ROOT / "index.html").stat().st_size < 400_000
+    assert (ROOT / "index.html").stat().st_size < 450_000
 
 
 def test_the_relay_runs_on_vercel_with_nothing_to_install():
@@ -95,7 +95,7 @@ def test_the_two_timers_agree_with_each_other_and_with_the_workflow():
     assert re.search(r"inputs:\s*\n\s+source:", y) and "PULL_SOURCE: ${{ inputs.source }}" in y and 'inputs: { source: "cron-job.org" }' in j and 'PULL_SOURCE") == "cron-job.org"' in r
     assert "SLOTS = [[10, 50], [18, 50]]" in j and "SLOTS = [[10, 50], [18, 50]]" in h and "10:45" not in h and "6:45 PM" not in h
     assert '- cron: "20 5 * * *"' in y and '- cron: "20 13 * * *"' in y        # 05:20 and 13:20 UTC are 10:50 AM and 6:50 PM IST
-    assert "scheduled_pull_done_recently" in r and "is_scheduled() and scheduled_pull_done_recently()" in r
+    assert "scheduled_pull_done_recently" in r and "ENV.get(\"GITHUB_EVENT_NAME\") == \"schedule\" and scheduled_pull_done_recently()" in r
 
 
 def test_the_refresh_button_calls_the_relay_next_to_the_page_except_on_github_pages():

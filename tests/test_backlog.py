@@ -184,7 +184,9 @@ def test_phone_cards_are_tidy(ctx_factory, mock, w):
       document.querySelectorAll('.bkt2 tr').forEach(tr => { const cs = [...tr.cells].filter(c => getComputedStyle(c).display !== 'none'); const b = tr.getBoundingClientRect();
         if (b.left < -1 || b.right > W + 1) bad.push('card off screen ' + Math.round(b.right));
         cs.forEach(c => { const rr = c.getBoundingClientRect(); if (rr.right > b.right + 1 || rr.left < b.left - 1) bad.push('cell outside its card: ' + (c.dataset.l || '')); if (!c.innerText.trim() && !c.querySelector('input')) bad.push('empty row shown: ' + (c.dataset.l || '')); });
-        const rows = cs.filter(c => c !== cs[0] && c.dataset.l && !c.classList.contains('bkt') && c.querySelector('.v, b, .bst')); const rights = rows.map(c => Math.round((c.lastElementChild || c).getBoundingClientRect().right)); if (rights.length > 1 && Math.max(...rights) - Math.min(...rights) > 2) bad.push('values not aligned on the right: ' + rights.join(','));
+        const rows = cs.filter(c => c !== cs[0] && c.dataset.l && !c.classList.contains('bkt') && c.querySelector('.v, b, .bst')); const rights = rows.map(c => Math.round((c.lastElementChild || c).getBoundingClientRect().right));
+        if (getComputedStyle(tr).display === 'grid') { rows.forEach(c => { const v = (c.lastElementChild || c).getBoundingClientRect(), cr = c.getBoundingClientRect(); if (Math.abs(v.left - cr.left) > 2) bad.push('value not under its label: ' + c.dataset.l); }); return; }      // 721 to 1120 px: four-column card, label over value (audit BL08)
+        if (rights.length > 1 && Math.max(...rights) - Math.min(...rights) > 2) bad.push('values not aligned on the right: ' + rights.join(','));
       }); return bad; }""")
     assert not r, r
     assert pg.evaluate("document.documentElement.scrollWidth") <= w + 1
@@ -193,7 +195,7 @@ def test_phone_cards_are_tidy(ctx_factory, mock, w):
 def test_stat_cards_add_up_with_the_data(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock)
     vals = pg.locator(".pplstats .stat b").all_inner_texts()
-    assert vals[0] == str(len(DATA["items"])) and vals[1] == str(sum(i["nt"] for i in DATA["items"])) and num(vals[2]) == round(sum(i["rem"] for i in DATA["items"]), 1) and vals[3] == str(sum(1 for i in DATA["items"] if i["now"]))
+    assert vals[0] == str(len(DATA["items"])) and vals[1] == str(sum(i["nt"] if i["tasks"] else 1 for i in DATA["items"]))      # a story with no sub-tasks counts as one task and num(vals[2]) == round(sum(i["rem"] for i in DATA["items"]), 1) and vals[3] == str(sum(1 for i in DATA["items"] if i["now"]))
 
 
 def test_the_heading_explains_what_counts_as_backlog(ctx_factory, mock):

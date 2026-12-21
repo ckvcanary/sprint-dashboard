@@ -41,8 +41,8 @@ SCEN = {
     "no_leave_45h": dict(people=people(Nikita=(45, {"2026-11-11": 5, "2026-11-12": 5}, {"2026-11-11": 5, "2026-11-12": 5}), Sumit=(16, {"2026-11-11": 8, "2026-11-12": 8}, {"2026-11-11": 8, "2026-11-12": 8}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5}))),
     "leave_flips_the_verdict": dict(people=people(Nikita=(45, {"2026-11-11": 5, "2026-11-12": 5}, {"2026-11-11": 5, "2026-11-12": 5}), Sumit=(16, {"2026-11-11": 8, "2026-11-12": 8}, {"2026-11-11": 8, "2026-11-12": 8}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5})),
                                     leave_form="calendar", leave=[{"name": "Nikita", "date": "2026-11-17", "hours": 8}, {"name": "Nikita", "date": "2026-11-18", "hours": 8}, {"name": "Nikita", "date": "2026-11-19", "hours": 8}]),
-    "not_achievable": dict(people=people(Nikita=(70, {"2026-11-11": 5, "2026-11-12": 5}, {"2026-11-11": 5, "2026-11-12": 5}), Sumit=(16, {"2026-11-11": 8, "2026-11-12": 8}, {"2026-11-11": 8, "2026-11-12": 8}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5}))),
-    "sprint_over": dict(asof="2026-11-24T05:00:00Z", people=people(Nikita=(18, {"2026-11-11": 9, "2026-11-12": 9}, {"2026-11-11": 9, "2026-11-12": 9}),
+    "not_achievable": dict(close=["Sumit"], people=people(Nikita=(70, {"2026-11-11": 5, "2026-11-12": 5}, {"2026-11-11": 5, "2026-11-12": 5}), Sumit=(16, {"2026-11-11": 8, "2026-11-12": 8}, {"2026-11-11": 8, "2026-11-12": 8}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5}))),
+    "sprint_over": dict(asof="2026-11-24T05:00:00Z", close=["Nikita"], people=people(Nikita=(18, {"2026-11-11": 9, "2026-11-12": 9}, {"2026-11-11": 9, "2026-11-12": 9}),
                                                                    Sumit=(16, {"2026-11-11": 8, "2026-11-12": 4}, {"2026-11-11": 8, "2026-11-12": 4}), Aditi=(16, {"2026-11-11": 5}, {"2026-11-11": 5}))),
     # the rule: every capacity day covers one equal chunk of the original estimate, so expected log = (estimate / capacity days) x capacity days passed
     "chunk": dict(asof="2026-11-16T13:30:00Z", people=people(Nikita=(51, {"2026-11-11": 8, "2026-11-12": 8, "2026-11-13": 5, "2026-11-16": 5}, {"2026-11-11": 8, "2026-11-12": 8, "2026-11-13": 5, "2026-11-16": 5}),      # 51 h over 8 days = 6.375 h a day, 4 days passed = 25.5 h expected, 26 h logged
@@ -54,7 +54,7 @@ SCEN = {
 
 
 # ---------- the independent model ----------
-def model(sc):
+def model(sc, tasks=()):
     asof = sc.get("asof", BASE_ASOF)
     ist = __import__("datetime").datetime.fromisoformat(asof.replace("Z", "+00:00")) + __import__("datetime").timedelta(hours=5, minutes=30)
     ad, hh = ist.date().isoformat(), ist.hour + ist.minute / 60
@@ -80,7 +80,7 @@ def model(sc):
         exp = p["E"] * used / cap if cap > 0 else 0          # (original estimate / capacity days) x capacity days passed
         miss = max(0, exp - logged)
         if p["E"] <= .05: verdict = "No work planned"
-        elif remain <= .05: verdict = "Completed"       # the whole estimate is done: no work left, sprint over or not
+        elif remain <= .05: n_open = sum(1 for t in tasks if t.get("a") == n and not t.get("d")); verdict = "Completed" if not n_open else "Not completed" if late else "Achievable"      # 0 h left is Completed only when every task of the person is closed too
         elif late: verdict = "Not completed"
         else: verdict = "Not achievable" if gap > .05 else "Achievable"
         flag = "Not started" if el <= 0 else "Well behind pace" if miss > 8 else "Behind pace" if miss > .05 else "On pace"
@@ -105,8 +105,12 @@ def remaining_at(M, h, ad, el):
 # ---------- page helpers ----------
 def load(ctx_factory, mock, name, width=1440):
     sc = SCEN[name]; pg = ctx_factory(width=width)
+    TK = []
     def bd(route):
-        r = route.fetch(); d = r.json(); d["S24"]["people"] = sc["people"]; route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
+        r = route.fetch(); d = r.json(); d["S24"]["people"] = sc["people"]
+        for t in d["S24"].get("tasks", []):
+            if t.get("a") in sc.get("close", ()) and not t.get("d"): t["d"] = "2026-11-12"      # the scenario says this person's work is finished, so the tasks are closed too
+        TK[:] = d["S24"].get("tasks", []); route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
     pg.route("**/data/burndown.json*", bd)
     if "leave" in sc: pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps({"_all": sc["leave"]} if sc.get("leave_form") == "calendar" else {"S24": sc["leave"]}), content_type="application/json"))
     if "asof" in sc:
@@ -114,7 +118,7 @@ def load(ctx_factory, mock, name, width=1440):
             r = route.fetch(); d = r.json(); d["refreshedAt"] = sc["asof"]; route.fulfill(response=r, body=json.dumps(d), content_type="application/json")
         pg.route("**/data/meta.json*", meta)
     pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#tabs"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="bd"]'); pg.wait_for_selector(".seg")
-    M, info = model(sc)
+    M, info = model(sc, TK)
     return pg, M, info
 
 
@@ -180,7 +184,7 @@ def test_overall_bars_and_the_working_out_agree(ctx_factory, mock, name):
     else: assert "Leave taken off" not in t
     m = re.search(r"\(([\d.]+) hours\) − \(([\d.]+) hours used\) = ([\d.]+) hours", t)
     assert m and near(float(m.group(1)) - float(m.group(2)), float(m.group(3)), .15), t           # the sum shown in words is itself correct
-    fits = remain <= left + .05
+    fits = remain <= left + .05 and all(m["remain"] <= m["left"] + .05 or m["remain"] <= .05 for m in M.values())      # the team fits only when every person fits (audit BD12): one person's spare time does not cover another's shortfall
     assert ("to spare" in b["Remaining estimate"][3]) == fits and ("more than the time left" in b["Remaining estimate"][3]) == (not fits)
     assert pg.locator("#capov .meter3 i").nth(2).get_attribute("class") == ("a" if fits else "r")
 
@@ -257,7 +261,7 @@ def test_before_the_sprint_starts_nothing_is_used(ctx_factory, mock):
 def test_leave_changes_capacity_expected_log_and_time_left(ctx_factory, mock):
     pg, M, info = load(ctx_factory, mock, "leave"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#leavep")
     t = pg.locator("#leavep").inner_text()
-    for who, date in (("Sumit", "Thu 12 Nov"), ("Sumit", "Fri 13 Nov"), ("Aditi", "Wed 11 Nov")): assert who in t and date in t, t
+    for who, date in (("Sumit", "Thu 12 Nov"), ("Sumit", "Fri 13 Nov"), ("Aditi", "Wed 11 – Fri 13 Nov · 3 days")): assert who in t and date in t, t      # Aditi's three full days are one period; Sumit's two days have different hours, so two rows
     cap = {r[0]: r[1:] for r in cells(pg, "#leavecap")}; assert cap == {"Sumit": ["64", "2", "10", "54"], "Aditi": ["64", "3", "24", "40"]}, cap
     pg.select_option("#bdwho", "Sumit"); b = bars(pg, "#capper")
     assert near(b["Capacity used"][1], 54) and "(64 hours) − (10 hours of leave) = 54 hours" in pg.locator("#capper .calc").inner_text()

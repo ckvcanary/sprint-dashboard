@@ -18,9 +18,10 @@ async function listFiles() {
   do { const r = await blob.list({ prefix: "retro/", cursor, limit: 1000 }); out.push(...r.blobs.map(parse).filter(Boolean)); cursor = r.hasMore ? r.cursor : null; } while (cursor);
   return out.sort((a, b) => (a.at < b.at ? 1 : -1));
 }
-async function usedToday(now) {
-  const r = await blob.list({ prefix: "retrolog/", limit: 1000 });
-  return r.blobs.filter(b => now - new Date(b.uploadedAt).getTime() < DAY_MS).length;
+async function usedToday(now) {      // reads every page of the log (one page holds 1000 entries), so the daily limit keeps working as the log grows
+  let n = 0, cursor;
+  do { const r = await blob.list({ prefix: "retrolog/", limit: 1000, cursor }); n += r.blobs.filter(b => now - new Date(b.uploadedAt).getTime() < DAY_MS).length; cursor = r.hasMore ? r.cursor : null; } while (cursor);
+  return n;
 }
 const logAction = (action, by, what, now) => blob.put("retrolog/" + now + "__" + action + "__" + by + "__" + String(what).replace(/[^A-Za-z0-9._-]+/g, "_").slice(0, 90) + ".txt", action + " " + what + " by " + by + " at " + new Date(now).toISOString(), { access: "private", contentType: "text/plain", allowOverwrite: true });
 async function bodyOf(req) {
@@ -54,7 +55,8 @@ module.exports = async (req, res) => {
         if (!r || r.statusCode !== 200) return res.status(404).json({ state: "missing" });
         const name = q.file.split("__").slice(2).join("__");
         res.setHeader("Content-Type", "application/pdf"); res.setHeader("Content-Disposition", (q.download === "1" ? "attachment" : "inline") + '; filename="' + name.replace(/"/g, "") + '"');      // inline: the dashboard shows it in its viewer; download=1: it is saved to the computer
-        res.setHeader("Content-Security-Policy", "frame-ancestors 'self' " + ORIGINS.join(" "));      // only the dashboard may show it inside a page res.setHeader("Cache-Control", "private, max-age=60"); res.setHeader("X-Content-Type-Options", "nosniff");
+        res.setHeader("Content-Security-Policy", "frame-ancestors 'self' " + ORIGINS.join(" "));      // only the dashboard may show it inside a page
+        res.setHeader("Cache-Control", "private, max-age=60"); res.setHeader("X-Content-Type-Options", "nosniff");
         res.status(200);
         const reader = r.stream.getReader();
         for (;;) { const { done, value } = await reader.read(); if (done) break; res.write(Buffer.from(value)); }
@@ -76,7 +78,7 @@ module.exports = async (req, res) => {
         const part = +q.part, of = +q.of, id = q.id || "";
         if (!(Number.isInteger(part) && Number.isInteger(of) && of >= 2 && of <= 4 && part >= 1 && part <= of) || !/^[a-z0-9]{8,24}$/.test(id)) return res.status(400).json({ state: "refused", detail: "Bad upload" });
         if (buf.length > PART_MAX) return res.status(413).json({ state: "refused", detail: "The file is larger than 5 MB" });
-        if (await sweepTmp(now) > 20) return res.status(429).json({ state: "limit", limit: LIMIT });
+        if (await sweepTmp(now) > 20) return res.status(429).json({ state: "limit", reason: "parts", limit: LIMIT });
         await blob.put("retro-tmp/" + id + "/" + part, buf, { access: "private", contentType: "application/octet-stream", allowOverwrite: true });
         if (part < of) return res.status(200).json({ state: "part", part });
         const got = [];
@@ -87,13 +89,13 @@ module.exports = async (req, res) => {
       if (buf.slice(0, 5).toString("latin1") !== "%PDF-") return res.status(400).json({ state: "refused", detail: "Only PDF files can be added" });
       const path = "retro/" + q.sprint + "/" + now + "__" + q.by + "__" + clean(q.name) + ".pdf";
       const r = await blob.put(path, buf, { access: "private", contentType: "application/pdf", allowOverwrite: false });
-      await logAction("upload", q.by, path, now);
+      await logAction("upload", q.by, path, now);      // logged after the file is saved, so the log never records an upload that failed
       return res.status(200).json({ state: "saved", file: parse({ pathname: r.pathname, size: buf.length, uploadedAt: now }) });
     }
     if (req.method === "DELETE") {
       if (!FILE_RE.test(q.file || "")) return res.status(400).json({ state: "refused", detail: "Bad file" });
       await blob.del(q.file);
-      await logAction("delete", q.by, q.file, now);
+      await logAction("delete", q.by, q.file, now);      // logged after the delete worked, so the log never records a delete that failed
       return res.status(200).json({ state: "deleted" });
     }
     return res.status(405).json({ state: "denied" });

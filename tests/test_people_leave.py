@@ -122,7 +122,7 @@ def test_epic_and_user_story_text_has_the_same_font_size_and_weight(page):
 
 def test_epics_view_lines_up_every_epic(page):
     open_people(page, view="epic")
-    assert texts(page, ".plist .ptr:not(.hd) .t") == ["Shared Microservices 1 user story · 2 tasks · 1 pts", "Zippy ATS Registration 1 user story · 3 tasks · 8 pts", "Stories without an epic 1 user story · 1 task"]
+    assert texts(page, ".plist .ptr:not(.hd) .t") == ["Shared Microservices 1 user story · 2 tasks · 1 pt", "Zippy ATS Registration 1 user story · 3 tasks · 8 pts", "Stories without an epic 1 user story · 1 task"]
     assert page.locator(".pe, .ps").count() == 0 and page.locator(".plist .ptr.hd").count() == 1
     assert texts(page, ".plist .ptr:not(.hd) .k") == ["PROD-9002", "PROD-9001", "–"]
 
@@ -235,7 +235,7 @@ def test_selecting_a_saved_day_shows_its_length_and_allows_removal(ctx_factory, 
 def test_length_choices_full_half_and_your_own_hours(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock); day(pg, "2026-11-17").click()
     assert pg.locator('[data-lvmode="full"]').get_attribute("aria-selected") == "true" and pg.locator("#lvh").count() == 0
-    assert [x.strip() for x in pg.locator(".lvseg button").all_inner_texts()] == ["Full day · 8 h", "Half day · 4 h", "Choose hours"]
+    assert [x.strip().replace("\u00a0", " ") for x in pg.locator(".lvseg button").all_inner_texts()] == ["Full day · 8 h", "Half day · 4 h", "Choose hours"]
     pg.click('[data-lvmode="half"]'); assert pg.locator('[data-lvmode="half"]').get_attribute("aria-selected") == "true" and pg.locator("#lvsave").is_enabled()
     pg.click('[data-lvmode="custom"]'); h = pg.locator("#lvh"); assert h.is_visible()
     for bad in ["9", "0", "0.3", "", "-1"]:
@@ -577,7 +577,7 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
     cap_row = pg.evaluate("[...document.querySelectorAll('#leavecap tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
     assert cap_row == [["Aditi", "72", "2", "16", "56"]], cap_row
     days = pg.evaluate("[...document.querySelectorAll('#leavep table:first-of-type tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
-    assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 Dec", "Tue 8 Dec"] and "(planning)" in days[0][2] and days[0][4] == "No capacity that day" and days[1][4] == "0"
+    assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 – Tue 8 Dec · 2 days"] and "(planning)" in days[0][2] and days[0][4] == "No capacity" and days[1][4] == "0" and days[1][3] == "16"      # the two full days are one period
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="overall"]'); assert pg.locator("#capov").inner_text()
 
 
@@ -685,6 +685,6 @@ def test_scrum_shows_the_ticket_number_of_every_epic_and_user_story_and_the_type
     ep = pg.locator("details.pe > summary .tt").all_inner_texts(); assert ep and all(("PROD-" in t) for t in ep if "without an epic" not in t), ep
     st = pg.locator("details.ps > summary .tt").all_inner_texts(); assert st and all(t.startswith("PROD-") for t in st), st
     types = {t.strip() for t in pg.locator("details.ps .ptr .t small").all_inner_texts()}; assert types <= {"Story sub-task", "Bug sub-task", "Sub-task", "New Feature sub-task", "User story"} and {"Story sub-task", "Bug sub-task"} <= types, types
-    pg.click('[data-pv="task"]'); sm = [t.strip() for t in pg.locator(".ptr .t small").all_inner_texts()]; assert sm and all(x.split(" · ")[0] in ("Story sub-task", "Bug sub-task", "Sub-task", "New Feature sub-task", "User story") for x in sm), sm[:4]
+    pg.click('[data-pv="task"]'); sm = [t.strip() for t in pg.locator(".ptr .t small").all_inner_texts()]; assert sm and all(x.split(" · ")[0] in ("Story sub-task", "Bug sub-task", "Sub-task", "New Feature sub-task", "User story", "User story with no sub-tasks") for x in sm), sm[:4]
     pg.click('[data-pv="story"]'); keys = pg.locator('.ptr[data-pk="s"] .k').all_inner_texts(); assert keys and all(k.startswith("PROD-") for k in keys)
     pg.click('[data-pv="epic"]'); keys = pg.locator('.ptr[data-pk="e"] .k').all_inner_texts(); assert keys and all(k.startswith("PROD-") or k == "–" for k in keys)

@@ -93,7 +93,7 @@ def closed_day(x, ds):
     return dt.datetime.strptime(t, "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat()
 
 
-P = collections.defaultdict(lambda: {"E": 0.0, "logs": collections.defaultdict(float), "burn": collections.defaultdict(float), "over": 0.0})
+P = collections.defaultdict(lambda: {"E": 0.0, "logs": collections.defaultdict(float), "burn": collections.defaultdict(float), "over": 0.0, "open": 0})
 task_close, over, noest, unassigned = {}, [], [], []
 for k in leaf:
     x = iss[k]; f = x["fields"]; raw = (f.get("timeoriginalestimate") or 0) / 3600; L = logs_of(x)
@@ -106,6 +106,7 @@ for k in leaf:
         c = min(h, left); left -= c; P[who]["burn"][d] += c
     if lg > e + .005: P[who]["over"] += lg - e; over.append(k)
     P[who]["E"] += e
+    cd = closed_day(x, STORY_DONE if is_story(x) else TASK_DONE); P[who]["open"] += 0 if cd and cd <= "2026-11-23" else 1      # open at Jira's sprint end (23 Nov): Completed needs every task closed
     if not is_story(x): task_close[k] = closed_day(x, TASK_DONE)
 story_close = {k: closed_day(iss[k], STORY_DONE) for k in iss if is_story(iss[k])}
 eps = {iss[k]["fields"]["parent"]["key"] for k in iss if is_story(iss[k]) and (iss[k]["fields"].get("parent") or {}).get("fields", {}).get("issuetype", {}).get("name") == "Epic"}
@@ -170,7 +171,7 @@ def model(n, p):
     used = used_at(EL); remain, left = max(0, p["E"] - burned), max(0, capP - used); exp = p["E"] * used / capP if capP > 0 else 0; miss = max(0, exp - logged); gap = remain - left     # expected log = (original estimate / capacity days) x capacity days passed
     st = "Not started" if EL <= 0 else "Well behind pace" if miss > 8 else "Behind pace" if miss > .05 else "On pace"
     late = asof.date().isoformat() > WD[-1]
-    vd = "No work planned" if p["E"] <= .05 else "Completed" if remain <= .05 else ("Not completed" if late else ("Not achievable" if gap > .05 else "Achievable"))      # nothing left is Completed, sprint over or not
+    vd = "No work planned" if p["E"] <= .05 else "Completed" if remain <= .05 and not p.get("open") else ("Not completed" if late else ("Not achievable" if gap > .05 else "Achievable"))      # nothing left is Completed, sprint over or not
     return dict(E=p["E"], logged=logged, remain=remain, over=max(0, logged - burned), exp=exp, miss=miss, left=left, st=st, cap=capP, used=used, leave=sum(lv.values()), vd=vd, used_at=used_at)
 M = {n: model(n, p) for n, p in people.items()}
 tot = lambda k: sum(m[k] for m in M.values())

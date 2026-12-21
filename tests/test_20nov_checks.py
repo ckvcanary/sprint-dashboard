@@ -114,13 +114,14 @@ def test_status_shown_in_the_panel_and_the_day_list_is_the_status_in_the_data(pa
     for key in ("PROD-9111", "PROD-9112", "PROD-9122"):
         page.evaluate(f"closeD(); openItem('t', '{key}')"); page.wait_for_timeout(250)
         want = page.evaluate(f"T['{key}'].s"); got = page.evaluate("() => [...document.querySelectorAll('#drawer .fact')].find(f => /status/i.test(f.textContent)).querySelector('b').textContent.trim()")
-        assert got == want, (key, got, want)
+        assert got.startswith(want), (key, got, want)      # the drawer adds an Open or Closed tag after the status
 
 
 def test_sprint_success_box_lists_what_closes_each_kind_of_ticket(page):
     from test_info_tips import hover
     open_bd(page); t = hover(page, page.locator("#wsuccess .ibtn")); x = t.inner_text()
     L = lists(page)
-    assert "Epic is closed in" in x and ", ".join(L["EPIC_CLOSED"]) in x and "User story is closed in" in x and ", ".join(L["STORY_CLOSED"]) in x
-    assert "Sub-task is closed in" in x and ", ".join(L["TASK_CLOSED"]) in x
-    assert "documentation-task" in x and "does not involve any deployment" in x and "audit work" in x and "Technical Review" not in x      # Done is the closing status; the label says what kind of work it was
+    xl = x.lower(); chips = page.evaluate("() => [...document.querySelectorAll('#gtip .ttg')].map(g => [g.querySelector('.tpt').innerText.trim().toLowerCase(), [...g.querySelectorAll('.tchip')].map(c => c.innerText.trim())])")
+    assert [c[0] for c in chips] == ["epic is closed in", "user story is closed in", "sub-task is closed in"]
+    assert chips[0][1] == L["EPIC_CLOSED"] and chips[1][1] == L["STORY_CLOSED"] and chips[2][1] == L["TASK_CLOSED"], chips
+    assert "documentation-task" in x and "does not involve any deployment" in x and "audit work" in x and "Technical Review" not in x and xl      # Done is the closing status; the label says what kind of work it was

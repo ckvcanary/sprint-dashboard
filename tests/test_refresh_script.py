@@ -142,3 +142,8 @@ def test_time_belongs_to_the_sprint_of_its_ticket_not_the_sprint_running_on_the_
 def test_jira_writes_the_new_status_in_capitals_and_the_dashboard_normalises_it():
     x = {"fields": {"status": {"name": "DEPLOYED TO TEST"}}, "changelog": {"histories": [{"items": [{"field": "status", "fromString": "In Testing", "toString": "DEPLOYED TO TEST"}, {"field": "Sprint", "toString": "DEPLOYED TO TEST"}]}]}}
     R.fix_status(x); assert x["fields"]["status"]["name"] == "Deployed to Test" and x["changelog"]["histories"][0]["items"][0]["toString"] == "Deployed to Test" and x["changelog"]["histories"][0]["items"][1]["toString"] == "DEPLOYED TO TEST", "only status changes are renamed"
+
+
+def test_only_githubs_own_schedule_stands_down(monkeypatch):
+    src = (ROOT / "scripts" / "refresh.py").read_text()
+    assert 'if ENV.get("GITHUB_EVENT_NAME") == "schedule" and scheduled_pull_done_recently():' in src, "a run started through the relay (a click, or the cron-job.org timer a click may have joined) must always read Jira"

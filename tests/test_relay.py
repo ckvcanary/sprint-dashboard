@@ -10,7 +10,7 @@ HARNESS = """async ({src, origin, method, runs, runsStatus, dispatchStatus, twic
   const calls = []; const process = {env: {GH_TOKEN: 'test-token'}};
   runs = runs.map(r => r.ago != null ? Object.assign({}, r, {updated_at: new Date(Date.now() - r.ago * 1000).toISOString(), run_started_at: new Date(Date.now() - r.ago * 1000).toISOString()}) : r);
   const fetch = async (url, opt) => { calls.push({url, method: (opt||{}).method || 'GET', auth: ((opt||{}).headers||{}).Authorization, body: (opt||{}).body});
-    if (url.includes('/runs')) return {ok: runsStatus === 200, status: runsStatus, json: async () => ({workflow_runs: runs, total_count: total == null ? runs.length : total})};
+    if (url.includes('/runs')) return {ok: runsStatus === 200, status: runsStatus, json: async () => ({workflow_runs: runs, total_count: url.includes('leave.yml') ? 0 : (total == null ? runs.length : total)})};      // leave saves: none unless a test says so
     return {ok: dispatchStatus === 204, status: dispatchStatus}; };
   const module = {exports: {}}; new Function('module', 'process', 'fetch', 'Date', src)(module, process, fetch, Date);
   const run = async () => { const out = {headers: {}}; const res = {setHeader: (k, v) => out.headers[k] = v, status: c => (out.code = c, res), json: o => (out.body = o, res), end: () => res};
@@ -196,3 +196,18 @@ def test_catchup_pulls_only_when_the_slot_was_missed(page):
 def test_weekend_slots_count_too(page):
     for ist in ("2026-11-21T10:50:10+05:30", "2026-11-22T18:55:10+05:30"):      # Saturday and Sunday
         r = cron_call(page, CRON_UA, ist); assert r["dispatch"] == [{"ref": "main", "inputs": {"source": "cron-job.org"}}], ist
+
+
+def test_a_click_never_joins_a_queued_github_schedule_run(page):
+    # 18 Dec 2026: a click joined a queued scheduled run; the slot already had a scheduled pull, so that run stood down without data and the page waited forever
+    r = call(page, runs=[{"status": "queued", "event": "schedule"}])
+    assert r["a"]["code"] == 200 and r["a"]["body"]["state"] in ("started", "queued") and len([c for c in r["calls"] if c["method"] == "POST"]) == 1      # a fresh pull of its own is dispatched
+    r = call(page, runs=[{"status": "queued", "event": "workflow_dispatch"}])      # a queued run started by a click or the cron-job.org timer always reads Jira, so joining it is safe
+    assert r["a"]["code"] == 202 and r["a"]["body"]["state"] == "running" and not [c for c in r["calls"] if c["method"] == "POST"]
+
+
+def test_leave_saves_count_toward_the_daily_budget(page):
+    # 18 Dec 2026: every run that publishes the site counts, leave saves too (Vercel allows 100 deployments a day)
+    src = SRC.replace("url.includes('leave.yml')", "false")
+    r = page.evaluate(HARNESS.replace("url.includes('leave.yml') ? 0 :", "url.includes('leave.yml') ? 40 :"), dict(src=SRC, origin=ALLOWED, method="POST", runs=[], runsStatus=200, dispatchStatus=204, twice=False, total=55))
+    assert r["a"]["code"] == 429 and r["a"]["body"]["used"] == 95, r["a"]

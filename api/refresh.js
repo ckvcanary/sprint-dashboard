@@ -16,7 +16,10 @@ function inSlotWindow(now) {
   const mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   return SLOTS.some(([h, m]) => Math.abs(mins - (h * 60 + m)) * 60000 <= WINDOW_MS);
 }
-const fromCronJob = (req, now) => /cron-job\.org/i.test(req.headers["user-agent"] || "") && inSlotWindow(now);
+// A User-Agent can be copied by anyone, so once the private Vercel setting CRON_SECRET exists the timer must also send the same value in a header named x-cron-key. Without the setting the old User-Agent check stays (nothing breaks until the owner adds it to both places).
+const sameText = (a, b) => { a = String(a || ""); b = String(b || ""); let d = a.length ^ b.length; for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0); return d === 0; };
+const cronKeyOk = req => !process.env.CRON_SECRET || sameText(req.headers["x-cron-key"], process.env.CRON_SECRET);
+const fromCronJob = (req, now) => /cron-job\.org/i.test(req.headers["user-agent"] || "") && inSlotWindow(now) && cronKeyOk(req);
 // Two extra calls from cron-job.org make the 10:50 AM and 6:50 PM pulls safe:
 //   ?mode=warm     at 10:50 AM and 6:50 PM: wakes this function and checks that GitHub and the token answer; starts nothing.
 //   ?mode=catchup  at 11:05 AM and 7:05 PM: starts a scheduled pull only when no scheduled pull worked in the last 2 hours (read from the public data/runs.json).
@@ -33,14 +36,17 @@ async function startClick(cron) {
     const runs = (await rr.json()).workflow_runs || [];
     const active = runs.filter(r => ACTIVE.includes(r.status));
     if (active.length) {
-      const waiting = active.some(r => r.status !== "in_progress");      // queued: it has not read Jira yet, so it will include whatever was logged before this click
+      const waiting = active.some(r => r.status !== "in_progress" && r.event !== "schedule");      // a queued run started by a click or the cron-job.org timer has not read Jira yet, so it will include whatever was logged before this click.
+      // A queued GitHub schedule run is never joined: it stands down when the slot already has a scheduled pull, and a click joined to it would get no new data (18 Dec 2026).
       if (waiting) return [202, { state: "running", since: Date.now() }];
       followUp = true;     // the running pull already read Jira and may have missed a new log, so one more pull is queued behind it
     }
   }
   const since = new Date(Date.now() - DAY_MS).toISOString().replace(/\.\d+Z$/, "Z");
-  const cr = await gh("/actions/workflows/" + WORKFLOW + "/runs?per_page=1&created=" + encodeURIComponent(">=" + since));
-  if (cr.ok) { const n = (await cr.json()).total_count || 0; if (n >= LIMIT - RESERVE) return [429, { state: "limit", used: n, limit: LIMIT }]; }
+  // every run that publishes the site counts: refreshes and leave saves. Clicks stop at 95; the cron-job.org timer may use the last 5, so scheduled pulls still happen on a busy day.
+  let n = 0;
+  for (const wf of [WORKFLOW, "leave.yml"]) { const cr = await gh("/actions/workflows/" + wf + "/runs?per_page=1&created=" + encodeURIComponent(">=" + since)); if (cr.ok) n += (await cr.json()).total_count || 0; }
+  if (n >= (cron ? LIMIT : LIMIT - RESERVE)) return [429, { state: "limit", used: n, limit: LIMIT }];
   const r = await gh("/actions/workflows/" + WORKFLOW + "/dispatches", { method: "POST", body: JSON.stringify(cron ? { ref: "main", inputs: { source: "cron-job.org" } } : { ref: "main" }) });
   return r.ok ? [200, { state: followUp ? "queued" : "started", since: Date.now() }] : [502, { state: "error", detail: "GitHub answered " + r.status }];
 }

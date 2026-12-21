@@ -13,9 +13,8 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: leave
-  cancel-in-progress: false
+# No concurrency group: GitHub keeps only one pending run in a group and cancels the older one, which lost a save when three people saved at once.
+# Instead every run re-reads the latest leave file and re-applies only its own change until its push lands.
 
 jobs:
   leave:
@@ -26,22 +25,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Apply the leave update
+      - name: Apply the leave update and save it
         env:
           LEAVE_NAME: ${{ inputs.name }}
           LEAVE_CHANGES: ${{ inputs.changes }}
-        run: python3 scripts/apply_leave.py
-      - name: Save
-        env:
           WHO: ${{ inputs.name }}
         run: |
           git config user.name "dashboard-bot"
           git config user.email "dashboard-bot@users.noreply.github.com"
-          git add data/leave.json
-          git diff --cached --quiet && { echo "No change"; exit 0; }
-          git commit -m "Leave update: $WHO"
-          for i in 1 2 3 4 5; do
-            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
-            echo "push attempt $i failed, retrying"; sleep 4
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/apply_leave.py
+            git add data/leave.json
+            git diff --cached --quiet && { echo "No change"; exit 0; }
+            git commit -q -m "Leave update: $WHO"
+            git push -q origin HEAD:main && exit 0
+            echo "push attempt $i failed (someone saved at the same time), applying again on the newest file"; sleep $((2 + i))
           done
           echo "Could not save the leave update"; exit 1
