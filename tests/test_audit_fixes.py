@@ -293,9 +293,9 @@ def test_dr04_epic_and_story_panels_show_status_and_closed_or_open(page):
     for kind, key in (("e", e), ("s", s)):
         page.evaluate("([k, key]) => { stack = []; openItem(k, key); }", [kind, key])
         f = page.locator("#drawer .fact", has_text="Status").inner_text()
-        assert re.search(r"\b(Open|Closed)\b", f), (kind, f)
+        assert re.search(r"\b(Open|Closed)\b", f, re.I), (kind, f)
     page.evaluate("S[%r].s = 'Deployed to Test'; stack = []; openItem('s', %r)" % (s, s))
-    assert "Closed" in page.locator("#drawer .fact", has_text="Status").inner_text()
+    assert "CLOSED" in page.locator("#drawer .fact", has_text="Status").inner_text().upper()
 
 
 def test_dr05_sub_task_panel_shows_its_type_story_epic_and_sprint(page):
@@ -527,7 +527,7 @@ def test_mc04_capacity_and_burndown_agree_per_person():
 def test_mc05_capacity_rows_show_the_worked_capacity_and_leave(page):
     """Each Capacity row opens a live calculation: working days x hours, the leave that counts, the leave that does not (planning day, after the sprint)."""
     page.evaluate("() => { LEAVE.S24 = [{ name: 'Nikita', date: '2026-11-09', hours: 8 }, { name: 'Nikita', date: '2026-11-12', hours: 8 }]; show(); }"); _cap(page)
-    page.click(".capx tbody tr.mrow >> nth=0"); t = page.evaluate("document.querySelector('#v-cap tr.mathrow').innerText")
+    page.click(".capx tbody tr.mrow >> nth=0"); t = page.evaluate("document.querySelector('#v-cap tr.mathrow').textContent")
     assert "Working days × hours a day, minus leave" in t and "(8 h a day)" in t and "of leave" in t and "not taken off" in t and "Sprint Planning day, no capacity" in t, t
     assert "Open a row to see the math" in page.inner_text("#v-cap")
 
@@ -579,7 +579,7 @@ def test_mc13_capacity_key_follows_the_bar_order_and_over_capacity_stands_out(pa
     page.evaluate("() => { const t = D.stories.find(s => s.key === 'PROD-9101').tasks[0]; t.h = 100; ingest(); }"); _cap(page)
     key = page.evaluate("[...document.querySelectorAll('#v-cap .key span')].map(s => s.innerText)"); assert key[0].startswith("Capacity") and key[1] == "Original estimate", key
     fills = page.evaluate("[...document.querySelectorAll('svg.chart rect')].slice(0, 2).map(r => r.getAttribute('fill'))"); assert fills == ["var(--green)", "var(--blue)"], fills
-    assert "h" in page.evaluate("[...document.querySelectorAll('svg.chart text')].map(t => t.textContent)")
+    assert "HOURS" in page.evaluate("[...document.querySelectorAll('svg.chart text')].map(t => t.textContent)")      # the axis unit is a title at the left edge, not a letter over the tick numbers
     c = page.evaluate("[...document.querySelectorAll('.cst')].map(e => [e.className, getComputedStyle(e).color])")
     over = [x for x in c if "ov" in x[0].split()]; grey = next(x[1] for x in c if x[0] == "cst")
     assert len(over) == 1 and over[0][1] != grey, c      # only Nikita is over capacity (the Team row is under) and she is not drawn in the muted grey
@@ -1125,3 +1125,15 @@ def test_be09_the_audit_log_only_records_actions_that_worked(page):
     src = (ROOT / "api" / "retro.js").read_text()
     ok = page.evaluate(_RETRO_JS, dict(src=src, failPut=False, failDel=False)); assert ok["up"] == 200 and ok["del"] == 200 and sorted(ok["logs"]) == ["delete", "upload"]
     bad = page.evaluate(_RETRO_JS, dict(src=src, failPut=True, failDel=True)); assert bad["up"] == 500 and bad["del"] == 500 and bad["logs"] == [], "a failed save or delete leaves no log line and uses no quota"
+
+
+def test_scrum_tiles_have_a_button_that_lists_what_is_still_open(page):
+    page.evaluate("() => { tab = 'people'; selOne = 'S24'; pplWho = 'Everyone'; pplView = 'tree'; show(); }")
+    for k, noun in (("scEpic", "epics"), ("scStory", "user stories"), ("scTask", "tasks")):
+        btn = page.locator(f'.stbtn[data-scopen="{k}"]'); n = int(btn.inner_text().split()[0]); tile = btn.locator("xpath=..").inner_text()
+        c, total = [int(x) for x in re.search(r"(\d+) of (\d+)", tile).groups()]; assert n == total - c, (k, tile)
+        if n:
+            btn.click(); assert page.locator("#scopen h3").inner_text().lower().startswith(f"open {noun}") and page.locator("#scopen tbody tr").count() == n
+            assert btn.get_attribute("aria-expanded") == "true"; page.locator("#scopen .flink").first.click(); page.wait_for_selector("#drawer.on, #drawer[aria-hidden=false], .drawer.on", timeout=3000)
+            page.keyboard.press("Escape"); btn.click(); assert page.locator("#scopen").count() == 0
+    ys = page.evaluate("[...document.querySelectorAll('#v-people .pplstats .stat .fl')].map(e => Math.round(e.getBoundingClientRect().bottom))"); assert len(set(ys)) == 1, "every tile label, and its (i), sits on one line"

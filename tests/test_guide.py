@@ -32,7 +32,7 @@ def test_every_step_shows_its_page_highlights_it_and_keeps_the_card_inside_the_s
     for title, tab in pages.items():
         assert any(x == title or x.startswith(title + ":") for x in seen), title
     assert [x for x in seen if x.startswith("Leave:")] == ["Leave: your name and the month", "Leave: full day, half day or hours", "Leave: who is away"]
-    assert [x for x in seen if x.startswith("Scrum") or x.startswith("Open all") or x.startswith("Closed counts")] == ["Scrum: choose a person and a view", "Open all and Close all", "Closed counts and capacity"]
+    assert [x for x in seen if x.startswith("Scrum") or x.startswith("Open or close") or x.startswith("Closed counts")] == ["Scrum: choose a person and a view", "Open or close all dropdowns", "Closed counts and capacity"]
 
 
 def test_back_goes_to_the_earlier_step_and_page(page):
@@ -84,12 +84,12 @@ def test_new_people_and_leave_steps_show_the_right_page_and_light_up_the_right_p
     for i in range(32):
         page.wait_for_timeout(150); titles[page.locator("#gdp h4").inner_text()] = i
         t = page.locator("#gdp h4").inner_text()
-        if t.startswith("Scrum:") or t in ("Open all and Close all", "Closed counts and capacity"):
+        if t.startswith("Scrum:") or t in ("Open or close all dropdowns", "Closed counts and capacity"):
             assert page.locator('[data-tab="people"]').get_attribute("aria-selected") == "true" and page.locator('[data-pv="tree"]').get_attribute("aria-selected") == "true"
-        if t == "Open all and Close all": assert page.locator(".pfold").is_visible() and page.locator("#gdh").bounding_box()["width"] > 100
+        if t == "Open or close all dropdowns": assert page.locator(".pfold").is_visible() and page.locator("#gdh").bounding_box()["width"] > 100
         if t.startswith("Leave:"): assert page.locator('[data-tab="leave"]').get_attribute("aria-selected") == "true" and page.locator("#gdh").bounding_box()["height"] > 20
         if i < 31: page.click("#gdp [data-gd=next]")
-    assert titles["Scrum: choose a person and a view"] < titles["Open all and Close all"] < titles["Closed counts and capacity"] < titles["Capacity"]
+    assert titles["Scrum: choose a person and a view"] < titles["Open or close all dropdowns"] < titles["Closed counts and capacity"] < titles["Capacity"]
 
 
 def test_leaving_the_guide_puts_the_people_view_back(page):

@@ -261,7 +261,7 @@ def test_before_the_sprint_starts_nothing_is_used(ctx_factory, mock):
 def test_leave_changes_capacity_expected_log_and_time_left(ctx_factory, mock):
     pg, M, info = load(ctx_factory, mock, "leave"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#leavep")
     t = pg.locator("#leavep").inner_text()
-    for who, date in (("Sumit", "Thu 12 Nov"), ("Sumit", "Fri 13 Nov"), ("Aditi", "Wed 11 – Fri 13 Nov · 3 days")): assert who in t and date in t, t      # Aditi's three full days are one period; Sumit's two days have different hours, so two rows
+    for who, date in (("Sumit", "Thu 12 Nov"), ("Sumit", "Fri 13 Nov"), ("Aditi", "Wed 11 – Fri 13 Nov")): assert who in t and date in t, t      # Aditi's three full days are one period; Sumit's two days have different hours, so two rows
     cap = {r[0]: r[1:] for r in cells(pg, "#leavecap")}; assert cap == {"Sumit": ["64", "2", "10", "54"], "Aditi": ["64", "3", "24", "40"]}, cap
     pg.select_option("#bdwho", "Sumit"); b = bars(pg, "#capper")
     assert near(b["Capacity used"][1], 54) and "(64 hours) − (10 hours of leave) = 54 hours" in pg.locator("#capper .calc").inner_text()

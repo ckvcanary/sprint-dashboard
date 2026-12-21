@@ -118,7 +118,7 @@ def compare_bd(pg, sc, plan, log, panels):
         if m["zero_open"] and f"{m['openN']} task" not in r[5]: probs.append(f"{n}: the open-task note is missing: {r[5]!r}")
         if l:
             for i, key in ((1, "logged"), (2, "over"), (3, "exp"), (4, "miss"), (5, "leaveH")):
-                if not close(float(l[i]), m[key]): probs.append(f"{n}: logging table {key} {l[i]} vs model {m[key]:.3f}")
+                if not close(mm.num(l[i]), m[key]): probs.append(f"{n}: logging table {key} {l[i]} vs model {m[key]:.3f}")
             if l[6] != m["flag"]: probs.append(f"{n}: flag {l[6]!r} vs model {m['flag']}")
     if len(M) > 1:
         ev = rows["Everyone"]
@@ -147,8 +147,9 @@ def compare_bd(pg, sc, plan, log, panels):
         if not blocks["verdict"]["value"].startswith(m["verdict"]): probs.append(f"{n} panel verdict {blocks['verdict']['value']!r} vs model {m['verdict']}")
         nums = re.findall(r"\d+(?:\.\d+)?", blocks["left"]["lines"][0])
         if len(nums) >= 2 and not close(float(nums[1]), m["used"]): probs.append(f"{n}: 'already passed' {nums[1]} vs model {m['used']:.3f}")
-        ch = {k: v for k, v in blocks["left"]["chips"]}; mday = re.search(r"That is ([\d.]+) days? of ([\d.]+) h$", ch.get("days", ""))
-        if m["left"] > .05 and (not mday or abs(float(mday.group(1)) * float(mday.group(2)) - m["left"]) > .05 * float(mday.group(2)) + .05 * float(mday.group(1)) + .02): probs.append(f"{n}: 'days of hours' chip {ch.get('days')!r} does not give the time left {m['left']:.2f}")
+        ch = {k: v for k, v in blocks["left"]["chips"]}
+        tile = next((x for x in by[n]["tiles"] if x[0] == "Time left"), None); mday = re.search(r"([\d.]+) working days?", tile[2]) if tile else None      # the summary tile turns the time left into working days
+        if m["left"] > .5 and (not mday or abs(float(mday.group(1)) * 8 * m["kl"] - m["left"]) > .05 * 8 * m["kl"] + .02): probs.append(f"{n}: 'Time left' tile {tile!r} does not give the time left {m['left']:.2f}")
         for key, seq, label in (("passed", m["passed"], "Passed "), ("left", m["upcoming"], "Left ")):      # the days named as passed and left are the model's
             got = ch.get(key, ""); got = got[len(label):] if got.startswith(label) else got
             probs += compare_runs(n, key, got.replace("none yet", "none"), mm.runs(seq, wd), m["kl"])

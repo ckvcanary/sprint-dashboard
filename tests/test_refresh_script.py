@@ -147,3 +147,22 @@ def test_jira_writes_the_new_status_in_capitals_and_the_dashboard_normalises_it(
 def test_only_githubs_own_schedule_stands_down(monkeypatch):
     src = (ROOT / "scripts" / "refresh.py").read_text()
     assert 'if ENV.get("GITHUB_EVENT_NAME") == "schedule" and scheduled_pull_done_recently():' in src, "a run started through the relay (a click, or the cron-job.org timer a click may have joined) must always read Jira"
+
+
+def _issue(key, assignee, sprints, logs, subtasks=None):
+    return {"key": key, "fields": {"assignee": {"displayName": assignee} if assignee else None, "customfield_10020": sprints, "subtasks": subtasks or [], "worklog": {"worklogs": logs, "total": len(logs)}}}
+
+
+def test_time_logged_before_a_ticket_moved_to_a_later_sprint_stays_in_the_earlier_sprint(monkeypatch):
+    """Chetan, 21 Dec 2026: hours logged before the move count in Sprint 25, hours logged after it in Sprint 26."""
+    s26 = [{"id": 1261, "startDate": "2026-12-16T05:30:00.000+0000"}]
+    logs = [wl("2026-12-03T10:00:00.000+0530", 8), wl("2026-12-17T10:00:00.000+0530", 1)]      # 3 Dec: Sprint 25 day; 17 Dec: a Sprint 26 day
+    found = [_issue("PROD-1", "Rushikesh Jagtap", s26, logs),
+             _issue("PROD-2", "Nikita", [{"id": 1229, "startDate": "2026-11-30T05:30:00.000+0000"}], logs),      # still in Sprint 25: counted by the sprint itself, not here
+             _issue("PROD-3", "Sumit", s26, logs, subtasks=[{"key": "PROD-9"}]),                                # a story with sub-tasks: its tasks carry the time
+             _issue("PROD-4", None, s26, logs),                                                                  # no owner
+             _issue("PROD-5", "Aditi", [{"id": 1100, "startDate": "2026-11-09T05:30:00.000+0000"}, s26[0]], logs)]      # also in an earlier sprint: not only later ones
+    monkeypatch.setattr(R, "search", lambda jql, fields, expand=None: found)
+    monkeypatch.setattr(R, "full_worklogs", lambda x: x["fields"]["worklog"]["worklogs"])
+    out = R.moved_on_logs("2026-12-01", "2026-12-11", {"PROD-2"})
+    assert out == [("2026-12-03", 8.0, "Rushikesh")], out      # the 17 Dec log is Sprint 26 time, which Sprint 26 already counts

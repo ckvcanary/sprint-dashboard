@@ -58,8 +58,8 @@ def test_rows_open_one_at_a_time_or_together_and_the_everyone_row_has_its_own(bd
 
 def test_a_click_that_is_not_meant_to_open_the_math_does_not(bd):
     row(bd, "Nikita").locator("td").first.click(); assert panels(bd).count() == 1
-    panels(bd).first.locator(".mdf").first.click(); assert panels(bd).count() == 1, "a click inside the panel must not close it"
-    panels(bd).first.locator(".mdb").nth(1).click(); assert panels(bd).count() == 1
+    panels(bd).first.locator(".mans").click(); assert panels(bd).count() == 1, "a click inside the panel must not close it"
+    panels(bd).first.locator(".mtl").nth(1).click(); assert panels(bd).count() == 1
     row(bd, "Nikita").locator("td").first.click(); assert panels(bd).count() == 0
     # text that is being selected is not a click on the row
     bd.evaluate("() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('#tplan tbody tr.mrow td:nth-child(3)')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }")
@@ -132,7 +132,7 @@ def test_nikitas_forty_hours_are_explained_step_by_step(bd):
     assert b["capacity"]["lines"][0] == "(9 working days) × (8 h a day) = 72 h" and b["capacity"]["lines"][1] == "(72 h) − (16 h of leave) = 56 h"
     assert b["capacity"]["chips"] == [["leave", "Leave taken off Mon 28 – Tue 29 Dec"]]
     assert b["left"]["lines"] == ["(56 h capacity) − (16 h already passed) = 40 h"]
-    assert b["left"]["chips"] == [["passed", "Passed Thu 17 – Fri 18 Dec"], ["left", "Left Mon 21 – Fri 25 Dec"], ["days", "That is 5 days of 8 h"]], "the two leave days (Mon 28 and Tue 29 Dec) carry no capacity, so they are not left"
+    assert b["left"]["chips"] == [["passed", "Passed Thu 17 – Fri 18 Dec"], ["left", "Left Mon 21 – Fri 25 Dec"]], "the two leave days (Mon 28 and Tue 29 Dec) carry no capacity, so they are not left"
     assert b["remaining"]["lines"] == ["(56 h) − (7.1 h logged against the estimates) = 48.9 h"]
     assert b["verdict"]["lines"] == ["(48.9 h remaining) − (40 h time left) = 8.9 h more than the time left"] and b["verdict"]["value"] == "Not achievable"
 
@@ -140,7 +140,7 @@ def test_nikitas_forty_hours_are_explained_step_by_step(bd):
 def test_part_days_and_leave_on_a_day_are_named_in_the_time_left_note(bd):
     row(bd, "Sumit").locator("td").first.click(); b = blocks_of(bd, "Sumit")
     assert b["capacity"]["lines"][1] == "(72 h) − (12 h of leave) = 60 h" and b["capacity"]["chips"] == [["leave", "Leave taken off Fri 18 Dec, Mon 21 Dec (4 h)"]]
-    assert b["left"]["chips"] == [["passed", "Passed Thu 17 Dec"], ["left", "Left Mon 21 Dec (4 h), Tue 22 – Tue 29 Dec"], ["days", "That is 6.5 days of 8 h"]]
+    assert b["left"]["chips"] == [["passed", "Passed Thu 17 Dec"], ["left", "Left Mon 21 Dec (4 h), Tue 22 – Tue 29 Dec"]]
 
 
 def test_a_person_with_no_work_and_a_person_with_nothing_left(ctx_factory, mock):
@@ -155,7 +155,7 @@ def test_everyone_is_not_achievable_when_one_person_is_short_and_the_panel_says_
     row(bd, "Everyone").locator("td").first.click(); b = blocks_of(bd, "Everyone")
     assert b["verdict"]["value"] == "Not achievable" and b["verdict"]["lines"] == ["Nikita: (48.9 h remaining) − (40 h time left) = 8.9 h short"]
     assert "one person's spare time is not moved onto another person's tasks" in b["verdict"]["note"]
-    assert b["capacity"]["lines"] == ["Nikita 56 + Sumit 60 = 116 h"] and b["capacity"]["note"] == "Leave taken off: Nikita 16 h, Sumit 12 h"
+    assert b["capacity"]["lines"] == ["(Nikita 56 h) + (Sumit 60 h) = 116 h"] and [c.strip() for c in b["capacity"]["note"].split("Leave") if c.strip()] == ["Nikita 16 h", "Sumit 12 h"]
 
 
 # ---------------------------------------------------------------- Capacity: the Leave number opens the leave days
@@ -182,7 +182,7 @@ def test_leave_that_does_not_count_is_listed_with_its_reason(bd):
 
 def test_the_team_row_adds_up_every_persons_numbers(bd):
     cap_page(bd, LEAVE, ["Team"]); b = {x["p"]: x for x in bd.evaluate(md.READ_PANELS)[0]["blocks"]}
-    assert b["estimate"]["lines"] == ["Nikita 56 + Sumit 40 = 96 h"] and b["leave"]["lines"] == ["Nikita 16 + Sumit 12 = 28 h"]
+    assert b["estimate"]["lines"] == ["(Nikita 56 h) + (Sumit 40 h) = 96 h"] and b["leave"]["lines"] == ["(Nikita 16 h) + (Sumit 12 h) = 28 h"]
     assert b["capacity"]["lines"] == ["(5 people) × (72 h each) = 360 h", "(360 h) − (28 h of leave) = 332 h"], "Sprint 26 has five people on the Capacity page, with or without work"
     assert b["over"]["value"] == "−236 h" and b["over"]["lines"] == ["(96 h estimate) − (332 h capacity) = −236 h"]
 
@@ -292,11 +292,11 @@ def test_days_on_leave_are_grouped_into_one_row_per_period(ctx_factory, mock):
     days = ["2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"]
     leave = {"_all": [{"name": "Sumit", "date": d, "hours": 8} for d in days] + [{"name": "Rushikesh", "date": "2026-12-16", "hours": 8}, {"name": "Nikita", "date": "2026-12-28", "hours": 8}, {"name": "Nikita", "date": "2026-12-29", "hours": 8}, {"name": "Nikita", "date": "2026-12-30", "hours": 8}]}
     rows, heads = grouped(pg, leave)
-    assert [h.lower() for h in heads] == ["person", "leave period", "sprint days", "hours on leave", "hours available per day"]
-    assert rows == [["Rushikesh", "Wed 16 Dec", "Day 1 of 10 (planning)", "8", "No capacity"],
-                    ["Sumit", "Fri 18 – Fri 25 Dec · 6 days", "Day 3 to 8 of 10", "48", "0"],
-                    ["Nikita", "Mon 28 – Tue 29 Dec · 2 days", "Day 9 to 10 of 10", "16", "0"],
-                    ["Nikita", "Wed 30 Dec", "After the last working day", "8", "No capacity"]], rows
+    assert [h.lower() for h in heads] == ["person", "leave period", "days", "sprint days", "hours on leave", "hours available per day"]
+    assert rows == [["Rushikesh", "Wed 16 Dec", "1", "Day 1 of 10 (planning)", "8", "No capacity"],
+                    ["Sumit", "Fri 18 – Fri 25 Dec", "6", "Day 3 to 8 of 10", "48", "0"],
+                    ["Nikita", "Mon 28 – Tue 29 Dec", "2", "Day 9 to 10 of 10", "16", "0"],
+                    ["Nikita", "Wed 30 Dec", "1", "After the last working day", "8", "No capacity"]], rows
 
 
 def test_a_change_in_hours_starts_a_new_period_and_people_keep_their_rows_together(ctx_factory, mock):
@@ -305,8 +305,8 @@ def test_a_change_in_hours_starts_a_new_period_and_people_keep_their_rows_togeth
                       {"name": "Aditi", "date": "2026-12-22", "hours": 8}, {"name": "Sumit", "date": "2026-12-28", "hours": 8}]}
     rows, _ = grouped(pg, leave)
     assert [r[0] for r in rows] == ["Sumit", "Sumit", "Sumit", "Aditi"], "each person's periods sit together, people ordered by their first leave day"
-    assert [r[1] for r in rows] == ["Mon 21 – Tue 22 Dec · 2 days", "Wed 23 – Thu 24 Dec · 2 days", "Mon 28 Dec", "Tue 22 Dec"]
-    assert [r[3] for r in rows] == ["16", "8", "8", "8"] and [r[4] for r in rows] == ["0", "4", "0", "0"]
+    assert [r[1] for r in rows] == ["Mon 21 – Tue 22 Dec", "Wed 23 – Thu 24 Dec", "Mon 28 Dec", "Tue 22 Dec"] and [r[2] for r in rows] == ["2", "2", "1", "1"]
+    assert [r[4] for r in rows] == ["16", "8", "8", "8"] and [r[5] for r in rows] == ["0", "4", "0", "0"]
 
 
 def test_the_grouped_table_keeps_its_columns_on_a_narrow_window(ctx_factory, mock):
@@ -368,9 +368,36 @@ def test_on_a_phone_the_panel_blocks_read_top_to_bottom_without_cut_text(phone):
     btn = row(phone, "Nikita").locator(".mbtn"); btn.tap()
     bad = phone.evaluate("() => [...document.querySelectorAll('tr.mathrow .mp *')].filter(e => !e.classList.contains('par') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible').length")
     cols = phone.evaluate("() => getComputedStyle(document.querySelector('tr.mathrow .mdb')).gridTemplateColumns.split(' ').length")
-    assert bad == 0 and cols == 1, "one column on a phone: label and value, then the working"
+    assert bad == 0 and cols == 2, "on a phone the label and value share one line and the working runs full width underneath"
 
 
 def test_on_a_phone_capacity_rows_open_with_the_math_button_too(phone):
     cap_page(phone); btn = row(phone, "Sumit", "table.capx").locator(".mbtn"); btn.tap(); assert panels(phone).count() == 1
     assert phone.locator("tr.mathrow .mdb.hot").count() == 0 and phone.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
+# ---------------------------------------------------------------- the summary a leader reads first
+def test_the_panel_opens_on_a_plain_answer_and_four_numbers_with_the_working_one_click_away(bd):
+    row(bd, "Nikita").locator("td").first.click(); p = panels(bd).first
+    assert p.locator(".mans").inner_text().replace("\n", " ") == "NO Nikita cannot finish at this pace: 48.9 h of work is left but only 40 h of time. That is 8.9 h too much."
+    assert [t.replace("\n", " | ") for t in p.locator(".mtl").all_inner_texts()] == ["TIME AVAILABLE | 56 h | after 16 h of leave", "WORK PLANNED | 56 h | original estimate", "WORK LEFT | 48.9 h | 7.1 h already done", "TIME LEFT | 40 h | 5 working days"]
+    assert p.locator(".mtl.bad").count() == 1 and p.locator("details.mwork").get_attribute("open") is None and not p.locator(".mdf").first.is_visible(), "the working is folded"
+    p.locator("details.mwork summary").click(); assert p.locator(".mdf").first.is_visible(); bd.wait_for_timeout(150)
+    bd.evaluate("() => renderBd()"); assert panels(bd).first.locator("details.mwork").get_attribute("open") is not None, "an unfolded working stays unfolded when the page is drawn again"
+
+
+def test_everyone_and_the_capacity_page_have_the_same_kind_of_summary(bd):
+    row(bd, "Everyone").locator("td").first.click()
+    assert panels(bd).first.locator(".mans").inner_text().replace("\n", " ").startswith("NO 1 person is short of time (Nikita): 8.9 h too much work in total.")
+    cap_page(bd, LEAVE, ["Sumit"]); p = panels(bd).first
+    assert p.locator(".mans").inner_text().replace("\n", " ") == "YES Sumit has 40 h of work for 60 h of time: room for 20 h more."
+    assert [t.split("\n")[0] for t in p.locator(".mtl").all_inner_texts()] == ["WORK PLANNED", "LEAVE", "TIME AVAILABLE", "OVER OR UNDER"]
+    cap_page(bd, LEAVE, []); row(bd, "Sumit", "table.capx").locator("td.lvc .lvlk").click(); assert panels(bd).first.locator("details.mwork").get_attribute("open") is not None, "the Leave number opens the working at the leave block"
+
+
+def test_hours_on_tickets_that_moved_on_are_part_of_logged_and_named(ctx_factory, mock):
+    pg = ctx_factory(); pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.route("**/data/**", lambda r: r.abort())
+    people = {"Nikita": {"E": 56.0, "logs": {"2026-12-17": 3.5, "2026-12-18": 3.6, "2026-12-03": 8.0}, "burn": {"2026-12-17": 3.5, "2026-12-18": 3.6}, "moved": {"2026-12-03": 8.0}}}
+    plan, log, _ = md.load_bd(pg, md.bd_scenario("S26", people, {}, AT))
+    cell = log[0][1]; assert cell.startswith("15.1") and "incl. 8 h on tickets that moved on" in cell, cell      # Logged includes them and says so
+    assert plan[0][3] == "48.9", "remaining estimate is untouched: they never reduce another ticket's estimate"

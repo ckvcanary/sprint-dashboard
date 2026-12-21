@@ -80,7 +80,7 @@ def test_all_levels_has_one_filter_only_and_every_level_open(page):
 
 def test_open_all_and_close_all_work_on_every_epic_and_user_story(page):
     open_people(page, view="tree"); st = lambda sel: page.evaluate(f"[...document.querySelectorAll('{sel}')].map(d => d.open)")
-    assert texts(page, ".pfold button") == ["Open all", "Close all"] and all(st(".pe")) and all(st(".ps"))
+    assert texts(page, ".pfold button") == ["Open all dropdowns", "Close all dropdowns"] and all(st(".pe")) and all(st(".ps"))
     page.click('[data-fold="close"]'); assert not any(st(".pe")) and not any(st(".ps")) and page.locator(".pe > summary:visible").count() == 3 and page.locator(".ps:visible, .ptr:visible").count() == 0, "only the epics are left"
     page.click(".pe > summary >> nth=0"); assert page.locator(".ps > summary:visible").count() == 1 and page.locator(".ptr:visible").count() == 0, "an epic opened by hand shows its closed user stories"
     page.click('[data-fold="open"]'); assert all(st(".pe")) and all(st(".ps")) and page.locator(".ptr:visible").count() == 6
@@ -577,7 +577,7 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
     cap_row = pg.evaluate("[...document.querySelectorAll('#leavecap tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
     assert cap_row == [["Aditi", "72", "2", "16", "56"]], cap_row
     days = pg.evaluate("[...document.querySelectorAll('#leavep table:first-of-type tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
-    assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 – Tue 8 Dec · 2 days"] and "(planning)" in days[0][2] and days[0][4] == "No capacity" and days[1][4] == "0" and days[1][3] == "16"      # the two full days are one period
+    assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 – Tue 8 Dec"] and "(planning)" in days[0][3] and days[0][5] == "No capacity" and days[1][5] == "0" and days[1][4] == "16" and days[1][2] == "2"      # the two full days are one period
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="overall"]'); assert pg.locator("#capov").inner_text()
 
 

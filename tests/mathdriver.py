@@ -30,9 +30,9 @@ SET_BD_REAL = """sid => {
   show();
 }"""
 
-READ_PANELS = """() => [...document.querySelectorAll('tr.mathrow')].map(tr => ({ key: tr.dataset.mf, title: tr.querySelector('.mph b').innerText,
-  blocks: [...tr.querySelectorAll('.mdb')].map(b => ({ p: b.dataset.p, hot: b.classList.contains('hot'), label: b.querySelector('.mdh b').innerText, value: b.querySelector('.mdv').innerText,
-    rule: (b.querySelector('.mdr') || {}).innerText || '', lines: [...b.querySelectorAll('.mdf')].map(x => x.innerText), note: (b.querySelector('.mdn') || {}).innerText || '', noteHtml: (b.querySelector('.mdn') || {}).innerHTML || '', chips: [...b.querySelectorAll('.mdn .mdc')].map(x => [x.dataset.k || '', x.innerText.replace(/\\s+/g, ' ').trim()]) })) }))"""
+READ_PANELS = """() => [...document.querySelectorAll('tr.mathrow')].map(tr => ({ key: tr.dataset.mf, title: tr.querySelector('.mph b').textContent, tiles: [...tr.querySelectorAll('.mtl')].map(t => [...t.children].map(c => c.textContent)),
+  blocks: [...tr.querySelectorAll('.mdb')].map(b => ({ p: b.dataset.p, hot: b.classList.contains('hot'), label: b.querySelector('.mdh b').textContent, value: b.querySelector('.mdv').textContent,
+    rule: (b.querySelector('.mdr') || {}).textContent || '', lines: [...b.querySelectorAll('.mdf')].map(x => x.textContent), note: (b.querySelector('.mdn') || {}).textContent || '', noteHtml: (b.querySelector('.mdn') || {}).innerHTML || '', chips: [...b.querySelectorAll('.mdn .mdc')].map(x => [x.dataset.k || '', x.textContent.replace(/\\s+/g, ' ').trim()]) })) }))"""
 
 READ_TABLE = """sel => [...document.querySelectorAll(sel + ' tbody tr:not(.mathrow)')].map(r => [...r.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))"""
 

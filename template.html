@@ -1204,6 +1204,17 @@ body.rtvopen{overflow:hidden}
 
 
 /* "Show the math" rows, grouped leave table and Backlog search (20 Dec 2026) */
+.mans{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;font-size:15.5px;line-height:1.45;font-weight:560}.mans b{flex:none;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
+.mans.ok b{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}.mans.bad b{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}.mans.nil b{background:var(--line);color:var(--muted)}
+.mtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.mtl{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);display:flex;flex-direction:column;gap:2px;min-width:0}.mtl span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mtl b{font-size:22px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.mtl small{font-size:12px;color:var(--muted)}.mtl.bad{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}.mtl.bad b{color:var(--red)}
+details.mwork>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);padding:6px 0 8px;user-select:none}details.mwork>summary::-webkit-details-marker{display:none}
+details.mwork>summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}details.mwork[open]>summary::before{transform:rotate(45deg)}
+details.mwork>summary:hover{color:var(--ink)}details.mwork>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+@media (max-width:900px){.mtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mans{font-size:15px}}
+@media (max-width:720px){details.mwork>summary{min-height:44px}}
+
 .fit tr.mrow{cursor:pointer}
 .mbtn{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin:0 6px 0 -6px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--faint);cursor:pointer;vertical-align:middle;transition:color .15s,background .15s}
 .mbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
@@ -1283,6 +1294,36 @@ mark.bkm{background:color-mix(in srgb,var(--amber) 34%,transparent);color:inheri
 html.locked #gate{align-items:flex-start}#gate .gwrap{margin-block:auto}@media (max-height:760px) and (min-width:901px){#gate .gwrap{padding-top:88px}}      /* a short screen, wide or narrow, scrolls from the top instead of pushing the headline above the page or over the logo */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mmn{color:var(--bg)}:root:not([data-theme="light"]) .sched3 .s2 .fl,:root:not([data-theme="light"]) .sched3 .s2 small,:root:not([data-theme="light"]) .sched3 .s2 b,:root:not([data-theme="light"]) .sched3 .s2 .ibtn{color:var(--bg)}:root:not([data-theme="light"]) .sched3 .s2 .ibtn{border-color:var(--bg)}}
 :root[data-theme="dark"] .mmn{color:var(--bg)}:root[data-theme="dark"] .sched3 .s2 .fl,:root[data-theme="dark"] .sched3 .s2 small,:root[data-theme="dark"] .sched3 .s2 b,:root[data-theme="dark"] .sched3 .s2 .ibtn{color:var(--bg)}:root[data-theme="dark"] .sched3 .s2 .ibtn{border-color:var(--bg)}      /* dark theme: dark ink on the pastel fills (step badges, next scheduled pull) */
+
+/* Terminal ledger (21 Dec 2026): the working is a dense table, one line per measure: label, value, then the sum in monospace; facts trail the line in muted text */
+.mwork{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mwork .mdb{grid-template-columns:168px 124px minmax(0,1fr);gap:0 14px;padding:7px 0;align-items:baseline}
+.mwork .mdh{display:contents}.mwork .mdh b{font-size:11px;letter-spacing:.07em;color:var(--muted)}
+.mwork .mdv{font:600 15px var(--mono);text-align:right;letter-spacing:0;white-space:nowrap}
+.mwork .mdbody{display:grid;gap:1px}.mwork .mdbody .mdr{display:none}
+.mwork .mdf{font:500 12.5px/1.6 var(--mono);color:var(--ink)}
+.mwork .mdo{border:0;background:none;padding:0;margin:0 1px}.mwork .mdo b{font-weight:600}.mwork .mdo i{font-style:normal;color:var(--muted);font-size:11.5px;margin-left:3px}
+.mwork .mdf>b{background:none;padding:0;color:var(--amber);font-weight:700}
+.mwork .mdn{margin:0;display:flex;flex-wrap:wrap;gap:0 14px}
+.mwork .mdc{border:0;background:none;padding:0;margin:0;font:500 11.5px var(--mono);color:var(--muted);border-radius:0}.mwork .mdc i{color:var(--faint);font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
+.mwork .mdc.warn{color:var(--amber);background:none;border:0}.mwork .mdc.skip{color:var(--faint);border:0;font-style:italic}
+.mwork .mdb.hot{box-shadow:inset 2px 0 0 var(--amber);padding-left:10px;margin-left:-10px}
+.mtiles{gap:8px;margin:8px 0 6px}.mtl{padding:7px 12px;border-radius:8px}.mtl b{font:600 19px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}
+@media (max-width:900px){.mwork .mdb{grid-template-columns:1fr auto;gap:2px 10px}.mwork .mdbody{grid-column:1/-1}}
+
+.fit.lvg th:nth-child(2),.fit.lvg td:nth-child(2){text-align:left}.fit.lvg th:nth-child(3),.fit.lvg td:nth-child(3){text-align:right}
+@media (min-width:721px){.fit tr.mrow>td:first-child .mbtn{vertical-align:middle}.fit tr.mrow>td:first-child b{white-space:nowrap}}      /* a long name stays on the arrow's line */
+.mwork .mdc{display:inline}.mwork .mdc i{display:inline;margin-right:4px}
+.fact{display:flex;flex-direction:column;gap:8px}.fact>span{margin-top:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fact>span .tag.fst{font-size:11px;padding:2px 8px;text-transform:none;letter-spacing:0;white-space:nowrap}      /* the label of every card sits on the bottom line of its row */
+.fact .stc{font-style:normal;text-transform:uppercase}.fact .stc.ok{color:var(--green);font-weight:700}
+.pplstats .stat{display:flex;flex-direction:column}.pplstats .stat .fl{white-space:nowrap}.pplstats .stat b{margin-bottom:8px}
+.stbtn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--lineStrong);background:var(--bg);color:var(--ink);font:600 12px var(--sans);padding:5px 10px;border-radius:999px;cursor:pointer}.stbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:transform .15s}.stbtn.on svg{transform:rotate(180deg)}.stbtn:disabled{opacity:.5;cursor:default}.stbtn:hover:not(:disabled){background:var(--soft)}
+.scopen{margin:12px 0 4px;border:1px solid var(--lineStrong);border-radius:14px;padding:12px 16px;background:var(--soft)}
+@media (max-width:1100px){.pplstats .stat .fl{white-space:normal}}
+.pe>summary:focus-visible,.ps>summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:12px}
+.pe>summary .scst,.ps>summary .scst{margin-right:8px;white-space:nowrap;font-size:11.5px}
+.pplstats .stat .fl{white-space:normal}@media (min-width:1301px){.pplstats .stat .fl{white-space:nowrap}}
+@media (max-width:720px){.stbtn{min-height:44px;padding:0 16px}}
 </style>
 
 <script>
@@ -1548,7 +1589,7 @@ function mapMore() {      // columns wider than the page: say so, and fade the r
 $('.mapwrap').addEventListener('scroll', mapMore, { passive: true });
 
 /* ---------- show the math: a row opens a panel that works out each of its numbers from the very values the row shows (Burndown "Can the work be finished?" and the Capacity page) ---------- */
-const MATH = { open: new Set(), hot: {}, cap: null, bd: null };      // open panels survive a redraw; cap and bd hold the numbers of the page drawn last
+const MATH = { open: new Set(), hot: {}, work: new Set(), cap: null, bd: null };      // work: panels whose full working is shown      // open panels survive a redraw; cap and bd hold the numbers of the page drawn last
 const mkey = (page, who) => page + '|' + selOne + '|' + who;
 const mkeyParts = key => { const i = key.indexOf('|'), j = key.indexOf('|', i + 1); return [key.slice(0, i), key.slice(i + 1, j), key.slice(j + 1)]; };      // a name may hold a "|", so only the first two are separators
 const mdn = d => dayName(d) + ' ' + fmtD(d);
@@ -1601,21 +1642,22 @@ function mdBlock(id, label, value, rule, lines, note, hot) {
 const mdTag = (txt, cls, k) => `<span class="mdc${cls ? ' ' + cls : ''}"${k ? ` data-k="${k}"` : ''}>${txt}</span>`;      // a small tag: one fact, never a sentence
 const mdLbl = (l, v) => `<i>${l}</i> ${v}`;
 const mdPlace = x => `${esc(mdn(x.d))} · ${f1(x.h)} h of leave, not taken off: ${esc(x.why)}`;      // which day, how many hours, and why it does not lower capacity
-const mdTasks = (n, subs, st, ne) => mdTag(`${n} ${n === 1 ? 'task' : 'tasks'} · ${subs} ${subs === 1 ? 'sub-task' : 'sub-tasks'}${st ? ` and ${st} user ${st === 1 ? 'story' : 'stories'} with no sub-tasks` : ''}`) + (ne ? mdTag(`${ne} without an estimate yet`, 'warn') : '');
+const mdTasks = (n, subs, st, ne) => mdTag(`${n} ${n === 1 ? 'task' : 'tasks'}`) + (ne ? mdTag(`${ne} without an estimate`, 'warn') : '');
 // the bracketed operands of a worked sum become small tiles, so a line reads as a calculation; the text keeps its brackets (they are hidden, not removed)
 const mdEq = l => / = /.test(l) ? l.replace(/\(([^()×+−/]*)\)/g, (m, inner) => { const k = inner.match(/^(-?[\d.]+(?: h)?)(.*)$/); return k ? `<span class="mdo"><span class="par">(</span><b>${k[1]}</b>${k[2] ? `<i>${k[2]}</i>` : ''}<span class="par">)</span></span>` : m; }) : l;
+const mdWho = (name, h) => `<span class="mdo"><span class="par">(</span><i>${esc(name)}</i> <b>${h} h</b><span class="par">)</span></span>`;
 const mdChips = (items, cls) => items.map(x => `<span class="mdc${cls ? ' ' + cls : ''}">${esc(mdn(x.d))} <b>${f1(x.h)} h</b></span>`).join('');
 function bdTeamMath(c, head) {
-  const L = c.sel, sum = k => L.reduce((a, r) => a + r[k], 0), eqSum = k => { const s = mdSum(L.map(r => r[k])); return `${L.map((r, i) => `${esc(r.name)} ${s.p[i]}`).join(' + ')} = <b>${s.t} h</b>`; }, sh = shortOf(L), room = sum('left') - sum('remain'), lvs = L.filter(r => r.leaveH > .05);
+  const L = c.sel, sum = k => L.reduce((a, r) => a + r[k], 0), eqSum = k => { const s = mdSum(L.map(r => r[k])); return `${L.map((r, i) => mdWho(r.name, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; }, sh = shortOf(L), room = sum('left') - sum('remain'), lvs = L.filter(r => r.leaveH > .05);
   let vTag, vRule, vLines, vNote = '';
   if (c.late) { vTag = '–'; vRule = 'The sprint is over'; vLines = [`${mdH(sum('remain'))} of work were still open when the sprint ended`]; }
-  else if (sh.length) { vTag = '<span class="tag bad">Not achievable</span>'; vRule = 'The team is Achievable only when every person\'s remaining work fits that person\'s own time left'; vLines = sh.map(r => { const s = mdSub(r.remain, r.left); return `${esc(r.name)}: (${s.a} h remaining) − (${s.b} h time left) = <b>${s.c} h short</b>`; }); vNote = room > .05 ? `Added together the team has room of ${mdH(room)}, but one person's spare time is not moved onto another person's tasks.` : ''; }
-  else { vTag = '<span class="tag ok">Achievable</span>'; vRule = 'Everyone\'s remaining work fits their own time left'; const s = mdSub(sum('left'), sum('remain')); vLines = [`(${s.a} h time left) − (${s.b} h remaining) = <b>${s.c} h${room < 0 ? '' : ' of room'}</b>`]; if (room < 0) vNote = 'Each person is short by 0.05 h or less, which counts as a fit.'; }
+  else if (sh.length) { vTag = '<span class="tag bad">Not achievable</span>'; vRule = 'Every person\'s work left must fit their own time left'; vLines = sh.map(r => { const s = mdSub(r.remain, r.left); return `${esc(r.name)}: (${s.a} h remaining) − (${s.b} h time left) = <b>${s.c} h</b> short`; }); vNote = room > .05 ? `Added together the team has room of ${mdH(room)}, but one person's spare time is not moved onto another person's tasks.` : ''; }
+  else { vTag = '<span class="tag ok">Achievable</span>'; vRule = 'Every person\'s work left fits their own time left'; const s = mdSub(sum('left'), sum('remain')); vLines = [`(${s.a} h time left) − (${s.b} h remaining) = <b>${s.c} h</b>${room < 0 ? '' : ' of room'}`]; if (room < 0) vNote = 'Each person is short by 0.05 h or less, which counts as a fit.'; }
   return head('The math for everyone')
-    + mdBlock('capacity', 'Capacity', mdH(sum('capP')), 'Add up each person\'s capacity after leave', [eqSum('capP')], lvs.length ? 'Leave taken off: ' + lvs.map(r => `${esc(r.name)} ${mdH(r.leaveH)}`).join(', ') : 'Nobody is on leave in this sprint')
-    + mdBlock('estimate', 'Original estimate', mdH(sum('E')), 'Add up everyone\'s original estimates', [eqSum('E')])
-    + mdBlock('remaining', 'Remaining estimate', mdH(sum('remain')), 'Add up what is left on each person\'s tasks', [eqSum('remain')])
-    + mdBlock('left', 'Time left in the sprint', mdH(sum('left')), 'Add up each person\'s time left', [eqSum('left')])
+    + mdBlock('capacity', 'Capacity', mdH(sum('capP')), 'Everyone\'s capacity, added up', [eqSum('capP')], lvs.length ? lvs.map(r => mdTag(mdLbl('Leave', `${esc(r.name)} ${mdH(r.leaveH)}`))).join('') : mdTag('Nobody is on leave'))
+    + mdBlock('estimate', 'Original estimate', mdH(sum('E')), 'Everyone\'s estimates, added up', [eqSum('E')])
+    + mdBlock('remaining', 'Remaining estimate', mdH(sum('remain')), 'Everyone\'s work left, added up', [eqSum('remain')])
+    + mdBlock('left', 'Time left in the sprint', mdH(sum('left')), 'Everyone\'s time left, added up', [eqSum('left')])
     + mdBlock('verdict', 'Verdict', vTag, vRule, vLines, vNote);
 }
 function bdMathHtml(who) {
@@ -1625,28 +1667,28 @@ function bdMathHtml(who) {
   const r = c.rs.find(x => x.name === who); if (!r) return '';
   const wdn = c.wd.length, exact = Math.abs(CAP - wdn * DH) < 1e-6, lv = mdLeave(r.name, c.sp), mine = (c.s.tasks || []).filter(t => t.a === r.name);
   const capLines = [exact ? `(${wdn} working days) × (${DH} h a day) = ${mdH(CAP)}` : `${mdH(CAP)}, fixed for Sprint 24 and earlier, spread over ${wdn} days (${f1(CAP / wdn)} h a day)`,
-    r.leaveH > .05 ? (() => { const s = mdSub(CAP, r.leaveH); return `(${s.a} h) − (${s.b} h of leave) = ${CAP - r.leaveH < -1e-9 ? `${s.c} h, so capacity is <b>0 h</b>` : `<b>${s.c} h</b>`}`; })() : `${lv.skipped.length ? 'No leave on a working day' : 'No leave'}, so capacity stays <b>${mdH(r.capP)}</b>`];
+    (() => { const s = mdSub(CAP, r.leaveH); return `(${s.a} h) − (${s.b} h of leave) = ${CAP - r.leaveH < -1e-9 ? `${s.c} h, so capacity is <b>0 h</b>` : `<b>${s.c} h</b>`}`; })()];
   const capNote = (lv.counted.length ? mdTag(mdLbl('Leave taken off', esc(mdRunsTxt(mdRuns(lv.counted, c.wd), DH))), '', 'leave') : '') + lv.skipped.map(x => mdTag(mdPlace(x), 'skip', 'skip')).join('');
   const sumE = mine.reduce((a, t) => a + (+t.e || 0), 0), same = mine.length > 0 && Math.abs(sumE - r.E) < .06, subs = mine.filter(t => !t.y).length, sts = mine.length - subs, noE = mine.filter(t => !(t.e > 0)).length;
-  const estLine = same ? `Sum of ${mine.length} original ${mine.length === 1 ? 'estimate' : 'estimates'} = <b>${mdH(r.E)}</b>` : `Sum of the original estimates = <b>${mdH(r.E)}</b>`;
+  const estLine = same ? `(${mine.length} ${mine.length === 1 ? 'estimate' : 'estimates'}) added up = <b>${mdH(r.E)}</b>` : `Estimates added up = <b>${mdH(r.E)}</b>`;
   const estNote = same ? mdTasks(mine.length, subs, sts, noE) : '';
   const burned = r.burned;
   const remLines = r.E > .05 ? [(() => { const s = mdSub(r.E, burned); return `(${s.a} h) − (${s.b} h logged against the estimates) = ${burned > r.E + 1e-9 ? `${s.c} h, so nothing remains (<b>0 h</b>)` : `<b>${s.c} h</b>`}`; })()] : ['No estimate, so nothing remains'];
-  const remNote = r.over > .05 ? mdTag(mdLbl('Over estimate', `${mdH(r.over)} logged beyond an estimate`), 'warn', 'over') + '<span class="mdsub">Extra hours on one task never reduce another task.</span>' : '';
+  const remNote = r.over > .05 ? mdTag(`${mdH(r.over)} logged beyond an estimate`, 'warn', 'over') : '';
   const sp = mdSplit(r, c), full = DH * r.kl, pT = mdRunsTxt(mdRuns(sp.passed, c.wd), full), lT = mdRunsTxt(mdRuns(sp.left, c.wd), full), dl = full > 0 ? r.left / full : 0;
-  const leftNote = mdTag(mdLbl('Passed', pT === 'none' ? 'none yet' : pT), '', 'passed') + mdTag(mdLbl('Left', lT), '', 'left') + (r.left > .05 ? mdTag(mdLbl('That is', `${f1(dl)} ${Math.abs(dl - 1) < .05 ? 'day' : 'days'} of ${f1(full)} h`), '', 'days') : '');
+  const leftNote = mdTag(mdLbl('Passed', pT === 'none' ? 'none yet' : pT), '', 'passed') + mdTag(mdLbl('Left', lT), '', 'left');
   let vRule, vLines;
   if (r.vd === 'No work planned') { vRule = 'Nothing was estimated for this person'; vLines = []; }
   else if (r.vd === 'Completed') { vRule = 'The remaining estimate is 0 h, so no work is left'; const s = mdSub(r.E, burned); vLines = [`(${s.a} h original estimate) − (${s.b} h logged) = <b>${s.c} h</b>${burned > r.E + 1e-9 ? ', so nothing remains' : ''}`]; }
   else if (r.zeroOpen) { vRule = 'No hours are left on the estimates, but some tasks are not closed yet'; vLines = [`<b>${r.openN} ${r.openN === 1 ? 'task is' : 'tasks are'} still open</b> with 0 h left on ${r.openN === 1 ? 'its estimate' : 'their estimates'}`]; }
   else if (r.vd === 'Not completed') { vRule = 'The sprint is over and work is still open'; vLines = [`<b>${mdH(r.remain)}</b> of the original ${mdH(r.E)} were not finished`]; }
-  else if (r.gap > .05) { vRule = 'The work that remains compared with the time that is left'; const s = mdSub(r.remain, r.left); vLines = [`(${s.a} h remaining) − (${s.b} h time left) = <b>${s.c} h more than the time left</b>`]; }
-  else { vRule = 'The work that remains compared with the time that is left'; const s = mdSub(r.left, r.remain); vLines = [`(${s.a} h time left) − (${s.b} h remaining) = <b>${s.c} h${r.gap > 0 ? '' : ' of room'}</b>`]; if (r.gap > 0) vRule += '. A difference of 0.05 h or less counts as a fit'; }
+  else if (r.gap > .05) { vRule = 'Work left against time left'; const s = mdSub(r.remain, r.left); vLines = [`(${s.a} h remaining) − (${s.b} h time left) = <b>${s.c} h</b> more than the time left`]; }
+  else { vRule = 'Work left against time left'; const s = mdSub(r.left, r.remain); vLines = [`(${s.a} h time left) − (${s.b} h remaining) = <b>${s.c} h</b>${r.gap > 0 ? '' : ' of room'}`]; if (r.gap > 0) vRule += '. A difference of 0.05 h or less counts as a fit'; }
   return head('The math for ' + esc(r.name))
     + mdBlock('capacity', 'Capacity', mdH(r.capP), 'Working days × hours a day, minus leave', capLines, capNote)
-    + mdBlock('estimate', 'Original estimate', mdH(r.E), 'Add up the original estimate of every task assigned to this person', [estLine], estNote)
-    + mdBlock('remaining', 'Remaining estimate', mdH(r.remain), 'Original estimate minus the hours logged on each task, never below 0 for a task', remLines, remNote)
-    + mdBlock('left', 'Time left in the sprint', mdH(r.left), 'Capacity after leave minus the capacity hours that have already passed', [(() => { const s = mdSub(r.capP, r.used); return `(${s.a} h capacity) − (${s.b} h already passed) = <b>${s.c} h</b>`; })()], leftNote)
+    + mdBlock('estimate', 'Original estimate', mdH(r.E), 'Every task\'s estimate, added up', [estLine], estNote)
+    + mdBlock('remaining', 'Remaining estimate', mdH(r.remain), 'Estimate minus hours logged, task by task', remLines, remNote)
+    + mdBlock('left', 'Time left in the sprint', mdH(r.left), 'Capacity minus hours already passed', [(() => { const s = mdSub(r.capP, r.used); return `(${s.a} h capacity) − (${s.b} h already passed) = <b>${s.c} h</b>`; })()], leftNote)
     + mdBlock('verdict', 'Verdict', `<span class="tag ${r.vc}">${esc(r.vd)}</span>`, vRule, vLines);
 }
 function capMathHtml(who) {
@@ -1655,25 +1697,50 @@ function capMathHtml(who) {
   const capLine = fixed ? `${mdH(CAP)} per person, fixed for Sprint 24 and earlier` : `(${c.wdn} working days) × (${DH} h a day) = ${mdH(CAP)}`;
   const over = (e, cp) => { const d = e - cp, s = mdSub(e, cp), res = d > .05 && s.c[0] !== '−' ? '+' + s.c : s.c; return { v: sg(d) + ' h', line: `(${s.a} h estimate) − (${s.b} h capacity) = <b>${res} h</b>`, note: d > .05 ? `Over capacity: ${mdH(d)} more work than time.` : d < -.05 ? `Under capacity: room for ${mdH(-d)} more work.` : 'Exactly at capacity.' }; };
   if (who === 'Team') {
-    const R = c.rows, sum = k => R.reduce((a, r) => a + r[k], 0), eqSum = (k, rows = R) => { const s = mdSum(rows.map(r => r[k])); return `${rows.map((r, i) => `${esc(r.n)} ${s.p[i]}`).join(' + ')} = <b>${s.t} h</b>`; }, withWork = R.filter(r => r.h > .005), lvs = R.filter(r => r.lv > .05), o = over(sum('h'), sum('cap'));
+    const R = c.rows, sum = k => R.reduce((a, r) => a + r[k], 0), eqSum = (k, rows = R) => { const s = mdSum(rows.map(r => r[k])); return `${rows.map((r, i) => mdWho(r.n, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; }, withWork = R.filter(r => r.h > .005), lvs = R.filter(r => r.lv > .05), o = over(sum('h'), sum('cap'));
     return hd('The math for the team')
-      + mdBlock('estimate', 'Original estimate', mdH(sum('h')), 'Add up every person\'s original estimate', [withWork.length ? eqSum('h', withWork) : 'Nobody has an original estimate yet'])
-      + mdBlock('leave', 'Leave', mdH(sum('lv')), 'Add up every person\'s leave in this sprint', [lvs.length ? (() => { const s = mdSum(lvs.map(r => r.lv)); return `${lvs.map((r, i) => `${esc(r.n)} ${s.p[i]}`).join(' + ')} = <b>${s.t} h</b>`; })() : 'Nobody is on leave'], '', hot === 'leave')
-      + mdBlock('capacity', 'Capacity', mdH(sum('cap')), 'People × capacity per person, minus leave', [`(${R.length} people) × (${mdH(CAP)} each) = ${mdH(R.length * CAP)}`, (() => { const s = mdSub(R.length * CAP, R.length * CAP - sum('cap')); return `(${s.a} h) − (${s.b} h of leave) = <b>${s.c} h</b>`; })()])
-      + mdBlock('over', 'Over (+) / under (−)', o.v, 'Original estimate minus capacity: a plus means more work than time', [o.line], o.note);
+      + mdBlock('estimate', 'Original estimate', mdH(sum('h')), 'Everyone\'s estimates, added up', [withWork.length ? eqSum('h', withWork) : 'Nobody has an original estimate yet'])
+      + mdBlock('leave', 'Leave', mdH(sum('lv')), 'Everyone\'s leave, added up', [lvs.length ? (() => { const s = mdSum(lvs.map(r => r.lv)); return `${lvs.map((r, i) => mdWho(r.n, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; })() : ''], lvs.length ? '' : mdTag('Nobody is on leave'), hot === 'leave')
+      + mdBlock('capacity', 'Capacity', mdH(sum('cap')), 'People × capacity each, minus leave', [`(${R.length} people) × (${mdH(CAP)} each) = ${mdH(R.length * CAP)}`, (() => { const s = mdSub(R.length * CAP, R.length * CAP - sum('cap')); return `(${s.a} h) − (${s.b} h of leave) = <b>${s.c} h</b>`; })()])
+      + mdBlock('over', 'Over (+) / under (−)', o.v, 'Estimate minus capacity (plus = more work than time)', [o.line]);
   }
   const r = c.rows.find(x => x.n === who); if (!r) return '';
   const lv = mdLeave(r.n, c.sp), n = c.cnt[r.n] || 0, ne = c.noE[r.n] || 0, st = c.nst[r.n] || 0, subs = n - st, o = over(r.h, r.cap);
   const byH = {}; lv.counted.forEach(x => { byH[x.h] = (byH[x.h] || 0) + 1; });
-  const lvLine = lv.counted.length ? Object.keys(byH).map(h => `(${mdDays(byH[h])} × ${hs(h)} h)`).join(' + ') + ` = <b>${hs(lv.hours)} h</b>` : 'No leave in this sprint';
-  const lvNote = (lv.counted.length ? `<span class="mdcs">${mdChips(lv.counted)}</span>` : '') + lv.skipped.map(x => mdTag(mdPlace(x), 'skip', 'skip')).join('');
+  const lvLine = lv.counted.length ? Object.keys(byH).map(h => `(${mdDays(byH[h])} × ${hs(h)} h)`).join(' + ') + ` = <b>${hs(lv.hours)} h</b>` : '';
+  const lvNote = (lv.counted.length ? `<span class="mdcs">${mdChips(lv.counted)}</span>` : (lv.skipped.length ? '' : mdTag('No leave in this sprint'))) + lv.skipped.map(x => mdTag(mdPlace(x), 'skip', 'skip')).join('');
   return hd('The math for ' + esc(r.n))
-    + mdBlock('estimate', 'Original estimate', mdH(r.h), 'Add up the original estimate of every task assigned to this person', [`Sum of ${n} original ${n === 1 ? 'estimate' : 'estimates'} = <b>${mdH(r.h)}</b>`], mdTasks(n, subs, st, ne))
-    + mdBlock('leave', 'Leave', mdH(r.lv), 'The days this person is on leave in this sprint', [lvLine], lvNote, hot === 'leave')
-    + mdBlock('capacity', 'Capacity', mdH(r.cap), 'Working days × hours a day, minus leave', [capLine, r.lv > .05 ? (() => { const s = mdSub(CAP, r.lv); return `(${s.a} h) − (${s.b} h of leave) = ${CAP - r.lv < -1e-9 ? `${s.c} h, so capacity is <b>0 h</b>` : `<b>${s.c} h</b>`}`; })() : `${lv.skipped.length ? 'No leave on a working day' : 'No leave'}, so capacity stays <b>${mdH(r.cap)}</b>`])
-    + mdBlock('over', 'Over (+) / under (−)', o.v, 'Original estimate minus capacity: a plus means more work than time', [o.line], o.note);
+    + mdBlock('estimate', 'Original estimate', mdH(r.h), 'Every task\'s estimate, added up', [`(${n} ${n === 1 ? 'estimate' : 'estimates'}) added up = <b>${mdH(r.h)}</b>`], mdTasks(n, subs, st, ne))
+    + mdBlock('leave', 'Leave', mdH(r.lv), 'Days on leave in this sprint', [lvLine].filter(Boolean), lvNote, hot === 'leave')
+    + mdBlock('capacity', 'Capacity', mdH(r.cap), 'Working days × hours a day, minus leave', [capLine, (() => { const s = mdSub(CAP, r.lv); return `(${s.a} h) − (${s.b} h of leave) = ${CAP - r.lv < -1e-9 ? `${s.c} h, so capacity is <b>0 h</b>` : `<b>${s.c} h</b>`}`; })()])
+    + mdBlock('over', 'Over (+) / under (−)', o.v, 'Estimate minus capacity (plus = more work than time)', [o.line]);
 }
-const mathHtml = key => { const [page, sp, who] = mkeyParts(key); if (sp !== selOne) return ''; return page === 'bd' ? bdMathHtml(who) : capMathHtml(who); };
+// What a leader needs first: one sentence that answers the question, and four numbers. The working (every sum, day and rule) stays one click away.
+function mdSummary(page, who) {
+  const tile = (l, v, s, cls) => `<div class="mtl${cls ? ' ' + cls : ''}"><span>${l}</span><b>${v}</b><small>${s}</small></div>`, say = (cls, t) => `<p class="mans ${cls}"><b>${{ ok: 'Yes', bad: 'No', nil: '–' }[cls]}</b><span>${t}</span></p>`;
+  if (page === 'bd') {
+    const c = MATH.bd; if (!c) return ''; const team = who === 'Everyone', L = team ? c.sel : c.rs.filter(r => r.name === who); if (!L.length) return '';
+    const sum = k => L.reduce((a, r) => a + r[k], 0), nm = team ? 'The team' : esc(who), E = sum('E'), remain = sum('remain'), left = sum('left'), cap = sum('capP'), lv = sum('leaveH'), done = sum('burned'), r = team ? null : L[0], sh = shortOf(L);
+    let ans;
+    if (c.late) ans = remain > .05 ? say('bad', `${mdH(remain)} of the ${mdH(E)} planned was not finished when the sprint ended.`) : say('ok', 'All the planned work was finished.');
+    else if (team) ans = sh.length ? say('bad', `${sh.length === 1 ? '1 person is' : sh.length + ' people are'} short of time (${sh.map(x => esc(x.name)).join(', ')}): ${mdH(sh.reduce((a, x) => a + x.gap, 0))} too much work in total.`) : say('ok', `Everyone can finish: ${mdH(remain)} of work fits into ${mdH(left)} of time.`);
+    else if (r.vd === 'No work planned') ans = say('nil', `Nothing is planned for ${nm}.`);
+    else if (r.zeroOpen) ans = say('ok', `${nm} has no hours left, but ${r.openN} ${r.openN === 1 ? 'task is' : 'tasks are'} still open.`);
+    else if (r.vd === 'Completed') ans = say('ok', `${nm} has no work left.`);
+    else if (r.vd === 'Not completed') ans = say('bad', `${mdH(r.remain)} of ${nm}'s work was not finished.`);
+    else if (r.gap > .05) ans = say('bad', `${nm} cannot finish at this pace: ${mdH(r.remain)} of work is left but only ${mdH(r.left)} of time. That is ${mdH(r.gap)} too much.`);
+    else ans = say('ok', `${nm} can finish: ${mdH(r.remain)} of work fits into ${mdH(r.left)} of time${r.gap < -.05 ? `, with ${mdH(-r.gap)} to spare` : ''}.`);
+    const days = r && r.kl > 0 ? r.left / (DH * r.kl) : 0, tight = !c.late && (team ? sh.length > 0 : remain > left + .05);
+    return ans + `<div class="mtiles">${tile('Time available', mdH(cap), lv > .05 ? `after ${mdH(lv)} of leave` : 'no leave')}${tile('Work planned', mdH(E), 'original estimate')}${tile('Work left', mdH(remain), `${mdH(done)} already done`, tight ? 'bad' : '')}${tile('Time left', mdH(left), r ? (days >= .05 ? `${f1(days)} working ${Math.abs(days - 1) < .05 ? 'day' : 'days'}` : left > .05 ? 'less than half a day' : 'none') : 'in the sprint')}</div>`;
+  }
+  const c = MATH.cap; if (!c) return ''; const team = who === 'Team', R = team ? c.rows : c.rows.filter(x => x.n === who); if (!R.length) return '';
+  const h = R.reduce((a, x) => a + x.h, 0), lv = R.reduce((a, x) => a + x.lv, 0), cap = R.reduce((a, x) => a + x.cap, 0), d = h - cap, nm = team ? 'The team' : esc(who);
+  const ans = d > .05 ? say('bad', `${nm} has ${mdH(h)} of work for ${mdH(cap)} of time: ${mdH(d)} too much.`) : d < -.05 ? say('ok', `${nm} has ${mdH(h)} of work for ${mdH(cap)} of time: room for ${mdH(-d)} more.`) : say('ok', `${nm} has exactly as much work as time.`);
+  return ans + `<div class="mtiles">${tile('Work planned', mdH(h), 'original estimate')}${tile('Leave', mdH(lv), lv > .05 ? 'taken off the time' : 'none')}${tile('Time available', mdH(cap), 'after leave')}${tile('Over or under', sg(d) + ' h', d > .05 ? 'more work than time' : d < -.05 ? 'time to spare' : 'fits exactly', d > .05 ? 'bad' : '')}</div>`;
+}
+const mdWrap = (key, head, sum, blocks) => `${head}${sum}<details class="mwork" data-wk="${esc(key)}"${MATH.work.has(key) || MATH.hot[key] ? ' open' : ''}><summary>Show the working</summary>${blocks}</details>`;
+const mathHtml = key => { const [page, sp, who] = mkeyParts(key); if (sp !== selOne) return ''; const h = page === 'bd' ? bdMathHtml(who) : capMathHtml(who); if (!h) return ''; const cut = h.indexOf('</div>') + 6; return mdWrap(key, h.slice(0, cut), mdSummary(page, who), h.slice(cut)); };
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.mwork')) { if (d.open) MATH.work.add(d.dataset.wk); else MATH.work.delete(d.dataset.wk); } }, true);
 const mathRow = (key, cols) => { const h = mathHtml(key); return h ? `<tr class="mathrow" data-mf="${esc(key)}"><td class="mathcell" colspan="${cols}"><div class="mp" role="region" aria-label="The math">${h}</div></td></tr>` : ''; };
 const mbtn = (who, open) => `<button type="button" class="mbtn" aria-expanded="${open}" aria-label="Show the math for ${esc(who)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
 const mrowOpen = (page, who, nameHtml, cls) => { const key = mkey(page, who); return `<tr class="mrow${MATH.open.has(key) ? ' open' : ''}${cls ? ' ' + cls : ''}" data-mk="${esc(key)}"><td>${mbtn(who, MATH.open.has(key))}${nameHtml}</td>`; };
@@ -1710,7 +1777,7 @@ function renderCap() {
   const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
   const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(30, gw * .3);
   let g = ''; for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${Math.round(v)}</text>`;
-  g += `<text x="${L - 6}" y="${Tp - 12}" text-anchor="end" font-size="11" fill="var(--muted)">h</text>`;      // the unit of the axis
+  g += `<text x="2" y="${Tp - 10}" text-anchor="start" font-size="11" font-weight="600" letter-spacing=".06em" fill="var(--muted)">HOURS</text>`;      // the unit of the axis, a title at the left edge
   rows.forEach((r, i) => { const cx = L + gw * i + gw / 2;
     g += `<rect x="${cx - bw - 2}" y="${y(r.cap)}" width="${bw}" height="${y(0) - y(r.cap)}" rx="4" fill="var(--green)"/><text x="${cx - bw / 2 - 2}" y="${y(r.cap) - 6}" text-anchor="middle" font-size="${W < 560 ? 11 : 12}" font-weight="600" fill="var(--ink)">${f1(r.cap)}</text>
       <rect x="${cx + 2}" y="${y(r.h)}" width="${bw}" height="${Math.max(0, y(0) - y(r.h))}" rx="4" fill="var(--blue)"/>
@@ -1768,7 +1835,8 @@ function person(name, p, days, at, today, leave) {
   if (p.E <= .05) { vd = 'No work planned'; vc = 'nil'; }      // nothing was estimated for this person
   else if (remain <= .05) { vd = 'Completed'; vc = 'ok'; }       // the whole estimate is done: no work left, whether or not the sprint is over
   else if (late) { vd = 'Not completed'; vc = 'bad'; } else { vd = gap > .05 ? 'Not achievable' : 'Achievable'; vc = gap > .05 ? 'bad' : 'ok'; }
-  return { name, kl, burned, E: p.E, logged, remain, over, exp, miss, left, pts, tot, el, st, cl, vd, vc, gap, capP, used, leaveH, lv, usedAt, dayH, capDays, daysPassed, dailyT, lateB };
+  const moved = Object.entries(p.moved || {}).filter(([d]) => d <= lim).reduce((a, [, h]) => a + h, 0);
+  return { name, kl, burned, moved, E: p.E, logged, remain, over, exp, miss, left, pts, tot, el, st, cl, vd, vc, gap, capP, used, leaveH, lv, usedAt, dayH, capDays, daysPassed, dailyT, lateB };
 }
 let CHW = 1000, CHH = 330;   // width of the chart area in pixels, measured when the page is drawn
 const chartW = (el, pad, cap = 1000) => Math.max(300, Math.min(cap, Math.floor((el.clientWidth || 1000) - pad)));
@@ -2000,10 +2068,10 @@ function leavePanel(sel) {
   const firstOf = {}; runs.forEach(x => { if (!(x.name in firstOf) || x.from < firstOf[x.name]) firstOf[x.name] = x.from; });
   runs.sort((a, b) => firstOf[a.name].localeCompare(firstOf[b.name]) || a.name.localeCompare(b.name) || a.from.localeCompare(b.from));
   const spDays = x => { if (x.st === 'a') return 'After the last working day'; const i = sdl.indexOf(x.from), j = sdl.indexOf(x.to); if (i < 0) return '–'; return (x.n > 1 ? 'Day ' + (i + 1) + ' to ' + (j + 1) : 'Day ' + (i + 1)) + ' of 10' + (x.st === 'p' ? ' (planning)' : ''); };
-  const G2 = '<colgroup><col style="width:15%"><col style="width:31%"><col style="width:22%"><col style="width:14%"><col style="width:18%"></colgroup>';
+  const G2 = '<colgroup><col style="width:14%"><col style="width:25%"><col style="width:8%"><col style="width:21%"><col style="width:14%"><col style="width:18%"></colgroup>';
   const capTbl = eff.length ? `<h4 class="sub">Capacity</h4><table class="fit lvg" id="leavecap">${G}<thead><tr><th>Person</th><th>Capacity (h)</th><th>Days with leave</th><th>Leave (h)</th><th>Capacity after leave (h)</th></tr></thead><tbody>${eff.map(r => `<tr><td><b>${esc(r.name)}</b></td><td data-l="Capacity (h)">${f1(CAP)}</td><td data-l="Days with leave">${leaveDaysIn(r.name, selOne)}</td><td data-l="Leave (h)">${f1(r.leaveH)}</td><td data-l="Capacity after leave (h)" class="af">${f1(r.capP)}</td></tr>`).join('')}</tbody></table>` : '';
   return `<div class="panel" id="leavep" style="margin-top:16px">${head}
-    <h4 class="sub">Days on leave</h4><table class="fit lvg">${G2}<thead><tr><th>Person</th><th>Leave period</th><th>Sprint days</th><th>Hours on leave</th><th>Hours available per day</th></tr></thead><tbody>${runs.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period">${esc(mdRange(x.from, x.to))}${x.n > 1 ? ` <span class="lvn">· ${mdDays(x.n)}</span>` : ''}</td><td data-l="Sprint days">${spDays(x)}</td><td data-l="Hours on leave">${f1(x.tot)}</td><td data-l="Hours available per day">${x.st === 'c' ? f1(Math.max(0, DH - x.h)) : 'No capacity'}</td></tr>`).join('')}</tbody></table>
+    <h4 class="sub">Days on leave</h4><table class="fit lvg">${G2}<thead><tr><th>Person</th><th>Leave period</th><th>Days</th><th>Sprint days</th><th>Hours on leave</th><th>Hours available per day</th></tr></thead><tbody>${runs.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period">${esc(mdRange(x.from, x.to))}</td><td data-l="Days">${x.n}</td><td data-l="Sprint days">${spDays(x)}</td><td data-l="Hours on leave">${f1(x.tot)}</td><td data-l="Hours available per day">${x.st === 'c' ? f1(Math.max(0, DH - x.h)) : 'No capacity'}</td></tr>`).join('')}</tbody></table>
     ${capTbl}</div>`;
 }
 // one table cell: the label for the phone card, then the value; on a phone the label itself is the tap target (like a field name on a trading screen)
@@ -2053,7 +2121,7 @@ function renderBd() {
     ${sel.map(r => `${mrowOpen('bd', r.name, `<b>${esc(r.name)}</b>`)}${cl('Capacity (h)', 'capcol', f1(r.capP))}${cl('Original estimate (h)', '', f1(r.E))}${cl('Remaining estimate (h)', 'remaining', f1(r.remain))}${cl('Time left in the sprint (h)', 'left', f1(r.left))}${cl('Verdict', 'verdict', vcell(r), 'vd')}${mrowClose('bd', r.name, 6)}`).join('')}
     ${tot_ ? `${mrowOpen('bd', 'Everyone', 'Everyone', 'tot')}${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remaining', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const sh = shortOf(sel), g = sh.reduce((a, r) => a + r.gap, 0); return late ? '' : `<span class="tag ${sh.length ? 'bad' : 'ok'}">${sh.length ? 'Not achievable' : 'Achievable'}</span><small class="vsm">${sh.length ? (sh.length === 1 ? '1 person' : sh.length + ' people') + ' short by ' + f1(g) + ' h' : 'Room of ' + f1(sum('left') - sum('remain')) + ' h'}</small>`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table></div>
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Logging pace</h3></div><table class="fit" id="tlog"><thead><tr><th>Name</th><th>Logged (h)</th><th>${lab('Over estimate (h)', 'over')}</th><th>${lab('Pace target by now (h)', 'expected')}</th><th>${lab('Pace gap (h)', 'missing')}</th><th>${lab('Leave (h)', 'leave')}</th><th>${lab('Flag', 'flag')}</th></tr></thead><tbody>
-    ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Logged (h)', '', f1(r.logged))}${cl('Over estimate (h)', 'over', r.over > .05 ? f1(r.over) : '0')}${cl('Pace target by now (h)', 'expected', f1(r.exp))}${cl('Pace gap (h)', 'missing', r.miss > .05 ? f1(r.miss) : '0', r.cl)}${cl('Leave (h)', 'leave', r.leaveH > .05 ? f1(r.leaveH) : '0')}${cl('Flag', 'flag', `<span class="tag ${r.cl === 'ok' && r.st === 'Not started' ? 'nil' : r.cl}">${esc(r.st)}</span>`, 'fg')}</tr>`).join('')}
+    ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Logged (h)', '', f1(r.logged) + (r.moved > .05 ? `<small class="vsm">incl. ${f1(r.moved)} h on tickets that moved on</small>` : ''))}${cl('Over estimate (h)', 'over', r.over > .05 ? f1(r.over) : '0')}${cl('Pace target by now (h)', 'expected', f1(r.exp))}${cl('Pace gap (h)', 'missing', r.miss > .05 ? f1(r.miss) : '0', r.cl)}${cl('Leave (h)', 'leave', r.leaveH > .05 ? f1(r.leaveH) : '0')}${cl('Flag', 'flag', `<span class="tag ${r.cl === 'ok' && r.st === 'Not started' ? 'nil' : r.cl}">${esc(r.st)}</span>`, 'fg')}</tr>`).join('')}
     ${tot_ ? `<tr class="tot"><td>Everyone</td>${cl('Logged (h)', '', f1(sum('logged')))}${cl('Over estimate (h)', 'over', f1(sum('over')))}${cl('Pace target by now (h)', 'expected', f1(sum('exp')))}${cl('Pace gap (h)', 'missing', f1(sum('miss')))}${cl('Leave (h)', 'leave', f1(sum('leaveH')))}<td></td></tr>` : ''}</tbody></table></div>${leavePanel(sel)}`;
   }
   $('#v-bd').innerHTML = seg + body;
@@ -2232,7 +2300,7 @@ const PPL_HIDE = ['Edgar'];      // people who are not part of this team's work 
 const tk = s => s.tasks.filter(t => !PPL_HIDE.includes(t.a)), whoP = a => PPL_HIDE.includes(a) ? '' : who(a);
 const sumH = rs => rs.reduce((a, r) => a + r.items.reduce((b, i) => b + i.h, 0), 0);
 // Closed and open counts for the Scrum page: one tile per level, named for what the page lists (Epics closed, User stories closed, Tasks closed, All levels closed)
-let SCR = null;
+let SCR = null, scOpenK = null;
 function scTiles(eps, sts, flat, hours, capH, lvH, pc, cap) {
   cap = cap || { inCap: true, hoursIn: hours, outside: 0, n: 1, days: 0 };
   const lv = {
@@ -2246,16 +2314,29 @@ function scTiles(eps, sts, flat, hours, capH, lvH, pc, cap) {
   Object.keys(lv).forEach(k => { const x = lv[k]; SCR[k] = k === 'scAll' ? [['Epics closed', String(lv.scEpic.c)], ['User stories closed', String(lv.scStory.c)], ['Tasks closed', String(lv.scTask.c)], ['All levels closed', `(${lv.scEpic.c}) + (${lv.scStory.c}) + (${lv.scTask.c}) = ${x.c} of ${x.n}`]] : [[x.name + ' ' + scope, String(x.n)], [x.name + ' closed', String(x.c)], ['Open', `(${x.n}) − (${x.c}) = ${x.n - x.c}`]]; SCR[k + 'O'] = SCR[k]; });
   // the estimate tile: the same sums as the Capacity page (people on the team capacity list only), with the hours of anyone else named on their own line
   const eh = f1(cap.hoursIn) + ' h', cb = capOf(selOne) * cap.n;
-  SCR.scEst = cap.inCap ? [['Capacity before leave', cap.n > 1 ? `(${capOf(selOne)} h) × (${cap.n}) = ${f1(cb)} h` : f1(cb) + ' h'], ['Leave', f1(lvH) + ' h'], ['Capacity after leave', subTxt(cb, lvH)], ['Original estimate', eh], [cap.hoursIn > capH + .05 ? 'Over capacity by' : 'Room left', cap.hoursIn > capH + .05 ? subTxt(cap.hoursIn, capH) : subTxt(capH, cap.hoursIn)]] : [['Original estimate', f1(hours) + ' h'], ['Team capacity', pplWho + ' is not on the team capacity list, so no capacity is counted']];
-  const tile = (k, label) => `<div class="stat"><span class="fl">${lab(label + ' closed', k)}</span><b>${lv[k].c} of ${lv[k].n}</b></div>`;
+  SCR.scEst = cap.inCap ? [['Original estimate', eh], ['Capacity before leave', cap.n > 1 ? `(${capOf(selOne)} h) × (${cap.n}) = ${f1(cb)} h` : f1(cb) + ' h'], ['Leave', f1(lvH) + ' h'], ['Capacity after leave', subTxt(cb, lvH)], [cap.hoursIn > capH + .05 ? 'Over capacity by' : 'Room left', cap.hoursIn > capH + .05 ? subTxt(cap.hoursIn, capH) : subTxt(capH, cap.hoursIn)]] : [['Original estimate', f1(hours) + ' h'], ['Team capacity', pplWho + ' is not on the team capacity list, so no capacity is counted']];
+  const SCL = {      // the items that are still open at each level, for the "open" button on each tile
+    scEpic: eps.filter(x => !EPIC_CLOSED.includes(x.epic.s)).map(x => ({ key: x.epic.key, t: x.epic.title, a: x.epic.a, s: x.epic.s, kind: 'e', ty: 'Epic' })),
+    scStory: sts.filter(s => !STORY_CLOSED.includes(s.s)).map(s => ({ key: s.key, t: s.title, a: s.a, s: s.s, kind: 's', ty: 'User story' })),
+    scTask: flat.filter(i => !(i.task ? TASK_CLOSED : STORY_CLOSED).includes(i.s)).map(i => ({ key: i.key, t: i.t, a: i.a, s: i.s, kind: i.task ? 't' : 's', ty: i.task ? 'Task' : 'User story, no tasks' }))
+  }; SCL.scAll = SCL.scEpic.concat(SCL.scStory, SCL.scTask);
+  const nOpen = k => SCL[k].length;
+  const tile = (k, label) => `<div class="stat"><span class="fl">${lab(label + ' closed', k)}</span><b>${lv[k].c} of ${lv[k].n}</b><button type="button" class="stbtn${scOpenK === k ? ' on' : ''}" data-scopen="${k}" aria-expanded="${scOpenK === k}"${nOpen(k) ? '' : ' disabled'}>${nOpen(k)} open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`;
+  const panel = () => { if (!scOpenK || !SCL[scOpenK] || !SCL[scOpenK].length) return ''; const L = SCL[scOpenK], nm = { scEpic: 'epics', scStory: 'user stories', scTask: 'tasks', scAll: 'items' }[scOpenK];
+    return `<div class="scopen" id="scopen"><div class="cardhead"><h3>Open ${nm} · ${L.length}</h3><button type="button" class="btn ghost sm" data-scopen="${scOpenK}">Close</button></div><table class="fit"><thead><tr><th>Ticket</th><th>Title</th><th>Type</th><th>Owner</th><th>Status</th></tr></thead><tbody>${L.map(x => `<tr><td data-l="Ticket"><button type="button" class="flink" data-scoi="${esc(x.key)}" data-kind="${x.kind}">${esc(x.key)}</button></td>${cl('Title', '', esc(x.t))}${cl('Type', '', esc(x.ty))}${cl('Owner', '', esc(x.a || 'Unassigned'))}${cl('Status', '', `<span class="bst">${esc(x.s)}</span>`)}</tr>`).join('')}</tbody></table></div>`; };
+
   const open = k => `<div class="stat"><span class="fl">${lab(lv[k].name + ' open', k + 'O')}</span><b>${lv[k].n - lv[k].c}</b></div>`;
   const est = cap.inCap
     ? `<div class="stat"><span class="fl">${lab('Original estimate', 'scEst')}</span><b>${eh}</b><small>of ${f1(capH)} h capacity${lvH > 0 ? ' after leave' : ''}</small>${cap.outside > .05 ? `<small>+ ${f1(cap.outside)} h of people outside the team capacity</small>` : ''}<div class="pplbar"><i class="${pc > 100.05 ? 'over' : ''}" style="width:${Math.min(100, pc)}%"></i></div></div>`
     : `<div class="stat"><span class="fl">${lab('Original estimate', 'scEst')}</span><b>${f1(hours)} h</b><small>not counted in team capacity</small></div>`;
   const one = { epic: 'scEpic', story: 'scStory', task: 'scTask' }[pplView];
-  if (one) return `<div class="pplstats c3">${tile(one, lv[one].name)}${open(one)}${est}</div>`;
-  return `<div class="pplstats c5">${tile('scEpic', 'Epics')}${tile('scStory', 'User stories')}${tile('scTask', 'Tasks')}${tile('scAll', 'All levels')}${est}</div>`;
+  if (one) return `<div class="pplstats c3">${tile(one, lv[one].name)}${open(one)}${est}</div>${panel()}`;
+  return `<div class="pplstats c5">${tile('scEpic', 'Epics')}${tile('scStory', 'User stories')}${tile('scTask', 'Tasks')}${tile('scAll', 'All levels')}${est}</div>${panel()}`;
 }
+$('#v-people').addEventListener('click', e => {
+  const b = e.target.closest('[data-scopen]'); if (b && !b.disabled) { scOpenK = scOpenK === b.dataset.scopen ? null : b.dataset.scopen; const y = window.scrollY; renderPeople(); window.scrollTo(0, y); const nb = document.querySelector('.stbtn.on'); if (nb) nb.focus({ preventScroll: true }); return; }
+  const o = e.target.closest('[data-scoi]'); if (o) openItem(o.dataset.kind, o.dataset.scoi);
+});
 // who counts toward team capacity in a sprint: the same list on the Capacity and Scrum pages
 const capPeople = (sp, by) => +sp.slice(1) >= 25 ? ['Nikita', 'Sumit', 'Aditi', 'Abhishek', 'Rushikesh'].concat((by.Nitin || 0) > 0 ? ['Nitin'] : []) : sp === 'S24' ? ['Nikita', 'Sumit', 'Aditi', 'Abhishek', 'Rushikesh', 'Nitin'] : TEAM.filter(n => (by[n] || 0) > 0);
 const hoursBy = sp => { const by = {}; D.stories.filter(s => s.sprint === sp).forEach(s => s.tasks.length ? s.tasks.forEach(x => { if (x.a) by[x.a] = (by[x.a] || 0) + (x.h || 0); }) : (s.a && (by[s.a] = (by[s.a] || 0) + (s.own || 0)))); return by; };
@@ -2295,9 +2376,9 @@ function renderPeople() {
   else if (pplView === 'story') body = `<div class="plist">${hdr(['User story', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${ownBlock('user stories', ownS, r => sRow(r, many))}</div>${otherS.length ? `${others('User stories', otherS.length)}<div class="plist">${hdr(['User story', 'Title', 'Owner', 'Status', 'Hours'], true)}${otherS.map(r => sRow(Object.assign({}, r, { items: (allS.find(y => y.s.key === r.s.key) || r).items }), true)).join('')}</div>` : ''}`;
   else if (pplView === 'task') body = `<div class="plist">${hdr(['Task', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.flatMap(x => x.stories.flatMap(r => r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') + ' · ' + r.s.title : 'User story with no sub-tasks' + (x.epic ? ' · ' + x.epic.title : ''), i.a, i.s, i.h, 't')))).join('')}</div>`;
   else body = tree.map(x => { const it = x.stories.reduce((a, r) => a + r.items.length, 0);
-    return `<details class="pe${x.key ? '' : ' nk'}" ${pplAll ? 'open' : ''}><summary><span class="kb ${x.key ? 'e' : 'n'}">${x.key ? 'Epic' : 'No epic'}</span><span class="tt">${x.key ? `<span class="kk">${esc(x.key)}</span>` : ''}${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span><span class="pm">${!many && x.epic && x.epic.a !== pplWho ? `<span class="pown">Owner ${esc(x.epic.a || 'Unassigned')}</span>` : ''}${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span>${x.key ? `<button type="button" class="pdet" data-pk="e" data-pkey="${esc(x.key)}" aria-label="Details of epic ${esc(x.key)}">Details</button>` : ``}</summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
-      return `<details class="ps" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span><span class="pm">${!many && st.a !== pplWho ? `<span class="pown">Owner ${esc(st.a || 'Unassigned')}</span>` : ''}${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary><div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div></details>`; }).join('')}</div></details>`; }).join('');
-  box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every epic and user story"><button type="button" data-fold="open">Open all</button><button type="button" data-fold="close">Close all</button></div>` : ''}</div>
+    return `<details class="pe${x.key ? '' : ' nk'}" ${pplAll ? 'open' : ''}><summary><span class="kb ${x.key ? 'e' : 'n'}">${x.key ? 'Epic' : 'No epic'}</span><span class="tt">${x.key ? `<span class="kk">${esc(x.key)}</span>` : ''}${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span><span class="pm">${x.epic ? `<span class="bst scst">${esc(x.epic.s)}</span>` : ''}${!many && x.epic && x.epic.a !== pplWho ? `<span class="pown">Owner ${esc(x.epic.a || 'Unassigned')}</span>` : ''}${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span>${x.key ? `<button type="button" class="pdet" data-pk="e" data-pkey="${esc(x.key)}" aria-label="Details of epic ${esc(x.key)}">Details</button>` : ``}</summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
+      return `<details class="ps" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span><span class="pm"><span class="bst scst">${esc(st.s)}</span>${!many && st.a !== pplWho ? `<span class="pown">Owner ${esc(st.a || 'Unassigned')}</span>` : ''}${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary><div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div></details>`; }).join('')}</div></details>`; }).join('');
+  box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every dropdown"><button type="button" data-fold="open">Open all dropdowns</button><button type="button" data-fold="close">Close all dropdowns</button></div>` : ''}</div>
     ${gone}<div id="pplpanel" role="tabpanel" aria-label="${esc({ epic: 'Epics', story: 'User stories', task: 'Tasks', tree: 'All levels' }[pplView] || '')}">${scTiles(ownE.filter(x => x.key && x.epic), ownS.map(r => r.s), flat, hours, capH, lvH, pc, { inCap, hoursIn, outside: many ? hours - hoursIn : 0, n: capNames.length })}
     ${body || '<div class="empty">No work is assigned to ' + esc(pplWho) + ' in ' + esc(spName(sp)) + '.</div>'}</div>`;
 }
@@ -2529,7 +2610,7 @@ function phoneMoreSync() {
   more.setAttribute('aria-selected', String(sec)); document.querySelectorAll('#moresheet [data-mt]').forEach(x => x.toggleAttribute('aria-current', x.dataset.mt === tab)); if (window.phoneMoreClose) window.phoneMoreClose();
 }
 // which cells of a table row stay visible on a phone (by column number); every other cell opens with a tap on the row
-const PH_CFG = { '#tplan': [0, 3, 5], '#tlog': [0, 1, 6], '.bkt2': [0, 1, 5, 8], '.rtt': [0, 3, 4], '#leavecap': [0, 4], '.lvg': [0, 1, 3], '.lvl': [0, 1, 3], '.capx': [0, 3, 4] };
+const PH_CFG = { '#tplan': [0, 3, 5], '#tlog': [0, 1, 6], '.bkt2': [0, 1, 5, 8], '.rtt': [0, 3, 4], '#leavecap': [0, 4], '.lvg': [0, 1, 4], '.lvl': [0, 1, 3], '.capx': [0, 3, 4] };
 function phoneCompact() {
   document.querySelectorAll('section:not([hidden]) table.fit').forEach(tb => {
     if (tb.dataset.cc) return; tb.dataset.cc = '1';
@@ -2737,7 +2818,7 @@ function extraBlocks(key) {
   return `<div class="sec"><div class="lb">Attachments (${x.att.length})</div>${att}</div><div class="sec"><div class="lb">Comments (${x.cm.length})</div>${cm}</div>`;
 }
 // the Jira status, and whether this level counts it as closed (epic: Done; user story: Done or Deployed; sub-task: also Fixed, Invalid, Deferred)
-const statusFact = (st, closedIn) => fact(`${esc(st || '–')}${st ? ` <span class="tag ${closedIn.includes(st) ? 'ok' : 'nil'} fst">${closedIn.includes(st) ? 'Closed' : 'Open'}</span>` : ''}`, lab('Status', 'jira'));
+const statusFact = (st, closedIn) => fact(esc(st || '–'), lab('Status' + (st ? ` · <em class="stc ${closedIn.includes(st) ? 'ok' : ''}">${closedIn.includes(st) ? 'Closed' : 'Open'}</em>` : ''), 'jira'));      // the Open or Closed tag sits on the label line, so a card never holds three things
 let drOpener = null;      // the control that opened the panel: focus goes back to it on Close, Escape or a click outside
 function openItem(kind, key) {
   const o = kind === 'e' ? E[key] : kind === 's' ? S[key] : T[key]; if (!o) return;
@@ -2879,7 +2960,7 @@ TT.scTask = { h: 'Tasks closed', p: 'Sub-tasks, plus user stories that have no s
 TT.scAll = { h: 'All levels closed', p: 'Epics, user stories and tasks added together. Each level uses its own closing statuses.', groups: [['Epics closed in', EPIC_CLOSED], ['User stories closed in', STORY_CLOSED], ['Tasks closed in', TASK_CLOSED]], rows: [['nil', 'Open', 'Any other status'], ['blue', 'Formula', '(epics closed) + (user stories closed) + (tasks closed)']] };
 // the Open tiles and the estimate tile have their own boxes (they used to reuse the Closed box)
 [['scEpic', 'Epics', 'epics'], ['scStory', 'User stories', 'user stories'], ['scTask', 'Tasks', 'tasks']].forEach(([k, n, l]) => { TT[k + 'O'] = { h: n + ' open', p: n + ' that have not reached a closing status. With a person chosen, only ' + (k === 'scTask' ? 'their tasks' : l + ' assigned to that person') + ' count.', rows: [['nil', 'Open', 'Any status that is not a closing status'], ['blue', 'Formula', '(' + l + ') − (closed) = open']] }; });
-TT.scEst = { h: 'Original estimate', p: 'The original estimate of the work listed, against capacity for the sprint. Leave lowers capacity, never the estimate.', rows: [['blue', 'Formula', '(working days × hours a day × people) − (leave) = capacity after leave']], note: 'Only people on the team capacity list count against capacity, as on the Capacity page.' };
+TT.scEst = { h: 'Original estimate', p: 'The hours originally estimated for the work listed, compared with the capacity for the sprint. Leave lowers capacity, never the estimate.', rows: [['blue', 'Formula', 'Original estimate = the sum of every task\'s original estimate'], ['blue', 'Room left', '(capacity after leave) − (original estimate)']], note: 'Only people on the team capacity list count against capacity, as on the Capacity page.' };
 TT.cxOE = { h: 'Original estimate (h)', p: 'The hours estimated for the tasks of the sprint, per person. Leave never changes it.', rows: [['blue', 'Formula', '(each person\'s original estimate) added up = team']], math: [{ h: 'Example', rows: [['Person A', '24 h'], ['Person B', '16 h'], ['Team', '(24 h) + (16 h) = 40 h']] }] };
 TT.cxLV = { h: 'Leave (h)', p: 'Hours away in the sprint. Leave lowers capacity, never the estimate.', rows: [['blue', 'Formula', '(each person\'s leave) added up = team']], math: [{ h: 'Example', rows: [['Person A', '8 h'], ['Person B', '4 h'], ['Team', '(8 h) + (4 h) = 12 h']] }] };
 TT.cxCP = { h: 'Capacity (h)', p: 'Working hours each person has in the sprint, after leave.', rows: [['blue', 'Formula', '(capacity per person) − (leave) = capacity']], math: [{ h: 'Example', rows: [['Capacity per person', '72 h'], ['Leave', '8 h'], ['Capacity', '(72 h) − (8 h) = 64 h']] }] };
@@ -3190,7 +3271,7 @@ const GUIDE = [
   { sel: '#sidefoot', sn: '#hdrend', t: 'Theme, panel and sign out', x: 'Switch between light and dark, slide the panel to icons only, or sign out.', xn: 'Switch between light and dark, or sign out.' },
   { tab: 'map', sel: '#v-map', t: 'Map', x: 'Epics with their user stories, sprint by sprint. Open a card for its details.' },
   { tab: 'people', pview: 'tree', sel: '.pplbar2', t: 'Scrum: choose a person and a view', x: 'Pick a person, then list Epics, User stories, Tasks, or All levels. Epics are pink, user stories green, tasks blue.' },
-  { tab: 'people', pview: 'tree', sel: '.pfold', t: 'Open all and Close all', x: 'In All levels, open every epic and user story, or close them all to see the epics only.' },
+  { tab: 'people', pview: 'tree', sel: '.pfold', t: 'Open or close all dropdowns', x: 'In All levels, open every epic and user story, or close them all to see the epics only.' },
   { tab: 'people', pview: 'tree', sel: '.pdet', t: 'Details of an epic or user story', x: 'Press Details to open its panel. Clicking the title only opens or closes the list.' },
   { tab: 'people', pview: 'tree', sel: '.pplstats', t: 'Closed counts and capacity', x: 'Tiles show what is closed at the level you chose, and the (i) says what closed and open mean. The last tile is estimate against capacity.' },
   { tab: 'backlog', sel: '.bkbar', t: 'Backlog: choose what to see', x: 'Stories that left a sprint unfinished. Search by ticket, title, epic, person or task, or filter by sprint, person and place.' },

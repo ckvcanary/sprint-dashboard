@@ -318,6 +318,25 @@ def split_logs(worklogs, start, end, active, cut=None):
     return pre, inwin, late
 
 
+def moved_on_logs(start, end, in_sprint):
+    """[(date, hours, person)] logged between start and end on tickets that are not in this sprint any more because they moved to a later one.
+    Jira keeps no Sprint history for a ticket that was moved without a change-log entry, so the move is placed where the later sprint begins:
+    a log dated before that start belongs to the sprint it was worked in, a log dated from then on to the later sprint (which already counts it)."""
+    out = []
+    for x in search('project = PROD AND issuetype != Epic AND worklogDate >= "%s" AND worklogDate <= "%s" ORDER BY key' % (start, end), FIELDS + ["subtasks"]):
+        f = x["fields"]
+        if x["key"] in in_sprint or f.get("subtasks") or not f.get("assignee"): continue
+        starts = []
+        for sp in f.get("customfield_10020") or []:
+            try: starts.append(dt.datetime.strptime(sp["startDate"], "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat())
+            except Exception: pass
+        if not starts or min(starts) <= end: continue                   # only a ticket whose every sprint starts after this one is over
+        for l in full_worklogs(x):
+            d = log_date(l)
+            if start <= d <= end and d < min(starts): out.append((d, l["timeSpentSeconds"] / 3600, first(f["assignee"])))
+    return out
+
+
 def later_start(sprint_field, start):
     """Start date (IST) of the earliest sprint on the ticket that begins after this sprint's start, or None."""
     out = []
@@ -389,7 +408,7 @@ def main():
         # ---------- burndown
         if sk in WIN:
             st, en = WIN[sk]; ss = min(st, SPRINT_START.get(sk, st))      # one start for the chart window and the log split: Sprint 22 was started in Jira on 16 Oct but worked from 12 Oct, so its first days keep their logs
-            ppl = collections.defaultdict(lambda: {"E": 0.0, "logs": collections.defaultdict(float), "burn": collections.defaultdict(float), "over": 0.0})
+            ppl = collections.defaultdict(lambda: {"E": 0.0, "logs": collections.defaultdict(float), "burn": collections.defaultdict(float), "moved": collections.defaultdict(float), "over": 0.0})
             tl = []; late_list = []
             audit = {"noEstimate": [], "unassigned": [], "overrun": [], "afterWindow": 0.0}
             sl = [{"k": k, "a": first(x["fields"].get("assignee")), "d": done_date(x)} for k, x in sorted(iss.items()) if sk in SHOW_BD and is_story_like(x)]
@@ -416,13 +435,17 @@ def main():
                     ppl[who]["over"] += lg - e_; audit["overrun"].append({"k": k, "a": who, "e": round(e_, 2), "l": round(lg, 2)})
                 ppl[who]["E"] += e_
                 if sk in SHOW_BD: tl.append({"k": k, "a": who, "e": round(e_, 2), "d": done_date(x), "ty": x["fields"]["issuetype"]["name"], **({"y": 1} if is_story_like(x) else {})})
+            if sk in SHOW_BD:      # time logged in this sprint's window on tickets that have since moved to a later sprint: before the move it belongs here, after it to the later sprint (Chetan, 21 Dec 2026)
+                for d, h, who in moved_on_logs(ss, en, set(iss)):
+                    ppl[who]["moved"][d] += h                     # also kept apart, so the page can say how much of Logged is time on tickets that moved on
+                    ppl[who]["logs"][d] += h                      # shown as time logged only: the ticket's estimate stays with the sprint it sits in now, so remaining estimate and over estimate do not change
             eks = sorted({(x["fields"].get("parent") or {}).get("key") for x in iss.values() if not x["fields"]["issuetype"].get("subtask")
                           and ((x["fields"].get("parent") or {}).get("fields", {}).get("issuetype", {}).get("name") == "Epic")}) if sk in SHOW_BD else []
             el_ = [{"k": e["key"], "a": first(e["fields"].get("assignee")), "d": done_date(e)} for e in (search("key in (%s)" % ",".join(eks), ["summary", "assignee", "status", "issuetype", "created", "updated", "statuscategorychangedate"], "changelog") if eks else [])]
             sd = spdates.get(sid, (ss, en))
             bd[sk] = {"name": names.get(sk, {}).get("name", sk.replace("S", "Sprint ")), "win": [st, en], "start": sd[0], "end": sd[1], "tasks": sorted(tl, key=lambda r: r["k"]), "stories": sl, "epics": sorted(el_, key=lambda r: r["k"]),
                       "audit": {**audit, "afterWindow": round(audit["afterWindow"], 2)}, "lateLogs": sorted(late_list, key=lambda x: (x["d"], x["a"], x["k"])),
-                      "people": {p: {"E": round(v["E"], 2), "logs": {d: round(h, 2) for d, h in sorted(v["logs"].items())}, "burn": {d: round(h, 2) for d, h in sorted(v["burn"].items())}, "over": round(v["over"], 2)} for p, v in ppl.items() if v["E"] > 0 or v["logs"]}}
+                      "people": {p: {"E": round(v["E"], 2), "logs": {d: round(h, 2) for d, h in sorted(v["logs"].items())}, "burn": {d: round(h, 2) for d, h in sorted(v["burn"].items())}, "over": round(v["over"], 2), **({"moved": {d: round(h, 2) for d, h in sorted(v["moved"].items())}} if v["moved"] else {})} for p, v in ppl.items() if v["E"] > 0 or v["logs"]}}
             if sk not in ("S24", "S25"): bd[sk]["note"] = "Shows only work still attached to the sprint in Jira; tasks moved out at closure are not included."
         else:
             bd[sk] = {"name": names.get(sk, {}).get("name", sk.replace("S", "Sprint ")), "win": None, "people": {}}

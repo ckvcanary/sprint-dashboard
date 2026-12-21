@@ -108,6 +108,15 @@ for k in leaf:
     P[who]["E"] += e
     cd = closed_day(x, STORY_DONE if is_story(x) else TASK_DONE); P[who]["open"] += 0 if cd and cd <= "2026-11-23" else 1      # open at Jira's sprint end (23 Nov): Completed needs every task closed
     if not is_story(x): task_close[k] = closed_day(x, TASK_DONE)
+# time logged in the sprint's window on tickets that have since moved to a later sprint (every sprint of theirs starts after this one is over): it belongs to this sprint until the later sprint begins (Chetan, 21 Dec 2026)
+for x in search(f'project = PROD AND issuetype != Epic AND worklogDate >= "{START}" AND worklogDate <= "{WIN[1]}"', F + ["customfield_10020", "subtasks"]):
+    f = x["fields"]
+    if x["key"] in iss or f.get("subtasks") or not f.get("assignee"): continue
+    starts = [ist(sp["startDate"]) for sp in f.get("customfield_10020") or [] if sp.get("startDate")]
+    if not starts or min(starts) <= WIN[1]: continue
+    for l in logs_of(x):
+        d = ist(l["started"])
+        if START <= d <= WIN[1] and d < min(starts): P[first(f["assignee"])]["logs"][d] += l["timeSpentSeconds"] / 3600
 story_close = {k: closed_day(iss[k], STORY_DONE) for k in iss if is_story(iss[k])}
 eps = {iss[k]["fields"]["parent"]["key"] for k in iss if is_story(iss[k]) and (iss[k]["fields"].get("parent") or {}).get("fields", {}).get("issuetype", {}).get("name") == "Epic"}
 epic_close = {e["key"]: closed_day(e, EPIC_DONE) for e in (search("key in (%s)" % ",".join(sorted(eps)), ["status", "issuetype", "created", "updated", "statuscategorychangedate"], "changelog") if eps else [])}
@@ -172,7 +181,7 @@ def model(n, p):
     st = "Not started" if EL <= 0 else "Well behind pace" if miss > 8 else "Behind pace" if miss > .05 else "On pace"
     late = asof.date().isoformat() > WD[-1]
     vd = "No work planned" if p["E"] <= .05 else "Completed" if remain <= .05 and not p.get("open") else ("Not completed" if late else ("Not achievable" if gap > .05 else "Achievable"))      # nothing left is Completed, sprint over or not
-    return dict(E=p["E"], logged=logged, remain=remain, over=max(0, logged - burned), exp=exp, miss=miss, left=left, st=st, cap=capP, used=used, leave=sum(lv.values()), vd=vd, used_at=used_at)
+    return dict(E=p["E"], logged=logged, remain=remain, over=(p["over"] if p.get("over") is not None else max(0, logged - burned)), exp=exp, miss=miss, left=left, st=st, cap=capP, used=used, leave=sum(lv.values()), vd=vd, used_at=used_at)
 M = {n: model(n, p) for n, p in people.items()}
 tot = lambda k: sum(m[k] for m in M.values())
 
