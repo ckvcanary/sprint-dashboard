@@ -195,10 +195,10 @@ print("\nB. What the page shows")
 with sync_playwright() as pw:
     br = pw.chromium.launch(channel="chrome", headless=True)
 
-    def page_for(sprint="S24"):
+    def page_for(sprint="S24", wait=True):
         c = br.new_context(viewport={"width": 1500, "height": 950}); c.add_init_script(f"localStorage.setItem('sd_auth','fa9304349b9d');localStorage.setItem('sprintdash.one','{sprint}');")
         pg = c.new_page(); pg.set_default_timeout(20000); pg.errors = []
-        pg.on("pageerror", lambda e: pg.errors.append(str(e))); pg.goto(URL + "/"); pg.wait_for_selector('[data-tab="bd"]'); pg.click('[data-tab="bd"]'); pg.wait_for_selector(".seg"); return pg
+        pg.on("pageerror", lambda e: pg.errors.append(str(e))); pg.goto(URL + "/"); pg.wait_for_selector('[data-tab="bd"]'); pg.click('[data-tab="bd"]'); (pg.wait_for_selector(".seg") if wait else None); return pg
 
     def bars(scope):
         out = {}
@@ -291,6 +291,8 @@ with sync_playwright() as pw:
     # ---------------- C. edge cases on older sprints: the axis must start on the sprint's first working day
     print("\nC. Edge cases")
     for sp, first_day, retro in (("S22", "Mon 12 Oct", False), ("S23", "Mon 26 Oct", False), ("S21", "Mon 28 Sep", False), ("S20", "Tue 8 Sep", False)):
+        if not bd[sp].get("people"):      # nothing is estimated or logged in this sprint any more: the page says so in one line instead of drawing empty charts
+            q = page_for(sp, wait=False); q.wait_for_selector("#bdempty"); check(f"{sp}: a sprint with no work left says so", "still attached to" in q.inner_text("#bdempty")); continue
         q = page_for(sp); q.click('[data-bdview="person"]'); q.wait_for_selector("#cw svg")
         labs = q.evaluate("() => [...document.querySelectorAll('#cw svg text')].map(t => t.textContent)")
         bsp = bd[sp]; wd = wdays(*bsp["win"])
