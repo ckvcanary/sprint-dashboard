@@ -1324,6 +1324,10 @@ html.locked #gate{align-items:flex-start}#gate .gwrap{margin-block:auto}@media (
 .pe>summary .scst,.ps>summary .scst{margin-right:8px;white-space:nowrap;font-size:11.5px}
 .pplstats .stat .fl{white-space:normal}@media (min-width:1301px){.pplstats .stat .fl{white-space:nowrap}}
 @media (max-width:720px){.stbtn{min-height:44px;padding:0 16px}}
+@media (min-width:721px){.fit tr.mrow>td:first-child{position:relative;padding-left:36px;white-space:nowrap}.fit tr.mrow>td:first-child .mbtn{position:absolute;left:8px;top:50%;transform:translateY(-50%);margin:0}}      /* the arrow sits in the cell's left padding, so the name never drops under it */
+@media (min-width:721px) and (max-width:1200px){#tplan th:nth-child(n+2),#tplan td:nth-child(n+2),#tlog th:nth-child(n+2),#tlog td:nth-child(n+2){padding-right:30px}#tplan th:nth-child(n+2) .ibtn,#tlog th:nth-child(n+2) .ibtn{right:8px}}
+@media (min-width:721px) and (max-width:1200px){#tplan th,#tlog th{white-space:normal;height:auto;line-height:1.25;padding-top:7px;padding-bottom:7px}}      /* long column names take two lines on a laptop, so the tables fit */
+@media (min-width:721px){#tplan th:first-child,.capx th:first-child{padding-left:36px}}      /* the header NAME lines up with the names under it */
 </style>
 
 <script>

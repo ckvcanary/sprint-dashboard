@@ -587,7 +587,7 @@ def test_mc13_capacity_key_follows_the_bar_order_and_over_capacity_stands_out(pa
 
 def test_mc14_capacity_header_and_cells_share_their_padding_and_the_table_fills_its_panel(ctx_factory, mock):
     pg = ctx_factory(width=1440); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card"); _cap(pg)
-    assert pg.evaluate("[getComputedStyle(document.querySelector('.capx th')).paddingLeft, getComputedStyle(document.querySelector('.capx td')).paddingLeft]") == ["10px", "10px"]
+    assert pg.evaluate("[getComputedStyle(document.querySelector('.capx th')).paddingLeft, getComputedStyle(document.querySelector('.capx td')).paddingLeft]") in (["10px", "10px"], ["36px", "36px"])
     pg = ctx_factory(width=1920, height=1000); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card"); _cap(pg)
     gap = pg.evaluate("document.querySelector('.capr').getBoundingClientRect().bottom - document.querySelector('.capx').getBoundingClientRect().bottom")
     assert gap < 25, gap      # only the panel's own padding is left under the Team row

@@ -166,3 +166,10 @@ def test_time_logged_before_a_ticket_moved_to_a_later_sprint_stays_in_the_earlie
     monkeypatch.setattr(R, "full_worklogs", lambda x: x["fields"]["worklog"]["worklogs"])
     out = R.moved_on_logs("2026-12-01", "2026-12-11", {"PROD-2"})
     assert out == [("2026-12-03", 8.0, "Rushikesh")], out      # the 17 Dec log is Sprint 26 time, which Sprint 26 already counts
+
+
+def test_a_sprint_started_late_in_the_day_still_has_ten_working_days():
+    """Sprint 26 was started at 5:27 PM IST on 16 Dec and ends 30 Dec 5:27 PM IST: its last working day is 29 Dec (nine capacity days), not 30 Dec."""
+    assert R.tenth_working_day("2026-12-16T11:57:57.322+0000") == "2026-12-29"
+    assert R.tenth_working_day("2026-11-30T05:30:00.000+0000") == "2026-12-11"      # Sprint 25
+    assert R.end_day("2026-12-30T11:57:00.000+0000") == "2026-12-30" and min(R.end_day("2026-12-30T11:57:00.000+0000"), R.tenth_working_day("2026-12-16T11:57:57.322+0000")) == "2026-12-29"

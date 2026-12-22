@@ -28,6 +28,17 @@ def end_day(end):
     return d.isoformat()
 
 
+def tenth_working_day(start):
+    """A sprint is ten working days counted from its start date: Sprint Planning on the first, then nine capacity days. Starting the sprint in Jira late in the day
+    (Sprint 26 was started at 5:27 PM IST on 16 Dec and ends 30 Dec 5:27 PM IST) must not add an eleventh working day."""
+    d = dt.datetime.strptime(start, "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date(); n = 0
+    while True:
+        if d.weekday() < 5:
+            n += 1
+            if n == 10: return d.isoformat()
+        d += dt.timedelta(1)
+
+
 def after_planning(start):
     """Sprint Planning takes the first working day of a sprint and carries no capacity, so work starts on the second working day (9 capacity days, 72 h per person, in a 10 day sprint).
     Sprints up to Sprint 24 are fixed in WIN below (Sprint 24 had two planning days); every sprint the board adds later follows this one day rule."""
@@ -362,7 +373,7 @@ def board_sprints(sprints, names):
                 m = re.match(r"\s*Sprint\s+(\d+)\s*$", sp["name"])
                 if m and int(m.group(1)) > LAST_FIXED and f"S{m.group(1)}" not in sprints:      # Sprint 16 to 24 are listed in SPRINT_IDS; older closed sprints stay out
                     k = f"S{m.group(1)}"; sprints[k] = sp["id"]; names[k] = {"id": k, "name": f"Sprint {m.group(1)}", "r": ""}
-                    if sp.get("startDate") and sp.get("endDate"): WIN[k] = (after_planning(sp["startDate"]), end_day(sp["endDate"]))      # a sprint without dates has no burndown window until its dates are set
+                    if sp.get("startDate") and sp.get("endDate"): WIN[k] = (after_planning(sp["startDate"]), min(end_day(sp["endDate"]), tenth_working_day(sp["startDate"])))      # a sprint without dates has no burndown window until its dates are set
             if pg.get("isLast", True) or not pg.get("values"): break
             at += 50
     except Exception as ex:
