@@ -39,7 +39,7 @@ def test_desktop_has_a_left_panel_with_icons_and_names(ctx_factory, mock):
     assert pg.evaluate("getComputedStyle(document.querySelector('.tab .tl'), '::after').content") in ("none", "normal")
     side = pg.locator("#side").bounding_box(); main = pg.locator(".main").bounding_box(); assert side["x"] < 100 and side["width"] > 180 and main["x"] >= side["x"] + side["width"], (side, main)
     assert pg.locator(".hdr #guidebtn").is_visible() and pg.locator(".hdr #rfbtn").is_visible() and pg.locator("#side #signout").is_visible() and pg.locator("#side #themebtn").is_visible()
-    tabs = [t.strip() for t in pg.locator("#tabs .tab:not(#tabmore)").all_inner_texts()]; assert tabs == ["Map", "Scrum", "Backlog", "Retrospectives", "Capacity", "Burndown", "Leave", "Pull log", "How it works"], tabs
+    tabs = [t.strip() for t in pg.locator("#tabs .tab:not(#tabmore)").all_inner_texts()]; assert tabs == ["Map", "Scrum", "Backlog", "Capacity", "Burndown", "Time logging", "Leave", "Technical documents", "Story points", "Retrospectives", "Pull log", "How it works"], tabs
 
 
 @pytest.mark.parametrize("w", [360, 390, 430])

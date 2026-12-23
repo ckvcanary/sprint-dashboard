@@ -72,7 +72,7 @@ def test_leave_on_planning_days_after_the_sprint_and_weekends_changes_nothing(ct
     assert all(M[n]["leave"] == 0 for n in NAMES); rows = cap_rows(pg)
     assert all(num(rows[n][2]) == 0 and num(rows[n][3]) == CAP for n in NAMES)
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tlog"); assert pg.locator("#leavecap").count() == 0, "no capacity table when no leave counts"
-    card = pg.locator("#leavep").inner_text(); assert "(planning)" in card and "No capacity" in card, "leave on a planning day is shown, and says it carries no capacity"
+    card = pg.locator("#leavep").inner_text(); assert "No, Sprint Planning day" in card, "leave on a planning day is shown, and says it carries no capacity"
     pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvlist"); assert "Sumit" in pg.locator("#lvlist").inner_text(), "the leave is still listed on the Leave page, it just carries no capacity"
 
 

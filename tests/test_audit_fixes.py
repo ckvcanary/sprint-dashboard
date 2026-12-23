@@ -19,7 +19,8 @@ def test_bd01_each_person_row_adds_up_logged_equals_burned_plus_over():
     """Logged, burn and over are counted for the same person (the ticket's owner), so Remaining = Original - (Logged - Over) on every row."""
     for sk in SHOWN:
         for p, v in BDJ[sk]["people"].items():
-            assert abs(sum(v["logs"].values()) - sum(v["burn"].values()) - v["over"]) < .05, (sk, p)
+            moved = sum((v.get("moved") or {}).values())      # hours on tickets that moved on to a later sprint count as logged only (21 Dec 2026 rule)
+            assert abs(sum(v["logs"].values()) - sum(v["burn"].values()) - v["over"] - moved) < .05, (sk, p)
 
 
 def test_bd04_burndown_estimate_per_person_matches_the_map_and_capacity_pages():
@@ -30,8 +31,17 @@ def test_bd04_burndown_estimate_per_person_matches_the_map_and_capacity_pages():
             if st["tasks"]:
                 for t in st["tasks"]: by[t["a"]] += t["h"]
             else: by[st["a"]] += st.get("own") or 0
-        for p, v in BDJ[sk]["people"].items():
-            assert abs(by.get(p, 0) - v["E"]) < .05, (sk, p, by.get(p, 0), v["E"])
+        keys = {t["key"] for st in MAPJ["stories"] if st["sprint"] == sk for t in st["tasks"]} | {st["key"] for st in MAPJ["stories"] if st["sprint"] == sk and not st["tasks"]}
+        tasks = BDJ[sk].get("tasks") or []
+        if tasks:      # a ticket Jira later moved to another sprint stays in the closed sprint's Burndown (history) but the Map shows it where it is now: compare the same tickets
+            eb = collections.defaultdict(float)
+            for t in tasks:
+                if t["k"] in keys: eb[t["a"]] += t.get("e") or 0
+            for p in (set(eb) | set(by)) - {None}:      # unassigned tasks belong to nobody's row
+                assert abs(by.get(p, 0) - eb.get(p, 0)) < .05, (sk, p, by.get(p, 0), eb.get(p, 0))
+        else:
+            for p, v in BDJ[sk]["people"].items():
+                assert abs(by.get(p, 0) - v["E"]) < .05, (sk, p, by.get(p, 0), v["E"])
 
 
 def test_bd04_bd05_refresh_uses_one_start_and_the_rollover_rule_only_from_sprint_24():
@@ -48,11 +58,12 @@ def test_bd11_late_logs_are_the_ones_after_the_last_working_day():
         assert all(x["d"] > BDJ[sk]["win"][1] for x in BDJ[sk].get("lateLogs", [])), sk
 
 
-def test_bd02_sprint_success_counts_closures_only_up_to_the_jira_end_once_it_has_passed(page):
+def test_bd02_sprint_success_counts_work_closed_after_the_sprint_end(page):
     _bd(page)
     s = {"end": "2026-11-23", "tasks": [{"d": "2026-11-05"}, {"d": "2026-11-20"}, {"d": "2026-12-11"}, {"d": None}]}
-    assert page.evaluate("s => closedTasks(s, '2026-12-20')", s) == 2      # closed after the end does not count
-    assert page.evaluate("s => closedTasks(s, '2026-11-15')", s) == 3      # a running sprint: as of now
+    # Late delivery counts (Chetan, 24 Dec 2026; replaces "closures count only up to the Jira end"): work closed after the sprint ended is delivered for that sprint
+    assert page.evaluate("s => closedTasks(s, '2026-12-20')", s) == 3      # closed after the end counts too
+    assert page.evaluate("s => closedTasks(s, '2026-11-15')", s) == 3      # a running sprint: every closed task
 
 
 def test_bd03_strip_numbers_days_by_sprint_day_like_the_chart_axis(page):
@@ -166,8 +177,13 @@ def test_bl06_person_without_backlog_work_falls_back_to_everyone(ctx_factory, mo
 
 def test_bl07_person_name_is_escaped_in_the_tile(ctx_factory, mock):
     bad = '<img/src="x"/onerror="window.__xss=1">'
-    pg = open_backlog(ctx_factory, mock, data=dict(_BKDATA, items=[_it("PROD-8001", 25, bad, [(bad, 4, 0)])]))
-    pg.select_option("#bkwho", bad); pg.wait_for_timeout(200)
+    # Story owner decides (Chetan, 24 Dec 2026): a Nikita story keeps a sub-task done by anyone, so the hostile name still reaches the page;
+    # the Person picker lists the India team only, so the name is never an option (before 24 Dec it was picked and shown in the tile)
+    pg = open_backlog(ctx_factory, mock, data=dict(_BKDATA, items=[_it("PROD-8001", 25, "Nikita", [(bad, 4, 0)])]))
+    assert bad not in pg.evaluate("[...document.querySelectorAll('#bkwho option')].map(o => o.value)")
+    pg.click('button[data-bko="PROD-8001"]'); pg.wait_for_timeout(200)
+    assert pg.evaluate("window.__xss || 0") == 0 and pg.locator("#v-backlog img").count() == 0
+    pg.select_option("#bkwho", "Nikita"); pg.wait_for_timeout(200)
     assert pg.evaluate("window.__xss || 0") == 0 and pg.locator("#v-backlog .stat img").count() == 0
 
 
@@ -183,7 +199,7 @@ def test_bl08_mid_width_cards_are_compact(ctx_factory, mock):
 def test_bl09_keyboard_focus_survives_the_redraw(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock)
     pg.focus('button[data-bko="PROD-8001"]'); pg.keyboard.press("Enter")
-    assert pg.evaluate("document.activeElement.dataset.bko") == "PROD-8001"
+    pg.wait_for_function("document.activeElement && document.activeElement.dataset.bko === 'PROD-8001'", timeout=4000)
     pg.focus("#bkwho"); pg.select_option("#bkwho", "Sumit")
     assert pg.evaluate("document.activeElement.id") == "bkwho"
 
@@ -409,7 +425,8 @@ def test_sc08_everyone_estimate_counts_only_people_on_the_capacity_list(page):
     page.evaluate("() => { D.stories.find(x => x.key === 'PROD-9101').tasks.push({ key: 'PROD-9190', t: 'Outside help', a: 'Robert', h: 8, s: 'In Progress', ty: 'Sub-task' }); ingest(); }")
     _scrum(page, "Everyone", "task"); card = " ".join(page.locator("#v-people .pplstats .stat").last.inner_text().split())
     mine = page.evaluate("capPeople('S24', hoursBy('S24')).reduce((a, n) => a + (hoursBy('S24')[n] || 0), 0)")
-    assert card.startswith("ORIGINAL ESTIMATE") and f"{mine:g} h of" in card and "+ 8 h of people outside the team capacity" in card, (card, mine)
+    # Story owner decides (Chetan, 24 Dec 2026): Robert's 8 h under Nikita's story count with the story but not in team capacity; the line no longer says "people" (Robert is never named or listed as a person)
+    assert card.startswith("ORIGINAL ESTIMATE") and f"{mine:g} h of" in card and "+ 8 h not counted in team capacity" in card, (card, mine)
 
 
 def test_sc09_closed_chip_and_story_text_pass_contrast_in_the_light_theme(ctx_factory, mock):
@@ -436,8 +453,16 @@ def test_sc12_estimate_tile_has_a_calculation_and_a_person_outside_capacity_has_
     _scrum(page, "Nikita", "task"); st = page.locator("#v-people .pplstats .stat").last; st.locator(".ibtn").hover(); page.wait_for_selector("#gtip:visible")
     t = page.locator("#gtip").inner_text(); assert t.startswith("Original estimate") and "Capacity after leave" in t and "−" in t, t
     page.mouse.move(5, 5)
+    # Story owner decides (Chetan, 24 Dec 2026): Robert's sub-task under Nikita's story counts with the story, but Robert is never a person on the page
+    # (before 24 Dec Robert could be picked). His 8 h show on the Everyone tile as not counted in team capacity, and his name is never shown.
     page.evaluate("() => { D.stories.find(x => x.key === 'PROD-9101').tasks.push({ key: 'PROD-9190', t: 'Outside help', a: 'Robert', h: 8, s: 'In Progress', ty: 'Sub-task' }); ingest(); }")
-    _scrum(page, "Robert", "task"); card = " ".join(page.locator("#v-people .pplstats .stat").last.inner_text().split())
+    _scrum(page, "Everyone", "task"); card = " ".join(page.locator("#v-people .pplstats .stat").last.inner_text().split())
+    assert "+ 8 h not counted in team capacity" in card, card
+    assert "Robert" not in page.evaluate("[...document.querySelectorAll('#pplwho option')].map(o => o.value)") and "Robert" not in page.inner_text("#v-people")
+    assert "Outside the India team" in page.inner_text("#v-people")
+    # an India member who is not on the sprint's capacity list (Chetan in Sprint 24) still gets no bar and no capacity
+    page.evaluate("() => { D.stories.find(x => x.key === 'PROD-9101').tasks.push({ key: 'PROD-9191', t: 'Review the flow', a: 'Chetan', h: 4, s: 'In Progress', ty: 'Sub-task' }); ingest(); }")
+    _scrum(page, "Chetan", "task"); card = " ".join(page.locator("#v-people .pplstats .stat").last.inner_text().split())
     assert "not counted in team capacity" in card and "capacity after" not in card and page.locator("#v-people .pplstats .pplbar").count() == 0, card
 
 
@@ -835,7 +860,7 @@ def test_pl2_pull_log_ends_a_sprint_from_25_on_its_last_working_day(page):
 
 def test_pl1_a_late_run_fills_its_own_days_slot_and_weekends_are_counted(page):
     page.clock.set_system_time("2026-11-25T12:00:00Z")
-    r = page.evaluate("""() => { const keep = RUNS; RUNS = [{ trigger: 'schedule', ok: true, at: '2026-11-18T11:28:00Z', issues: 5 }, { trigger: 'schedule', ok: true, at: '2026-11-18T22:00:00Z', issues: 5 }, { trigger: 'schedule', ok: false, at: '2026-11-21T05:20:00Z', issues: 0 }];
+    r = page.evaluate("""() => { const keep = RUNS; RUNS = [{ trigger: 'schedule', ok: true, at: '2026-11-18T11:28:00Z', issues: 5, run: '20000000001' }, { trigger: 'schedule', ok: true, at: '2026-11-18T22:00:00Z', issues: 5, run: '20000000002' }, { trigger: 'schedule', ok: false, at: '2026-11-21T05:20:00Z', issues: 0, run: '20000000003' }];      // 24 Dec 2026: Pulled needs the run id
       const m = pullModel(); RUNS = keep; return [m.st['2026-11-18|0'], m.st['2026-11-18|1'], m.extra.length].map(x => x && (x.t || x)); }""")
     assert r[0] == "Pulled late" or r[1] == "Pulled late", r
     assert r[2] == 0, r      # no run is left without a slot
@@ -1086,7 +1111,7 @@ def test_be04_a_timer_that_fires_a_few_minutes_early_still_counts(tmp_path, monk
 _LEAVE_JS = """async ({src, runs}) => {
   const calls = []; const process = {env: {GH_TOKEN: 't'}};
   const fetch = async (url, opt) => { calls.push({url, method: (opt||{}).method || 'GET'});
-    if (url.includes('/runs')) { const wf = url.includes('refresh.yml') ? 'refresh' : 'leave'; return {ok: true, status: 200, json: async () => ({total_count: runs[wf]})}; }
+    if (url.includes('/runs')) { const wf = url.includes('refresh.yml') ? 'refresh' : url.includes('retro.yml') ? 'retro' : 'leave'; return {ok: true, status: 200, json: async () => ({total_count: runs[wf] || 0})}; }
     return {ok: true, status: 204}; };
   const module = {exports: {}}; new Function('module', 'process', 'fetch', 'Date', src)(module, process, fetch, Date);
   const out = {}; const res = {setHeader: () => {}, status: c => (out.code = c, res), json: o => (out.body = o, res), end: () => res};
@@ -1100,7 +1125,7 @@ def test_be08_leave_saves_count_refresh_runs_too(page):
     src = (ROOT / "api" / "leave.js").read_text()
     run = lambda l, r: page.evaluate(_LEAVE_JS, dict(src=src, runs={"leave": l, "refresh": r}))
     assert run(5, 40) == {"code": 200, "posts": 1}
-    assert run(5, 85)["code"] == 429 and run(5, 85)["posts"] == 0, "5 leave + 85 refresh runs = 90: the shared Vercel deploy budget is used up"
+    assert run(5, 85) == {"code": 200, "posts": 1}, "24 Dec 2026: pulls no longer publish the site, so refresh runs no longer use up the leave budget"
     assert run(40, 0)["code"] == 429, "the 40 leave saves a day limit stays"
     assert run(39, 0)["code"] == 200
 
@@ -1116,7 +1141,7 @@ _RETRO_JS = """async ({src, failPut, failDel}) => {
     await module.exports({method, url, headers: {origin: 'https://sprint-dashboard-umber.vercel.app'}, body}, res); return out.code; };
   const pdf = new B([37, 80, 68, 70, 45, 1, 2]);
   const up = await run('POST', '/api/retro?sprint=S25&by=Aditi&name=a.pdf', pdf);
-  const del = await run('DELETE', '/api/retro?file=' + encodeURIComponent('retro/S24/1763000000000__Sumit__Old.pdf') + '&by=Chetan');
+  const del = await run('DELETE', '/api/retro?file=' + encodeURIComponent('retro/S24/1763000000000__Sumit__Old.pdf') + '&by=Sumit');      // only the person who added a file can delete it (SEC-N3, 23 Dec 2026)
   return {up, del, logs: [...store.keys()].filter(p => p.startsWith('retrolog/')).map(p => p.split('__')[1])};
 }"""
 

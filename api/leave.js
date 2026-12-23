@@ -3,7 +3,7 @@
 // Like the sign-in page this is a light gate for a small team: it checks the page address, the person and the dates, and stops after 40 updates in 24 hours.
 const REPO = "ckvcanary/sprint-dashboard", WORKFLOW = "leave.yml";
 const ORIGINS = ["https://ckvcanary.github.io", "https://sprint-dashboard-umber.vercel.app"];
-const PEOPLE = ["Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"], MAX_CHANGES = 62, LIMIT = 40, SHARED_LIMIT = 90, DAY_MS = 86400000;
+const PEOPLE = ["Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"], MAX_CHANGES = 62, LIMIT = 40, DAY_MS = 86400000;
 const gh = (path, opt = {}) => fetch("https://api.github.com/repos/" + REPO + path, Object.assign({}, opt, {
   headers: { Authorization: "Bearer " + process.env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "sprint-dashboard-relay", "Content-Type": "application/json" },
 }));
@@ -36,10 +36,10 @@ module.exports = async (req, res) => {
   if (bad) return res.status(400).json({ state: "refused", detail: bad });
   try {
     const since = new Date(Date.now() - DAY_MS).toISOString().replace(/\.\d+Z$/, "Z");
-    // every run that publishes the site counts, leave saves and refreshes together (the free Vercel plan allows 100 deployments a day; refresh.js stops clicks at 95)
-    let n = 0, mine = 0;
-    for (const wf of [WORKFLOW, "refresh.yml"]) { const cr = await gh("/actions/workflows/" + wf + "/runs?per_page=1&created=" + encodeURIComponent(">=" + since)); if (cr.ok) { const c = (await cr.json()).total_count || 0; n += c; if (wf === WORKFLOW) mine = c; } }
-    if (mine >= LIMIT || n >= SHARED_LIMIT) return res.status(429).json({ state: "limit", used: n, limit: LIMIT });
+    // since 24 Dec 2026 a leave save no longer publishes the site (the leave file goes to the Blob store, 1 write), so only leave saves are counted: 40 in 24 hours
+    let mine = 0;
+    { const cr = await gh("/actions/workflows/" + WORKFLOW + "/runs?per_page=1&created=" + encodeURIComponent(">=" + since)); if (cr.ok) mine = (await cr.json()).total_count || 0; }
+    if (mine >= LIMIT) return res.status(429).json({ state: "limit", used: mine, limit: LIMIT });
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
     const r = await gh("/actions/workflows/" + WORKFLOW + "/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { name: body.name, changes: JSON.stringify(body.changes) } }) });
     return r.ok ? res.status(200).json({ state: "queued", at: Date.now() }) : res.status(502).json({ state: "error", detail: "GitHub answered " + r.status });

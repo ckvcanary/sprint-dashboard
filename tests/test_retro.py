@@ -51,7 +51,7 @@ def pdf(name="Sprint25_Retro.pdf", data=PDF): return {"name": name, "mimeType": 
 
 def test_tab_sits_after_backlog_and_an_empty_list_says_so(ctx_factory, mock):
     pg, svc = open_retro(ctx_factory, mock)
-    tabs = [t.strip() for t in pg.locator("#tabs .tab:not(#tabmore)").all_inner_texts()]; assert tabs.index("Retrospectives") == tabs.index("Backlog") + 1
+    tabs = [t.strip() for t in pg.locator("#tabs .tab:not(#tabmore)").all_inner_texts()]; assert tabs.index("Retrospectives") == tabs.index("Story points") + 1
     assert "No retrospectives yet" in pg.locator("#rtlist").inner_text() and pg.locator("#rtgo").is_disabled()
 
 
@@ -211,11 +211,19 @@ def test_api_stops_after_sixty_uploads_and_deletes_in_a_day(page):
 
 def test_api_delete_is_checked_and_logged(page):
     path = "retro/S24/1763000000000__Sumit__Sprint24_Retro.pdf"; files = [{"path": path, "at": 1763000000000}]
-    r = api(page, method="DELETE", url="/api/retro?file=" + path.replace("/", "%2F") + "&by=Chetan", files=files); assert r["code"] == 200 and path not in r["paths"] and any("__delete__Chetan__" in p for p in r["paths"])
+    r = api(page, method="DELETE", url="/api/retro?file=" + path.replace("/", "%2F") + "&by=Chetan", files=files); assert r["code"] == 403 and path in r["paths"] and "Sumit" in r["body"]["detail"], "only the person who added a file can delete it (SEC-N3)"
+    r = api(page, method="DELETE", url="/api/retro?file=" + path.replace("/", "%2F") + "&by=Sumit", files=files); assert r["code"] == 200 and path not in r["paths"] and any("__delete__Sumit__" in p for p in r["paths"])
     for bad in ("retro/../retrolog/1.txt", "retro/S24/x.pdf", "other/file.pdf", ""):
         r = api(page, method="DELETE", url="/api/retro?file=" + bad.replace("/", "%2F") + "&by=Chetan", files=files); assert r["code"] == 400 and path in r["paths"], bad
     r = api(page, method="DELETE", url="/api/retro?file=" + path.replace("/", "%2F") + "&by=Nobody", files=files); assert r["code"] == 400 and path in r["paths"]
     r = api(page, method="DELETE", url="/api/retro?file=" + path.replace("/", "%2F") + "&by=Chetan", origin="https://evil.example", files=files); assert r["code"] == 403 and path in r["paths"]
+
+
+def test_api_error_never_returns_the_inner_message(page):
+    """SEC-N8 (23 Dec 2026): a failure answers with a fixed message; the detail stays in the server log."""
+    r = page.evaluate(HARNESS.replace("list: async ({prefix}) =>", "list: async ({prefix}) => { throw new Error('vercel_blob_rw_SECRET /internal/path'); }, _list: async ({prefix}) =>"),
+                      dict(src=SRC, origin=ALLOWED, method="GET", url="/api/retro?list=1", headers={}, body=None, now=0, logs=0, files=[]))
+    assert r["code"] == 500 and "SECRET" not in json.dumps(r["body"]) and "internal" not in json.dumps(r["body"]) and r["body"]["state"] == "error"
 
 
 def test_api_opens_a_pdf_for_the_team_only(page):
@@ -224,7 +232,9 @@ def test_api_opens_a_pdf_for_the_team_only(page):
     assert "inline" in r["headers"]["Content-Disposition"] and "frame-ancestors" in r["headers"]["Content-Security-Policy"] and ALLOWED in r["headers"]["Content-Security-Policy"]
     r = api(page, url=q + "&download=1", files=files, origin=None, headers={"sec-fetch-site": "same-origin"}); assert r["code"] == 200 and r["headers"]["Content-Disposition"].startswith("attachment") and "Sprint24_Retro.pdf" in r["headers"]["Content-Disposition"]
     r = api(page, url=q, files=files, origin=None, headers={"sec-fetch-site": "cross-site"}); assert r["code"] == 403
-    r = api(page, url=q, files=files, origin=None, headers={"sec-fetch-site": "cross-site", "referer": ALLOWED + "/"}); assert r["code"] == 200
+    r = api(page, url=q, files=files, origin=None, headers={"sec-fetch-site": "cross-site", "referer": ALLOWED + "/"}); assert r["code"] == 403, "a Referer header alone is not enough any more (SEC-N3)"
+    r = api(page, url=q, files=files, origin=None, headers={"sec-fetch-site": "none"}); assert r["code"] == 403, "a typed address (Sec-Fetch-Site none) is not enough any more"
+    r = api(page, url="/api/retro?list=1", files=files, origin=None, headers={"referer": ALLOWED + "/"}); assert r["code"] == 403
     r = api(page, url="/api/retro?file=retro%2FS24%2Fmissing.pdf", origin=ALLOWED); assert r["code"] == 400
     r = api(page, url="/api/retro?file=" + "retro/S24/1763000000001__Sumit__Gone.pdf".replace("/", "%2F"), origin=ALLOWED); assert r["code"] == 404
 
@@ -240,7 +250,7 @@ def test_the_page_is_for_reading_earlier_retrospectives_and_adding_is_secondary(
 
 def test_a_file_over_3_mb_is_sent_in_parts_and_added_as_one_file(ctx_factory, mock):
     pg, svc = open_retro(ctx_factory, mock); pg.select_option("#rtby", "Aditi"); pg.select_option("#rtsp", "S24")
-    pg.set_input_files("#rtfile", pdf("Big_Retro.pdf", b"%PDF-" + b"0" * 4_200_000)); assert pg.locator("#rtgo").is_enabled()
+    pg.set_input_files("#rtfile", pdf("Big_Retro.pdf", b"%PDF-" + b"0" * 4_200_000)); pg.wait_for_selector("#rtgo:enabled", timeout=6000)
     pg.click("#rtgo"); pg.wait_for_function("document.querySelector('#rtlist table')")
     assert [(p[1], p[2], p[3]) for p in svc.parts] == [(1, 2, 3_000_000), (2, 2, 1_200_005)] and len({p[0] for p in svc.parts}) == 1, svc.parts
     assert "Big_Retro.pdf" in pg.locator("#rtt-S24").inner_text() and "4.2 MB" in pg.locator("#rtt-S24").inner_text() and "Retrospective added" in pg.locator("#toasts").inner_text() and pg.locator("#rtmsg").inner_text() == ""

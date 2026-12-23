@@ -20,7 +20,7 @@ URL = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 CAP, DH, WH0 = 64, 8, 11
 SPRINT_ID, START, WIN = 1195, "2026-11-09", ("2026-11-11", "2026-11-20")
-TASK_DONE = {"Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}; STORY_DONE = {"Done", "Deployed to UAT", "Deployed to Prod"}; EPIC_DONE = {"Done"}      # Technical Review and In Documentation never close anything (17 Dec 2026)
+TASK_DONE = {"Deployed to Test", "Deployed to UAT", "Deployed to Prod", "Fixed", "Done", "Invalid", "Deferred"}; STORY_DONE = {"Done", "Deployed to Test", "Deployed to UAT", "Deployed to Prod"}; EPIC_DONE = {"Done"}      # status vocabulary (CLAUDE.md section 4, 17 Dec 2026): Deployed to Test closes; Technical Review and In Documentation never close anything
 first = lambda a: a["displayName"].split()[0] if a else None
 res = []
 
@@ -49,7 +49,12 @@ def search(jql, fields, expand=None):
         if d.get("isLast", True) or not tok: return out
 
 
-def get(p): return json.load(urllib.request.urlopen(urllib.request.Request(URL + p + "?v=%d" % time.time(), headers={"User-Agent": "audit"}), timeout=30))
+def get(p):
+    """A data file as the page reads it (24 Dec 2026): through the site's function /api/data (the Blob store), else the copy inside the site."""
+    if p.startswith("/data/"):
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(URL + "/api/data?f=" + p[6:] + "&fresh=1&v=%d" % time.time(), headers={"User-Agent": "audit", "Origin": URL}), timeout=30))
+        except Exception: pass
+    return json.load(urllib.request.urlopen(urllib.request.Request(URL + p + "?v=%d" % time.time(), headers={"User-Agent": "audit"}), timeout=30))
 
 
 # ---------------------------------------------------------------- optional: one real refresh, so Jira and the data files are from the same moment
@@ -61,7 +66,7 @@ if "--refresh" in sys.argv:
     for _ in range(80):
         time.sleep(4)
         try:
-            if get("/data/meta.json")["refreshedAt"] != before: time.sleep(25); break      # wait for the deployment of the new data to go live
+            if get("/data/meta.json")["refreshedAt"] != before: break      # 24 Dec 2026: the store has the new data at once, no deployment to wait for
         except Exception: pass
 meta, bd = get("/data/meta.json"), get("/data/burndown.json"); S = bd["S24"]
 print("Data from", meta["refreshedAt"], "on", URL, "\n")
@@ -83,12 +88,12 @@ def ist(t): return dt.datetime.strptime(t, "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(
 
 
 def closed_day(x, ds):
-    cur = x["fields"]["status"]["name"]
-    if cur not in ds: return None
-    since = None
+    up = {d.upper() for d in ds}; cur = x["fields"]["status"]["name"]      # compared in capitals: Jira writes DEPLOYED TO TEST
+    if cur.upper() not in up: return None
+    since = None      # closed now: the FIRST time it reached a closed status counts, even if it was walked through open statuses later (23 Dec 2026)
     for h in sorted((x.get("changelog") or {}).get("histories", []), key=lambda h: h["created"]):
         for it in h["items"]:
-            if it.get("field") == "status": since = (since or h["created"]) if it.get("toString") in ds else None
+            if it.get("field") == "status" and str(it.get("toString") or "").upper() in up: since = since or h["created"]
     f = x["fields"]; t = since or f.get("statuscategorychangedate") or f["updated"]
     return dt.datetime.strptime(t, "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(IST).date().isoformat()
 
@@ -106,10 +111,10 @@ for k in leaf:
         c = min(h, left); left -= c; P[who]["burn"][d] += c
     if lg > e + .005: P[who]["over"] += lg - e; over.append(k)
     P[who]["E"] += e
-    cd = closed_day(x, STORY_DONE if is_story(x) else TASK_DONE); P[who]["open"] += 0 if cd and cd <= "2026-11-23" else 1      # open at Jira's sprint end (23 Nov): Completed needs every task closed
+    cd = closed_day(x, STORY_DONE if is_story(x) else TASK_DONE); P[who]["open"] += 0 if cd else 1      # Completed needs every task closed; work closed after the sprint ended counts as delivered (Chetan, 24 Dec 2026; was: only up to Jira's end, 23 Nov)
     if not is_story(x): task_close[k] = closed_day(x, TASK_DONE)
 # time logged in the sprint's window on tickets that have since moved to a later sprint (every sprint of theirs starts after this one is over): it belongs to this sprint until the later sprint begins (Chetan, 21 Dec 2026)
-for x in search(f'project = PROD AND issuetype != Epic AND worklogDate >= "{START}" AND worklogDate <= "{WIN[1]}"', F + ["customfield_10020", "subtasks"]):
+for x in search(f'project = PROD AND issuetype != Epic AND worklogDate >= "2026-11-08" AND worklogDate <= "2026-11-21"', F + ["customfield_10020", "subtasks"]):      # a day wider on each side: Jira dates worklogs in US Eastern time, the page in IST
     f = x["fields"]
     if x["key"] in iss or f.get("subtasks") or not f.get("assignee"): continue
     starts = [ist(sp["startDate"]) for sp in f.get("customfield_10020") or [] if sp.get("startDate")]
@@ -117,6 +122,40 @@ for x in search(f'project = PROD AND issuetype != Epic AND worklogDate >= "{STAR
     for l in logs_of(x):
         d = ist(l["started"])
         if START <= d <= WIN[1] and d < min(starts): P[first(f["assignee"])]["logs"][d] += l["timeSpentSeconds"] / 3600
+# 24 Dec 2026: an unassigned ticket's time counts for the person who logged it (India team only)
+TEAM = {"Nikita", "Nitin", "Chetan", "Sumit", "Aditi", "Rushikesh", "Abhishek"}
+for k in leaf:
+    if iss[k]["fields"].get("assignee"): continue
+    for l in logs_of(iss[k]):
+        if START <= ist(l["started"]) and first(l["author"]) in TEAM: P[first(l["author"])]["logs"][ist(l["started"])] += l["timeSpentSeconds"] / 3600
+# 24 Dec 2026: time on tickets that left this sprint for the backlog counts as Logged here when the ticket (a sub-task: its parent at that moment) was in Sprint 24 when the time was logged;
+# when that cannot be read (the parent then was deleted), the day decides: from Sprint 24's start until Sprint 25's start (30 Nov). Worked out here on its own, not with the page's code.
+def _sprints_at(x, when):
+    ev = sorted((h["created"], it) for h in (x.get("changelog") or {}).get("histories", []) for it in h["items"] if it.get("field") == "Sprint")
+    nums = lambda s: {int(m) for m in _re.findall(r"Sprint (\d+)", s or "")}
+    cur = nums(ev[0][1].get("fromString")) if ev else {int(m) for sp in (x["fields"].get("customfield_10020") or []) for m in _re.findall(r"Sprint (\d+)", sp.get("name", ""))}
+    for c, it in ev:
+        if dt.datetime.strptime(c, "%Y-%m-%dT%H:%M:%S.%f%z") <= when: cur = nums(it.get("toString"))
+    return cur
+_gone = search(f'project = PROD AND issuetype != Epic AND sprint is EMPTY AND worklogDate >= "2026-11-08"', F + ["customfield_10020", "subtasks"], "changelog")
+_pk = sorted({it.get("toString") or it.get("to") for x in _gone for h in (x.get("changelog") or {}).get("histories", []) for it in h["items"] if it.get("field") in ("Parent", "IssueParentAssociation")} | {(x["fields"].get("parent") or {}).get("key") for x in _gone} - {None, ""})
+_par = {y["key"]: y for i in range(0, len(_pk), 50) for y in search("key in (%s)" % ",".join(_pk[i:i + 50]), ["customfield_10020"], "changelog")} if _pk else {}
+for x in _gone:
+    f = x["fields"]
+    if f.get("subtasks"): continue
+    pe = sorted((h["created"], it.get("toString") or it.get("to")) for h in (x.get("changelog") or {}).get("histories", []) for it in h["items"] if it.get("field") in ("Parent", "IssueParentAssociation"))
+    for l in logs_of(x):
+        d, au = ist(l["started"]), first(l["author"])
+        if au not in TEAM or d < START: continue
+        when = dt.datetime.strptime(l["started"], "%Y-%m-%dT%H:%M:%S.%f%z")
+        if not f["issuetype"].get("subtask"): inn = _sprints_at(x, when)
+        else:
+            par = next((p for c, p in pe if p), (f.get("parent") or {}).get("key"))      # the first parent it was linked to (before that link it was being created)
+            for c, p in pe:
+                if p and dt.datetime.strptime(c, "%Y-%m-%dT%H:%M:%S.%f%z") <= when: par = p
+            inn = _sprints_at(_par[par], when) if par in _par else None
+        if (inn is None and d < "2026-11-30") or (inn is not None and inn and max(inn) == 24):
+            P[first(f.get("assignee")) if first(f.get("assignee")) in TEAM else au]["logs"][d] += l["timeSpentSeconds"] / 3600
 story_close = {k: closed_day(iss[k], STORY_DONE) for k in iss if is_story(iss[k])}
 eps = {iss[k]["fields"]["parent"]["key"] for k in iss if is_story(iss[k]) and (iss[k]["fields"].get("parent") or {}).get("fields", {}).get("issuetype", {}).get("name") == "Epic"}
 epic_close = {e["key"]: closed_day(e, EPIC_DONE) for e in (search("key in (%s)" % ",".join(sorted(eps)), ["status", "issuetype", "created", "updated", "statuscategorychangedate"], "changelog") if eps else [])}
@@ -160,7 +199,7 @@ EL = elapsed(AT)
 LEAVE = []
 try:
     import urllib.request
-    LEAVE = json.loads(urllib.request.urlopen(URL + "/data/leave.json?v=1", timeout=20).read()).get("S24", [])
+    LEAVE = get("/data/leave.json").get("S24", [])
 except Exception:
     LEAVE = []                    # no leave file means no leave
 
@@ -198,7 +237,7 @@ def remaining_at(day_i, who):
 
 # ---------------------------------------------------------------- B. the page
 from playwright.sync_api import sync_playwright
-num = lambda t: float(re.sub(r"[^\d.\-]", "", t.replace("−", "-")) or 0)
+num = lambda t: float((re.search(r"-?\d+(?:\.\d+)?", t.replace("−", "-").replace(",", "")) or [0])[0])      # the first number of the cell: Logged can carry a small "incl. ... h on tickets that moved on" note (24 Dec 2026)
 close = lambda a, b, t=.06: abs(a - b) <= t
 print("\nB. What the page shows")
 with sync_playwright() as pw:

@@ -8,7 +8,7 @@ def open_cap(page):
 def test_no_sprint_heading_and_clear_legend(page):
     open_cap(page); t = page.locator("#v-cap").inner_text()
     assert "original estimate against capacity" not in t.lower()
-    assert "Original estimate" in t and "Capacity: 64 h per person, less leave" in t
+    assert "Original estimate" in t and "Capacity after leave" in t
 
 
 def test_capacity_number_is_printed_on_every_green_bar(page):

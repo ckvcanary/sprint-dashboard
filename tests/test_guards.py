@@ -64,7 +64,7 @@ def test_closed_statuses_follow_the_agreed_lists():
 
 
 def test_page_size_is_reasonable():
-    assert (ROOT / "index.html").stat().st_size < 500_000
+    assert (ROOT / "index.html").stat().st_size < 600_000      # raised 23 Dec 2026 for Technical documents, Story points and Time logging pages
 
 
 def test_the_relay_runs_on_vercel_with_nothing_to_install():

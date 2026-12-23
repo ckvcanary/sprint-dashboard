@@ -18,7 +18,7 @@ def test_markers_are_real_tags_and_chips(page):
     t = all_tips(page)
     for k in ("flag", "verdict", "missing"):
         assert '<span class="tag ' in t[k], k
-    assert t["slot"].count('<span class="chip ') == 5
+    assert t["slot"].count('<span class="chip ') == 7
     for k in ("type", "day", "capday", "left", "leave", "expected", "over", "ideal", "remaining", "renew", "n1", "n2", "n3", "n4", "n5", "c1", "c2", "c3", "cron", "budget"):
         assert '<span class="tag' not in t[k] and '<span class="chip' not in t[k], (k, "no marker where the page shows none")
 
@@ -42,7 +42,7 @@ def test_pull_status_names_equal_the_chips_in_the_table(page):
     page.click('[data-tab="log"]'); page.wait_for_selector(".plt")
     shown = set(page.locator(".plt .chip").all_inner_texts()); legend = set(re.findall(r'<i></i>([^<]+)</span>', all_tips(page)["slot"]))
     assert {s.split(" · ")[0].strip() for s in shown} <= legend, (shown, legend)
-    assert legend == {"Pulled", "Failed", "Missed", "Upcoming", "Not scheduled"}
+    assert legend == {"Pulled", "Failed", "Missed", "Upcoming", "Not scheduled", "Unverified", "Stood down"}
 
 
 def test_type_legend_names_the_real_issue_types(page):
@@ -51,7 +51,7 @@ def test_type_legend_names_the_real_issue_types(page):
 
 def test_times_and_numbers_in_info_boxes_equal_the_code(page):
     t = all_tips(page); assert "10:50 AM and 6:50 PM IST" in t["c1"] and "10:50 AM and 6:50 PM IST" in t["c3"] and "10:55" not in "".join(t.values())
-    assert "100 pulls in 24 hours" in t["budget"] and "95" in t["budget"] and "const LIMIT = 100, RESERVE = 5" in SRC
+    assert "Up to 100 pulls in 24 hours" in t["budget"] and "95" in t["budget"] and "const LIMIT = 100, RESERVE = 5" in SRC
     assert "Retries 30 and 60 minutes later" in t["c1"]
     assert "(sprint day) − (planning days)" in t["capday"] and "(6) − (1) = 5 of 9" in t["capday"]
 

@@ -20,22 +20,32 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: refresh
-  cancel-in-progress: false
-
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:               # one pull at a time; the GitHub Pages copy below runs outside this group, so a queued click never waits for it
+      group: refresh
+      cancel-in-progress: false
+    outputs:
+      pushed: ${{ steps.save.outputs.pushed }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          fetch-depth: 1         # only the latest commit; the save step fetches and rebases before it pushes
+      # No setup-python: the pull uses only the Python standard library, and the runner's own python3 (3.12) saves the 3 to 5 s the setup step takes. Nothing is installed with pip.
+      - name: Restore the previous pull's Jira reads
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: jira-raw-${{ github.run_id }}
+          restore-keys: jira-raw-
+      - name: Restore the Blob library
+        id: nodecache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: blob-lib-${{ hashFiles('package.json') }}
       - name: Pull from Jira
         id: pull
         env:
@@ -44,41 +54,80 @@ jobs:
           JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
           PULL_SOURCE: ${{ inputs.source }}
         run: python3 scripts/refresh.py
+      - name: Keep this pull's Jira reads for the next pull
+        if: steps.pull.outcome == 'success' && hashFiles('.cache/jira_raw.json.gz') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: jira-raw-${{ github.run_id }}
+      - name: Install the Blob library
+        if: always() && steps.nodecache.outputs.cache-hit != 'true'
+        run: npm install --no-save --no-audit --no-fund --omit=dev @vercel/blob@2.9.0
+      - name: Save the Blob library
+        if: always() && steps.nodecache.outputs.cache-hit != 'true' && hashFiles('node_modules/@vercel/blob/package.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: node_modules
+          key: blob-lib-${{ hashFiles('package.json') }}
+      - name: Put the data in the Blob store (the page reads it from there at once, no site build)
+        id: blob
+        if: always()
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: |
+          if [ -f .cache/stood-down ]; then echo "stood down: nothing new to upload (the row reaches the store with the next pull)"; echo "ok=skip" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if node scripts/blob_upload.js pull; then echo "ok=yes" >> "$GITHUB_OUTPUT"; else echo "ok=no" >> "$GITHUB_OUTPUT"; echo "::warning::The Blob upload failed. This commit will rebuild the Vercel site so the page still gets the new data from the site's own copy."; fi
       - name: Save data and the pull log
+        id: save
         if: always()
         run: |
           git config user.name "dashboard-bot"
           git config user.email "dashboard-bot@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "Data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          if [ "${{ steps.blob.outputs.ok }}" = "no" ]; then date -u +%Y-%m-%dT%H:%M:%SZ > .deploy-marker; git add .deploy-marker; fi      # a file outside data/ makes Vercel build the site, the old way, when the Blob store could not take the data
+          git diff --cached --quiet && { echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; }
+          git commit -q -m "Data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do
-            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            git pull --rebase -q origin main && git push -q origin HEAD:main && { echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; }
             echo "push attempt $i failed, retrying"; sleep 5
           done
           echo "Could not save the data to GitHub after 3 attempts"; exit 1
+
+  pages:                       # the GitHub Pages copy (secondary; the team link is Vercel). It runs after the pull and outside the pull's concurrency group.
+    needs: refresh
+    if: always() && needs.refresh.outputs.pushed == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
       - name: Build site
-        if: always()
         run: |
           mkdir -p _site
           cp index.html _site/
           cp -r data _site/data
       - uses: actions/upload-pages-artifact@v3
-        if: always()
         with:
           path: _site
-      - id: deploy                 # the GitHub Pages copy is secondary (the team link is Vercel); GitHub sometimes loses the uploaded artifact, so a failure here is retried once
-        if: always()
+      - id: deploy                 # GitHub sometimes loses the uploaded artifact, so a failure here is retried once
         continue-on-error: true
         uses: actions/deploy-pages@v4
       - name: Wait before retrying the Pages deploy
-        if: always() && steps.deploy.outcome == 'failure'
+        if: steps.deploy.outcome == 'failure'
         run: sleep 45
       - id: deploy2
-        if: always() && steps.deploy.outcome == 'failure'
+        if: steps.deploy.outcome == 'failure'
         continue-on-error: true
         uses: actions/deploy-pages@v4
       - name: Say so when the Pages copy is stale
-        if: always() && steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        if: steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         run: echo "::warning::The GitHub Pages copy was not updated. The Jira pull and the data save worked, so the Vercel link is current."

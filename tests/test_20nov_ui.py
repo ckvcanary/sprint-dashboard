@@ -11,7 +11,9 @@ SIZES = [(1440, 900), (1280, 800), (1024, 768), (820, 900), (390, 844)]
 # ---------------------------------------------------------------- four cards
 def test_four_cards_in_the_agreed_order_with_the_timeline(page):
     open_bd(page)
-    labels = page.evaluate("() => [...document.querySelectorAll('#daywidgets .dwc .fl')].map(e => e.childNodes[0].textContent.trim())")
+    # the label text without its (i) button: a later pass wraps the last word and the button in <span class="nw"> (no orphaned button), so the first text node alone
+    # was 'Sprint' on some runs and 'Sprint timeline' on others (flaky, 1 in 3 runs, 24 Dec 2026)
+    labels = page.evaluate("() => [...document.querySelectorAll('#daywidgets .dwc .fl')].map(e => { const c = e.cloneNode(true); c.querySelectorAll('.ibtn').forEach(b => b.remove()); return c.textContent.replace(/\\s+/g, ' ').trim(); })")
     assert labels == ["Sprint timeline", "Sprint day", "Capacity day", "Sprint success"], labels
     assert page.locator("#wtimeline b").inner_text() == "9 – 20 Nov" and page.locator("#wtimeline em").inner_text() == "Sprint 24 · 10 working days"
 

@@ -1,3 +1,4 @@
+import re
 """The 'show the math' panels (Burndown "Can the work be finished?" and the Capacity page), the grouped leave table and the Sprint success info box.
 The numbers inside the panels are compared with the independent model in test_math_fuzz.py; this file checks what a person does and sees:
 opening and closing, the hover hint, the keyboard, what survives a redraw, the Leave number on Capacity, a phone, safety against odd names, and sums that always add up."""
@@ -292,11 +293,11 @@ def test_days_on_leave_are_grouped_into_one_row_per_period(ctx_factory, mock):
     days = ["2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"]
     leave = {"_all": [{"name": "Sumit", "date": d, "hours": 8} for d in days] + [{"name": "Rushikesh", "date": "2026-12-16", "hours": 8}, {"name": "Nikita", "date": "2026-12-28", "hours": 8}, {"name": "Nikita", "date": "2026-12-29", "hours": 8}, {"name": "Nikita", "date": "2026-12-30", "hours": 8}]}
     rows, heads = grouped(pg, leave)
-    assert [h.lower() for h in heads] == ["person", "leave period", "days", "sprint days", "hours on leave", "hours available per day"]
-    assert rows == [["Rushikesh", "Wed 16 Dec", "1", "Day 1 of 10 (planning)", "8", "No capacity"],
-                    ["Sumit", "Fri 18 – Fri 25 Dec", "6", "Day 3 to 8 of 10", "48", "0"],
-                    ["Nikita", "Mon 28 – Tue 29 Dec", "2", "Day 9 to 10 of 10", "16", "0"],
-                    ["Nikita", "Wed 30 Dec", "1", "After the last working day", "8", "No capacity"]], rows
+    assert [re.sub(r"\s*i$", "", h.lower().split("\n")[0]).strip() for h in heads] == ["person", "leave period", "days", "hours on leave", "counts toward capacity"]
+    assert rows == [["Rushikesh", "Wed 16 Dec", "1", "8", "No, Sprint Planning day"],
+                    ["Sumit", "Fri 18 – Fri 25 Dec", "6", "48", "Yes"],
+                    ["Nikita", "Mon 28 – Tue 29 Dec", "2", "16", "Yes"],
+                    ["Nikita", "Wed 30 Dec", "1", "8", "No, after the sprint"]], rows
 
 
 def test_a_change_in_hours_starts_a_new_period_and_people_keep_their_rows_together(ctx_factory, mock):
@@ -306,7 +307,7 @@ def test_a_change_in_hours_starts_a_new_period_and_people_keep_their_rows_togeth
     rows, _ = grouped(pg, leave)
     assert [r[0] for r in rows] == ["Sumit", "Sumit", "Sumit", "Aditi"], "each person's periods sit together, people ordered by their first leave day"
     assert [r[1] for r in rows] == ["Mon 21 – Tue 22 Dec", "Wed 23 – Thu 24 Dec", "Mon 28 Dec", "Tue 22 Dec"] and [r[2] for r in rows] == ["2", "2", "1", "1"]
-    assert [r[4] for r in rows] == ["16", "8", "8", "8"] and [r[5] for r in rows] == ["0", "4", "0", "0"]
+    assert [r[3] for r in rows] == ["16", "8", "8", "8"]
 
 
 def test_the_grouped_table_keeps_its_columns_on_a_narrow_window(ctx_factory, mock):
@@ -401,3 +402,10 @@ def test_hours_on_tickets_that_moved_on_are_part_of_logged_and_named(ctx_factory
     plan, log, _ = md.load_bd(pg, md.bd_scenario("S26", people, {}, AT))
     cell = log[0][1]; assert cell.startswith("15.1") and "incl. 8 h on tickets that moved on" in cell, cell      # Logged includes them and says so
     assert plan[0][3] == "48.9", "remaining estimate is untouched: they never reduce another ticket's estimate"
+
+
+def test_the_row_arrow_never_sits_on_the_name(bd):
+    bd.set_viewport_size({"width": 1280, "height": 800})
+    res = bd.evaluate("""() => [...document.querySelectorAll('tr.mrow')].map(r => { const td = r.querySelector('td:first-child'), b = td.querySelector('.mbtn');
+        return [td.innerText.trim().slice(0, 12), Math.round(b.getBoundingClientRect().right - td.getBoundingClientRect().left), parseFloat(getComputedStyle(td).paddingLeft)]; })""")
+    assert res and all(a <= pad for _, a, pad in res), res      # the arrow ends inside the cell's left padding, so the name starts after it

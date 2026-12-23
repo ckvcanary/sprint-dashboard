@@ -10,6 +10,7 @@ HARNESS = """async ({src, origin, method, runs, runsStatus, dispatchStatus, twic
   const calls = []; const process = {env: {GH_TOKEN: 'test-token'}};
   runs = runs.map(r => r.ago != null ? Object.assign({}, r, {updated_at: new Date(Date.now() - r.ago * 1000).toISOString(), run_started_at: new Date(Date.now() - r.ago * 1000).toISOString()}) : r);
   const fetch = async (url, opt) => { calls.push({url, method: (opt||{}).method || 'GET', auth: ((opt||{}).headers||{}).Authorization, body: (opt||{}).body});
+    if (url.includes('/runs') && url.includes('retro.yml')) return {ok: true, status: 200, json: async () => ({workflow_runs: [], total_count: 0})};      // retrospective PDFs: none unless a test says so
     if (url.includes('/runs')) return {ok: runsStatus === 200, status: runsStatus, json: async () => ({workflow_runs: runs, total_count: url.includes('leave.yml') ? 0 : (total == null ? runs.length : total)})};      // leave saves: none unless a test says so
     return {ok: dispatchStatus === 204, status: dispatchStatus}; };
   const module = {exports: {}}; new Function('module', 'process', 'fetch', 'Date', src)(module, process, fetch, Date);
@@ -207,7 +208,6 @@ def test_a_click_never_joins_a_queued_github_schedule_run(page):
 
 
 def test_leave_saves_count_toward_the_daily_budget(page):
-    # 18 Dec 2026: every run that publishes the site counts, leave saves too (Vercel allows 100 deployments a day)
-    src = SRC.replace("url.includes('leave.yml')", "false")
+    # 24 Dec 2026 (replaces the 18 Dec rule): pulls and leave saves no longer publish the site, so a leave save is not a pull and does not use up the pull budget
     r = page.evaluate(HARNESS.replace("url.includes('leave.yml') ? 0 :", "url.includes('leave.yml') ? 40 :"), dict(src=SRC, origin=ALLOWED, method="POST", runs=[], runsStatus=200, dispatchStatus=204, twice=False, total=55))
-    assert r["a"]["code"] == 429 and r["a"]["body"]["used"] == 95, r["a"]
+    assert r["a"]["code"] == 200 and r["a"]["body"]["state"] == "started", r["a"]

@@ -48,11 +48,12 @@ def test_hostile_text_from_jira_is_shown_as_plain_text_and_never_runs(ctx_factor
     m["stories"][0]["title"] = '<img src=x onerror="window.__xss=1">'; m["epics"][0]["title"] = '"><script>window.__xss=2</script>'
     m["stories"][0]["tasks"][0]["t"] = "<svg onload=window.__xss=6> quote\" apostrophe'"
     m["desc"]["PROD-9101"] = '<img src=x onerror=window.__xss=7>\n\n[evil](javascript:window.__xss=8) and [fine](https://example.com)'
-    m["extra"]["PROD-9101"] = {"att": ["<b onmouseover=window.__xss=5>x</b>.pdf"], "cm": [{"a": "<i>Eve</i>", "at": "2026-11-12T10:00:00.000+0530", "t": "<script>window.__xss=3</script> [bad](javascript:window.__xss=4) **bold** [ok](https://example.com)"}]}
+    m["extra"]["PROD-9101"] = {"att": ["<b onmouseover=window.__xss=5>x</b>.pdf"], "cm": [{"a": "Nikita <i>Eve</i>", "at": "2026-11-12T10:00:00.000+0530", "t": "<script>window.__xss=3</script> [bad](javascript:window.__xss=4) **bold** [ok](https://example.com)"}]}
     d.write_text(json.dumps(m)); pg = load(ctx_factory, mock); pg.wait_for_selector("#map .card")
     pg.click('#map .card.story[data-s="PROD-9101"]'); pg.wait_for_selector("#drawer.on"); pg.wait_for_timeout(300)
     body = pg.locator("#drawer").inner_text()
-    assert "<script>window.__xss=3</script>" in body and "<b onmouseover=window.__xss=5>" in body and "<i>Eve</i>" in body, "shown as plain text"
+    # the author starts with an India team first name: since 24 Dec 2026 an author outside the team is shown as 'Outside the India team', so the markup must ride on a team name to reach the page
+    assert "<script>window.__xss=3</script>" in body and "<b onmouseover=window.__xss=5>" in body and "Nikita <i>Eve</i>" in body, "shown as plain text"
     assert pg.locator("#drawer a[href^='javascript' i], #map a[href^='javascript' i]").count() == 0 and pg.locator("#drawer a[href='https://example.com']").count() >= 1
     assert pg.evaluate("typeof window.__xss") == "undefined" and pg.locator("#drawer img, #drawer script, #drawer svg[onload]").count() == 0 and not clean(pg.errors)
     pg.keyboard.press("Escape"); pg.click('#map .card.epic >> nth=0'); pg.wait_for_selector("#drawer.on"); assert pg.evaluate("typeof window.__xss") == "undefined"

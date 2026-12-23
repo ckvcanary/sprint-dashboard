@@ -29,7 +29,7 @@ def test_burndown_flag_column_lists_every_flag_and_covers_what_is_shown(page):
 def test_burndown_number_columns_explain_themselves(page):
     page.click('[data-tab="bd"]'); page.click('[data-bdview="person"]'); page.wait_for_selector("#cw svg")
     t = hover(page, page.locator("th:has-text('Pace gap') .ibtn")); assert names(t) == ["Up to 8 h", "More than 8 h"] and "Behind pace" in t.inner_text() and "(pace target) − (logged)" in t.inner_text()
-    t = hover(page, page.locator("th:has-text('Pace target by now') .ibtn")); x = t.inner_text(); assert "Pace target = (E / D) × d" in x and "7.5 = 8 − 0.5" in x and "6.4 h" in x and "25.6 h" in x and "good to know" not in x.lower() and "half a day" not in x
+    t = hover(page, page.locator("th:has-text('Pace target by now') .ibtn")); x = t.inner_text(); assert "Pace target = (E / D) × d" in x and "8.5 = 9 − 0.5" in x and "(51 h) / (8.5) = 6 h" in x and "24 h" in x and "good to know" not in x.lower() and "half a day" not in x
     t = hover(page, page.locator("th:has-text('Verdict') .ibtn")); assert names(t) == ["Achievable", "Not achievable", "Completed", "Not completed", "No work planned"] and "(remaining estimate) − (time left)" in t.inner_text() and "calculation" in t.inner_text().lower() and arith_ok(t.inner_text())
     t = hover(page, page.locator("th:has-text('Leave') .ibtn")); assert "Lowers capacity only" in t.inner_text() and arith_ok(t.inner_text())
 
@@ -39,7 +39,7 @@ def test_hours_by_person_has_an_info_button_for_expected_log_by_now(page):
     key = page.locator(".gb").locator("xpath=preceding-sibling::div[contains(@class,'key')]"); assert "Pace target by now (h)" in key.inner_text()
     t = hover(page, key.locator(".ibtn")); x = t.inner_text()
     assert t.locator(".tth").inner_text() == "Pace target by now (h)" and "Hours the original estimate predicts should be logged by now." in x and "Pace target = (E / D) × d" in x
-    assert "7.5 = 8 − 0.5" in x and "6.4 h" in x and "25.6 h" in x and "good to know" not in x.lower() and "half a day" not in x
+    assert "8.5 = 9 − 0.5" in x and "(51 h) / (8.5) = 6 h" in x and "24 h" in x and "good to know" not in x.lower() and "half a day" not in x
 
 
 def test_sprint_day_and_capacity_day_widgets_explain_themselves(page):
@@ -51,7 +51,7 @@ def test_sprint_day_and_capacity_day_widgets_explain_themselves(page):
 def test_pull_log_columns_and_tiles_list_every_status(page):
     page.click('[data-tab="log"]'); page.wait_for_selector(".plt")
     for col in ("10:50 AM", "6:50 PM"):
-        tip = hover(page, page.locator(f".plt th:has-text('{col}') .ibtn").first); assert names(tip) == ["Pulled", "Failed", "Missed", "Upcoming", "Not scheduled"], col
+        tip = hover(page, page.locator(f".plt th:has-text('{col}') .ibtn").first); assert names(tip) == ["Pulled", "Failed", "Missed", "Upcoming", "Not scheduled", "Unverified", "Stood down"], col
     shown = {re.sub(r"\s·.*", "", c) for c in page.locator(".plt tbody .chip").all_inner_texts()}; assert shown <= set(names(tip)), shown
     for tile in ("Pulled", "Failed", "Missed", "Upcoming", "Latest scheduled pull", "Next scheduled pull"):
         t = hover(page, page.locator(f".stat .fl:has-text('{tile}') .ibtn")); assert t.locator(".tth").inner_text() == tile and len(t.inner_text()) < 120

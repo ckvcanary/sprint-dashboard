@@ -312,10 +312,11 @@ def test_expected_log_is_the_estimate_chunk_per_capacity_day(ctx_factory, mock):
 
 
 def test_on_track_means_logged_is_equal_to_or_more_than_expected(ctx_factory, mock):
-    SCEN["edge"] = dict(asof="2026-11-16T13:30:00Z", people=people(A=(48, {"2026-11-11": 24}, {"2026-11-11": 24}), B=(48, {"2026-11-11": 23.9}, {"2026-11-11": 23.9}), C=(48, {"2026-11-11": 40}, {"2026-11-11": 40})))
+    # India team only (Chetan, 24 Dec 2026): people rows list only the India team, so the three made-up people are India names (they were A, B and C)
+    SCEN["edge"] = dict(asof="2026-11-16T13:30:00Z", people=people(Nikita=(48, {"2026-11-11": 24}, {"2026-11-11": 24}), Aditi=(48, {"2026-11-11": 23.9}, {"2026-11-11": 23.9}), Sumit=(48, {"2026-11-11": 40}, {"2026-11-11": 40})))
     try:
         pg, M, info = load(ctx_factory, mock, "edge"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tlog"); log = {r[0]: r for r in cells(pg, "#tlog")}      # 48 h / 8 days x 4 days = 24 h expected
-        assert log["A"][6] == "On pace" and log["C"][6] == "On pace" and log["B"][6] == "Behind pace" and near(num(log["B"][4]), .1, .06)
+        assert log["Nikita"][6] == "On pace" and log["Sumit"][6] == "On pace" and log["Aditi"][6] == "Behind pace" and near(num(log["Aditi"][4]), .1, .06)
     finally: SCEN.pop("edge", None)
 
 

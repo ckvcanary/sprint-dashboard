@@ -8,9 +8,9 @@ from conftest import ctl
 WORDS = ['Tinkering', 'Clauding', 'Pondering', 'Brewing', 'Untangling', 'Noodling', 'Percolating', 'Simmering', 'Wrangling', 'Conjuring', 'Mulling', 'Synthesizing']
 
 
-def test_default_countdown_has_a_buffer_of_75_seconds(ctx_factory, mock):
+def test_default_countdown_has_a_buffer_of_35_seconds(ctx_factory, mock):
     pg = ctx_factory(); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card")
-    assert pg.evaluate("RF.expect") == 75
+    assert pg.evaluate("RF.expect") == 35      # 24 Dec 2026: no site build any more; a button pull takes about 20 to 30 s
 
 
 def test_word_icon_and_one_countdown_that_never_restarts(ctx_factory, mock):

@@ -39,6 +39,7 @@ if [ $LIVE -eq 1 ]; then
   echo "4. Live checks (read-only): Burndown numbers on the live site re-derived from Jira, then the live smoke test"
   "$PY" tests/audit_burndown.py https://sprint-dashboard-umber.vercel.app; [ $? -eq 0 ] && step "Live Burndown audit" PASS || step "Live Burndown audit" FAIL
   "$PY" tests/live_smoke.py https://sprint-dashboard-umber.vercel.app; [ $? -eq 0 ] && step "Live smoke test" PASS || step "Live smoke test" FAIL
+  "$PY" tests/audit_pulls.py; [ $? -eq 0 ] && step "Pull proof audit (every pulled row has a real GitHub run)" PASS || step "Pull proof audit (every pulled row has a real GitHub run)" FAIL
 fi
 
 printf "\nSummary:$RESULTS\n"

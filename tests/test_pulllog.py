@@ -82,7 +82,7 @@ def test_refresh_budget_is_explained_in_plain_words(page):
     assert "Used 3" in t and "Left 92" in t and "Last 24 hours" in t and b.locator(".stopm").count() == 0
     assert abs(float(b.locator(".meter2 .u").get_attribute("style").split(":")[1].rstrip("%;")) - 3 / 95 * 100) < .05
     assert "Team refreshes" not in t and "Refresh stops at" not in t and "black marker" not in t and "Every pull publishes" not in t, "no paragraphs on the card"
-    b.locator(".ibtn").hover(); g = page.locator("#gtip").inner_text(); assert "Button stops at" in g and "100 pulls in 24 hours" in g and "(95) − (pulls in 24 hours)" in g and "(95) − (3) = 92" in g
+    b.locator(".ibtn").hover(); g = page.locator("#gtip").inner_text(); assert "Button stops at" in g and "Up to 100 pulls in 24 hours" in g and "800 pulls in 30 days" in g and "1,600 of the 2,000 writes" in g and "(95) − (pulls in 24 hours)" in g and "(95) − (3) = 92" in g
 
 
 def test_the_accounts_behind_the_timers_are_named_with_their_owner_email(page):
@@ -102,7 +102,7 @@ def test_the_budget_counts_every_refresh_from_every_person(ctx_factory, mock):
 def test_status_legend_uses_the_same_chips_as_the_table(page):
     open_log(page); page.hover(".plt th:has-text('10:50 AM') .ibtn"); tip = page.locator("#gtip"); tip.wait_for()
     st = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('#gtip .chip')].map(c => { const d = getComputedStyle(c.querySelector('i')); return [c.innerText.trim(), [c.className, d.backgroundColor, d.borderTopWidth]]; }))""")
-    assert set(st) == {"Pulled", "Failed", "Missed", "Upcoming", "Not scheduled"}
+    assert set(st) == {"Pulled", "Failed", "Missed", "Upcoming", "Not scheduled", "Unverified", "Stood down"}      # 24 Dec 2026: proof per slot
     assert "up" in st["Upcoming"][0].split() and st["Upcoming"][2] == "2px" and st["Upcoming"][1] == "rgba(0, 0, 0, 0)", "Upcoming is a ring"
     assert "na" in st["Not scheduled"][0].split() and st["Not scheduled"][2] == "0px" and st["Not scheduled"][1] != "rgba(0, 0, 0, 0)", "Not scheduled is a grey dot"
     assert len({st[k][1] for k in ("Pulled", "Failed", "Missed", "Not scheduled")}) == 4

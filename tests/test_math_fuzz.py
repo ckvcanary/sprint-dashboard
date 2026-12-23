@@ -167,7 +167,7 @@ def check_widgets(pg, sc):
     sdn = len([d for d in sd if d <= ad]); cdn = len([d for d in wd if d <= ad]); over = ad > sd[-1]
     want_sprint = "Not started" if not sdn else "Complete" if over else f"{sdn} of 10"
     want_cap = "Not started" if not sdn else "Complete" if over else "Planning" if not cdn else f"{cdn} of {len(wd)}"
-    nT = len(sc["tasks"]); nC = sum(1 for t in sc["tasks"] if t.get("d") and not (end and ad > end and t["d"] > end))
+    nC, nT = mm.success(sc["tasks"], ad, end)      # late delivery counts (Chetan, 24 Dec 2026)
     want_pct = "No tasks" if not nT else f"{int(nC / nT * 1000 + .5) / 10:g}%"
     got = pg.evaluate("() => ({ sprint: document.querySelector('#wsprint b').innerText.replace(/\\s+/g, ' ').trim(), cap: document.querySelector('#wcap b').innerText.replace(/\\s+/g, ' ').trim(), pct: document.querySelector('#wsuccess b').innerText.replace(/\\s+/g, ' ').trim(), sub: document.querySelector('#wsuccess em').innerText.trim() })")
     if got["sprint"] != want_sprint: probs.append(f"Sprint day widget {got['sprint']!r} vs model {want_sprint!r}")

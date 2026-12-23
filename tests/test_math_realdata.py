@@ -23,7 +23,9 @@ def real_scenario(sid):
     sp = dict(id=sid, name=bd["name"], start=bd.get("start"), end=bd.get("end"), win=bd["win"], wd=wd)
     people = {n: {"E": p["E"], "logs": p["logs"], "burn": p.get("burn") or p["logs"], **({"over": p["over"]} if p.get("over") is not None else {})} for n, p in bd["people"].items()}
     leave = [x for k, v in raw.items() if isinstance(v, list) for x in v]
-    return dict(seed=0, sid=sid, sp=sp, names=list(people), at=as_of_ist(), people=people, tasks=bd.get("tasks") or [], leave_raw=leave, leave_page=raw)
+    people = {n: p for n, p in people.items() if n in mm.INDIA}      # people rows list the India team only (Chetan, 24 Dec 2026)
+    tasks = mm.india_tasks(bd.get("tasks") or [], real("map").get("stories") or [])      # the story owner decides which sub-tasks count (24 Dec 2026)
+    return dict(seed=0, sid=sid, sp=sp, names=list(people), at=as_of_ist(), people=people, tasks=tasks, leave_raw=leave, leave_page=raw)
 
 
 def sprints():

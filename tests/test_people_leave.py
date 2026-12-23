@@ -42,15 +42,17 @@ def edgar_page(ctx_factory, mock):
     pg.route("**/data/map.json*", mapj); pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); return pg
 
 
-def test_edgar_is_never_listed_or_counted_on_the_people_page(ctx_factory, mock):
+def test_edgar_is_never_named_or_a_person_but_his_work_on_india_stories_counts(ctx_factory, mock):
     pg = edgar_page(ctx_factory, mock); open_people(pg)
     assert pg.locator("#pplwho option").all_inner_texts() == ["Everyone", "Aditi", "Nikita", "Sumit"], "names only, no counts, no Edgar"
     for v in ("tree", "epic", "story", "task"):
         pg.click(f'[data-pv="{v}"]'); assert "Edgar" not in pg.locator("#v-people").inner_text() and "PROD-9190" not in pg.locator("#v-people").inner_text(), v
-    pg.click('[data-pv="tree"]'); assert texts(pg, ".ptr .k") == ["PROD-9121", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"], "his task and his story are left out"
-    assert "1 of 1 task" in pg.locator(".ps > summary .pm >> nth=0").inner_text() or "1 task" in pg.locator(".ps > summary .pm >> nth=0").inner_text()
-    assert "of 2 tasks" not in pg.locator("#v-people").inner_text(), "the count of a story never includes his tasks"
-    assert texts(pg, ".pplstats .stat b")[:3] == ["1 of 2", "1 of 3", "2 of 5"]
+    # Story owner decides (Chetan, 24 Dec 2026; before: Edgar's work was left out everywhere): his sub-task PROD-9122 under Sumit's story counts and is listed,
+    # shown as 'Outside the India team', never by name; his own story with no sub-tasks (PROD-9190) leaves, and he is never a person in the picker
+    pg.click('[data-pv="tree"]'); assert texts(pg, ".ptr .k") == ["PROD-9121", "PROD-9122", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"], "his sub-task of an India story counts; his own story is left out"
+    assert "2 of 2 tasks" in pg.locator(".ps > summary .pm >> nth=0").inner_text(), "the story counts every sub-task, his too"
+    assert "Outside the India team" in pg.locator("#v-people").inner_text()
+    assert texts(pg, ".pplstats .stat b")[:3] == ["1 of 2", "1 of 3", "3 of 6"]
 
 
 def test_all_levels_shows_every_epic_story_and_task(page):
@@ -374,7 +376,7 @@ def wait_saved(live, key, secs=10):
 
 def test_full_day_save_writes_the_file_shows_it_and_survives_a_reload(live):
     pg = live.open(); d = far(5); pick_month(pg, d); day(pg, d).click(); pg.click("#lvsave")
-    assert pg.locator("#lvsave").inner_text() == "Saving…" and pg.locator("#lvsave").is_disabled(), "the button says it is working"
+    assert pg.locator("#lvsave").inner_text() == "Saving" and pg.locator("#lvsave").is_disabled(), "the button says it is working"
     pg.wait_for_selector(".tst.success", timeout=20000); assert "Leave saved" in pg.locator(".tst.success").inner_text()
     assert saved(live) == {("Sumit", d): 8} and on(pg, d) and not sel(pg, d) and "On leave" in day(pg, d).inner_text() and pg.locator("#lvsave").is_disabled()
     assert pg.locator("#lvlist tbody tr", has_text="Sumit").count() >= 1
@@ -464,7 +466,7 @@ SRC = (ROOT / "api" / "leave.js").read_text()
 HARNESS = """async ({src, origin, method, body, total, dispatchStatus}) => {
   const calls = []; const process = {env: {GH_TOKEN: 'test-token'}};
   const fetch = async (url, opt) => { calls.push({url, method: (opt||{}).method || 'GET', body: (opt||{}).body, auth: ((opt||{}).headers||{}).Authorization});
-    if (url.includes('/runs')) return {ok: true, status: 200, json: async () => ({total_count: total})};
+    if (url.includes('/runs')) return {ok: true, status: 200, json: async () => ({total_count: url.includes('retro.yml') ? 0 : total})};
     return {ok: dispatchStatus === 204, status: dispatchStatus}; };
   const module = {exports: {}}; new Function('module', 'process', 'fetch', 'Date', src)(module, process, fetch, Date);
   const out = {headers: {}}; const res = {setHeader: (k, v) => out.headers[k] = v, status: c => (out.code = c, res), json: o => (out.body = o, res), end: () => res};
@@ -516,8 +518,10 @@ def test_relay_checks_origin_method_and_the_daily_limit(page):
 
 def test_relay_and_workflow_never_hold_or_print_a_secret():
     wf = (ROOT / ".github" / "workflows" / "leave.yml").read_text()
-    assert "secrets." not in wf.replace("#", "") and SRC.count("GH_TOKEN") == 2 and "console.log" not in SRC
-    run_lines = [l for l in wf.splitlines() if "${{" in l]; assert all(("env" in wf) and "inputs." in l and ("LEAVE_" in l or "WHO" in l) for l in run_lines), "inputs reach the shell only as environment variables"
+    # 24 Dec 2026: the only secret is the Blob store token, given as an environment variable to the step that puts leave.json in the store (never echoed)
+    assert [l.strip() for l in wf.splitlines() if "secrets." in l] == ["BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}"] and "echo $BLOB" not in wf and SRC.count("GH_TOKEN") == 2 and "console.log" not in SRC
+    run_lines = [l for l in wf.splitlines() if "${{" in l and "inputs." in l]; assert run_lines and all(("env" in wf) and ("LEAVE_" in l or "WHO" in l) for l in run_lines), "inputs reach the shell only as environment variables"
+    assert all("inputs." in l or "secrets.BLOB_READ_WRITE_TOKEN" in l or "hashFiles('package.json')" in l or "steps.nodecache" in l for l in wf.splitlines() if "${{" in l)
 
 
 # ---------------- the script that writes leave.json ----------------
@@ -577,7 +581,7 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
     cap_row = pg.evaluate("[...document.querySelectorAll('#leavecap tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
     assert cap_row == [["Aditi", "72", "2", "16", "56"]], cap_row
     days = pg.evaluate("[...document.querySelectorAll('#leavep table:first-of-type tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
-    assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 – Tue 8 Dec"] and "(planning)" in days[0][3] and days[0][5] == "No capacity" and days[1][5] == "0" and days[1][4] == "16" and days[1][2] == "2"      # the two full days are one period
+    assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 – Tue 8 Dec"] and days[0][4] == "No, Sprint Planning day" and days[1][4] == "Yes" and days[1][3] == "16" and days[1][2] == "2"      # the two full days are one period
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="overall"]'); assert pg.locator("#capov").inner_text()
 
 

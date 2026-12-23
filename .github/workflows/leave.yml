@@ -43,3 +43,26 @@ jobs:
             echo "push attempt $i failed (someone saved at the same time), applying again on the newest file"; sleep $((2 + i))
           done
           echo "Could not save the leave update"; exit 1
+      - name: Restore the Blob library
+        id: nodecache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: blob-lib-${{ hashFiles('package.json') }}
+      - name: Install the Blob library
+        if: steps.nodecache.outputs.cache-hit != 'true'
+        run: npm install --no-save --no-audit --no-fund --omit=dev @vercel/blob@2.9.0
+      - name: Put the newest leave file in the Blob store (the page reads leave from there; a leave save no longer rebuilds the site)
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: |
+          # Two people can save at once: each run uploads the newest leave file on GitHub, and checks again afterwards, so the store never keeps an older file.
+          for i in 1 2 3; do
+            git fetch -q origin main && git show origin/main:data/leave.json > data/leave.json
+            before=$(git rev-parse origin/main)
+            node scripts/blob_upload.js leave || { sleep 3; continue; }
+            git fetch -q origin main
+            [ "$(git rev-parse origin/main)" = "$before" ] || git diff --quiet "$before" origin/main -- data/leave.json && exit 0
+            echo "the leave file changed while it was uploaded, uploading the newest one"
+          done
+          echo "::warning::The leave file could not be put in the Blob store. It is saved on GitHub; the page confirms it from there."; exit 1

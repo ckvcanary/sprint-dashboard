@@ -43,7 +43,7 @@ def sprints_with_burndown(pg):
 
 
 def people_of(pg, sp):
-    return pg.evaluate(f"""() => {{ const n = new Set(); D.stories.filter(s => s.sprint === '{sp}').forEach(s => s.tasks.length ? s.tasks.forEach(t => t.a && n.add(t.a)) : (s.a && n.add(s.a))); return [...n].filter(x => x !== 'Edgar').sort(); }}""")
+    return pg.evaluate(f"""() => {{ const n = new Set(); D.stories.filter(s => s.sprint === '{sp}').forEach(s => s.tasks.length ? s.tasks.forEach(t => t.a && n.add(t.a)) : (s.a && n.add(s.a))); return [...n].filter(x => ['Nikita', 'Nitin', 'Chetan', 'Sumit', 'Aditi', 'Rushikesh', 'Abhishek'].includes(x)).sort(); }}""")      # people are the India team only (Chetan, 24 Dec 2026; was: everyone but Edgar)
 
 
 # ---------------------------------------------------------------- 1 numbers across pages

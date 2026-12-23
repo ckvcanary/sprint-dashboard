@@ -1,8 +1,8 @@
 {
-"PROD-3918":{"S24":"The team focused on Care Advantage (PROD-3981) and on supporting their employees with technical difficulties in I-9, Remote I-9 and Onboarding."},
-"PROD-3977":{"S25":"Not completed in Sprint 25. First carried over from Sprint 24, when the team focused on Care Advantage (PROD-3981)."},
-"PROD-3978":{"S25":"Not completed in Sprint 25. First carried over from Sprint 24, when the team focused on Care Advantage (PROD-3981)."},
-"PROD-3979":{"S25":"Not completed in Sprint 25. First carried over from Sprint 24, when the team focused on Care Advantage (PROD-3981)."},
+"PROD-3918":{"S24":"The team focused on PROD-3981 (Care Advantage) and on supporting their employees with technical difficulties in I-9, Remote I-9 and Onboarding."},
+"PROD-3977":{"S25":"Not completed in Sprint 25. First moved out of Sprint 24, when the team focused on PROD-3981 (Care Advantage)."},
+"PROD-3978":{"S25":"Not completed in Sprint 25. First moved out of Sprint 24, when the team focused on PROD-3981 (Care Advantage)."},
+"PROD-3979":{"S25":"Not completed in Sprint 25. First moved out of Sprint 24, when the team focused on PROD-3981 (Care Advantage)."},
 "PROD-4037":{"S25":"Left Sprint 25 on 11 Dec with the whole Remote I-9 in Onboarding epic (PROD-3911)."},
 "PROD-3957":{"S25":"Registration flow release readiness was not completed in Sprint 25. Planned for Sprint 26."},
 "PROD-4039":{"S25":"Reassigned from Sumit to Abhishek, with a knowledge transfer from Sumit. Planned for Sprint 26."},

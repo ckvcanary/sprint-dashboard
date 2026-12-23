@@ -1,0 +1,92 @@
+{
+ "_note": "Corrections for a generated retrospective where the dashboard data cannot see the ticket history. stories: planned stories that left the sprint before its end but were counted as committed (decision of Chetan, Sprint 24). closed_at_end: tasks that Jira shows closed at the sprint end but the board memory cannot see (their earlier history pre-dates it). missing: stories that were in the sprint at its end and are in no dashboard data now. Each entry was read from the Jira change history for the delivered retrospective. reasons: Chetan's reason per user story that was not delivered (used when the dashboard Backlog notes have none). why: the 'Why not delivered' bullets, as agreed for the delivered retrospective (24 Dec 2026: PROD-3918 is delivered late, since late delivery counts). note: a fact for the verdict page (title, text). status_at_end: the status each ticket had at the sprint end, read from the full Jira change history (state/snapshots/retro-s24-20261221.json and retro-s25-20261222.json), for tickets whose board-memory history starts after the sprint ended.",
+ "S24": {
+  "stories": [
+   "PROD-3918",
+   "PROD-3977",
+   "PROD-3978",
+   "PROD-3979"
+  ],
+  "closed_at_end": [
+   "PROD-3928"
+  ],
+  "reasons": {
+   "PROD-3977": "The team focused on PROD-3981 (Care Advantage) and on supporting their employees with technical difficulties in I-9, Remote I-9 and Onboarding.",
+   "PROD-3978": "The team focused on PROD-3981 (Care Advantage) and on supporting their employees with technical difficulties in I-9, Remote I-9 and Onboarding.",
+   "PROD-3979": "The team focused on PROD-3981 (Care Advantage) and on supporting their employees with technical difficulties in I-9, Remote I-9 and Onboarding."
+  },
+  "why": [
+   "The team focused on PROD-3981 (Care Advantage), supporting their employees with technical difficulties in I-9, Remote I-9 and Onboarding.",
+   "Due to this, these were not delivered: PROD-3977 (One Secure Login), PROD-3978 (Phone Sign-In), PROD-3979 (Email and SMS Service). PROD-3918 (Remote I-9 inside Onboarding) was delivered after the sprint ended, at Deployed to Test."
+  ],
+  "note": {
+   "title": "Extra week to close pending tasks",
+   "text": "Sprint 24 ended on Mon 23 Nov 2026. With the CTO's approval the team took one more week, to Mon 30 Nov, to close pending tasks. Sprint 25 started on 30 Nov."
+  },
+  "status_at_end": {
+   "PROD-3924": "Done",
+   "PROD-3925": "Deployed to UAT",
+   "PROD-3927": "Done",
+   "PROD-3928": "Deployed to UAT",
+   "PROD-3929": "Done",
+   "PROD-3930": "Done",
+   "PROD-3931": "Done",
+   "PROD-3932": "Done",
+   "PROD-3982": "Done",
+   "PROD-3999": "Done",
+   "PROD-4011": "Done"
+  }
+ },
+ "S25": {
+  "missing": [
+   {
+    "key": "PROD-4039",
+    "title": "Employers Enter an Employee Once and See Them in Both 321 and I-9",
+    "epic": "PROD-4035",
+    "a": "Abhishek",
+    "sp": 3,
+    "s": "Backlog",
+    "tasks": [
+     {
+      "k": "PROD-4049",
+      "t": "Design and Implement a Shared Employee Mapping for 321 and I-9",
+      "a": "Abhishek",
+      "s": "Backlog",
+      "h": 4
+     },
+     {
+      "k": "PROD-4050",
+      "t": "Design and Implement a Shared Company Mapping for 321 and I-9",
+      "a": "Abhishek",
+      "s": "Backlog",
+      "h": 4
+     },
+     {
+      "k": "PROD-4098",
+      "t": "Backend Code Stabilisation and Bug Fixes.",
+      "a": "Abhishek",
+      "s": "In Testing",
+      "h": 8
+     }
+    ],
+    "epic_title": "One Employee Database for 321 and I-9",
+    "epic_a": "Abhishek",
+    "epic_s": "In Progress"
+   }
+  ],
+  "status_at_end": {
+   "PROD-4034": "Backlog",
+   "PROD-4040": "Code_Review",
+   "PROD-4048": "Backlog",
+   "PROD-4062": "Backlog",
+   "PROD-4088": "Code_Review",
+   "PROD-4089": "Code_Review",
+   "PROD-4090": "Code_Review",
+   "PROD-4091": "Code_Review",
+   "PROD-4092": "Code_Review",
+   "PROD-4109": "Code_Review",
+   "PROD-4134": "Code_Review",
+   "PROD-4137": "Backlog"
+  }
+ }
+}

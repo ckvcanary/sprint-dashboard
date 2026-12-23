@@ -43,9 +43,9 @@ def test_closed_date_is_when_the_ticket_entered_its_closed_state():
     assert R.done_date(issue("Story sub-task", "Deployed to UAT", True, h, summary="Release documentation")) == "2026-11-13"
 
 
-def test_a_ticket_that_was_reopened_uses_the_new_closing_date():
+def test_a_ticket_that_was_reopened_keeps_its_first_closing_date():
     h = moves(("2026-11-10T10:00:00.000+0530", "Done"), ("2026-11-11T10:00:00.000+0530", "In Progress"), ("2026-11-13T10:30:00.000+0530", "Fixed"))
-    assert R.done_date(issue("Bug sub-task", "Fixed", True, h)) == "2026-11-13"
+    assert R.done_date(issue("Bug sub-task", "Fixed", True, h)) == "2026-11-10", "closed now, so the first time it reached a closed status counts (23 Dec 2026)"
 
 
 def test_open_tickets_have_no_closed_date_and_late_night_uses_india_time():
@@ -120,8 +120,8 @@ def wl(started, hours, who="Sumit Patil"):
 
 def test_work_logged_after_the_sprint_end_counts_while_jira_still_lists_the_sprint_as_active():
     logs = [wl("2026-12-04T10:00:00.000+0530", 2), wl("2026-12-12T11:00:00.000+0530", 28), wl("2026-12-17T10:15:00.000+0530", 6)]
-    pre, inwin, late = R.split_logs(logs, "2026-12-01", "2026-12-11", False)      # closed sprint: only logs up to its end count
-    assert pre == 0 and sum(h for d, h, a in inwin) == 2 and late == 34
+    pre, inwin, late = R.split_logs(logs, "2026-12-01", "2026-12-11", False)      # closed sprint: time still belongs to the ticket's sprint (Chetan, 23 Dec 2026), so all 36 h count
+    assert pre == 0 and sum(h for d, h, a in inwin) == 36 and late == 0
     pre, inwin, late = R.split_logs(logs, "2026-12-01", "2026-12-11", True)       # active sprint: every log to date counts, so all 36 h logged count and nothing logged is left out
     assert pre == 0 and sum(h for d, h, a in inwin) == 36 and late == 0
     pre, inwin, late = R.split_logs([wl("2026-11-20T10:00:00.000+0530", 3)] + logs, "2026-12-01", "2026-12-11", True)
@@ -165,7 +165,7 @@ def test_time_logged_before_a_ticket_moved_to_a_later_sprint_stays_in_the_earlie
     monkeypatch.setattr(R, "search", lambda jql, fields, expand=None: found)
     monkeypatch.setattr(R, "full_worklogs", lambda x: x["fields"]["worklog"]["worklogs"])
     out = R.moved_on_logs("2026-12-01", "2026-12-11", {"PROD-2"})
-    assert out == [("2026-12-03", 8.0, "Rushikesh")], out      # the 17 Dec log is Sprint 26 time, which Sprint 26 already counts
+    assert out == [("2026-12-03", 8.0, "Rushikesh"), ("2026-12-03", 8.0, "Sumit")], out      # the 17 Dec log is Sprint 26 time, which Sprint 26 already counts; PROD-4 has no owner, so its time counts for the person who logged it (24 Dec 2026)
 
 
 def test_a_sprint_started_late_in_the_day_still_has_ten_working_days():

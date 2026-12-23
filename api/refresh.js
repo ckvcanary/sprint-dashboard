@@ -1,10 +1,12 @@
 // Refresh relay on Vercel. The dashboard calls this; it starts the GitHub job.
 // The token is a private Vercel setting named GH_TOKEN (fine-grained: this repo only, Actions: Read and write). The page never sees it.
 // A click never waits on a timer. A run that is queued has not read Jira yet, so a click joins it. A run that is already reading Jira may have read it before the new time log, so a new run is queued behind it (GitHub keeps one waiting run at most, so many clicks collapse into one).
-// and refreshes stop at 95 in 24 hours (the free Vercel plan allows 100 deployments a day and every refresh publishes the site once; 5 stay free for the scheduled pulls).
+// and refreshes stop at 95 in 24 hours (5 stay free for the scheduled pulls). Since 24 Dec 2026 a pull no longer publishes the site: its data goes to the private Blob store
+// and the page reads it there, so the 100 deployments a day of the free Vercel plan no longer limit pulls. The store allows 2,000 writes a month and a pull writes 2 files,
+// so clicks also stop once 800 pulls ran in 30 days (1,600 writes; the rest is kept for leave saves, 1 write each, and the scheduled pulls).
 const REPO = "ckvcanary/sprint-dashboard", WORKFLOW = "refresh.yml";
 const ORIGINS = ["https://ckvcanary.github.io", "https://sprint-dashboard-umber.vercel.app"];
-const ACTIVE = ["queued", "in_progress", "waiting", "pending", "requested"], LIMIT = 100, RESERVE = 5, DAY_MS = 86400000;
+const ACTIVE = ["queued", "in_progress", "waiting", "pending", "requested"], LIMIT = 100, RESERVE = 5, DAY_MS = 86400000, MONTH_LIMIT = 800, MONTH_MS = 30 * DAY_MS;
 const gh = (path, opt = {}) => fetch("https://api.github.com/repos/" + REPO + path, Object.assign({}, opt, {
   headers: { Authorization: "Bearer " + process.env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "sprint-dashboard-relay", "Content-Type": "application/json" },
 }));
@@ -42,11 +44,12 @@ async function startClick(cron) {
       followUp = true;     // the running pull already read Jira and may have missed a new log, so one more pull is queued behind it
     }
   }
-  const since = new Date(Date.now() - DAY_MS).toISOString().replace(/\.\d+Z$/, "Z");
-  // every run that publishes the site counts: refreshes and leave saves. Clicks stop at 95; the cron-job.org timer may use the last 5, so scheduled pulls still happen on a busy day.
-  let n = 0;
-  for (const wf of [WORKFLOW, "leave.yml"]) { const cr = await gh("/actions/workflows/" + wf + "/runs?per_page=1&created=" + encodeURIComponent(">=" + since)); if (cr.ok) n += (await cr.json()).total_count || 0; }
+  const iso = ms => new Date(Date.now() - ms).toISOString().replace(/\.\d+Z$/, "Z");
+  // pulls in the last 24 hours (refresh runs only: leave saves and retrospective PDFs have limits of their own). Clicks stop at 95; the cron-job.org timer may use the last 5, so scheduled pulls still happen on a busy day.
+  const count = async ms => { const cr = await gh("/actions/workflows/" + WORKFLOW + "/runs?per_page=1&created=" + encodeURIComponent(">=" + iso(ms))); return cr.ok ? ((await cr.json()).total_count || 0) : 0; };
+  const n = await count(DAY_MS);
   if (n >= (cron ? LIMIT : LIMIT - RESERVE)) return [429, { state: "limit", used: n, limit: LIMIT }];
+  if (!cron) { const m = await count(MONTH_MS); if (m >= MONTH_LIMIT) return [429, { state: "limit", reason: "month", used: m, limit: MONTH_LIMIT }]; }
   const r = await gh("/actions/workflows/" + WORKFLOW + "/dispatches", { method: "POST", body: JSON.stringify(cron ? { ref: "main", inputs: { source: "cron-job.org" } } : { ref: "main" }) });
   return r.ok ? [200, { state: followUp ? "queued" : "started", since: Date.now() }] : [502, { state: "error", detail: "GitHub answered " + r.status }];
 }

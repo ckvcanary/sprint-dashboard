@@ -4,7 +4,7 @@
 //   POST   /api/retro?sprint=S25&by=Aditi&name=Sprint25.pdf   add a file (the body is the PDF itself; a file over 3 MB is sent in parts: &id=<random>&part=1&of=2)
 //   DELETE /api/retro?file=<pathname>&by=Aditi              delete one PDF
 // The store token (BLOB_READ_WRITE_TOKEN) is a private Vercel setting; the page never sees it. Like the sign-in page this is a light gate for a small team:
-// it checks the page address, the person, the file type and size, and stops after 60 uploads and deletes in 24 hours. Every upload and delete is written to a small log file.
+// it checks the page address, the person, the file type and size, and stops after 60 uploads and deletes in 24 hours. Only the person who added a file can delete it. Every upload and delete is written to a small log file.
 const blob = require("@vercel/blob");
 const ORIGINS = ["https://ckvcanary.github.io", "https://sprint-dashboard-umber.vercel.app"];
 const PEOPLE = ["Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"];
@@ -36,7 +36,9 @@ async function sweepTmp(now) {      // parts of an upload that was never finishe
   if (old.length) await blob.del(old); return r.blobs.length - old.length;
 }
 function query(req) { try { return Object.fromEntries(new URL(req.url, "http://x").searchParams); } catch (e) { return {}; } }
-const sameSite = req => { const sf = req.headers["sec-fetch-site"], ref = req.headers.referer || ""; return sf === "same-origin" || sf === "same-site" || sf === "none" || ORIGINS.some(o => ref.startsWith(o + "/")); };
+// A read needs the page's own address: the Origin header, or the browser's Sec-Fetch-Site same-origin / same-site (the PDF viewer frame sends no Origin).
+// The Referer header and Sec-Fetch-Site none (a typed address) are not accepted any more (23 Dec 2026).
+const sameSite = req => { const sf = req.headers["sec-fetch-site"]; return sf === "same-origin" || sf === "same-site"; };
 
 module.exports = async (req, res) => {
   const o = req.headers.origin, ok = ORIGINS.includes(o);
@@ -94,12 +96,15 @@ module.exports = async (req, res) => {
     }
     if (req.method === "DELETE") {
       if (!FILE_RE.test(q.file || "")) return res.status(400).json({ state: "refused", detail: "Bad file" });
+      const owner = q.file.split("__")[1];      // the person who added the file is part of its name: retro/S25/<time>__<name>__<file>.pdf
+      if (owner !== q.by) return res.status(403).json({ state: "refused", detail: "Only " + owner + " can delete this file" });
       await blob.del(q.file);
       await logAction("delete", q.by, q.file, now);      // logged after the delete worked, so the log never records a delete that failed
       return res.status(200).json({ state: "deleted" });
     }
     return res.status(405).json({ state: "denied" });
   } catch (e) {
-    return res.status(500).json({ state: "error", detail: String(e && e.message || e).slice(0, 160) });
+    console.error("retro:", e && e.stack || e);      // the detail stays in the Vercel log; the caller gets a fixed message
+    return res.status(500).json({ state: "error", detail: "Something went wrong. Try again." });
   }
 };

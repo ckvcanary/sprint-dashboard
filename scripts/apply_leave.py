@@ -28,13 +28,14 @@ def clean(name, changes, today=None):
 
 
 def apply(data, name, changes, now):
-    data = {k: list(v) for k, v in data.items() if isinstance(v, list)}
-    allx = data.setdefault("_all", [])
+    # a line that is not an object (null, a number, text) is dropped; an object without a name or a date is kept as it is (the page ignores it) and never stops a save
+    data = {k: [x for x in v if isinstance(x, dict)] for k, v in (data.items() if isinstance(data, dict) else []) if isinstance(v, list)}
+    data.setdefault("_all", [])
     for date, hours in changes:
         for k in data:                                  # an older entry for the same person and day is dropped, then the new value is written
             data[k] = [x for x in data[k] if not (x.get("name") == name and x.get("date") == date)]
         if hours > 0: data["_all"].append({"name": name, "date": date, "hours": hours, "at": now})
-    data["_all"].sort(key=lambda x: (x["date"], x["name"]))
+    data["_all"].sort(key=lambda x: (str(x.get("date") or ""), str(x.get("name") or "")))
     return data
 
 

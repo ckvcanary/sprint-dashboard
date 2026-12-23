@@ -1,0 +1,63 @@
+name: Retrospective PDF
+
+# Started by the retrospective relay (api/retro-generate.js) when someone presses "Generate retrospective PDF" on the dashboard (or deletes a generated file).
+# Builds the PDF from this repository's data/*.json (no Jira call), saves it under data/retrospectives/ and updates data/retrospectives/index.json.
+run-name: Retrospective ${{ inputs.delete != '' && 'delete' || 'generate' }} ${{ inputs.sprint }}${{ inputs.delete }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      sprint:
+        description: "Sprint id such as S25 (empty when deleting)"
+        required: false
+        default: ""
+      by:
+        description: "Team member"
+        required: true
+      delete:
+        description: "File name to delete, such as Sprint25_Retrospective_20261223.pdf (empty when generating)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# One retrospective run at a time: a burst of requests waits in one queue (GitHub keeps one pending run and cancels older pending ones), so it can never
+# publish dozens of commits and use up the free Vercel plan's 100 deployments a day. A running build is never cancelled.
+concurrency:
+  group: retro
+  cancel-in-progress: false
+
+jobs:
+  retro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Chromium for printing
+        if: ${{ inputs.delete == '' }}
+        run: |
+          pip install "playwright==1.60.0"
+          playwright install --with-deps chromium
+      - name: Build the PDF and save it
+        env:
+          SPRINT: ${{ inputs.sprint }}
+          WHO: ${{ inputs.by }}
+          DELETE: ${{ inputs.delete }}
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            if [ -n "$DELETE" ]; then python3 scripts/retro_pdf.py --delete "$DELETE" --by "$WHO" || exit 1
+            else python3 scripts/retro_pdf.py --sprint "$SPRINT" --by "$WHO" || exit 1; fi
+            git add -A data/retrospectives
+            git diff --cached --quiet && { echo "No change"; exit 0; }
+            git commit -q -m "Retrospective: $WHO ${DELETE:-$SPRINT}"
+            git push -q origin HEAD:main && exit 0
+            echo "push attempt $i failed (someone saved at the same time), building again on the newest data"; sleep $((2 + i))
+          done
+          echo "Could not save the retrospective"; exit 1

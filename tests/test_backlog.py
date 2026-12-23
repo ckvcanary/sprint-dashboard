@@ -74,7 +74,7 @@ def test_info_buttons_explain_and_sit_next_to_their_label(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock)
     r = pg.evaluate("""() => [...document.querySelectorAll('#v-backlog .ibtn')].map(b => { const p = b.parentElement, rg = document.createRange(); rg.selectNodeContents(p); const tb = rg.getBoundingClientRect(), bb = b.getBoundingClientRect(), pr = p.getBoundingClientRect();
       return [b.dataset.tip, Math.round(bb.width), Math.round(bb.left - Math.min(tb.right, bb.left)), Math.round(Math.abs((bb.top + bb.bottom) / 2 - (pr.top + pr.bottom) / 2))]; })""")
-    assert {x[0] for x in r} == {"@bkrem", "@bkin", "@bkdef"} and all(x[1] == 16 for x in r), r
+    assert {x[0] for x in r} == {"@bkrem", "@bkin", "@bkdef", "@bchk"} and all(x[1] == 16 for x in r), r
     th = pg.evaluate("""() => { const b = document.querySelector('.bkt2 th .ibtn'), th = b.closest('th'), rg = document.createRange(); rg.selectNodeContents(th); const t = [...th.childNodes].find(n => n.nodeType === 3); const r2 = document.createRange(); r2.selectNodeContents(t); const tb = r2.getBoundingClientRect(), bb = b.getBoundingClientRect(), hb = th.getBoundingClientRect();
       return [bb.left - tb.right, Math.abs((bb.top + bb.bottom) / 2 - (hb.top + hb.bottom) / 2), Math.abs((tb.top + tb.bottom) / 2 - (hb.top + hb.bottom) / 2)]; }""")
     assert 0 <= th[0] <= 12 and th[1] <= 3 and th[2] <= 3, ("the (i) is not next to its header text or not on its line", th)

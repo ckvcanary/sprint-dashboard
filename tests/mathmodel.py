@@ -62,9 +62,35 @@ def elapsed_hours(wd, at):
     return sum(DH if d < day else max(0, min(DH, hh - WH0)) if d == day else 0 for d in wd)
 
 
+def is_closed(t, ad=None, end=None):
+    """Late delivery counts (Chetan, 24 Dec 2026, replaces 'closed only up to the Jira end'): a task with a done date is closed for its sprint,
+    whenever it closed up to the latest pull. ad and end are kept so callers read the same way; they no longer change the answer."""
+    return bool(t.get("d"))
+
+
 def open_tasks(tasks, name, ad, end):
-    """tasks of this person that are not closed: no done date, or done only after the sprint's Jira end date once that date has passed"""
-    return sum(1 for t in tasks or [] if t.get("a") == name and not (t.get("d") and not (end and ad > end and t["d"] > end)))
+    """tasks of this person that are not closed (no done date)"""
+    return sum(1 for t in tasks or [] if t.get("a") == name and not is_closed(t, ad, end))
+
+
+INDIA = ("Nikita", "Nitin", "Chetan", "Sumit", "Aditi", "Rushikesh", "Abhishek")
+def india(a): return a in (None, "") or a in INDIA
+
+
+def india_tasks(tasks, stories):
+    """The story owner decides (Chetan, 24 Dec 2026): a sub-task counts when it is India work or when its user story is owned by the India team
+    (so Edgar's or Robert's sub-task of an India story counts); a sub-task done outside the team under someone else's story does not.
+    stories: the map's user stories, [{key, a, tasks:[{key, a}]}]; a task key that is a user story with no sub-tasks follows its own owner."""
+    owner = {}
+    for s in stories or []:
+        owner[s.get("key")] = s.get("a")
+        for t in s.get("tasks") or []: owner[t.get("key")] = s.get("a")
+    return [t for t in tasks or [] if india(t.get("a")) or (t.get("k") in owner and india(owner[t["k"]]))]
+
+
+def success(tasks, ad=None, end=None):
+    """(closed, committed) for Sprint success: every committed task, closed whenever it closed"""
+    return sum(1 for t in tasks or [] if is_closed(t, ad, end)), len(tasks or [])
 
 
 def person(sprint_id, wd, name, p, leave, at_ist, tasks=None, end=None):

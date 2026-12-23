@@ -14,7 +14,8 @@ INVENTED = re.compile(r"copy job|saved copy|access pass|website host|timetable|p
 
 def test_flow_uses_the_real_names_with_arrowheads(page):
     open_how(page); t = page.locator(".flow").first.inner_text()
-    for w in ["Jira", "GitHub Actions", "Reads the Jira REST API", "GitHub repository", "Commits JSON data", "Vercel", "Deploys the page", "Dashboard"]: assert w in t, w
+    for w in ["Jira", "GitHub Actions", "Reads the Jira REST API", "Vercel Blob", "Private data store", "Vercel function", "api/data hands it to the page", "Dashboard"]: assert w in t, w      # 24 Dec 2026: no site build per pull
+    assert "Deploys the page" not in t and "Commits JSON data" not in t
     arr = page.locator(".flow").first.locator(".arr svg"); assert arr.count() == 4
     for a in arr.all(): assert a.locator("path").count() == 2, "each arrow needs a shaft and a head"
 
@@ -39,7 +40,7 @@ def test_accounts_and_renewal_use_real_terms_and_say_who_owns_what(page):
 
 
 def test_info_buttons_show_a_tooltip_on_hover_and_never_expand_the_cards(page):
-    open_how(page); btns = page.locator(".hw [data-tip]:visible"); assert btns.count() == 20
+    open_how(page); btns = page.locator(".hw [data-tip]:visible"); assert btns.count() == 29
     h0 = [n.bounding_box()["height"] for n in page.locator(".node").all()]
     btns.nth(1).hover(); tip = page.locator("#gtip"); tip.wait_for(); assert "GitHub's servers" in tip.inner_text() and "Atlassian API token" in tip.inner_text() and page.locator("#gtip .ttr").count() == 1
     assert [n.bounding_box()["height"] for n in page.locator(".node").all()] == h0, "the cards must not grow"
@@ -63,13 +64,14 @@ def test_sections_are_collapsed_and_rows_have_room(page):
     open_how(page); assert page.locator(".acc details[open]").count() == 0
     flow = page.locator(".flow").first.bounding_box(); st = page.locator("#hwstart h3").bounding_box()
     assert st["y"] - (flow["y"] + flow["height"]) >= 32
-    chips = page.locator(".sc:not(.rules)").bounding_box(); nxt = page.locator(".acc details").first.bounding_box(); assert nxt["y"] - (chips["y"] + chips["height"]) >= 24
+    chips = page.locator("#hwstart .sc").bounding_box(); nxt = page.locator(".acc details").first.bounding_box(); assert nxt["y"] - (chips["y"] + chips["height"]) >= 24
 
 
 def test_usage_limits_use_a_short_table_and_a_live_team_wide_meter(page):
     open_how(page); page.click("summary:has-text('Refresh limits')"); t = page.locator(".lim").inner_text()
     assert "3 of 100" in t and "Stops at 95 of 100 pulls a day" in t and "Ignored while your refresh is running" in t and "No limit (public repository)" in t and "5,000 requests an hour" in t
-    assert [x.upper() for x in page.locator(".lim th").all_inner_texts()] == ["RULE", "VALUE"] and "Limit" not in page.locator(".lim th").all_inner_texts() and "Reason" not in t and len(t) < 330
+    assert [x.upper() for x in page.locator(".lim th").all_inner_texts()] == ["RULE", "VALUE"] and "Limit" not in page.locator(".lim th").all_inner_texts() and "Reason" not in t and len(t) < 760
+    assert "2 per pull, 1 per leave save" in t and "800 × 2 = 1,600" in t and "Only code changes and generated retrospectives, 100 a day" in t and "share the 100 site updates" not in t
 
 
 def test_the_refresh_count_is_the_same_for_everyone_not_per_browser(ctx_factory, mock):
@@ -102,7 +104,7 @@ def test_no_secret_values_are_shown(page):
 def test_intro_is_three_short_cards_and_the_page_is_short(page):
     open_how(page); g = page.locator(".glance > div"); assert g.count() == 3 and "Two timers" in g.nth(0).inner_text() and "GitHub Actions and cron-job.org, every day at 10:50 AM and 6:50 PM IST" in g.nth(0).inner_text()
     assert "Refresh button" in g.nth(1).inner_text() and "Hosted on Vercel" in g.nth(2).inner_text()
-    t = page.locator(".hw").inner_text(); assert "Jira to this dashboard, with no one needed." in t and len(t) < 1400, len(t)      # the rules section (18 Dec 2026) adds four short cards
+    t = page.locator(".hw").inner_text(); assert "Jira to this dashboard, with no one needed." in t and len(t) < 2000, len(t)      # the rules section (18 Dec 2026) adds four short cards
     assert page.locator(".gk, .gloss").count() == 0, "no extra bullet list or glossary"
 
 
@@ -119,10 +121,24 @@ def test_it_explains_where_retrospective_files_and_leave_are_kept(page):
     open_how(page)
     r = page.locator("#hwfiles"); t = r.inner_text(); assert "where retrospective files are kept" in t.lower()
     for w in ["Dashboard", "Vercel function", "Vercel Blob", "Private store in Mumbai", "Everyone sees the same list"]: assert w in t, w
-    assert r.locator(".arr svg").count() == 3 and all(a.locator("path").count() == 2 for a in r.locator(".arr svg").all()), "arrows have shafts and heads"
+    assert r.locator(".arr svg").count() == 6 and all(a.locator("path").count() == 2 for a in r.locator(".arr svg").all()), "arrows have shafts and heads"
     l = page.locator("#hwleave").inner_text(); assert "how leave is saved" in l.lower() and "GitHub Actions" in l and "Vercel function" in l
     page.click("summary:has-text('Accounts and renewal')"); acc = page.locator(".hw").inner_text(); assert "Vercel Blob store" in acc and "Blob token" in acc
-    page.click("summary:has-text('Refresh limits')"); assert "5 MB each, 60 changes a day" in page.locator(".hw").inner_text()
-    for tip in ("r1", "r2", "r3", "r4", "l1", "l2", "l3", "l4"):
+    page.click("summary:has-text('Refresh limits')"); assert "5 MB each, 60 adds and deletes a day" in page.locator(".hw").inner_text()
+    for tip in ("r1", "r2", "r3", "r4", "g1", "g2", "g3", "g4", "l1", "l2", "l3", "l4"):
         b = page.locator(f'.hw [data-tip="@{tip}"]'); assert b.count() == 1; b.hover(); page.wait_for_timeout(150); assert len(page.evaluate("document.querySelector('.tt.ttc').innerText")) > 25, tip
     assert not INVENTED.search(page.locator(".hw").inner_text())
+
+
+def test_it_explains_where_the_data_lives_and_how_fast_a_pull_is(page):
+    """24 Dec 2026: the data is in the private Vercel Blob store first, the GitHub repository keeps the history, the GitHub Pages copy is the backup; timings carry a worked example."""
+    open_how(page); t = page.locator("#hwdata").inner_text()
+    assert "where the data lives" in t.lower()
+    for w in ["Vercel Blob", "Private store named retrospectives", "GitHub repository", "History and backup, one commit per pull", "GitHub Pages copy", "Refresh button pull", "20 to 30 s", "10:50 AM pull", "Reads every sprint again"]: assert w in t, w
+    page.locator('.hw [data-tip="@dquick"]').hover(); tip = page.locator("#gtip").inner_text()
+    assert "(15 s) + (7 s) + (2 s) = 24 s" in tip and "only the sprints that changed" in tip
+    page.locator('.hw [data-tip="@n3"]').hover(); assert "No site build is needed" in page.locator("#gtip").inner_text()
+    page.locator('.hw [data-tip="@l3"]').hover(); assert "Blob store" in page.locator("#gtip").inner_text()
+    page.click("summary:has-text('Accounts and renewal')"); acc = page.locator(".hw").inner_text()
+    assert "Keeps the dashboard data, the leave file and the retrospective PDFs" in acc and "GitHub secret" in acc and "Vercel setting" in acc
+    assert "—" not in page.locator(".hw").inner_text(), "no em dashes"
