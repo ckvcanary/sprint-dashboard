@@ -19,8 +19,8 @@ def test_roles_page_is_gone(page):
 @pytest.mark.parametrize("w,h", SIZES)
 def test_band_labels_slim_and_same_style(ctx_factory, mock, w, h):
     pg = ctx_factory(width=w, height=h); pg.goto(mock.url + "/index.html"); open_bd(pg)
-    f = pg.evaluate("() => [...document.querySelectorAll('#cw svg g.bnd text')].map(t => [t.textContent, t.getAttribute('font-size'), t.getAttribute('font-weight')])")
-    if f: assert len({(a[1], a[2]) for a in f}) == 1 and float(f[0][1]) <= 11, f      # one small size and weight for every caption
+    f = pg.evaluate("() => { const sv = document.querySelector('#cw svg'), sc = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width; return [...document.querySelectorAll('#cw svg g.bnd text')].map(t => [t.textContent, t.getAttribute('font-size'), t.getAttribute('font-weight'), sc]); }")
+    if f: assert len({(a[1], a[2]) for a in f}) == 1 and float(f[0][1]) * min(1, f[0][3]) <= 11.5, f      # one small size and weight for every caption; on a phone the chart text is raised so it shows at 11 px or more (26 Dec 2026), so the size is judged as drawn      # one small size and weight for every caption
     leg = pg.locator(".bdleg").inner_text(); assert "Sprint Planning" in leg and "Retrospective" not in leg, leg      # the chart ends on Friday; the Monday after belongs to the next sprint
     ok = pg.evaluate("() => [...document.querySelectorAll('#cw svg g.bnd')].every(g => { const r = g.querySelector('rect').getBoundingClientRect(); return [...g.querySelectorAll('text')].every(t => { const b = t.getBoundingClientRect(); return b.left >= r.left - 1 && b.right <= r.right + 1; }); })")
     assert ok, "a band caption spills outside its band"

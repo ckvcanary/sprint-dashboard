@@ -1,0 +1,26 @@
+# Bug-class registry, seeded from the 25 Dec bug round (F1 of the design). Each class names the audit that guards it everywhere (all pages, themes, widths).
+# audit: an id in audits.py | check: another stage of the gate | status: stub = the class is known but its audit is not built yet (the gate prints these, never hides them).
+# A new defect-log row gets a class here; keywords feed the suggestion in classes.py.
+classes:
+  - {class: role-size-mismatch,     audit: role_height,            keywords: [height, same size, button heights, select, control size]}
+  - {class: repeated-label,         audit: repeated_label,         keywords: [repeated, three times, label, twice, duplicate text]}
+  - {class: clipped-by-ancestor,    audit: clipped_by_ancestor,    keywords: [clipped, cut off, hidden overflow, shadow, hover clipped]}
+  - {class: stale-text,             check: tests/test_wording.py + test_info_consistency.py, keywords: [stale, old wording, outdated text, legend]}
+  - {class: unused-status-listed,   audit: info_statuses_exist,    keywords: [status, workflow, listed, counted as open]}
+  - {class: capture-gap,            check: tests/test_backlog_capture_25dec.py, keywords: [capture, backlog capture, missed move, not captured]}
+  - {class: colour-per-level,       audit: one_colour_per_level,   keywords: [colour, epic pink, story green, level colour]}
+  - {class: state-hides-state,      status: stub, keywords: [today fill, hides leave, selected hides, overlap state]}
+  - {class: progress-jump,          status: stub, keywords: [progress, 99%, jumps, loading bar]}
+  - {class: overlay-over-trigger,   audit: popover_size_and_place, keywords: [popover, modal, over its own button, tooltip on button]}
+  - {class: popover-too-tall,       audit: popover_size_and_place, keywords: [too tall, 46%, taller than half, info box phone]}
+  - {class: missing-series,         status: stub, keywords: [missing bar, third bar, series, chart missing]}
+  - {class: overflow-x,             audit: no_horizontal_scroll,   keywords: [overflow, sideways, scrolls horizontally, wider than screen]}
+  - {class: tap-target,             audit: tap_target_44,          keywords: [tap, 44, touch target, small button phone]}
+  - {class: small-text,             audit: text_11px_phone,        keywords: [11 px, tiny text, small font, phone text]}
+  - {class: two-loaders,            audit: one_loading_sign,       keywords: [two spinners, loading sign, loader, spinner]}
+  - {class: hover-on-static-card,   audit: hover_only_interactive, keywords: [hover, static card, lifts on hover, hover effect]}
+  - {class: label-overlap-in-chart, check: tests/test_phone_hunt_23dec.py, keywords: [chart label, overlap, svg text]}
+  - {class: design-spec-drift,      status: stub, keywords: [design, spec, drift, alignment, spacing]}
+  - {class: dead-test-reference,    check: catalogue_lint.py, keywords: [dead test, test not found, duplicate case]}
+  - {class: vacuous-audit,          check: test_gate_selfcheck.py, keywords: [vacuous, zero elements, passes on nothing, selector]}
+  - {class: data-rule-wrong,        check: mathmodel differential + baseline.py, keywords: [rule, closed, capacity, leave, estimate, remaining, sprint success]}

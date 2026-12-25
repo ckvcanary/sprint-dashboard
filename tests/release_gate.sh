@@ -5,6 +5,7 @@
 # and checks every case in cases.csv. The verdict needs both: no failed test, and GATE PASSED.
 #   tests/release_gate.sh            build + one full run + case check (about 20 minutes)
 # Set DASH_PASSWORD to the team password to include the sign-in tests; without it they are skipped and the summary says so.
+echo "NOTE: tests/gate.sh is the single gate now (it runs everything this script runs, plus the matrix audits, baseline and obligations). Prefer: tests/gate.sh --full"
 cd "$(dirname "$0")/.." || exit 1
 PY="${PYTHON:-python3}"
 RESULTS=""; FAILED=0

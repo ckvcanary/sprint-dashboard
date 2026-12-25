@@ -1,0 +1,6 @@
+- id: CHG-0001
+  date: '2026-12-26'
+  summary: initial baseline of the real data, 26 Dec 2026
+  declares:
+    facts_changed: []
+  approved_by: chetan

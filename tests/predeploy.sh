@@ -4,6 +4,7 @@
 #   tests/predeploy.sh --quick    build + maths checks + real-data numbers only (a few minutes)
 #   tests/predeploy.sh --live     also the read-only checks against Jira and the live Vercel site (needs .env with the Jira login)
 # Set DASH_PASSWORD to the team password to include the sign-in tests; without it they are skipped and the summary says so.
+echo "NOTE: tests/gate.sh is the single gate now (it runs everything this script runs, plus the matrix audits, baseline and obligations). Prefer: tests/gate.sh --full"
 cd "$(dirname "$0")/.." || exit 1
 PY="${PYTHON:-python3}"
 MODE="full"; LIVE=0

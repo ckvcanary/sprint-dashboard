@@ -1,0 +1,22 @@
+# The app model the gate reads (hand-kept, one page per tab). Adding a page = one block here + the tab in template.html; the gate FAILS when the two disagree.
+# `tab` is the data-tab value of the page in template.html; `states` lists the extra UI states the generator may put the page in.
+dimensions:
+  theme: [light, dark]
+  width: [320, 390, 768, 1024, 1440]          # phone <= 720
+  data: [mock, real]                          # tests/fixture.py sample data, and the real data/ files (DASH_REAL=1)
+pages:
+  map:      {tab: map}
+  scrum:    {tab: people}
+  backlog:  {tab: backlog}
+  capacity: {tab: cap,  states: [row_open]}
+  burndown: {tab: bd}
+  burndown_person: {tab: bd, view: person, states: [row_open]}
+  time_logging: {tab: tlog, states: [filter_open]}
+  leave:    {tab: leave}
+  tech_docs: {tab: docs, states: [filter_open]}
+  story_points: {tab: pts, states: [filter_open]}
+  retros:   {tab: retro}
+  pull_log: {tab: log}
+  how:      {tab: how}
+rules:   # every audit in audits.py applies to every page; phone_only audits run at widths <= 720
+  all_pages: [role_height, repeated_label, clipped_by_ancestor, tap_target_44, text_11px_phone, no_horizontal_scroll, one_colour_per_level, info_statuses_exist, one_loading_sign, hover_only_interactive, popover_size_and_place]

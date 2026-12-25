@@ -1,0 +1,32 @@
+# Change-impact map. A changed file is matched by the first rule whose `glob` fits. `pages` are model pages (app.yml); `shared: true` forces the FULL tier (when unsure, full).
+# `tests` are test files the quick tier runs when the rule is touched. `template_hints` split template.html changes by page: a hunk that names none of the hints is shared.
+files:
+  - {glob: "template.html", special: template}
+  - {glob: "index.html",    special: built}                  # generated from template.html: ignored when template.html is in the same diff
+  - {glob: "scripts/refresh.py",   pages: ALL, shared: true, tests: [test_refresh_script.py, test_math_realdata.py, qa_gate/test_gate_units.py]}
+  - {glob: "scripts/tech_docs.py", pages: [tech_docs], shared: false, tests: [test_tech_docs_25dec.py]}
+  - {glob: "scripts/apply_leave.py", pages: [leave, capacity, burndown_person], shared: false, tests: [test_leave_sync.py, test_people_leave.py]}
+  - {glob: "scripts/retro*.py",    pages: [retros], shared: false, tests: [test_retro.py, test_retro_check.py, test_retro_pdf.py]}
+  - {glob: "scripts/*.py",         pages: ALL, shared: true}
+  - {glob: "api/*",                pages: [pull_log, retros, leave, backlog], shared: false, tests: [test_relay.py, test_vercel_pull_25dec.py, test_security.py]}
+  - {glob: "data/*",               pages: ALL, shared: false, tests: [test_real_data.py, test_math_realdata.py]}
+  - {glob: "vercel.json",          pages: ALL, shared: true, tests: [test_security.py]}
+  - {glob: "tests/conftest.py",    pages: ALL, shared: true}
+  - {glob: "tests/mathmodel.py",   pages: ALL, shared: true}
+  - {glob: "tests/gate/*",         pages: ALL, shared: true}
+  - {glob: "tests/*",              pages: ALL, shared: false}
+  - {glob: "*",                    pages: ALL, shared: true}
+template_hints:
+  map:             ['#v-map', 'data-tab="map"', 'renderMap', '.mmc']
+  scrum:           ['#v-people', 'data-tab="people"', 'renderPeople', 'renderScrum']
+  backlog:         ['#v-backlog', 'data-tab="backlog"', 'renderBacklog', '.bk']
+  capacity:        ['#v-cap', 'data-tab="cap"', 'renderCap', '.cx']
+  burndown:        ['#v-bd', 'bdview', 'renderBD', 'BDV']
+  burndown_person: ['#tplan', '#tlog', 'bdperson']
+  time_logging:    ['#v-tlog', 'data-tab="tlog"']
+  leave:           ['#v-leave', 'data-tab="leave"', 'renderLeave', '.lv']
+  tech_docs:       ['#v-docs', 'data-tab="docs"']
+  story_points:    ['#v-pts', 'data-tab="pts"']
+  retros:          ['#v-retro', 'data-tab="retro"', 'renderRetro', '.rt']
+  pull_log:        ['#v-log', 'data-tab="log"', 'renderLog']
+  how:             ['#v-how', 'data-tab="how"', 'renderHow']

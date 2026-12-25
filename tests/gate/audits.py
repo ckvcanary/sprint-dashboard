@@ -1,0 +1,220 @@
+"""Rule audits of the unified gate. Each audit is data (id, bug class, JS or Python check, minimum elements it must select) plus a seeded defect.
+ - an audit returns (n, bad): n = elements it examined, bad = what is wrong
+ - VACUITY GUARD: an audit that examined fewer than `min_total` elements across a whole run FAILS (it proved nothing)
+ - SELF-CHECK: each audit runs on a tiny synthetic page that is correct (must be green, n >= 1) and on one with the defect planted (must be red)
+Python 3.9 only."""
+import json
+
+COMMON = """const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden'; };
+const root = () => document.querySelector('section[id^=v-]:not([hidden])') || document.body;
+const name = e => ((e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\\s+/).join('.') : '') || e.tagName).slice(0, 40);"""
+
+JS = {}
+JS["role_height"] = COMMON + """
+const seen = new Set(), bad = []; let n = 0;
+const isCtl = e => e.matches('button,select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range])') && !e.matches('.ibtn,.tab,.tl,[data-nosize]') && !e.closest('.tabs,#tabs,svg,.cal,.tmwrap');
+document.querySelectorAll('main *, section[id^=v-] *').forEach(p => { if (seen.has(p) || !vis(p)) return; seen.add(p);
+  const kids = [...p.children].filter(c => vis(c) && isCtl(c) && c.getBoundingClientRect().height < 60 && !c.matches('[data-s],[data-k],[data-covi],.card,.mmc,.mbtn'));
+  if (kids.length < 2) return; n++;
+  const hs = kids.map(c => Math.round(c.getBoundingClientRect().height));
+  if (Math.max(...hs) - Math.min(...hs) > 2) bad.push(name(p) + ' :: ' + kids.map((c, i) => (c.innerText || c.value || c.tagName).trim().slice(0, 14) + '=' + hs[i]).join(', ')); });
+return { n, bad: bad.slice(0, 6) };"""
+
+JS["repeated_label"] = COMMON + """
+const bad = []; let n = 0;
+document.querySelectorAll('section[id^=v-]:not([hidden]) .mp, #gtip').forEach(card => { if (!vis(card)) return; n++;
+  const c = {}, w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const nd = w.currentNode, t = nd.textContent.replace(/\\s+/g, ' ').trim(); if (t.length < 5 || /^[\\d.,:%+\\-() hdpts/]+$/i.test(t)) continue;
+    const pe = nd.parentElement; if (!pe || pe.closest('[hidden]') || pe.getBoundingClientRect().width === 0) continue; c[t] = (c[t] || 0) + 1; }
+  Object.entries(c).forEach(([t, k]) => { if (k >= 3) bad.push(name(card) + ' :: "' + t.slice(0, 36) + '" x' + k); }); });
+return { n, bad: bad.slice(0, 6) };"""
+
+JS["clipped_by_ancestor"] = COMMON + """
+const bad = []; let n = 0;
+document.querySelectorAll('section[id^=v-]:not([hidden]) *').forEach(e => { if (e.closest('svg,[hidden],#gtip')) return; const cs = getComputedStyle(e);
+  if (!['hidden', 'clip'].includes(cs.overflowX) && !['hidden', 'clip'].includes(cs.overflowY)) return;
+  const r = e.getBoundingClientRect(); if (r.width === 0) return; n++;
+  [...e.children].forEach(c => { if (c.closest('[hidden]')) return; const cr = c.getBoundingClientRect(); if (cr.width === 0 || cr.height === 0) return;
+    const pos = getComputedStyle(c).position; if (pos === 'absolute' || pos === 'fixed') return;
+    const x = Math.max(r.left - cr.left, cr.right - r.right), y = Math.max(r.top - cr.top, cr.bottom - r.bottom);
+    if ((x > 2 || y > 2) && Math.max(x, y) < 300) bad.push(name(e) + ' cuts ' + name(c) + ' by ' + Math.round(Math.max(x, y)) + 'px'); }); });
+return { n, bad: [...new Set(bad)].slice(0, 6) };"""
+
+JS["tap_target_44"] = COMMON + """
+const bad = []; let n = 0; if (innerWidth > 720) return { n: -1, bad: [] };
+document.querySelectorAll('button, a[href], select, input:not([type=hidden]):not([type=checkbox]):not([type=radio]), [role=button], [role=tab]').forEach(e => {
+  if (!vis(e) || e.closest('svg') || e.disabled) return; if (e.matches('a') && e.closest('p, li, td') && e.parentElement.childNodes.length > 1) return;
+  const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; n++;
+  const a = getComputedStyle(e, '::after'), aw = parseFloat(a.width) || 0, ah = parseFloat(a.height) || 0;
+  const okSize = (r.width >= 43 && r.height >= 43) || (aw >= 44 && ah >= 44 && a.content !== 'none');
+  if (!okSize) bad.push(name(e) + ' ' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 14) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); });
+return { n, bad: bad.slice(0, 8) };"""
+
+JS["text_11px_phone"] = COMMON + """
+const bad = []; let n = 0; if (innerWidth > 720) return { n: -1, bad: [] };
+const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (w.nextNode()) { const t = w.currentNode.textContent.trim(); if (!t) continue; const p = w.currentNode.parentElement; if (!p || p.closest('script,style,[hidden],#gtipA') || !vis(p.closest('svg') ? p.closest('svg') : p)) continue;
+  let fs = parseFloat(getComputedStyle(p).fontSize); if (p.closest('svg') && p.getScreenCTM) { const m = p.getScreenCTM(); if (m) fs = fs * Math.hypot(m.a, m.b); }      /* the scale of the text, not the width of its rotated box */
+  if (fs < 0.5) continue; n++; if (fs < 10.95) bad.push(name(p) + ' ' + fs.toFixed(1) + 'px "' + t.slice(0, 18) + '"'); }
+return { n, bad: [...new Set(bad)].slice(0, 8) };"""
+
+JS["no_horizontal_scroll"] = COMMON + """
+const d = document.documentElement, bad = [], over = d.scrollWidth - d.clientWidth;
+if (over > 1) { const out = []; document.querySelectorAll('body *').forEach(e => { if (e.closest('[hidden],svg,#gtip,#stack,.tabs,.tmwrap')) return; const r = e.getBoundingClientRect();
+  if (r.width > 0 && r.height > 0 && r.right > d.clientWidth + 1 && getComputedStyle(e).position !== 'fixed') out.push(name(e) + ' ..' + Math.round(r.right)); });
+  bad.push('page scrolls sideways by ' + over + 'px; wide: ' + out.slice(0, 3).join(' | ')); }
+return { n: 1, bad };"""
+
+JS["one_colour_per_level"] = COMMON + """
+const probe = v => { const i = document.createElement('i'); i.style.color = 'var(' + v + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+const L = ['epic', 'story', 'task'], pal = {}; L.forEach(l => pal[l] = { bg: probe('--' + l), ink: probe('--' + l + 'Ink'), line: probe('--' + l + 'Line') });
+const bad = []; let n = 0;
+document.querySelectorAll('section[id^=v-]:not([hidden]) .epic, section[id^=v-]:not([hidden]) .story, section[id^=v-]:not([hidden]) .task').forEach(e => {
+  if (!vis(e) || e.closest('svg')) return; const own = L.filter(l => e.classList.contains(l)); if (own.length !== 1) return; n++;
+  const cs = getComputedStyle(e), used = [cs.color, cs.backgroundColor, cs.borderTopColor];
+  L.filter(l => l !== own[0]).forEach(o => { Object.entries(pal[o]).forEach(([k, c]) => { if (used.includes(c) && !Object.values(pal[own[0]]).some(x => used.includes(x) && x === c)) bad.push(name(e) + ' is a ' + own[0] + ' but wears the ' + o + ' ' + k + ' colour'); }); }); });
+return { n, bad: [...new Set(bad)].slice(0, 6) };"""
+
+JS["info_statuses_exist"] = """
+if (typeof jiraPop !== 'function' || typeof D === 'undefined') return { n: 0, bad: [] };
+const bad = []; let n = 0; const old = typeof jiraTab !== 'undefined' ? jiraTab : 'open';
+try { jiraTab = 'open'; } catch (e) {}
+const doc = new DOMParser().parseFromString(jiraPop(), 'text/html'), f = a => new Set(a.map(x => x.s).filter(Boolean));
+const tk = D.stories.flatMap(s => s.tasks), noTask = D.stories.filter(s => !s.tasks.length);
+const used = { epic: f(D.epics), story: f(D.stories), task: f(tk.concat(noTask)), bug: f(tk.filter(t => t.ty === 'Bug sub-task')) };
+doc.querySelectorAll('.ttg').forEach(g => { const lab = (g.querySelector('.ttgl') || {}).textContent || ''; const key = /^Epic/i.test(lab) ? 'epic' : /^User story/i.test(lab) ? 'story' : /^Bug/i.test(lab) ? 'bug' : 'task';
+  g.querySelectorAll('.tchip').forEach(c => { n++; if (!used[key].has(c.textContent.trim())) bad.push('"' + c.textContent.trim() + '" is listed as open for ' + lab.trim().slice(0, 24) + ' but no such ticket has it'); }); });
+try { jiraTab = old; } catch (e) {}
+return { n, bad: bad.slice(0, 6) };"""
+
+JS["one_loading_sign"] = COMMON + """
+const sel = '.bootspin, .rtspin, .btn.spin svg, #rfprog:not([hidden]) .spark, [aria-busy=true], [role=progressbar], progress';
+const on = [...document.querySelectorAll(sel)].filter(e => vis(e));
+const groups = new Set(on.map(e => e.closest('#rfprog, #bootload, .btn, [aria-busy=true], [role=progressbar]') || e));
+return { n: 1, bad: groups.size > 1 ? ['loading signs visible together: ' + [...groups].map(name).join(' + ')] : [] };"""
+
+# (id, bug class from the owner's list, js key or python function name, minimum elements across a whole run, applies to widths)
+AUDITS = [
+    dict(id="role_height", cls="role-size-mismatch", js="role_height", min_total=8),
+    dict(id="repeated_label", cls="repeated-label", js="repeated_label", min_total=1),
+    dict(id="clipped_by_ancestor", cls="clipped-by-ancestor", js="clipped_by_ancestor", min_total=5),
+    dict(id="tap_target_44", cls="tap-target", js="tap_target_44", min_total=30, phone_only=True),
+    dict(id="text_11px_phone", cls="small-text", js="text_11px_phone", min_total=100, phone_only=True),
+    dict(id="no_horizontal_scroll", cls="overflow-x", js="no_horizontal_scroll", min_total=10),
+    dict(id="one_colour_per_level", cls="colour-per-level", js="one_colour_per_level", min_total=5),
+    dict(id="info_statuses_exist", cls="unused-status-listed", js="info_statuses_exist", min_total=3),
+    dict(id="one_loading_sign", cls="two-loaders", js="one_loading_sign", min_total=1),
+    dict(id="hover_only_interactive", cls="hover-on-static-card", py="hover_only_interactive", min_total=3),
+    dict(id="popover_size_and_place", cls="popover", py="popover_size_and_place", min_total=3),
+]
+BY_ID = {a["id"]: a for a in AUDITS}
+
+
+# ---------------------------------------------------------------- Python (mouse driven) audits
+HOVER_PICK = """() => { const out = []; const sel = 'section[id^=v-]:not([hidden]) :is(.card, .tile, .kpi, .stat, .widget, .mp, .rfcard)';
+  document.querySelectorAll(sel).forEach((e, i) => { const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 24 || e.closest('[hidden],svg')) return;
+    if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) return;
+    if (e.matches('button,a,[role=button],[tabindex],[data-k],[data-s],[data-covi],[onclick]') || e.closest('button,a,[role=button],[tabindex],[data-k],[data-s]') || e.querySelector('button,a,[role=button],input,select,[tabindex],[data-k],[data-s]')) return;
+    if (getComputedStyle(e).cursor === 'pointer') return;
+    const x = r.left + 4, y = r.top + 4; if (document.elementFromPoint(x, y) !== e) return;
+    e.setAttribute('data-gh', String(out.length)); out.push({ i: out.length, x, y }); }); return out.slice(0, 10); }"""
+HOVER_STYLE = """i => { const e = document.querySelector('[data-gh="' + i + '"]'); const c = getComputedStyle(e);
+  return [c.transform, c.boxShadow, c.backgroundColor, c.borderTopColor, c.filter, c.opacity, c.outlineStyle].join('|'); }"""
+
+
+def hover_only_interactive(pg):
+    picks = pg.evaluate(HOVER_PICK); bad = []
+    pg.mouse.move(1, 1)
+    for p in picks:
+        pg.mouse.move(1, 1); pg.wait_for_timeout(30); before = pg.evaluate(HOVER_STYLE, p["i"])
+        pg.mouse.move(p["x"], p["y"]); pg.wait_for_timeout(260); after = pg.evaluate(HOVER_STYLE, p["i"])     # 260 ms: longer than any transition on the page
+        if before != after: bad.append("static card reacts to hover: " + pg.evaluate("i => { const e = document.querySelector('[data-gh=\"' + i + '\"]'); return ((e.id || '') + '.' + String(e.className)).slice(0, 40); }", p["i"]))
+    pg.mouse.move(1, 1)
+    return len(picks), bad[:6]
+
+
+POP_OPEN = """() => { const b = [...document.querySelectorAll('.ibtn[data-tip]')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('[hidden]') && r.top > 60 && r.bottom < innerHeight - 70 && r.left >= 0 && r.right <= innerWidth; });
+  b.forEach((e, i) => e.setAttribute('data-gp', String(i))); return Math.min(b.length, 3); }"""
+POP_MEASURE = """i => { const b = document.querySelector('[data-gp="' + i + '"]'), t = document.getElementById('gtip'); if (!b || !t) return null; const cs = getComputedStyle(t);
+  if (cs.display === 'none' || cs.visibility === 'hidden' || t.getBoundingClientRect().height === 0) return { open: false }; const a = b.getBoundingClientRect(), r = t.getBoundingClientRect();
+  const ox = Math.min(a.right, r.right) - Math.max(a.left, r.left), oy = Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top);
+  return { open: true, h: r.height, vh: innerHeight, overlap: ox > 1 && oy > 1, w: innerWidth }; }"""
+
+
+def popover_size_and_place(pg):
+    n = pg.evaluate(POP_OPEN); bad = []; tested = 0; phone = pg.evaluate("innerWidth") <= 720
+    for i in range(n):
+        loc = pg.locator('[data-gp="%d"]' % i)
+        try:
+            if phone: loc.tap(timeout=2000)
+            else: loc.hover(timeout=2000)
+            pg.wait_for_timeout(280)
+        except Exception:
+            continue
+        m = pg.evaluate(POP_MEASURE, i)
+        if m and m.get("open"):
+            tested += 1
+            if m["overlap"]: bad.append("popover sits on its own button (button %d)" % i)
+            if phone and m["h"] > 0.46 * m["vh"] + 1: bad.append("popover %dpx is %d%% of the screen (limit 46%%)" % (m["h"], 100 * m["h"] / m["vh"]))
+        try:
+            if phone: pg.mouse.click(2, 2)
+            else: pg.mouse.move(1, 1)
+        except Exception: pass
+        pg.wait_for_timeout(80)
+    return tested, bad[:6]
+
+
+# ---------------------------------------------------------------- running and the vacuity rule
+def run_page(pg, only=None):
+    """run every applicable audit on the page as it is now; returns {audit_id: (n, [bad])}; n = -1 means 'not applicable at this width'"""
+    out = {}
+    for a in AUDITS:
+        if only and a["id"] not in only: continue
+        try:
+            if a.get("js"):
+                r = pg.evaluate("() => {" + JS[a["js"]] + "}"); out[a["id"]] = (r["n"], r["bad"])
+            else:
+                phone = pg.evaluate("innerWidth") <= 720
+                out[a["id"]] = globals()[a["py"]](pg)
+        except Exception as e:      # an audit that crashes is a failure, never a pass
+            out[a["id"]] = (0, ["audit crashed: " + str(e)[:120]])
+    return out
+
+
+def vacuous(totals):
+    """totals: {audit_id: examined elements over the whole run}. Returns the audits that proved nothing."""
+    return [f"{a['id']}: examined {totals.get(a['id'], 0)} elements, needs at least {a['min_total']}" for a in AUDITS if totals.get(a["id"], 0) < a["min_total"]]
+
+
+# ---------------------------------------------------------------- synthetic pages for the self-check
+CSS = "body{margin:0;font:14px Arial}section{padding:8px}.row>*{margin:2px}"
+VARS = ":root{--epic:#fdeef5;--epicInk:#8c1a52;--epicLine:#f3c3d9;--story:#e9f6ee;--storyInk:#0f6029;--storyLine:#bfe3cb;--task:#e8f0fe;--taskInk:#1967d2;--taskLine:#c4d6fb}"
+def _page(body, css=""): return f"<!doctype html><meta name=viewport content='width=device-width'><style>{CSS}{VARS}{css}</style><main><section id='v-x'>{body}</section></main>"
+BTN = "<div class=row><button style='height:44px'>A</button><button style='height:44px'>B</button><button style='height:%s'>C</button></div>"
+TEXT = "".join("<p>word</p>" for _ in range(3))
+SYNTH = {   # audit id -> (good html, bad html, viewport width)
+    "role_height": (_page(BTN % "44px"), _page(BTN % "30px"), 1280),
+    "repeated_label": (_page("<div class=mp><p>Capacity</p><p>Estimate left</p><p>Logged hours</p></div>"), _page("<div class=mp><p>Capacity left</p><p>Capacity left</p><p>Capacity left</p></div>"), 1280),
+    "clipped_by_ancestor": (_page("<div style='overflow:hidden;width:200px;height:60px'><div style='height:40px;width:150px'>fits</div></div>"), _page("<div style='overflow:hidden;width:200px;height:60px'><div style='height:90px;width:150px'>cut</div></div>"), 1280),
+    "tap_target_44": (_page("<button style='width:48px;height:48px'>ok</button><button style='width:60px;height:46px'>ok</button>"), _page("<button style='width:30px;height:24px'>x</button><button style='width:60px;height:46px'>ok</button>"), 390),
+    "text_11px_phone": (_page("<p style='font-size:13px'>readable text</p>"), _page("<p style='font-size:9px'>tiny text</p>"), 390),
+    "no_horizontal_scroll": (_page("<div style='width:300px'>fits</div>"), _page("<div style='width:900px'>too wide</div>"), 390),
+    "one_colour_per_level": (_page("<div class='epic' style='color:var(--epicInk);background:var(--epic)'>E</div>"), _page("<div class='epic' style='color:var(--storyInk);background:var(--epic)'>E</div>"), 1280),
+    "info_statuses_exist": (
+        "<!doctype html><script>var D={epics:[{s:'Done'}],stories:[{s:'In Progress',tasks:[{s:'Done',ty:'Sub-task'}]}]};var jiraTab='open';function jiraPop(){return '<div class=ttg><div class=ttgl>Epic</div><span class=tchip>Done</span></div>'}</script>",
+        "<!doctype html><script>var D={epics:[{s:'Done'}],stories:[{s:'In Progress',tasks:[{s:'Done',ty:'Sub-task'}]}]};var jiraTab='open';function jiraPop(){return '<div class=ttg><div class=ttgl>Epic</div><span class=tchip>Spec_Completed</span></div>'}</script>", 1280),
+    "one_loading_sign": (_page("<span class=bootspin style='display:inline-block;width:10px;height:10px'></span>"), _page("<span class=bootspin style='display:inline-block;width:10px;height:10px'></span><div class=btn><span class=rtspin style='display:inline-block;width:10px;height:10px'></span></div>"), 1280),
+    "hover_only_interactive": (_page("<div class=card style='width:200px;height:60px;border:1px solid #ccc'>static</div>", ".card:hover{}"), _page("<div class=card style='width:200px;height:60px;border:1px solid #ccc'>static</div>", ".card{transition:none}.card:hover{box-shadow:0 8px 20px #0006;transform:translateY(-3px)}"), 1280),
+    "popover_size_and_place": (
+        _page("<button class=ibtn data-tip=1 style='margin-top:200px' onclick=\"var t=document.getElementById('gtip');t.style.display='block'\">i</button><div id=gtip style='display:none;position:fixed;left:10px;top:20px;width:150px;height:60px;background:#eee'>tip</div>"),
+        _page("<button class=ibtn data-tip=1 style='margin-top:200px' onclick=\"var t=document.getElementById('gtip');t.style.display='block'\">i</button><div id=gtip style='display:none;position:fixed;left:0;top:150px;width:300px;height:500px;background:#eee'>tip</div>"), 390),
+}
+
+
+def synth_run(browser, audit_id, which):
+    good, bad, w = SYNTH[audit_id]; c = browser.new_context(viewport={"width": w, "height": 844}, has_touch=w < 700, is_mobile=w < 700)
+    try:
+        pg = c.new_page(); pg.set_content(good if which == "good" else bad); pg.wait_for_timeout(60)
+        if audit_id == "popover_size_and_place": pg.evaluate("document.querySelector('.ibtn').style.marginTop='300px'")
+        return run_page(pg, only=[audit_id])[audit_id]
+    finally: c.close()

@@ -777,7 +777,7 @@ html.locked #gate{padding-bottom:env(safe-area-inset-bottom,0px)}
 .lvg th:nth-child(n+2),.lvg td:nth-child(n+2){text-align:right!important}
 .lvg tbody tr:last-child td{border-bottom:0}
 h4.sub{margin:22px 0 10px;font:600 12px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.cardhead+h4.sub{margin-top:6px}
-.fit td.vd .v{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.fit td.vd .tag{min-width:124px;text-align:center}.fit td.fg .tag{min-width:136px;text-align:center}
+.fit td.vd .v{display:inline-flex;flex-direction:column;align-items:flex-end;gap:4px}.fit td.vd .vsm{text-align:right}.fit td.vd .tag{min-width:124px;text-align:center}.fit td.fg .tag{min-width:136px;text-align:center}
 .fit td .ci{display:none!important}
 .sched3 .stat{border-left-width:0;border-top:4px solid var(--lineStrong);background:var(--card)}
 .sched3 .s1{border-top-color:#5e5ce6;background:var(--card)}.sched3 .s1 .fl{color:#5e5ce6}
@@ -1794,7 +1794,7 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 @media (max-width:720px){.hdr{margin-bottom:6px!important;gap:8px!important}.brandbar{margin-bottom:2px!important}.rfcard{padding-top:6px;padding-bottom:6px}#bar{margin-bottom:6px}}      /* PH-24: a shorter header on a phone */
 .mtl b{font-family:var(--sans)!important;font-variant-numeric:tabular-nums}      /* D28: one normal space between the number and h */
 @media (max-width:1120px){.capx tr.pcc::after{content:none!important}}      /* PH-25: a Capacity card has one control, the Math pill; every number is on its face */
-@media (max-width:720px){.lvd .o{top:3px!important;bottom:auto!important;right:3px!important}}      /* PH-18: the count badge never covers the On leave label */
+@media (max-width:720px){.lvd{height:44px;min-height:44px;overflow:hidden}.lvd .h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lvd .o{top:3px!important;bottom:auto!important;right:3px!important}}      /* PH-18: the count badge never covers the On leave label */
 .trg .nh .nhl{display:inline;line-height:1.35}.trg .nh .nhl .ibtn{margin-left:7px!important;vertical-align:middle;position:relative;top:-1px}      /* D07: the (i) sits right after its label */
 .chip.unv{background:var(--st-plan-bg)!important;color:var(--st-plan-ink)!important;border-color:var(--st-plan-ln)!important}.chip.unv i{background:var(--st-plan-ink)!important}      /* D25: unverified is not a warning */
 .rtfoot{flex-wrap:wrap}.rtmsg.bad,.rtmsg.err,.rtmsg.error{flex-basis:100%;display:block}.rtmsg.why{color:var(--muted);font-style:italic}.rtname{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}.rtname .field{min-width:220px}
@@ -1973,7 +1973,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .cvfn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px var(--sans);font-variant-numeric:tabular-nums}
 .cvpop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(340px,calc(100vw - 32px));display:grid;gap:12px;padding:16px;background:var(--card,var(--bg));border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .cvpop[hidden]{display:none}.cvpop .field{width:100%}.cvpop .ctl{width:100%;min-width:0}
-.cvpf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px;border-top:1px solid var(--line)}
+.cvpf .btn,.cvpf .cvlink{min-height:40px;display:inline-flex;align-items:center}.cvpf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px;border-top:1px solid var(--line)}
 .cvlink{border:0;background:none;color:var(--blue);font:600 13px var(--sans);cursor:pointer;padding:8px 0}.cvlink:hover{text-decoration:underline}
 .cvchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.cvchips:empty{display:none}
 .cvchip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
@@ -1983,7 +1983,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 @media (max-width:720px){
   .cvbar{display:grid;grid-template-columns:minmax(0,1fr) auto}.cvbar .cvqf{flex:none;min-width:0}.cvfbtn{min-height:44px}
   .cvpop{position:fixed;left:8px;right:8px;top:auto;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:min(70vh,70dvh);overflow:auto;z-index:70}
-  .cvchip{min-height:44px}.cvpop .ctl,.cvlink,.cvpf .btn{min-height:44px}
+  .cvchip{min-height:44px}.cvpop .ctl,.cvlink,.cvpf .btn,.cvpf .cvlink{min-height:44px}
 }
 @media (prefers-reduced-motion:no-preference){.cvpop{animation:cvin .14s ease-out}@keyframes cvin{from{opacity:0;transform:translateY(-4px)}}}
 
@@ -2046,20 +2046,22 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .bkf{width:min(400px,100%)}@media (max-width:420px){.bkbr{grid-template-columns:1fr}}
 #hwbacklog .bkfl{max-width:520px}
 
-.acct{table-layout:fixed;width:100%}.hwt.acct thead th{white-space:normal!important;padding-left:8px;padding-right:8px}.acct th,.acct td{overflow-wrap:anywhere;word-break:break-word}.acct .accg th{background:var(--soft);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px}
+.acct{table-layout:fixed;width:100%}.hwt.acct thead th{padding-left:8px;padding-right:8px}.hwt.acct th:nth-child(1){width:17%}.hwt.acct th:nth-child(2){width:31%}.hwt.acct th:nth-child(3){width:18%}.hwt.acct th:nth-child(4){width:16%}.hwt.acct th:nth-child(5){width:18%}.acct th,.acct td{overflow-wrap:anywhere;word-break:break-word}.acct .accg th{background:var(--soft);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px}
 .accsoon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--amberBg);color:var(--amber);font:600 11px var(--sans)}.accsoon.hot{background:var(--redBg);color:var(--red)}
 .accnext{margin:0 0 10px;color:var(--muted);font-size:13px}
 
-.funnelp .fnh{color:var(--muted);font-size:12.5px}.fnwrap{position:relative;max-width:900px;margin:0 auto;padding:4px 8px 22px}.fnsvg{display:block;width:100%;height:auto;overflow:visible}
+.funnelp .fnh{color:var(--muted);font-size:12px}.fnwrap{position:relative;max-width:900px;margin:0 auto;padding:4px 8px 22px}.fnsvg{display:block;width:100%;height:auto;overflow:visible}
 .fdisc{cursor:pointer;outline:none;--fc:color-mix(in srgb,var(--blue) 30%,var(--card,#fff));filter:drop-shadow(0 5px 6px rgba(2,8,23,.14));transition:transform .25s ease,opacity .25s ease}
 .fdisc.fd1{--fc:color-mix(in srgb,var(--blue) 46%,var(--card,#fff))}.fdisc.fd2{--fc:color-mix(in srgb,var(--blue) 64%,var(--card,#fff))}.fdisc.fd3{--fc:color-mix(in srgb,var(--green) 60%,var(--card,#fff))}
 .fdisc .fs{fill:var(--fc)}.fdisc .ft{fill:color-mix(in srgb,var(--fc) 70%,#fff);stroke:rgba(255,255,255,.55);stroke-width:1}
 .fdisc.on{transform:translateY(-4px);--fc:color-mix(in srgb,var(--blue) 82%,#fff)}.fdisc.fd3.on{--fc:var(--green)}.fnsvg.has-on .fdisc:not(.on){opacity:.65}.fdisc:focus-visible .ft{stroke:var(--ink);stroke-width:3}
 .fbr{opacity:0;pointer-events:none}.fbr.show{opacity:1}.fbr path{fill:none;stroke:var(--muted);stroke-width:4;stroke-linejoin:miter}.fbr circle{fill:var(--card,#fff);stroke:var(--muted);stroke-width:4}
 .fbr.show path{stroke-dasharray:1;animation:fbd .45s ease-out both}@keyframes fbd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.fninfo{position:absolute;left:62.5%;top:calc(18% - 16px);right:8px;min-height:84px}.fit{font-size:19px;font-weight:700;color:var(--ink);line-height:1.25}.fiv{margin-top:6px;font-size:32px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}.fis{margin-top:4px;color:var(--muted);font-size:13px}
+.fninfo{position:absolute;left:62.5%;top:calc(18% - 16px);right:8px;min-height:84px}.fit{font-size:20px;font-weight:700;color:var(--ink);line-height:1.25}.fiv{margin-top:6px;font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}.fis{margin-top:4px;color:var(--muted);font-size:13px}
 @media (max-width:640px){.fnwrap{padding:4px 0 16px}.fnsvg{max-width:380px;margin:0 auto}.fninfo{position:static;text-align:center;padding:8px 14px 0;min-height:84px}.fbr{display:none}}
 @media (prefers-reduced-motion:reduce){.fdisc{transition:none}.fbr.show path{animation:none}}
+.card[data-r="none"]:hover,.card[data-r="none"]:focus-visible{transform:none!important;box-shadow:none!important}.card[data-r="none"]{box-shadow:var(--shadow,none)}
+@media (max-width:720px){.dgc.chk{position:relative}.dgc.chk::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}}
 </style>
 
 <script>
@@ -2575,6 +2577,12 @@ function noDatesMsg(sp, what) {
   return `<div class="empty nodates" id="nodates"><b>${esc(spName(sp))} has no dates in Jira yet, so ${esc(what)} cannot be worked out</b><span>It appears once the sprint has a start and an end date in Jira and the next pull reads them.</span></div>`;
 }
 const hasDates = sp => { const b = BD[sp]; return !!(b && b.win && b.win[0] && b.win[1]); };
+/* 26 Dec 2026 (gate finding): a chart drawn in a viewBox wider than its box is scaled down, so its text can end up under 11 px on a phone. Raise any text that would render under 11 px. */
+function phoneChartText(root) {
+  if (!root || !isNarrow()) return;
+  root.querySelectorAll('svg.chart').forEach(svg => { const vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; const sc = w / vb.width;
+    svg.querySelectorAll('text').forEach(tx => { const fs = parseFloat(tx.getAttribute('font-size')) || parseFloat(getComputedStyle(tx).fontSize) || 12; if (fs * sc < 11) tx.setAttribute('font-size', (11.2 / sc).toFixed(2)); }); });
+}
 function renderCap() {
   if (!hasDates(selOne)) { $('#v-cap').innerHTML = pageTitle('Capacity') + noDatesMsg(selOne, 'capacity'); return; }
   const by = {}, cnt = {}, noE = {}, nst = {}; D.stories.filter(s => s.sprint === selOne).forEach(s => (s.tasks.length ? s.tasks : [{ a: s.a, h: s.own, st: 1 }]).forEach(t => { by[t.a] = (by[t.a] || 0) + (t.h || 0); cnt[t.a] = (cnt[t.a] || 0) + 1; if (!(t.h > 0)) noE[t.a] = (noE[t.a] || 0) + 1; if (t.st) nst[t.a] = (nst[t.a] || 0) + 1; }));
@@ -2605,6 +2613,7 @@ function renderCap() {
     ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : f1(r.lv)}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)"><b>${sg(r.h - r.cap)}</b> <span class="cst${r.h - r.cap > .05 ? ' ov' : ''}">${cst(r.h - r.cap)}</span></td>${mrowClose('cap', r.n, 5)}`).join('')}
     ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : f1(tl)}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)"><b>${sg(tot - tc)}</b> <span class="cst${tot - tc > .05 ? ' ov' : ''}">${cst(tot - tc)}</span></td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
   const en = endedNote([selOne]); if (en) { const h2 = $('#v-cap .pgtitle'); (h2 ? h2 : $('#v-cap')).insertAdjacentHTML(h2 ? 'afterend' : 'afterbegin', `<p class="note" id="capnote">${en}</p>`); }
+  phoneChartText($('#v-cap'));
 }
 
 /* ---------- burndown ---------- */
@@ -3035,7 +3044,7 @@ function renderBd() {
   }
   $('#v-bd').innerHTML = pageTitle('Burndown') + seg + body;
   if (!$('#lcpanel')) bdFull = false; document.body.classList.toggle('fsopen', bdFull);
-  renderDay(); if (bdDay != null && BDV) setGuide(bdDay, true);
+  phoneChartText($('#v-bd')); renderDay(); if (bdDay != null && BDV) setGuide(bdDay, true);
 }
 document.addEventListener('click', e => { const sm = e.target.closest && e.target.closest('details.ps.solo>summary'); if (sm && !e.target.closest('.pdet, .ibtn')) e.preventDefault(); });      /* D19: nothing to open */
 $('#v-bd').addEventListener('change', e => { if (e.target.id === 'bdwho') { bdWho = e.target.value; whoSave(bdWho); renderBd(); } });

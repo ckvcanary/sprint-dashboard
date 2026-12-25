@@ -380,7 +380,9 @@ def wait_saved(live, key, secs=10):
 
 
 def test_full_day_save_writes_the_file_shows_it_and_survives_a_reload(live):
-    pg = live.open(); d = far(5); pick_month(pg, d); day(pg, d).click(); pg.click("#lvsave")
+    pg = live.open(); d = far(5); pick_month(pg, d); day(pg, d).click()
+    pg.evaluate("(() => { const f = window.fetch; window.fetch = (...a) => new Promise(r => setTimeout(() => r(f(...a)), 700)); })()")      # a fast machine answers before the check looks: hold the request so the working state can be seen (26 Dec 2026, flaky under load)
+    pg.click("#lvsave")
     assert pg.locator("#lvsave").inner_text() == "Saving" and pg.locator("#lvsave").is_disabled(), "the button says it is working"
     pg.wait_for_selector(".tst.success", timeout=20000); assert "Leave saved" in pg.locator(".tst.success").inner_text()
     assert saved(live) == {("Sumit", d): 8} and on(pg, d) and not sel(pg, d) and "On leave" in day(pg, d).inner_text() and pg.locator("#lvsave").is_disabled()

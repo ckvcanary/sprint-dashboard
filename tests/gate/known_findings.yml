@@ -1,0 +1,3 @@
+# Findings the matrix audits found on the build of 26 Dec 2026 (see FINDINGS.md). Reported and counted, not blocking; `gate.sh --strict` blocks on them.
+# Fix the defect, then delete its line. Fingerprint = audit|page|data|theme|width
+known: []
