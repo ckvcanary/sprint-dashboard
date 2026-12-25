@@ -1,0 +1,8 @@
+id,kept,question,v2_split,kept_v2_split
+Q0291,Q0284,story about [workhappy] zippyapp:,validation,validation
+Q3475,Q0342,stories under PROD-4133,validation,test
+Q3871,Q3379,what is velocity,test,validation
+Q3928,Q3387,what is cycle time,train,test
+Q4023,Q3417,what is RACI,train,test
+Q5084,Q5016,Nikita logged?,test,validation
+N0130,Q1832,where is the ticket panel,,test

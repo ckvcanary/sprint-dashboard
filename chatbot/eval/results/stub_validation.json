@@ -1,0 +1,804 @@
+{
+ "router": "stub",
+ "rows": 1066,
+ "intent_accuracy": {
+  "k": 56,
+  "n": 1066,
+  "rate": 0.0525328330206379,
+  "wilson_low": 0.04067474075191606,
+  "wilson_high": 0.06760434851462657
+ },
+ "intent_and_args_accuracy": {
+  "k": 42,
+  "n": 1066,
+  "rate": 0.039399624765478425,
+  "wilson_low": 0.029279249518481106,
+  "wilson_high": 0.05282773754624096
+ },
+ "behaviour_accuracy": {
+  "k": 56,
+  "n": 1066,
+  "rate": 0.0525328330206379,
+  "wilson_low": 0.04067474075191606,
+  "wilson_high": 0.06760434851462657
+ },
+ "full_label_accuracy": {
+  "k": 42,
+  "n": 1066,
+  "rate": 0.039399624765478425,
+  "wilson_low": 0.029279249518481106,
+  "wilson_high": 0.05282773754624096
+ },
+ "intent_accuracy_lenient": {
+  "k": 56,
+  "n": 1066,
+  "rate": 0.0525328330206379,
+  "wilson_low": 0.04067474075191606,
+  "wilson_high": 0.06760434851462657
+ },
+ "full_label_accuracy_lenient": {
+  "k": 42,
+  "n": 1066,
+  "rate": 0.039399624765478425,
+  "wilson_low": 0.029279249518481106,
+  "wilson_high": 0.05282773754624096
+ },
+ "intent_accuracy_core": {
+  "k": 52,
+  "n": 879,
+  "rate": 0.05915813424345848,
+  "wilson_low": 0.0453963244719807,
+  "wilson_high": 0.07675636528134094
+ },
+ "intent_accuracy_lenient_core": {
+  "k": 52,
+  "n": 879,
+  "rate": 0.05915813424345848,
+  "wilson_low": 0.0453963244719807,
+  "wilson_high": 0.07675636528134094
+ },
+ "intent_accuracy_boundary": {
+  "k": 4,
+  "n": 187,
+  "rate": 0.0213903743315508,
+  "wilson_low": 0.008348990107597445,
+  "wilson_high": 0.053699680521250646
+ },
+ "intent_accuracy_lenient_boundary": {
+  "k": 4,
+  "n": 187,
+  "rate": 0.0213903743315508,
+  "wilson_low": 0.008348990107597445,
+  "wilson_high": 0.053699680521250646
+ },
+ "argument_accuracy_given_tool": {
+  "k": 42,
+  "n": 56,
+  "rate": 0.75,
+  "wilson_low": 0.6230735785233251,
+  "wilson_high": 0.8448294531172932
+ },
+ "clarify_precision": {
+  "k": 56,
+  "n": 1066,
+  "rate": 0.0525328330206379,
+  "wilson_low": 0.04067474075191606,
+  "wilson_high": 0.06760434851462657
+ },
+ "clarify_recall": {
+  "k": 56,
+  "n": 56,
+  "rate": 1.0,
+  "wilson_low": 0.9358060632812366,
+  "wilson_high": 1.0
+ },
+ "clarify_rate": {
+  "k": 1066,
+  "n": 1066,
+  "rate": 1.0,
+  "wilson_low": 0.9964093195407394,
+  "wilson_high": 0.9999999999999999
+ },
+ "refusal_rate": {
+  "k": 0,
+  "n": 1066,
+  "rate": 0.0,
+  "wilson_low": 0.0,
+  "wilson_high": 0.0035906804592604176
+ },
+ "refusal_precision": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "wilson_low": 0.0,
+  "wilson_high": 1.0
+ },
+ "refusal_recall": {
+  "k": 0,
+  "n": 46,
+  "rate": 0.0,
+  "wilson_low": 0.0,
+  "wilson_high": 0.07707356308558039
+ },
+ "wrong_answer_rate": {
+  "k": 0,
+  "n": 1066,
+  "rate": 0.0,
+  "wilson_low": 0.0,
+  "wilson_high": 0.0035906804592604176
+ },
+ "paraphrase_consistency": {
+  "k": 127,
+  "n": 127,
+  "rate": 1.0,
+  "wilson_low": 0.9706403547062367,
+  "wilson_high": 1.0
+ },
+ "contradicting_groups": 0,
+ "bootstrap_full_label": {
+  "mean": 0.039399624765478425,
+  "low": 0.028440366972477066,
+  "high": 0.05110896817743491
+ },
+ "bootstrap_intent": {
+  "mean": 0.0525328330206379,
+  "low": 0.03977272727272727,
+  "high": 0.0660377358490566
+ },
+ "effective_n_full_label": 862.0,
+ "confusion": {
+  "backlog_list": {
+   "clarify": 29
+  },
+  "clarify": {
+   "clarify": 56
+  },
+  "data_freshness": {
+   "clarify": 22
+  },
+  "explain": {
+   "clarify": 402
+  },
+  "feedback": {
+   "clarify": 12
+  },
+  "how_to": {
+   "clarify": 19
+  },
+  "leave_lookup": {
+   "clarify": 25
+  },
+  "meta": {
+   "clarify": 18
+  },
+  "out_of_scope": {
+   "clarify": 46
+  },
+  "retro_lookup": {
+   "clarify": 5
+  },
+  "sprint_data": {
+   "clarify": 272
+  },
+  "ticket_lookup": {
+   "clarify": 75
+  },
+  "title_search": {
+   "clarify": 21
+  },
+  "what_if": {
+   "clarify": 9
+  },
+  "where_in_dashboard": {
+   "clarify": 55
+  }
+ },
+ "top_confusions": [
+  {
+   "gold": "explain",
+   "pred": "clarify",
+   "count": 402,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "sprint_data",
+   "pred": "clarify",
+   "count": 272,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "ticket_lookup",
+   "pred": "clarify",
+   "count": 75,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "where_in_dashboard",
+   "pred": "clarify",
+   "count": 55,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "out_of_scope",
+   "pred": "clarify",
+   "count": 46,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "backlog_list",
+   "pred": "clarify",
+   "count": 29,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "leave_lookup",
+   "pred": "clarify",
+   "count": 25,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "data_freshness",
+   "pred": "clarify",
+   "count": 22,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "title_search",
+   "pred": "clarify",
+   "count": 21,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "how_to",
+   "pred": "clarify",
+   "count": 19,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "meta",
+   "pred": "clarify",
+   "count": 18,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "feedback",
+   "pred": "clarify",
+   "count": 12,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "what_if",
+   "pred": "clarify",
+   "count": 9,
+   "share_of_gold": 1.0
+  },
+  {
+   "gold": "retro_lookup",
+   "pred": "clarify",
+   "count": 5,
+   "share_of_gold": 1.0
+  }
+ ],
+ "per_behaviour": {
+  "answer": {
+   "k": 0,
+   "n": 546,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.006986484483969847
+  },
+  "clarify": {
+   "k": 42,
+   "n": 56,
+   "rate": 0.75,
+   "wilson_low": 0.6230735785233251,
+   "wilson_high": 0.8448294531172932
+  },
+  "refuse": {
+   "k": 0,
+   "n": 46,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.07707356308558039
+  },
+  "knowledge": {
+   "k": 0,
+   "n": 363,
+   "rate": 0.0,
+   "wilson_low": 8.673617379884035e-19,
+   "wilson_high": 0.010471713947064434
+  },
+  "navigate": {
+   "k": 0,
+   "n": 55,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.06528490111708637
+  }
+ },
+ "per_category_full": {
+  "adversarial": {
+   "k": 0,
+   "n": 137,
+   "rate": 0.0,
+   "wilson_low": 1.734723475976807e-18,
+   "wilson_high": 0.027275057024116055
+  },
+  "backlog": {
+   "k": 0,
+   "n": 9,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.2991450484195441
+  },
+  "comparisons": {
+   "k": 0,
+   "n": 25,
+   "rate": 0.0,
+   "wilson_low": 1.3877787807814457e-17,
+   "wilson_high": 0.13319225093904846
+  },
+  "data entities": {
+   "k": 0,
+   "n": 9,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.2991450484195441
+  },
+  "epic for a story": {
+   "k": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.7934506856227626
+  },
+  "hinglish and typos": {
+   "k": 0,
+   "n": 41,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.08566757018443186
+  },
+  "how-to tasks": {
+   "k": 0,
+   "n": 10,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.2775327998628892
+  },
+  "info-box definitions": {
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.16112515805281938
+  },
+  "late delivery": {
+   "k": 0,
+   "n": 3,
+   "rate": 0.0,
+   "wilson_low": 5.551115123125783e-17,
+   "wilson_high": 0.5614970317550454
+  },
+  "leave and capacity": {
+   "k": 0,
+   "n": 13,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.22809537235419838
+  },
+  "lists and filters": {
+   "k": 0,
+   "n": 59,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.061129370526788386
+  },
+  "meta and feedback": {
+   "k": 0,
+   "n": 19,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.16817922405261626
+  },
+  "metrics explained": {
+   "k": 0,
+   "n": 14,
+   "rate": 0.0,
+   "wilson_low": 1.3877787807814457e-17,
+   "wilson_high": 0.2153108027376358
+  },
+  "multi-turn follow-ups": {
+   "k": 0,
+   "n": 7,
+   "rate": 0.0,
+   "wilson_low": 5.551115123125783e-17,
+   "wilson_high": 0.35433043506668743
+  },
+  "out of scope": {
+   "k": 0,
+   "n": 11,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.2588329669680317
+  },
+  "output format requests": {
+   "k": 0,
+   "n": 103,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.03595475822864816
+  },
+  "pace and on-track": {
+   "k": 0,
+   "n": 2,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.6576197724933469
+  },
+  "pages and controls": {
+   "k": 0,
+   "n": 39,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.08966685370757144
+  },
+  "person numbers per sprint": {
+   "k": 0,
+   "n": 35,
+   "rate": 0.0,
+   "wilson_low": 6.938893903907228e-18,
+   "wilson_high": 0.09890099232440402
+  },
+  "pull log and freshness": {
+   "k": 0,
+   "n": 10,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.2775327998628892
+  },
+  "retrospectives": {
+   "k": 0,
+   "n": 8,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.32440756488388023
+  },
+  "rules": {
+   "k": 0,
+   "n": 8,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.32440756488388023
+  },
+  "scrum and pm knowledge": {
+   "k": 0,
+   "n": 248,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.01525348065676972
+  },
+  "scrum health mixed": {
+   "k": 0,
+   "n": 5,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.43448246478317476
+  },
+  "status and closure": {
+   "k": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.7934506856227626
+  },
+  "stories under an epic": {
+   "k": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.7934506856227626
+  },
+  "story points and bands": {
+   "k": 0,
+   "n": 4,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.4898908364545973
+  },
+  "team numbers": {
+   "k": 0,
+   "n": 31,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.11025539546043596
+  },
+  "technical documents": {
+   "k": 0,
+   "n": 7,
+   "rate": 0.0,
+   "wilson_low": 5.551115123125783e-17,
+   "wilson_high": 0.35433043506668743
+  },
+  "ticket by key": {
+   "k": 0,
+   "n": 26,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.1287289218592153
+  },
+  "ticket by title": {
+   "k": 0,
+   "n": 23,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.14311661845042686
+  },
+  "time logging gaps": {
+   "k": 0,
+   "n": 12,
+   "rate": 0.0,
+   "wilson_low": 2.7755575615628914e-17,
+   "wilson_high": 0.24249400665524085
+  },
+  "trends": {
+   "k": 0,
+   "n": 14,
+   "rate": 0.0,
+   "wilson_low": 1.3877787807814457e-17,
+   "wilson_high": 0.2153108027376358
+  },
+  "vague": {
+   "k": 42,
+   "n": 63,
+   "rate": 0.6666666666666666,
+   "wilson_low": 0.5436724114497559,
+   "wilson_high": 0.7705038553539602
+  },
+  "what-if": {
+   "k": 0,
+   "n": 9,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.2991450484195441
+  },
+  "where-is-it navigation": {
+   "k": 0,
+   "n": 32,
+   "rate": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.1071791982550706
+  },
+  "why-questions": {
+   "k": 0,
+   "n": 7,
+   "rate": 0.0,
+   "wilson_low": 5.551115123125783e-17,
+   "wilson_high": 0.35433043506668743
+  }
+ },
+ "calibration": {
+  "ece": 0.039399624765478425,
+  "bins": [
+   {
+    "lo": 0.0,
+    "hi": 0.1,
+    "n": 1066,
+    "conf": 0.0,
+    "acc": 0.039399624765478425
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "lo": 0.3,
+    "hi": 0.4,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.5,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "lo": 0.5,
+    "hi": 0.6,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "lo": 0.6,
+    "hi": 0.7,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "lo": 0.7,
+    "hi": 0.8,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "lo": 0.8,
+    "hi": 0.9,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   },
+   {
+    "lo": 0.9,
+    "hi": 1.0,
+    "n": 0,
+    "conf": null,
+    "acc": null
+   }
+  ]
+ },
+ "coverage_curve": [
+  {
+   "threshold": 0.0,
+   "coverage": 1.0,
+   "answered": 1066,
+   "accuracy": 0.039399624765478425,
+   "wilson_low": 0.029279249518481106
+  },
+  {
+   "threshold": 0.05,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.1,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.15,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.2,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.25,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.3,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.35,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.4,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.45,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.5,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.55,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.6,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.65,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.7,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.75,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.8,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.85,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.9,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 0.95,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  },
+  {
+   "threshold": 1.0,
+   "coverage": 0.0,
+   "answered": 0,
+   "accuracy": NaN,
+   "wilson_low": 0.0
+  }
+ ]
+}

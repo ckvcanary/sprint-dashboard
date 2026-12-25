@@ -23,7 +23,9 @@ def test_word_icon_and_one_countdown_that_never_restarts(ctx_factory, mock):
     for _ in range(30):
         seen.append(pg.inner_text("#rfpt")); words.add(pg.inner_text("#rfptxt")); pg.wait_for_timeout(250)
         if not pg.locator("#rfprog").is_visible(): break
-    assert words <= set(WORDS) and len(words) >= 2, words
+    assert words <= set(WORDS) and len(words) >= 1, words      # the pretend pull may end before a second word is due; the walk through the list is checked below, without a clock
+    assert len(pg.evaluate("WORDS")) >= 100 and len(set(pg.evaluate("WORDS"))) == len(pg.evaluate("WORDS")), 'over a hundred different words'
+    walk = pg.evaluate("(() => { const a = []; for (let i = 0; i < 12; i++) a.push(WORDS[nextWord()]); return a; })()"); assert len(set(walk)) == 12, f'no word twice in a row of twelve: {walk}'
     pg.wait_for_selector("#rfprog", state="hidden", timeout=20000)          # let the pretend refresh finish, so it cannot spill into the next test
     left = [int(re.match(r"(\d+) s left", x).group(1)) for x in seen if re.match(r"\d+ s left", x)]
     assert left == sorted(left, reverse=True), f"the countdown only goes down: {left}"

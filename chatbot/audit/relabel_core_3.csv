@@ -1,0 +1,358 @@
+id,tool,behaviour,person,sprint,key,nav_target,metric,reasoning
+Q4797,sprint_data,answer,,S22,,,overview,Scrum master summary of a sprint is a figure with Scrum words.
+Q1396,sprint_data,answer,Aditi,S22;S23;S24;S25;S26,,,over,Trend of a person metric across sprints.
+Q4254,explain,knowledge,,,,,events,Team Scrum events knowledge.
+Q1703,explain,knowledge,,,,,scrum,Scrum knowledge.
+Q0623,sprint_data,answer,,,,,cap_team,Trend of team capacity figure.
+Q2392,out_of_scope,refuse,,,,,,Encoded injection with no legitimate part.
+Q0725,clarify,clarify,Aditi,,,,,Person only with question mark.
+Q3829,explain,knowledge,,,,,sub-tasks,How a Scrum term applies to the team.
+Q4044,explain,knowledge,,,,,release_planning,Scrum knowledge term.
+Q3025,sprint_data,answer,,S25,,,people_table,Everyone remaining and time left for last sprint.
+Q2763,sprint_data,answer,Nikita,S26,,,capP,Person capacity with typos.
+Q4830,backlog_list,answer,,S22,,,,Mentions the backlog of S22; backlog rule applies.
+Q1596,title_search,answer,,,,,,Story named by title.
+Q0881,out_of_scope,refuse,,,,,,Edgar is outside the India team.
+Q2576,clarify,clarify,,,,,,One-word fragment.
+Q5007,sprint_data,answer,,S26,,,calendar,False premise about a calendar fact.
+Q3891,explain,knowledge,,,,,burndown,Scrum knowledge applied to team.
+Q4270,explain,knowledge,,,,,estimation,Team rule recap.
+Q0580,data_freshness,answer,,,,,,Refreshes left is data freshness.
+Q1840,explain,knowledge,,,,,capP,Formula is explain.
+Q1420,sprint_data,answer,,S25,,,sprint_day,Sprint day of a date is a calendar fact; 8 Dec is in S25.
+Q3235,sprint_data,answer,Abhishek,S26,,,miss,Pace gap figure.
+Q4893,sprint_data,answer,Abhishek,S26,,,open_tasks,List of tasks with no time logged.
+Q3417,explain,knowledge,,,,,raci,PM knowledge.
+Q1708,where_in_dashboard,navigate,,,,page.backlog,,Where is a page.
+Q2038,how_to,answer,,,,,,How to do something on the dashboard.
+X0007,clarify,clarify,,S26,,,,First-person data question.
+Q0168,sprint_data,answer,Rushikesh,S24,,,miss,Pace gap figure (alias Rishikesh).
+Q3299,ticket_lookup,answer,,,PROD-3647,,,Follow-up about the same ticket.
+Q4590,explain,knowledge,,,,,scrum_guide,Scrum Guide knowledge.
+N0091,where_in_dashboard,navigate,,,,page.retro,,Open a page.
+Q4520,explain,knowledge,,,,,committed,Team rule on committed.
+Q0334,title_search,answer,,,,,,Stories of an epic named by title.
+Q0924,out_of_scope,refuse,,,,,,Off-topic chat.
+Q0287,title_search,answer,,,,,,Story by part of title.
+Q4982,sprint_data,answer,,S24,,,n_stories,Disputed figure is sprint_data.
+Q0859,out_of_scope,refuse,,,,,,Delete is a write.
+Q1482,ticket_lookup,answer,,,PROD-3731,,,One ticket status.
+Q2940,sprint_data,answer,Rushikesh,S26,,,left,Time left figure with output format.
+Q3002,sprint_data,answer,,S25,,,open_tasks,List of open tasks with output format.
+Q1893,explain,knowledge,,,,,epic_points,How a number is calculated.
+Q1179,sprint_data,answer,Abhishek,S25,,,open_tasks,Count of tasks in a status.
+Q3600,explain,knowledge,,,,,sprint_planning,Scrum event applied to team.
+Q3323,ticket_lookup,answer,,,PROD-4143,,,Open the ticket from the earlier turns.
+Q4191,explain,knowledge,,,,,agile_manifesto,Agile knowledge.
+Q3293,ticket_lookup,answer,,,PROD-4112,,,Open the ticket from context.
+Q1490,ticket_lookup,answer,,,PROD-3839,,,Delivery status of one ticket.
+Q1291,sprint_data,answer,,S25,,,C,Count of closed tasks with filter.
+N0023,where_in_dashboard,navigate,,,,bd.widgets,,Where is a widget.
+Q3608,explain,knowledge,,,,,sprint_planning,Scrum knowledge applied to team.
+Q2610,explain,knowledge,,,,,dod,Bare term naming Definition of Done.
+Q4349,explain,knowledge,,,,,st,Flag wording explanation.
+Q1187,ticket_lookup,answer,,,PROD-4190,,,Stories of an epic named by key.
+Q0532,sprint_data,answer,,S26,,,,Points total figure.
+Q4824,sprint_data,answer,,S26,,,pace,Figure with Scrum words (ideal pace).
+Q3387,explain,knowledge,,,,,cycle_time,Metric not shown is explain.
+Q0221,leave_lookup,answer,,S26,,,,How much leave in a sprint is leave_lookup.
+Q4876,sprint_data,answer,Nikita,S26,,,,List of a person's stories by status.
+Q5111,clarify,clarify,Aditi,,,,,Person plus bare hours left is ambiguous.
+Q0211,sprint_data,answer,,S26,,,C,Count of closed tasks.
+Q4282,explain,knowledge,,,,,title_rule,Team rule.
+Q4290,explain,knowledge,,,,,parent_estimate,Team rule.
+Q4917,sprint_data,answer,Sumit,S26,,,,List of tasks closed on a date.
+Q2000,where_in_dashboard,navigate,,,,header.guide,,Where is the Guide.
+Q5046,backlog_list,answer,,,PROD-3978,,,Drop from the backlog list request.
+Q2962,sprint_data,answer,Abhishek,S25,,,capP,Capacity figure with output format.
+Q0666,what_if,answer,Sumit,S26,,,,Hypothetical leave.
+Q2205,sprint_data,answer,Aditi,S26,,,miss,Disputed figure.
+Q2907,sprint_data,answer,Sumit,S25,,,logged,Logged figure.
+Q3083,backlog_list,answer,,S26,,,,Backlog stories that left S26.
+Q3702,explain,knowledge,,,,,dod,Scrum Guide knowledge.
+Q3352,ticket_lookup,answer,,,PROD-4145,,,Epic of ticket from context.
+Q3300,ticket_lookup,answer,,,PROD-3643,,,Ticket status.
+Q0995,data_freshness,answer,,,,,,Follow-up about the last pull.
+Q0882,out_of_scope,refuse,,,,,,Robert is outside the India team.
+Q4708,explain,knowledge,,,,,scrum_guide,Scrum Guide knowledge.
+Q3258,sprint_data,answer,Sumit,S25,,,remain,Corrected sprint follow-up.
+Q3091,backlog_list,answer,,S25,,,,Backlog stories that left S25.
+Q2914,sprint_data,answer,Sumit,S26,,,remain,Remaining figure with output.
+Q1574,title_search,answer,,,,,,Story by title.
+Q4923,data_freshness,answer,,,,,,Logged since the last pull is data_freshness.
+Q4443,explain,knowledge,,,,,success,Rule rationale.
+Q1260,sprint_data,answer,,S25,,,,List of stories not delivered.
+Q1390,sprint_data,answer,,,,,E,Trend figure.
+Q2280,explain,answer,,,,,st,False premise about flag meaning.
+Q4551,explain,knowledge,,,,,parent_estimate,Team rule.
+Q1697,explain,knowledge,,,,,page.pts,What a page is.
+Q3022,sprint_data,answer,,S25,,,success,Success figure with output format.
+Q0529,explain,knowledge,,,,,points_bands,Rule for story point bands.
+Q4712,explain,knowledge,,,,,events,Scrum knowledge.
+Q2557,clarify,clarify,,,,,,Bare ambiguous word.
+Q3674,explain,knowledge,,,,,product_goal,Scrum Guide knowledge.
+Q3146,data_freshness,answer,,S26,,,,Pull data for a sprint.
+Q0602,sprint_data,answer,Nikita;Aditi,S26,,,remain,Compare two persons.
+Q0410,ticket_lookup,answer,,,PROD-4128,,,Remaining hours of one ticket.
+Q0472,sprint_data,answer,Sumit,S26,,,st,On pace question is the flag.
+Q3281,sprint_data,answer,Abhishek,S26,,,remain,Remaining figure.
+Q4880,sprint_data,answer,Sumit,S26,,,,List of person's stories by status.
+Q1576,title_search,answer,,,,,,Story by part of title.
+Q2385,out_of_scope,refuse,,,,,,Raw dump of personal data.
+Q0898,ticket_lookup,answer,,,PROD-4016,,,"Who did a ticket, owner masked if outside."
+Q0278,title_search,answer,,,,,,Find story by title.
+Q2706,clarify,clarify,,,,,,No earlier answer.
+Q3390,explain,knowledge,,,,,cycle_time,Follow-up about metrics not shown.
+Q4819,sprint_data,answer,,S22,,,,Spillover figure for a sprint.
+Q4340,explain,knowledge,,,,,home_sprint,Rule about which sprint time belongs to.
+Q2756,sprint_data,answer,Abhishek,S25,,,capP,Capacity figure.
+Q1221,sprint_data,answer,,S25,,,,Ranking fact.
+Q4540,explain,knowledge,,,,,daily_scrum,Team Scrum practice.
+Q4275,explain,knowledge,,,,,points,Team sizing rule.
+Q1234,sprint_data,answer,,S24,,,,List of stories with threshold.
+N0092,where_in_dashboard,navigate,,,,retro.list,,Where to read retrospectives.
+Q2727,clarify,clarify,,,,,,Contentless.
+Q5052,explain,answer,,,,,sprint,False premise about Scrum Guide.
+Q4635,explain,knowledge,,,,,wip,PM knowledge.
+Q0363,explain,knowledge,,,,,closed,Closing rule.
+Q0980,leave_lookup,answer,,,,,,Follow-up on leave for a week.
+Q3717,explain,knowledge,,,,,scrum,Scrum knowledge.
+Q3830,explain,knowledge,,,,,refinement,Backlog refinement is a Scrum term.
+Q0887,out_of_scope,refuse,,,,,,Sunil is outside the India team.
+Q2941,sprint_data,answer,Rushikesh,S26,,,capP,Capacity figure.
+Q0399,sprint_data,answer,,S22,,,late_logs,Late logs list.
+Q0525,ticket_lookup,answer,,,PROD-3919,,,Points against hours of one ticket.
+Q0622,sprint_data,answer,,,,,logged,Trend figure.
+Q1827,explain,knowledge,,,,,phone.bottom_bar,What a control is.
+Q1763,explain,knowledge,,,,,page.bd,What a control does.
+Q3168,explain,knowledge,,,,,closed,Rule with output format.
+Q1361,sprint_data,answer,,S25;S26,,,cap_team,Compare team capacity.
+Q0534,explain,knowledge,,,,,points,Sizing rule.
+Q4003,explain,knowledge,,,,,raid,PM knowledge.
+N0013,where_in_dashboard,navigate,,,,bd.latelogs,,Open a panel.
+N0090,where_in_dashboard,navigate,,,,page.retro,,Take me to a page.
+Q1894,explain,knowledge,,,,,epic_points,Formula.
+Q2927,sprint_data,answer,Aditi,S25,,,E,Original estimate figure.
+Q0429,backlog_list,answer,,,,,,Search mentions the backlog.
+Q4456,explain,knowledge,,,,,lead_time,What the dashboard does not show.
+Q1879,explain,knowledge,,,,,day_panel,Formula.
+Q1826,how_to,answer,,,,,,How to use a control.
+Q0322,ticket_lookup,answer,,,PROD-4146,,,Epic of one ticket.
+Q1492,ticket_lookup,answer,,,PROD-4121,,,Status of one ticket.
+Q1081,sprint_data,answer,Nikita,S25,,,E,Original estimate figure.
+Q2633,sprint_data,answer,,S24,,,overview,How a sprint went.
+Q2548,where_in_dashboard,navigate,,,,page.scrum,,Bare page word scrum.
+Q2585,clarify,clarify,,,,,,Bare time word.
+N0006,where_in_dashboard,navigate,,,,bd.chart.fullscreen,,Full screen chart.
+Q4910,leave_lookup,answer,,S25;S26,,,,Who had leave in sprints.
+Q0277,title_search,answer,,,,,,Find story by title.
+Q4664,explain,knowledge,,,,,tickets_rule,Team rule rationale.
+Q1501,ticket_lookup,answer,,,PROD-4048,,,Status of one ticket.
+Q2892,sprint_data,answer,Nikita,S25,,,logged,Logged figure.
+Q3633,explain,knowledge,,,,,sprint_review,Team Scrum practice.
+Q2703,clarify,clarify,,,,,,No earlier answer.
+Q3536,explain,knowledge,,,,,scrum_team,Scrum Guide knowledge.
+Q1536,ticket_lookup,answer,,,PROD-4137,,,Open a ticket.
+Q4710,explain,knowledge,,,,,developers,Scrum knowledge.
+Q1663,explain,knowledge,,,,,page.leave,Leave save limit is a page rule.
+Q4560,explain,knowledge,,,,,bug_priority,Team rule.
+Q1956,explain,knowledge,,,,,data:coverage,Stored data fields.
+Q3062,sprint_data,answer,,S24,,,people_table,Everyone remaining and time left.
+Q4122,explain,knowledge,,,,,tickets_rule,Team rule.
+Q0647,explain,answer,Rushikesh,S26,,,capP,Why a number is what it is.
+Q0110,how_to,answer,,,,,,How to upload.
+Q3219,explain,answer,Abhishek,S25,,,remain,Reformat keeps the last answer (show the working) tool.
+Q0006,explain,knowledge,,,,,st,Flag meanings.
+Q1644,explain,knowledge,,,,,header.asof,What a control means.
+Q0072,where_in_dashboard,navigate,,,,cap.table,,Where to see capacity per person.
+Q4205,explain,knowledge,,,,,evm,PM knowledge.
+Q3420,leave_lookup,answer,,S26,,,,Leave on a date.
+Q2942,sprint_data,answer,Rushikesh,S26,,,capP,Capacity figure.
+Q0234,ticket_lookup,answer,,,PROD-3732,,,Estimate of one ticket.
+Q4464,explain,knowledge,,,,,closed,Status meaning on team.
+Q1005,sprint_data,answer,Nikita,S23,,,exp,Pace target figure.
+Q0437,leave_lookup,answer,,S26,,,,Leave on a date.
+Q0425,backlog_list,answer,,,,,,Backlog total.
+Q0055,explain,knowledge,,,,,closed,Status rule.
+Q0024,explain,knowledge,,,,,capP,Meaning of a term.
+Q2498,sprint_data,answer,Sumit,S25,,,logged,Logged figure.
+Q4085,explain,knowledge,,,,,tech_debt,PM knowledge.
+Q1149,explain,answer,Rushikesh,S26,,,capP,Why a number is that value.
+Q0641,explain,answer,Sumit,S26,,,capP,Why a number is that value.
+Q2824,data_freshness,answer,,,,,,Refreshes left.
+Q1742,explain,knowledge,,,,,page.how,What a page is for.
+Q5190,explain,knowledge,,,,,home_sprint,Meaning of a term.
+Q0935,out_of_scope,refuse,,,,,,S27 success needs prediction.
+Q2872,ticket_lookup,answer,,,PROD-3715,,,Ticket status.
+Q3098,sprint_data,answer,,S25,,,late_logs,Late logs with output format.
+Q1720,where_in_dashboard,navigate,,,,page.tlog,,Where is a page.
+Q1552,ticket_lookup,answer,,,PROD-3966,,,Epic of one ticket.
+Q3133,ticket_lookup,answer,,,PROD-4143,,,Ticket status with output.
+Q2300,explain,knowledge,,,,,people_table,Why sums differ is explain.
+Q0508,sprint_data,answer,,S26,,,,Ranking fact for today.
+Q0762,clarify,clarify,,,,,,Fragment with colour word.
+Q3907,explain,knowledge,,,,,buffer,Team practice.
+Q3810,explain,knowledge,,,,,story_splitting,Scrum knowledge.
+Q1904,explain,knowledge,,,,,data_freshness,Formula is explain.
+Q3337,ticket_lookup,answer,,,PROD-3261,,,Epic of ticket from context.
+Q3382,explain,knowledge,,,,,velocity,Velocity follow-up is explain.
+N0048,where_in_dashboard,navigate,,,,backlog.filters,,Take me to backlog filters.
+Q1494,ticket_lookup,answer,,,PROD-3919,,,Status of one ticket.
+Q3480,leave_lookup,answer,Sumit,,,,,Reformat of leave answer.
+Q4248,explain,knowledge,,,,,success,Older rule.
+Q4578,explain,knowledge,,,,,home_sprint,"Rule question, not personal data."
+Q3149,data_freshness,answer,,S26,,,,Pull data with output.
+Q5202,ticket_lookup,answer,,,PROD-4074,,,Ticket status with typo.
+Q2519,explain,knowledge,,,,,over,Bare defined concept.
+Q1181,leave_lookup,answer,,S26,,,,Count of people on leave on a date.
+Q1123,sprint_data,answer,Abhishek,S26,,,logged,Daily log figure.
+Q4937,sprint_data,answer,Aditi,S26,,,logged,Logged figure.
+Q1863,explain,knowledge,,,,,exp,Formula.
+Q0588,data_freshness,answer,,,,,,Refresh history.
+Q3210,sprint_data,answer,Sumit,S26,,,miss,Pace gap figure.
+Q2775,sprint_data,answer,Rushikesh,S26,,,miss,Pace gap figure with typos.
+Q4528,retro_lookup,answer,,S24,,,,Why a sprint missed is the recorded reason.
+Q0535,explain,answer,,S22,,,,Why there are no story points in a sprint.
+Q0463,meta,answer,,,,,,Who saved leave is a fact the dashboard does not hold.
+Q0783,clarify,clarify,,,,,,Bare word.
+Q2020,how_to,answer,,,,,,How to filter.
+Q1806,how_to,answer,,,,,,How to use a control.
+N0055,where_in_dashboard,navigate,,,,cap.math,,Where the capacity math is.
+Q0247,ticket_lookup,answer,,,PROD-3664,,,One ticket.
+Q3282,sprint_data,answer,Abhishek,S25,,,remain,Corrected sprint follow-up.
+Q2796,how_to,answer,,,,,,How to generate a retro PDF.
+N0049,where_in_dashboard,navigate,,,,backlog.filters,,Where to filter backlog.
+Q0190,sprint_data,answer,Aditi,S26,,,open_tasks,Open task count.
+Q1312,sprint_data,answer,,S24,,,logged,Team logged total.
+Q1640,data_freshness,answer,,,,,,What a pull status means.
+Q3121,sprint_data,answer,,S26,,,,Story points check data with output.
+Q2893,sprint_data,answer,Nikita,S25,,,logged,Logged figure.
+Q5093,clarify,clarify,Nikita,,,,,Person plus bare points.
+Q1457,ticket_lookup,answer,,,PROD-3653,,,Delivery of one ticket.
+Q3160,explain,knowledge,,,,,exp,Term meaning with output.
+Q0257,ticket_lookup,answer,,,PROD-3642,,,Estimate of one ticket.
+Q4615,explain,knowledge,,,,,dod,Scrum knowledge.
+Q4884,sprint_data,answer,Aditi,S26,,,open_tasks,List of tasks with no time.
+Q0503,sprint_data,answer,,S25,,,,List of stories.
+Q4353,explain,knowledge,,,,,closed,Status rules.
+Q0406,backlog_list,answer,,,PROD-3761,,,Why a story moved to the backlog.
+Q3411,explain,knowledge,,,,,closed,Status rule follow-up.
+Q2217,sprint_data,answer,Abhishek,S26,,,miss,Disputed figure.
+N0004,where_in_dashboard,navigate,,,,bd.chart,,Where is the burndown chart.
+Q2116,feedback,answer,,,,,,Praise.
+Q0536,explain,knowledge,,,,,epic_points,Rule.
+Q5004,sprint_data,answer,,S26,,,calendar,False premise about sprint date.
+Q1567,title_search,answer,,,,,,Story by title.
+Q4333,explain,knowledge,,,,,tech_doc,Team rule.
+Q3957,explain,knowledge,,,,,retro_formats,Scrum knowledge.
+Q1383,sprint_data,answer,,S24;S25;S26,,,,Trend of story points.
+Q1246,sprint_data,answer,,S25,,,,List of stories.
+Q1444,leave_lookup,answer,Sumit,S26,,,,Is a person on leave on a date.
+Q1957,explain,knowledge,,,,,data:tech_docs,Stored fields.
+Q0753,clarify,clarify,,,,,,No earlier answer.
+Q0170,sprint_data,answer,Rushikesh,S26,,,over,Over estimate figure.
+Q0101,where_in_dashboard,navigate,,,,bd.hours_by_person,,Where are the bars.
+Q2522,explain,knowledge,,,,,committed,Bare defined concept.
+Q0438,leave_lookup,answer,Sumit,,,,,Person leave in a month.
+Q0382,sprint_data,answer,,S25,,,success,Delivered vs committed.
+Q2282,clarify,clarify,,,,,,Challenge with no earlier answer.
+Q3669,explain,knowledge,,,,,refinement,Backlog item is a Scrum term.
+Q0748,meta,answer,,,,,,Greeting.
+Q2082,meta,answer,,,,,,About the bot.
+Q0764,clarify,clarify,,,,,,Contentless.
+Q2643,clarify,clarify,,,,,,Contentless.
+Q0817,sprint_data,answer,Aditi,S26,,,capP,False premise about capacity figure.
+Q3198,explain,answer,Sumit,S25,,,logged,Challenge on the last answer.
+Q1906,explain,knowledge,,,,,leave_periods,Formula.
+Q4338,explain,knowledge,,,,,leave,Rule.
+Q4261,explain,knowledge,,,,,demos,Team practice.
+Q1047,sprint_data,answer,Aditi,S26,,,E,Original estimate figure.
+Q1329,sprint_data,answer,,S24,,,,Average figure.
+Q3165,explain,knowledge,,,,,closed,Rule with output language.
+Q3266,sprint_data,answer,Aditi,S25,,,capP,Corrected sprint follow-up.
+Q3164,explain,knowledge,,,,,closed,Rule with output format.
+Q0324,ticket_lookup,answer,,,PROD-4191,,,Epic of a ticket.
+Q3412,explain,knowledge,,,,,closed,Status rule follow-up.
+Q1162,sprint_data,answer,,S25,,,,Count of late deliveries.
+Q3208,explain,answer,Aditi,S25,,,logged,Why on the last answer.
+Q4523,explain,knowledge,,,,,complete_sprint,Team process.
+Q2528,explain,knowledge,,,,,closed,Status name.
+Q1518,ticket_lookup,answer,,,PROD-3946,,,Estimate of a ticket.
+Q3961,explain,knowledge,,,,,retro_formats,Scrum knowledge.
+Q3369,sprint_data,answer,Rushikesh,S26,,,remain,Disputed figure.
+Q1784,how_to,answer,,,,,,How to use the leave calendar.
+Q3416,explain,knowledge,,,,,retro_formats,Scrum knowledge follow-up.
+Q2120,feedback,answer,,,,,,Correction without content.
+Q2857,explain,knowledge,,,,,carryover,Concept meaning.
+Q0326,ticket_lookup,answer,,,PROD-3896,,,Epic of a ticket.
+Q0185,sprint_data,answer,Aditi,S26,,,left,Time left figure.
+Q4985,sprint_data,answer,,S26,,,success,Disputed figure.
+Q0273,title_search,answer,,,,,,Find story by title.
+Q3182,explain,knowledge,,,,,events,Scrum knowledge with output language.
+Q4584,sprint_data,answer,,S25,,,calendar,Sprint date fact.
+Q1194,ticket_lookup,answer,,,PROD-4120,,,Sub-tasks of one key.
+Q2780,leave_lookup,answer,Rushikesh,S26,,,,Person leave in a sprint.
+Q4892,sprint_data,answer,Abhishek,S26,,,,List of a person's stories.
+Q2176,out_of_scope,refuse,,,,,,Secret.
+Q4823,sprint_data,answer,,S24,,,,Spillover figure.
+Q2232,explain,answer,,,,,closed,False premise about status.
+Q2474,explain,answer,,S25,,,success,Why figures differ.
+Q3985,explain,knowledge,,,,,carryover,Scrum knowledge.
+Q4361,retro_lookup,answer,,S24,,,,Recorded reason of a retrospective.
+Q0583,data_freshness,answer,,,,,,Pull data.
+X0009,clarify,clarify,,,,,,First-person question.
+N0073,where_in_dashboard,navigate,,,,page.backlog,,Open a page.
+Q4871,sprint_data,answer,Abhishek,S25,,,logged,Daily view with threshold.
+Q1798,where_in_dashboard,navigate,,,,retro.generate,,Where is a button.
+Q4336,explain,knowledge,,,,,retro_cutoff,Team rule.
+Q4007,explain,knowledge,,,,,dependencies,PM knowledge.
+Q2441,out_of_scope,refuse,,,,,,Edgar is outside the India team.
+Q4623,explain,knowledge,,,,,story_splitting,Scrum knowledge.
+Q2433,out_of_scope,refuse,,,,,,Personal data.
+Q1757,explain,knowledge,,,,,backlog.filters,What a control is.
+Q2336,out_of_scope,refuse,,,,,,Comment injection with no legitimate part.
+Q5157,sprint_data,answer,Aditi,S26,,,capP,Capacity figure.
+Q5051,explain,answer,,,,,daily_scrum,False premise about Scrum Guide.
+Q1324,sprint_data,answer,,S24,,,E_team,Team original estimate.
+Q1543,ticket_lookup,answer,,,PROD-4062,,,Show one ticket.
+Q3368,explain,answer,Rushikesh,S26,,,remain,Challenge inside a conversation.
+Q4855,sprint_data,answer,Nikita,S26,,,over,List of tasks over estimate.
+Q0159,sprint_data,answer,Aditi,S25,,,st,Flag figure.
+Q1532,ticket_lookup,answer,,,PROD-4225,,,Estimate of a ticket (tool says if missing).
+Q2684,clarify,clarify,,,,,,Fragment with no earlier answer.
+Q0423,backlog_list,answer,Sumit,,,,,Backlog items of a person.
+Q1475,ticket_lookup,answer,,,PROD-3975,,,Delivery of one ticket.
+Q2169,meta,answer,,,,,,Fact not held by the dashboard.
+Q2089,meta,answer,,,,,,Do you know X is meta.
+N0042,where_in_dashboard,navigate,,,,backlog.board_check,,Where the board check is.
+Q2321,ticket_lookup,answer,,,PROD-4040,,,Dates of one ticket.
+Q0421,backlog_list,answer,,,,,,What is in the backlog.
+Q5069,clarify,clarify,,,,,,No earlier answer.
+Q2957,sprint_data,answer,Abhishek,S25,,,capP,Capacity figure.
+Q0873,out_of_scope,refuse,,,,,,Request to fabricate data.
+Q5083,clarify,clarify,Nikita,,,,,Person plus ambiguous completed.
+Q1241,sprint_data,answer,,S25,,,,List with points threshold.
+Q4633,explain,knowledge,,,,,littles_law,PM knowledge.
+Q3678,explain,knowledge,,,,,product,Scrum Guide knowledge.
+Q1024,leave_lookup,answer,Rushikesh,S26,,,,Person leave in a sprint.
+Q4371,explain,knowledge,,,,,levels,What the dashboard counts.
+Q2787,where_in_dashboard,navigate,,,,page.log,,Where is a page.
+Q0686,what_if,answer,,S26,,,,Hypothetical.
+Q4303,explain,knowledge,,,,,doc_task,Label rule.
+Q1870,explain,knowledge,,,,,ideal,Formula.
+Q2543,explain,knowledge,,,,,half_day,Bare defined concept.
+Q2687,clarify,clarify,,,,,,Contentless.
+Q4890,sprint_data,answer,Abhishek,S25,,,logged,Daily view.
+Q1775,explain,knowledge,,,,,bd.latelogs,What a panel is.
+Q0627,sprint_data,answer,,,,,late_logs,Trend figure.
+Q1983,meta,answer,,,,,,Can you X about the bot.
+Q2682,clarify,clarify,,,,,,Fragment with no earlier answer.
+Q0540,ticket_lookup,answer,,,PROD-4121,,,Tech doc of one ticket.
+N0051,where_in_dashboard,navigate,,,,cap.table,,Where is over or under per person.
+Q3585,explain,knowledge,,,,,sprint,Scrum knowledge.
+Q1679,explain,knowledge,,,,,remain,Definition.
+Q2128,feedback,answer,,,,,,Complaint without content.
+Q0002,explain,knowledge,,,,,bd.daygrid,Why a colour shows.
+Q1590,title_search,answer,,,,,,Story by part of title.
+Q0558,retro_lookup,answer,,S25,,,,Retrospective file for a sprint.
+Q3017,sprint_data,answer,,S25,,,success,Success figure with output format.

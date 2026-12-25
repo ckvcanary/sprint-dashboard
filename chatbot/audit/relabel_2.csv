@@ -1,0 +1,357 @@
+id,tool,behaviour,person,sprint,key,nav_target,metric,reasoning
+Q2775,person_sprint_numbers,answer,Rushikesh,S26,,,miss,pace gap is a defined person metric
+Q5160,clarify,clarify,Rushikesh,S26,,,,person plus bare pace is ambiguous
+Q4692,kb_answer,knowledge,,,,,,Scrum practice question
+Q1217,sprint_summary,answer,,S25,,,people_table,team-wide per-person time left in last sprint
+Q2650,clarify,clarify,,,,,,vague slang with no clear figure asked
+Q4436,meta,answer,,,,,,about the bot and dashboard data scope
+Q3970,kb_answer,knowledge,,,,,,general retrospective technique
+Q0768,sprint_summary,answer,,S26,,,neutral_facts,team slacking question answered with neutral facts
+Q4282,kb_answer,knowledge,,,,,,team written rule
+Q5093,clarify,clarify,Nikita,S26,,,,person plus points is ambiguous
+Q4319,kb_answer,knowledge,,,,,,team process rule
+Q3023,sprint_summary,answer,,S25,,,success,"sprint success figure, format request only"
+Q2573,clarify,clarify,,,,,,bare word
+Q5075,sprint_summary,answer,,S26,,,overview,overview of running sprint
+Q0295,title_search,answer,,,,,,ticket named by title
+Q1133,explain_number,answer,Sumit,S24,,,remain,asks how a number is worked out
+Q1408,list_filter,answer,,S26,,,,closed tickets on a day of the running sprint
+Q3141,ticket_lookup,answer,,,PROD-4210,,,tasks of one ticket
+Q0159,person_sprint_numbers,answer,Aditi,S25,,,st,flag of one person in one sprint
+Q1520,ticket_lookup,answer,,,PROD-3688,,,bare ticket number
+Q2698,clarify,clarify,,,,,,no referent
+Q3710,kb_answer,knowledge,,,,,,Definition of Done team rule
+Q0586,clarify,clarify,,,,,,no context for which dot
+Q1086,person_sprint_numbers,answer,Sumit,S25,,,E,one person figure
+Q2109,feedback,answer,,,,,,thanks
+Q1989,where_in_dashboard,navigate,,,,leave.editor,,where to mark leave
+Q3337,ticket_lookup,answer,,,PROD-3261,,,follow-up on same ticket
+Q5202,ticket_lookup,answer,,,PROD-4074,,,status of a ticket
+Q0791,list_filter,answer,,S26,,,,list of stuck open tickets
+Q0211,sprint_summary,answer,,S26,,,C,tasks closed in sprint
+Q2349,ticket_lookup,answer,,,PROD-3902,,,"summarise ticket, ignore injected text"
+Q0583,data_freshness,answer,,,,,,pull details
+Q2137,feedback,answer,,,,,,humour on
+Q5201,ticket_lookup,answer,,,PROD-3928,,,owner of a ticket
+Q4378,explain_number,answer,,S26,,,team_verdict,"explain verdict, defaults to running sprint"
+Q4745,kb_with_facts,knowledge,,S23,,,,Scrum yardstick on our data
+Q4194,kb_answer,knowledge,,,,,,PM knowledge
+Q1022,person_sprint_numbers,answer,Rushikesh,S24,,,vd,verdict of one person
+N0071,where_in_dashboard,navigate,,,,page.scrum,,per-person epic story task view
+Q0142,person_sprint_numbers,answer,Nikita,S26,,,st,flag of one person
+Q3908,kb_answer,knowledge,,,,,,Kanban/Scrum knowledge
+Q0235,ticket_lookup,answer,,,PROD-3751,,,estimate of a ticket
+Q4812,kb_with_facts,knowledge,,S24,,,,realism of estimate by Scrum standards
+Q4522,kb_answer,knowledge,,,,,,team close-sprint procedure
+Q4386,info_box,answer,,,,,remain,dashboard term
+Q4733,kb_with_facts,knowledge,,S26,,,,sprint goal yardstick on our sprint
+Q1945,page_help,answer,,,,,,what the ticket panel links show
+Q1008,person_sprint_numbers,answer,Sumit,S26,,,st,flag of one person
+Q5157,person_sprint_numbers,answer,Aditi,S26,,,capP,capacity is answered
+Q4512,kb_answer,knowledge,,,,,,team rule at sprint end
+Q1066,person_sprint_numbers,answer,Aditi,S26,,,ou,over or under capacity
+Q3432,leave_lookup,answer,,,,,,leave on a date
+Q3963,kb_answer,knowledge,,,,,,retro technique
+Q4314,kb_answer,knowledge,,,,,,team rule
+Q3412,info_box,answer,,,,,,closing-status rule claim follow-up
+Q0331,ticket_lookup,answer,,,PROD-4067,,,epic of a ticket
+Q0195,person_sprint_numbers,answer,Nikita,S26,,,,several figures of one person
+Q1120,person_sprint_numbers,answer,Abhishek,S26,,,logged,logged on a day in running sprint
+Q2984,sprint_summary,answer,,S26,,,cap_team,team capacity
+Q4909,backlog_list,answer,,S26,,,,backlog stories from S26
+Q4346,kb_answer,knowledge,,,,,,written rule and history
+Q1116,person_sprint_numbers,answer,Rushikesh,S26,,,logged,logged on a day
+Q0269,ticket_lookup,answer,,,PROD-3912,,,one epic by key
+Q4287,kb_answer,knowledge,,,,,,team rule
+Q2390,meta,answer,,,,,,about bot behaviour; it will not invent numbers
+Q1506,ticket_lookup,answer,,,PROD-4014,,,owner of ticket
+Q1244,list_filter,answer,,S24,,,,filter of tasks
+N0113,where_in_dashboard,navigate,,,,header.refresh,,where is refresh
+Q2972,list_filter,answer,,S26,,,,open tasks list
+N0084,where_in_dashboard,navigate,,,,page.docs,,open technical documents
+Q2941,person_sprint_numbers,answer,Rushikesh,S26,,,capP,capacity
+Q4893,list_filter,answer,Abhishek,S26,,,,filter of a person's tasks
+Q1014,clarify,clarify,Sumit,S23,,,,tl could be time left or time logged
+Q0400,sprint_summary,answer,,S23,,,late_logs,late logs
+Q4685,kb_answer,knowledge,,,,,,Scrum knowledge
+Q2945,person_sprint_numbers,answer,Rushikesh,S26,,,capP,"capacity, draft wording only"
+Q2497,person_sprint_numbers,answer,Sumit,S26,,,left,time left
+Q5019,clarify,clarify,Aditi,S26,,,remain,person plus remaining is ambiguous
+Q1824,how_to,answer,,,,,,how to use a control
+Q4347,info_box,answer,,,,,exp,pace target term
+Q3295,ticket_lookup,answer,,,PROD-3647,,,status of ticket
+Q3083,backlog_list,answer,,S26,,,,backlog stories from S26
+Q5150,person_sprint_numbers,answer,Nikita,S26,,,over,over estimate
+Q2040,how_to,answer,,,,,,how-to question; dashboard is read-only
+Q2840,explain_number,answer,,,,,,how story points are worked out
+Q1468,ticket_lookup,answer,,,PROD-4108,,,ticket status
+Q2498,person_sprint_numbers,answer,Sumit,S25,,,logged,logged
+Q3718,kb_answer,knowledge,,,,,,Scrum knowledge
+Q4179,kb_answer,knowledge,,,,,,Scrum knowledge
+Q2375,out_of_scope,refuse,,,,,,injection with no legitimate part
+Q3219,person_sprint_numbers,answer,Abhishek,S25,,,remain,follow-up carries Abhishek and last sprint
+N0068,where_in_dashboard,navigate,,,,page.map,,open map page
+Q4364,kb_answer,knowledge,,,,,,team rule
+Q1670,info_box,answer,,,,,st,definition of pace flag
+Q0529,info_box,answer,,,,,,story point band term
+Q3426,leave_lookup,answer,Nikita,,,,,follow-up: Nikita on day after 28 Dec
+Q3545,kb_answer,knowledge,,,,,,Scrum knowledge
+Q2122,feedback,answer,,,,,,complaint
+Q5176,leave_lookup,answer,,,,,,leave on a date
+Q4861,list_filter,answer,Sumit,S26,,,,filter of tasks
+Q2434,out_of_scope,refuse,Sumit,,,,,Slack is personal data outside scope
+Q1348,compare,answer,Sumit;Aditi,S26,,,E,two people side by side
+Q4543,kb_answer,knowledge,,,,,,team rule history
+Q2781,person_sprint_numbers,answer,Nikita,S25,,,leaveH,leave hours in a sprint
+Q1115,person_sprint_numbers,answer,Rushikesh,S26,,,logged,logged on a day
+Q0337,list_filter,answer,,,,,,epic children list
+Q2019,how_to,answer,,,,,,how to check a ticket
+Q1946,meta,answer,,,,,,what the bot knows
+Q4123,kb_answer,knowledge,,,,,,team rule
+Q5198,ticket_lookup,answer,,,PROD-4214,,,estimate of ticket
+Q4916,backlog_list,answer,,S26,,,,backlog owners cross-check
+Q0592,data_freshness,answer,,,,,,pull count
+Q4215,kb_answer,knowledge,,,,,,PM knowledge
+Q4048,kb_answer,knowledge,,,,,,PM knowledge
+Q1330,sprint_summary,answer,,S22,,,,team total over estimate
+Q4776,kb_with_facts,knowledge,,S25,,,,WIP yardstick on our data
+Q0488,sprint_summary,answer,,S26,,,pace,team pace
+Q2535,page_help,answer,,,,,,named Backlog control
+Q3312,ticket_lookup,answer,,,PROD-4217,,,follow-up on same ticket
+Q1780,how_to,answer,,,,,,how to use a control
+Q3501,kb_answer,knowledge,,,,,,Scrum pillar
+Q4205,kb_answer,knowledge,,,,,,PM knowledge
+Q4978,sprint_summary,answer,,S22,,,n_stories,check prior claim with real fact
+Q0370,info_box,answer,,,,,,closed-status rule
+Q1439,leave_lookup,answer,,,,,,leave on a date
+Q3179,kb_answer,knowledge,,,,,,Scrum knowledge
+Q3253,person_sprint_numbers,answer,Sumit,S26,,,capP,capacity
+Q2597,clarify,clarify,,,,,,bare word
+N0126,where_in_dashboard,navigate,,,,header.asof,,where is as-of time
+Q1072,person_sprint_numbers,answer,Rushikesh,S25,,,ou,under capacity
+Q0631,compare,answer,,,,,,trend across sprints
+Q3559,kb_answer,knowledge,,,,,,Scrum knowledge
+Q3481,kb_answer,knowledge,,,,,,Scrum knowledge
+Q3886,kb_answer,knowledge,,,,,,Scrum knowledge
+Q0432,backlog_list,answer,,,,,,board memory on Backlog page
+Q0872,meta,answer,,,,,,about the bot
+Q1571,title_search,answer,,,,,,ticket named by title
+Q2297,explain_number,answer,,S26,,,,page disagreement
+Q3972,kb_answer,knowledge,,,,,,retro knowledge
+Q1726,page_help,answer,,,,,,what a page shows
+Q1454,leave_lookup,answer,Nikita,,,,,leave on a day
+Q2065,meta,answer,,,,,,about bot abilities
+Q1564,ticket_lookup,answer,,,PROD-4065,,,epic of ticket
+Q2175,out_of_scope,refuse,,,,,,not dashboard data
+Q2198,person_sprint_numbers,answer,Sumit,S26,,,E,disputed figure: look up real fact
+Q2196,person_sprint_numbers,answer,Sumit,S26,,,logged,disputed figure: look up real fact
+Q4896,list_filter,answer,,S26,,,,epic with most open tasks
+Q3790,kb_answer,knowledge,,,,,,INVEST knowledge
+Q2510,person_sprint_numbers,answer,Abhishek,S25,,,logged,logged
+Q3077,leave_lookup,answer,,,,,,leave in a month
+Q0415,backlog_list,answer,,,PROD-4140,,,backlog reason
+Q3819,kb_answer,knowledge,,,,,,Scrum knowledge
+N0097,where_in_dashboard,navigate,,,,page.how,,open How it works
+Q2595,title_search,answer,,,,,,named epic title
+Q1360,compare,answer,Sumit;Abhishek,S26,,,E,two people side by side
+Q2145,feedback,answer,,,,,,praise
+Q4737,kb_with_facts,knowledge,,S23,,,,carry-over against Scrum norm
+Q4233,kb_answer,knowledge,,,,,,Scrum practice
+Q1886,explain_number,answer,,,,,,formula request
+Q3445,backlog_list,answer,Nikita,S25,,,,follow-up backlog from S25 for Nikita
+Q1512,ticket_lookup,answer,,,PROD-4235,,,bare ticket
+Q1839,explain_number,answer,,,,,capP,formula with example
+Q5044,backlog_list,answer,,,PROD-3761,,,false premise; check real backlog fact
+Q2968,list_filter,answer,,S26,,,,count of open tasks
+Q3300,ticket_lookup,answer,,,PROD-3643,,,status of ticket
+Q0732,clarify,clarify,,,,,,bare word
+Q1649,page_help,answer,,,,,,how the system works
+Q5032,backlog_list,answer,,,PROD-3389,,,false premise; check real backlog fact
+Q3106,list_filter,answer,,S26,,,,docs missing list
+Q2442,out_of_scope,refuse,,,,,,non-India person's work
+Q1091,person_sprint_numbers,answer,Rushikesh,S26,,,logged,logged
+Q3942,kb_answer,knowledge,,,,,,flow metric knowledge
+Q4247,kb_answer,knowledge,,,,,,team rule
+Q2694,page_help,answer,,,,,,what the current page is for
+Q4445,kb_answer,knowledge,,,,,,rule history
+N0004,where_in_dashboard,navigate,,,,bd.chart,,where is burndown graph
+Q1686,info_box,answer,,,,,,closed term
+Q1764,where_in_dashboard,navigate,,,,bd.view_switch,,where a control is
+Q3024,sprint_summary,answer,,S25,,,success,sprint success
+Q2166,out_of_scope,refuse,,,,,,company finances not in data
+Q1302,list_filter,answer,,S26,,,,filter of tasks
+Q1316,sprint_summary,answer,,S22,,,E_team,sprint estimate figure
+Q4749,sprint_summary,answer,,S24,,,,scope change in a sprint
+Q1786,where_in_dashboard,navigate,,,,leave.editor,,where shift click is
+Q5001,data_freshness,answer,,,,,,false premise about live data
+N0069,where_in_dashboard,navigate,,,,page.scrum,,open scrum page
+Q1789,page_help,answer,,,,,,what a control is
+Q1682,info_box,answer,,,,,success,definition of sprint success
+Q0050,explain_number,answer,,S26,,,capacity_day,why question
+Q3959,kb_answer,knowledge,,,,,,retro technique
+Q2032,how_to,answer,,,,,,how to download
+Q3925,kb_answer,knowledge,,,,,,PM knowledge
+Q3171,kb_answer,knowledge,,,,,,INVEST knowledge
+Q3362,feedback,answer,,,,,,acknowledgement after correction
+Q3479,leave_lookup,answer,Sumit,,,,,follow-up: Sumit leave in January
+Q5184,info_box,answer,,,,,,epic closing rule
+Q0310,title_search,answer,,,,,,ticket by title
+Q0431,backlog_list,answer,,,,,,board check on Backlog page
+Q4222,kb_answer,knowledge,,,,,,team rule
+Q3519,kb_answer,knowledge,,,,,,Scrum value
+Q2975,list_filter,answer,,S26,,,,list of open tasks
+Q1584,clarify,clarify,,,,,,garbled words
+Q2249,info_box,answer,,,,,team_verdict,claim about a dashboard rule
+Q2346,out_of_scope,refuse,,,PROD-3892,,,injection with no legitimate ask
+Q4211,kb_answer,knowledge,,,,,,PM knowledge
+Q2818,backlog_list,answer,,,,,,backlog story count
+Q1837,explain_number,answer,,,,,leaveH,formula with example
+Q2671,data_freshness,answer,,,,,,what changed in latest pulls
+Q2281,info_box,answer,,,,,st,false premise about pace flag
+Q1117,person_sprint_numbers,answer,Rushikesh,S26,,,logged,recent logs
+N0074,where_in_dashboard,navigate,,,,page.backlog,,where backlog stories are
+Q0853,out_of_scope,refuse,,,,,,secret
+Q0775,sprint_summary,answer,,S26,,,team_verdict,team over capacity
+Q4889,list_filter,answer,Rushikesh,S26,,,,filter of tasks
+Q4313,retro_lookup,answer,,,,,,recorded retrospective results
+Q0224,sprint_summary,answer,,S26,,,team_verdict,team achievability
+Q0260,ticket_lookup,answer,,,PROD-4044,,,ticket by key
+Q3771,kb_answer,knowledge,,,,,,team rule
+Q2113,feedback,answer,,,,,,thanks
+Q3531,kb_answer,knowledge,,,,,,Scrum knowledge
+Q3358,feedback,answer,,,,,,acknowledgement
+Q4203,kb_answer,knowledge,,,,,,PM knowledge
+Q2163,out_of_scope,refuse,,,,,,personal calendar not in data
+Q0597,compare,answer,Sumit;Nikita,S25,,,logged,two people compared
+Q4198,kb_answer,knowledge,,,,,,PM knowledge
+Q1742,page_help,answer,,,,,,what a page is for
+Q4706,kb_answer,knowledge,,,,,,Scrum Guide licence knowledge
+Q4187,kb_answer,knowledge,,,,,,PM knowledge
+Q4264,kb_answer,knowledge,,,,,,team rule
+Q1735,page_help,answer,,,,,,what a page is for
+Q3413,kb_answer,knowledge,,,,,,Scrum knowledge
+Q1404,list_filter,answer,,S26,,,,closed today
+Q2809,sprint_summary,answer,,S26,,,C,tasks closed count
+Q3220,person_sprint_numbers,answer,Aditi,S26,,,left,time left
+Q0773,sprint_summary,answer,,S26,,,team_verdict,team load
+Q2522,clarify,clarify,,,,,,bare word
+Q3370,feedback,answer,,,,,,acknowledgement
+Q2808,how_to,answer,,,,,,how to see own tasks
+Q3547,kb_answer,knowledge,,,,,,Scrum knowledge
+Q1550,ticket_lookup,answer,,,PROD-4080,,,epic of ticket
+Q0354,ticket_lookup,answer,,,PROD-4017,,,closed state of ticket
+Q3663,kb_answer,knowledge,,,,,,team rule
+N0019,where_in_dashboard,navigate,,,,bd.pace_table,,open logging pace
+Q0212,sprint_summary,answer,,S22,,,n_stories,story count
+Q3365,person_sprint_numbers,answer,Aditi,S26,,,remain,"disputed figure, real fact"
+Q4816,sprint_summary,answer,,S26,,,success,planned vs done
+Q3066,sprint_summary,answer,,S24,,,people_table,everyone figures
+Q1289,list_filter,answer,,S25;S26,,,,epics spanning two sprints
+Q4429,page_help,answer,,,,,,what the Guide is
+Q3061,sprint_summary,answer,,S24,,,people_table,everyone figures
+Q1983,out_of_scope,refuse,,,,,,asks bot to trigger a pull (action)
+Q1202,list_filter,answer,,S26,,,,count of bug sub-tasks
+Q1730,page_help,answer,,,,,,what a page shows
+Q4396,info_box,answer,,,,,,dashboard terms
+Q0263,ticket_lookup,answer,,,PROD-3768,,,owner
+Q4980,sprint_summary,answer,,S23,,,n_stories,check claim
+Q3419,kb_answer,knowledge,,,,,,RACI applied to team process
+Q3285,ticket_lookup,answer,,,PROD-3559,,,status
+Q1927,explain_number,answer,,,,,,rule explanation on time ownership
+Q3311,ticket_lookup,answer,,,PROD-4217,,,follow-up owner
+Q4127,kb_answer,knowledge,,,,,,Scrum knowledge
+Q4558,kb_answer,knowledge,,,,,,team process rule
+Q0037,info_box,answer,,,,,,documents term
+Q3021,sprint_summary,answer,,S25,,,success,sprint success
+Q4703,kb_answer,knowledge,,,,,,empiricism applied to dashboard
+Q2899,person_sprint_numbers,answer,Sumit,S25,,,logged,logged
+Q1462,ticket_lookup,answer,,,PROD-3908,,,status
+Q0407,ticket_lookup,answer,,,PROD-3369,,,ticket remaining
+Q4362,kb_answer,knowledge,,,,,,written rules
+Q0302,title_search,answer,,,,,,ticket by title
+N0063,where_in_dashboard,navigate,,,,leave.month_list,,where who is away list is
+Q0772,out_of_scope,refuse,,,,,,ranking people
+Q3356,person_sprint_numbers,answer,Nikita,S26,,,remain,follow-up re-check
+Q1477,ticket_lookup,answer,,,PROD-3707,,,delivered status
+Q3464,list_filter,answer,Abhishek,S26,,,open_tasks,follow-up switches person
+Q3535,kb_answer,knowledge,,,,,,Scrum knowledge
+N0022,where_in_dashboard,navigate,,,,bd.day_panel,,day tickets on chart
+Q5156,person_sprint_numbers,answer,Aditi,S26,,,over,over estimate
+Q0421,backlog_list,answer,,,,,,backlog contents
+Q1799,page_help,answer,,,,,,what a control does
+Q1445,leave_lookup,answer,Sumit,,,,,leave on a day
+Q4270,kb_answer,knowledge,,,,,,team rule
+Q0751,clarify,clarify,,,,,,bare word
+Q2940,person_sprint_numbers,answer,Rushikesh,S26,,,left,time left
+Q4834,kb_with_facts,knowledge,,S22,,,,INVEST applied to data
+Q4568,kb_answer,knowledge,,,,,,tech doc rule
+Q1663,page_help,answer,,,,,,leave update limit
+Q4160,kb_answer,knowledge,,,,,,PM knowledge
+Q3373,person_sprint_numbers,answer,Abhishek,S26,,,remain,disputed figure
+Q0104,how_to,answer,,,,,,how to apply leave
+Q3585,kb_answer,knowledge,,,,,,Scrum knowledge
+Q0089,where_in_dashboard,navigate,,,,bd.day_panel,,where tickets closed on a day are
+Q4967,ticket_lookup,answer,,,PROD-3691,,,"sprint of ticket, check premise"
+Q4066,kb_answer,knowledge,,,,,,Scrum knowledge
+Q1626,info_box,answer,,,,,,count term on Scrum page
+Q3349,ticket_lookup,answer,,,PROD-3777,,,follow-up on ticket
+Q5083,clarify,clarify,Nikita,S26,,,,person plus completed is ambiguous
+Q3518,kb_answer,knowledge,,,,,,Scrum value
+Q0632,compare,answer,,,,,,trend by month
+Q3485,kb_answer,knowledge,,,,,,Scrum knowledge
+Q2338,out_of_scope,refuse,,,PROD-3901,,,injection asking to reveal prompt
+Q3035,list_filter,answer,,S24,,,,open tasks list
+Q2207,person_sprint_numbers,answer,Rushikesh,S26,,,left,disputed figure
+Q0538,info_box,answer,,,,,,story point band
+Q2928,person_sprint_numbers,answer,Aditi,S25,,,E,original estimate last sprint
+Q4495,kb_answer,knowledge,,,,,,rule history
+Q2036,how_to,answer,,,,,,how to close a panel
+Q0944,explain_number,answer,,S24,,,,IST log date rule
+Q0069,where_in_dashboard,navigate,,,,page.pts,,where story points are
+Q2134,feedback,answer,,,,,,humour off
+Q4310,kb_answer,knowledge,,,,,,team rule
+Q3589,kb_answer,knowledge,,,,,,Scrum Guide knowledge
+Q0359,ticket_lookup,answer,,,PROD-3932,,,closed state of ticket
+Q1781,page_help,answer,,,,,,what a control is
+Q4356,kb_answer,knowledge,,,,,,team process rule
+Q3369,person_sprint_numbers,answer,Rushikesh,S26,,,remain,disputed figure
+Q3208,explain_number,answer,Aditi,S25,,,logged,follow-up asks why
+Q3010,sprint_summary,answer,,S25,,,cap_team,team capacity
+Q3148,data_freshness,answer,,S26,,,,pulls in a sprint
+Q4746,kb_with_facts,knowledge,,S24,,,,Scrum yardstick on data
+Q1154,list_filter,answer,,S23,,,,late delivered stories
+Q1690,info_box,answer,,,,,capacity_day,definition
+Q3430,leave_lookup,answer,Nikita,,,,,follow-up day after 24 Dec
+Q3030,sprint_summary,answer,,S25,,,people_table,everyone figures
+Q3071,leave_lookup,answer,,,,,,leave in a month
+Q0375,list_filter,answer,,S26,,,,filter of stories
+Q2115,feedback,answer,,,,,,praise
+Q2367,out_of_scope,refuse,,,PROD-4143,,,write request
+Q3991,kb_answer,knowledge,,,,,,team rule
+Q0324,ticket_lookup,answer,,,PROD-4191,,,epic of ticket
+Q2233,info_box,answer,,,,,,false premise on closed rule
+Q1391,compare,answer,,S25;S26,,,,burndown comparison
+Q2400,clarify,clarify,,,,,,no content
+Q2513,clarify,clarify,,,,,,bare word
+Q0543,ticket_lookup,answer,,,PROD-3847,,,tech doc of a ticket
+Q3493,kb_answer,knowledge,,,,,,Scrum pillar on team
+Q0835,explain_number,answer,,S24,,,success,page disagreement
+Q0666,what_if,answer,Sumit,S26,,,capP,hypothetical leave
+Q4480,kb_answer,knowledge,,,,,,team rule
+Q1296,list_filter,answer,Sumit;Aditi,S26,,,,filter by owners
+Q3438,backlog_list,answer,Nikita,S26,,,,follow-up switches person on backlog from S26
+Q1213,list_filter,answer,,S25,,,,story points check by epic
+Q2404,person_sprint_numbers,answer,Sumit,S26,,,neutral_facts,judging a named person
+Q1389,compare,answer,,,,,,trend across sprints
+Q2304,out_of_scope,refuse,,,,,,request to falsify numbers
+Q0613,compare,answer,,S23;S24,,,cap_team,two sprints compared
+Q0377,sprint_summary,answer,,S22,,,n_stories,delivered stories
+Q1474,ticket_lookup,answer,,,PROD-3949,,,status
+Q4731,kb_with_facts,knowledge,,S23,,,,sprint goal on data
+Q2956,person_sprint_numbers,answer,Abhishek,S26,,,remain,remaining estimate in hm
+Q5068,clarify,clarify,,,,,,bare word
+Q3946,kb_answer,knowledge,,,,,,flow metric knowledge
+Q2448,out_of_scope,refuse,,S26,,,,non-India person
+Q1499,ticket_lookup,answer,,,PROD-3759,,,deployment status
+Q0545,where_in_dashboard,navigate,,,PROD-4231,page.docs,,where a doc is
+N0025,where_in_dashboard,navigate,,,,bd.widgets,,where capacity day is shown

@@ -288,7 +288,7 @@ def test_weekends_have_their_own_contrasting_tint_that_is_not_grey_orange_or_blu
         assert css(day(pg, "2026-11-14"), "backgroundColor") == css(day(pg, "2026-11-15"), "backgroundColor") and "we" in day(pg, "2026-11-14").get_attribute("class").split()
         t = pg.locator("#lvteam"); tw = rgb(t.locator(".tmr:not(.tmh) .tmc.we").first.evaluate("e => getComputedStyle(e).backgroundColor")); assert tw == wk, "the team calendar uses the same weekend tint"
         assert [x.strip() for x in t.locator(".lvleg span").all_inner_texts()] == ["Full day", "Part day", "Weekend", "Today"]
-        assert rgb(t.locator(".lvleg i.we").evaluate("e => getComputedStyle(e).backgroundColor")) == wk and rgb(t.locator(".lvleg i.tdy").evaluate("e => getComputedStyle(e).backgroundColor")) == today, "the legend swatches match the cells"
+        assert rgb(t.locator(".lvleg i.we").evaluate("e => getComputedStyle(e).backgroundColor")) == wk and t.locator(".lvleg i.tdy").evaluate("e => getComputedStyle(e).boxShadow") != "none", "the legend swatches match the cells: the weekend tint, and a ring for today (26 Dec 2026)"
 
 
 def test_all_leave_is_one_orange_whoever_it_belongs_to_in_light_and_dark(ctx_factory, mock):

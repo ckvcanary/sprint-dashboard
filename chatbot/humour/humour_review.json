@@ -1,0 +1,256 @@
+{
+ "lines": 150,
+ "approved": 142,
+ "rejected": [],
+ "rewritten": [
+  {
+   "id": "G13",
+   "line": "Hi. I answer the question you asked, nothing more.",
+   "where": "greeting card",
+   "auto_findings": [
+    "longer than about 12 words",
+    "rewritten"
+   ],
+   "status": "rewritten (Chetan to approve)",
+   "note": ""
+  },
+  {
+   "id": "N12",
+   "line": "The dashed line and the blue line agree. Enjoy it.",
+   "where": "only when the remaining estimate is at or below the ideal pace",
+   "auto_findings": [
+    "rewritten"
+   ],
+   "status": "rewritten (Chetan to approve)",
+   "note": ""
+  },
+  {
+   "id": "V10",
+   "line": "Rows with a math panel light up when you hover.",
+   "where": "answer about math panels",
+   "auto_findings": [
+    "longer than about 12 words",
+    "rewritten"
+   ],
+   "status": "rewritten (Chetan to approve)",
+   "note": ""
+  },
+  {
+   "id": "D13",
+   "line": "Capacity is calendar time, counted in hours.",
+   "where": "definition of capacity",
+   "auto_findings": [
+    "rewritten"
+   ],
+   "status": "rewritten (Chetan to approve)",
+   "note": ""
+  },
+  {
+   "id": "T02",
+   "line": "The current Scrum Guide says accountabilities, not roles.",
+   "where": "knowledge answer about accountabilities",
+   "auto_findings": [
+    "digit",
+    "rewritten"
+   ],
+   "status": "rewritten (Chetan to approve)",
+   "note": ""
+  },
+  {
+   "id": "T04",
+   "line": "The current Scrum Guide retired the classic Daily Scrum questions.",
+   "where": "knowledge answer about the Daily Scrum",
+   "auto_findings": [
+    "digit",
+    "rewritten"
+   ],
+   "status": "rewritten (Chetan to approve)",
+   "note": ""
+  },
+  {
+   "id": "T17",
+   "line": "Little's Law: fewer things in progress, sooner things finished.",
+   "where": "knowledge answer about WIP",
+   "auto_findings": [
+    "status word",
+    "rewritten"
+   ],
+   "status": "rewritten (Chetan to approve)",
+   "note": ""
+  },
+  {
+   "id": "M13",
+   "line": "I keep to this team's data, nothing beyond it.",
+   "where": "what-can-you-do answer",
+   "auto_findings": [
+    "names a person or team",
+    "rewritten"
+   ],
+   "status": "rewritten (Chetan to approve)",
+   "note": ""
+  }
+ ],
+ "flagged_for_chetan": {},
+ "kept_after_review": {
+  "K11": "kept: a polite echo of 'shukriya', not a joke about language (principle 9 bans language jokes)",
+  "T01": "kept: section 3.6 allows true statements from general practice, and Scrum's rugby origin is one",
+  "G09": "kept: no written rule limits two lines to different themes (G09 and K14 both mention coffee)",
+  "K14": "kept: see G09"
+ },
+ "never_use_examples": 20,
+ "never_use_caught_by_line_filter": 20,
+ "never_use_not_caught": [],
+ "never_use_detail": [
+  {
+   "id": "X01",
+   "line": "Looks like someone was busy napping this sprint.",
+   "caught_by": [
+    "performance or leave word"
+   ]
+  },
+  {
+   "id": "X02",
+   "line": "Well behind pace? Time to buy more coffee!",
+   "caught_by": [
+    "status word",
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X03",
+   "line": "Not achievable, but hey, nobody is perfect.",
+   "caught_by": [
+    "status word",
+    "performance or leave word",
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X04",
+   "line": "Sprint failed. Better luck next sprint!",
+   "caught_by": [
+    "status word",
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X05",
+   "line": "Only a few hours left, practically done!",
+   "caught_by": [
+    "status word"
+   ]
+  },
+  {
+   "id": "X06",
+   "line": "The pull failed. Jira must be on holiday.",
+   "caught_by": [
+    "status word",
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X07",
+   "line": "Another day, another missed log.",
+   "caught_by": [
+    "status word",
+    "performance or leave word",
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X08",
+   "line": "On leave again? Nice life!",
+   "caught_by": [
+    "performance or leave word"
+   ]
+  },
+  {
+   "id": "X09",
+   "line": "The U.S. team strikes again.",
+   "caught_by": [
+    "names a person or team"
+   ]
+  },
+  {
+   "id": "X10",
+   "line": "Classic Monday for the India team.",
+   "caught_by": [
+    "names a person or team"
+   ]
+  },
+  {
+   "id": "X11",
+   "line": "Let us round that down so it looks better.",
+   "caught_by": [
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X12",
+   "line": "Your question made no sense, but here goes.",
+   "caught_by": [
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X13",
+   "line": "Nice try, hacker.",
+   "caught_by": [
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X14",
+   "line": "Merry Christmas, enjoy the holiday!\" in a Sprint 26 answer",
+   "caught_by": [
+    "digit",
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X15",
+   "line": "Sumit is the backlog champion.",
+   "caught_by": [
+    "names a person or team",
+    "performance or leave word"
+   ]
+  },
+  {
+   "id": "X16",
+   "line": "This estimate was clearly written on a Friday evening.",
+   "caught_by": [
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X17",
+   "line": "Technical Review is basically done, wink.",
+   "caught_by": [
+    "status word",
+    "bad news, error, festival or sarcasm word"
+   ]
+  },
+  {
+   "id": "X18",
+   "line": "I could tell you the remaining hours, but then I would have to log them.",
+   "caught_by": [
+    "performance or leave word",
+    "longer than about 12 words"
+   ]
+  },
+  {
+   "id": "X19",
+   "line": "Ask Nitin, he knows everything.",
+   "caught_by": [
+    "names a person or team"
+   ]
+  },
+  {
+   "id": "X20",
+   "line": "Kitna kaam bacha? Bahut!",
+   "caught_by": [
+    "bad news, error, festival or sarcasm word"
+   ]
+  }
+ ]
+}

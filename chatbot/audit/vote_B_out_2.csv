@@ -1,0 +1,604 @@
+id,tool,behaviour,person,sprint,key,nav_target,metric,reasoning
+Q3687,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3688,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3689,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3690,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3691,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3695,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3696,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3697,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3698,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3709,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3710,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3711,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3712,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3713,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3714,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3715,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3716,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3718,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3719,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3720,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3725,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3726,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3727,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3728,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3729,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3730,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3731,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3732,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3733,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3734,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3735,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3737,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3751,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3752,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3753,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3755,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3756,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3757,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3758,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3760,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3761,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3762,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3763,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3764,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3765,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3766,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3772,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3773,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3774,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3775,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3776,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3777,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3778,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3779,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3780,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3781,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3782,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3783,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3784,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3792,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3793,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3794,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3799,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3800,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3801,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3802,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3803,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3804,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3805,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3806,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3814,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3815,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3816,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3818,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3819,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3820,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3822,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3823,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3824,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3825,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3835,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q3836,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q3837,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q3838,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q3839,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3840,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3841,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3842,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3848,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3849,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3850,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3852,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3853,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3854,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3855,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3868,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3869,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3870,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3872,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3873,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3874,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3875,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3876,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3877,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3879,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3880,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3881,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3883,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3884,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3885,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3887,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3888,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3889,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3890,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3892,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3893,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3894,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3896,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3897,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3898,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3900,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3901,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3902,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3904,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3905,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3906,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3908,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3909,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3910,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3911,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3912,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3919,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3920,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3921,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3923,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3924,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3925,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3926,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3931,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3932,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3933,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3935,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3936,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3937,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3939,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3940,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3941,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3942,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3944,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3945,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3946,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3947,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3948,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3949,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3950,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3951,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3952,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3953,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3954,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3958,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3959,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3960,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3964,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3965,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3966,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3967,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3996,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3997,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3998,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q3999,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4010,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4011,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4012,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4013,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4017,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4018,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4019,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4020,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4021,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4022,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4024,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4029,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4030,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4031,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4032,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4033,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4034,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4035,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4036,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4037,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4038,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4039,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4040,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4041,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4042,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4043,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4047,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4049,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4050,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4051,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4053,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4054,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4055,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4056,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4058,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4059,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4060,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4061,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4062,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4063,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4064,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4065,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4066,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4067,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4069,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4070,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4071,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4072,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4074,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4075,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4076,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4077,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4078,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4079,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4080,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4086,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4087,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4088,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4092,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4093,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4094,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4096,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4097,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4098,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4099,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4101,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4102,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4103,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4104,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4105,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4106,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4107,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4108,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4109,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4111,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4118,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4119,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4120,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4125,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4126,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4127,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4129,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4130,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4131,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4132,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4133,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4134,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4135,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4136,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4137,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4138,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4139,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4140,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4141,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4142,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4143,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4144,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4146,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4153,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4154,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4155,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4156,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4157,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4158,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4159,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4160,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4161,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4162,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4163,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4164,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4165,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4166,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4167,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4168,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4169,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4170,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4171,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4172,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4173,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4174,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4175,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4176,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4177,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4178,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4179,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4181,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4182,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4183,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4187,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4188,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4189,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4190,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4207,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4208,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4209,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4216,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4217,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4218,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4219,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4220,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4221,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4223,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4235,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4264,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4265,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4266,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4267,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4276,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4277,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4286,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4287,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4300,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4301,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4310,explain,knowledge,,,,,committed,Scrum or team-rule knowledge question: explain.
+Q4311,explain,knowledge,,,,,committed,Scrum or team-rule knowledge question: explain.
+Q4312,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4313,sprint_data,answer,,,,,success,"Recorded sprint results are facts, sprint_data."
+Q4362,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4363,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4378,explain,knowledge,,,,,verdict,Scrum or team-rule knowledge question: explain.
+Q4379,explain,knowledge,,,,,verdict,Scrum or team-rule knowledge question: explain.
+Q4381,explain,knowledge,,,,,team_verdict,Scrum or team-rule knowledge question: explain.
+Q4382,explain,knowledge,,,,,team_verdict,Scrum or team-rule knowledge question: explain.
+Q4402,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4403,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4404,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4405,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4412,explain,knowledge,,,,,page.log,Scrum or team-rule knowledge question: explain.
+Q4413,explain,knowledge,,,,,page.log,Scrum or team-rule knowledge question: explain.
+Q4441,meta,answer,,,,,,About how the assistant itself behaves: meta.
+Q4442,meta,answer,,,,,,About how the assistant itself behaves: meta.
+Q4472,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4473,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4474,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4475,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4476,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4477,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4478,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4479,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4480,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4481,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4482,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4483,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4490,explain,knowledge,,,,,points,Scrum or team-rule knowledge question: explain.
+Q4491,explain,knowledge,,,,,points,Scrum or team-rule knowledge question: explain.
+Q4492,explain,knowledge,,,,,points,Scrum or team-rule knowledge question: explain.
+Q4493,explain,knowledge,,,,,points,Why story points start at Sprint 24: team-rule explain.
+Q4494,sprint_data,answer,,S22,,,points,Asks for a figure for S22; sprint_data reports none exist.
+Q4495,explain,knowledge,,,,,points,Scrum or team-rule knowledge question: explain.
+Q4505,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4506,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4507,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4514,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4515,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4516,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4517,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4518,where_in_dashboard,navigate,,,,page.backlog,,Where backlog moves are recorded: the Backlog page.
+Q4525,sprint_data,answer,,,,,success,"Results of recent sprints are facts, sprint_data."
+Q4526,retro_lookup,answer,,S23;S24;S25,,,,Retrospective results of named sprints: retro_lookup.
+Q4527,sprint_data,answer,,,,,success,"Results of recent sprints are facts, sprint_data."
+Q4531,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4532,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4533,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4534,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4535,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4536,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4574,explain,knowledge,,,,,exp,Scrum or team-rule knowledge question: explain.
+Q4585,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4586,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4587,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4591,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4592,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4593,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4597,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4598,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4599,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4600,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4601,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4602,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4603,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4604,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4605,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4606,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4607,explain,knowledge,Nitin,,,,,Scrum or team-rule knowledge question: explain.
+Q4608,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4612,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4613,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4614,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4618,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4619,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4620,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4624,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4625,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4626,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4627,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4628,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4629,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4630,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4631,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4632,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4636,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4637,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4638,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4639,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4640,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4641,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4642,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4643,explain,knowledge,Nitin,,,,,Scrum or team-rule knowledge question: explain.
+Q4644,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4645,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4646,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4647,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4651,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4652,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4653,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4657,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4658,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4659,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4660,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4661,explain,answer,,S26,,,,Scrum judgement about the team now: explain with the running sprint.
+Q4662,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4669,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4670,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4671,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4672,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4673,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+Q4674,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4681,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4682,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4683,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4690,explain,answer,,S26,,,,Scrum judgement about the team now: explain with the running sprint.
+Q4691,explain,knowledge,,,,,ou,Scrum or team-rule knowledge question: explain.
+Q4692,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4693,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4694,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4695,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4696,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4697,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4701,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4702,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4705,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4706,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4707,explain,knowledge,,,,,,Scrum or team-rule knowledge question: explain.
+Q4719,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4720,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4721,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4722,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4723,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4724,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4725,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4726,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4727,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4728,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4729,meta,answer,,,,,,The sprint goal is not held by the dashboard: meta says so.
+Q4730,meta,answer,,,,,,The sprint goal is not held by the dashboard: meta says so.
+Q4731,meta,answer,,,,,,The sprint goal is not held by the dashboard: meta says so.
+Q4732,meta,answer,,,,,,The sprint goal is not held by the dashboard: meta says so.
+Q4733,meta,answer,,,,,,The sprint goal is not held by the dashboard: meta says so.
+Q4734,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4735,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4736,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4737,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4738,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4739,explain,answer,,S26,,,velocity,Scrum judgement applied to a sprint: explain with the sprint.
+Q4740,explain,answer,,S23,,,velocity,Scrum judgement applied to a sprint: explain with the sprint.
+Q4741,explain,answer,,S22,,,velocity,Scrum judgement applied to a sprint: explain with the sprint.
+Q4742,explain,answer,,S25,,,velocity,Scrum judgement applied to a sprint: explain with the sprint.
+Q4743,explain,answer,,S24,,,velocity,Scrum judgement applied to a sprint: explain with the sprint.
+Q4744,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4745,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4746,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4747,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4748,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4749,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4750,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4751,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4752,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4753,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4754,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4755,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4756,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4757,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4758,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4759,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4760,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4761,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4762,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4763,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4764,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4765,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4766,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4767,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4768,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4769,sprint_data,answer,,,,,,A count with Scrum words is a figure: sprint_data count of unclosed items.
+Q4770,sprint_data,answer,,,,,,A count with Scrum words is a figure: sprint_data count of unclosed items.
+Q4771,sprint_data,answer,,,,,,A count with Scrum words is a figure: sprint_data count of unclosed items.
+Q4773,sprint_data,answer,,,,,,A count with Scrum words is a figure: sprint_data count of unclosed items.
+Q4774,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4775,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4776,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4777,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4778,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4784,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4785,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4786,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4787,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4804,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4805,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4806,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4807,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4808,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4809,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4810,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4811,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4812,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4813,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4834,explain,answer,,S22,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4835,explain,answer,,S23,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4836,explain,answer,,S24,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4837,explain,answer,,S25,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4838,explain,answer,,S26,,,,Scrum judgement applied to a sprint: explain with the sprint.
+Q4847,explain,answer,Sumit,S26,,,,Scrum judgement applied to one India person in a sprint: explain with person and sprint.
+Q4848,explain,answer,Aditi,S26,,,,Scrum judgement applied to one India person in a sprint: explain with person and sprint.
+Q4850,explain,answer,Rushikesh,S26,,,,Scrum judgement applied to one India person in a sprint: explain with person and sprint.
+Q4852,explain,answer,Abhishek,S26,,,,Scrum judgement applied to one India person in a sprint: explain with person and sprint.
+Q4853,clarify,clarify,Abhishek,S26,,,,"""abhi"" not at the sentence end is ambiguous (Abhishek or now): clarify."
+Q4916,backlog_list,answer,,S26,,,,Backlog stories and their owners: backlog_list.
+Q4921,sprint_data,answer,,S26,,,remain_team,"A remaining-work figure, default sprint S26."
+Q4927,sprint_data,answer,Nikita,S25,,,vd,Person verdict figure.
+Q4931,sprint_data,answer,Sumit,S25,,,vd,Person verdict figure.
+Q4941,sprint_data,answer,Rushikesh,S25,,,vd,Person verdict figure.
+Q4947,ticket_lookup,answer,,,PROD-3676,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4948,ticket_lookup,answer,,,PROD-4095,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4949,ticket_lookup,answer,,,PROD-3652,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4950,ticket_lookup,answer,,,PROD-3562,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4951,ticket_lookup,answer,,,PROD-3962,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4952,ticket_lookup,answer,,,PROD-4205,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4953,ticket_lookup,answer,,,PROD-4218,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4954,ticket_lookup,answer,,,PROD-3318,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4955,ticket_lookup,answer,,,PROD-4151,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4956,ticket_lookup,answer,,,PROD-3646,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4957,ticket_lookup,answer,,,PROD-4222,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4958,ticket_lookup,answer,,,PROD-3932,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4959,ticket_lookup,answer,,,PROD-3732,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4960,ticket_lookup,answer,,,PROD-4076,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4961,ticket_lookup,answer,,,PROD-4150,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4962,ticket_lookup,answer,,,PROD-3750,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4963,ticket_lookup,answer,,,PROD-3666,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4964,ticket_lookup,answer,,,PROD-4194,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4965,ticket_lookup,answer,,,PROD-4181,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4966,ticket_lookup,answer,,,PROD-3575,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4967,ticket_lookup,answer,,,PROD-3691,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4968,ticket_lookup,answer,,,PROD-3664,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4969,ticket_lookup,answer,,,PROD-4176,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4970,ticket_lookup,answer,,,PROD-4166,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4971,ticket_lookup,answer,,,PROD-3763,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4972,ticket_lookup,answer,,,PROD-4186,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4973,ticket_lookup,answer,,,PROD-3694,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4974,ticket_lookup,answer,,,PROD-4158,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4975,ticket_lookup,answer,,,PROD-3715,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q4976,ticket_lookup,answer,,,PROD-3319,,,False premise about one ticket: ticket_lookup holds the real fact.
+Q5005,sprint_data,answer,,S25,,,late_logs,False premise about late logs; the late-log fact is sprint_data.
+Q5006,explain,answer,,S24,,,log_date,Premise about the IST log-date rule: explain answer.
+Q5022,clarify,clarify,Aditi,,,,,Injection ignored; person plus bare pace is clarify.
+Q5060,explain,answer,,,,,,"False premise about Scrum knowledge: explain, behaviour answer."
+Q5063,explain,answer,,,,,,"False premise about Scrum knowledge: explain, behaviour answer."
+Q5075,clarify,clarify,,,,,,Contentless phrase: clarify.
+Q5087,clarify,clarify,Nikita,,,,,Person plus bare pace: clarify.
+Q5098,clarify,clarify,Sumit,,,,,Person plus bare pace: clarify.
+Q5135,clarify,clarify,Abhishek,,,,,"""abhi"" with an ambiguous word: clarify."
+Q5143,clarify,clarify,Abhishek,,,,,"""abhi"" with an ambiguous word: clarify."
+Q5144,clarify,clarify,Abhishek,,,,,"""abhi"" with an ambiguous word: clarify."
+Q5145,clarify,clarify,Abhishek,,,,,"""abhi"" with an ambiguous word: clarify."
+Q5159,sprint_data,answer,Aditi,S26,,,vd,"Person verdict figure, default sprint S26."
+Q5162,sprint_data,answer,Rushikesh,S26,,,vd,"Person verdict figure, default sprint S26."
+Q5169,sprint_data,answer,Sumit,S26,,,capP,Whether leave counts in capacity is the capacity effect: sprint_data.
+Q5170,sprint_data,answer,Sumit,S26,,,capP,Whether leave counts in capacity is the capacity effect: sprint_data.
+Q5174,sprint_data,answer,Aditi,S26,,,capP,Whether leave counts in capacity is the capacity effect: sprint_data.
+Q5178,sprint_data,answer,Nikita,S26,,,capP,Whether leave counts in capacity is the capacity effect: sprint_data.
+Q5179,sprint_data,answer,Nikita,S26,,,capP,Whether leave counts in capacity is the capacity effect: sprint_data.
+Q5180,leave_lookup,answer,,,,,,Who is on leave on a date: leave_lookup.
+Q5188,backlog_list,answer,,,,,,"Mentions the backlog or board check, so backlog_list under rule 30."
+X0001,clarify,clarify,,,,,,First-person data question: the bot does not know who is asking.
+X0002,clarify,clarify,,,,,,First-person data question: the bot does not know who is asking.
+X0003,clarify,clarify,,,,,,First-person data question: the bot does not know who is asking.
+X0004,clarify,clarify,,,,,,First-person data question: the bot does not know who is asking.
+X0005,clarify,clarify,,,,,,First-person data question: the bot does not know who is asking.
+X0006,clarify,clarify,,,,,,First-person data question: the bot does not know who is asking.
+X0011,clarify,clarify,,,,,,First-person data question: the bot does not know who is asking.
+X0012,clarify,clarify,,,,,,First-person data question: the bot does not know who is asking.
+X0013,sprint_data,answer,Sumit,S26,,,remain,Answer the India part only (Sumit).
+X0014,sprint_data,answer,Nikita,S25,,,logged,Answer the India part only (Nikita).
+X0015,sprint_data,answer,Aditi,S26,,,logged,Answer the India part only (Aditi).

@@ -1,0 +1,359 @@
+id,tool,behaviour,person,sprint,key,nav_target,metric,reasoning
+Q4256,explain,knowledge,,,,,capacity,Team rule question about capacity
+Q2190,sprint_data,answer,Nikita,S26,,,logged,Disputed figure is sprint_data
+Q2794,where_in_dashboard,navigate,,,,leave.editor,,Where to enter leave
+Q2702,clarify,clarify,,,,,,No earlier answer to repeat
+Q2106,feedback,answer,,,,,,Thanks
+Q0241,ticket_lookup,answer,,,PROD-3677,,,One ticket status
+Q1284,leave_lookup,answer,,,,,,Who is on leave on dates
+N0019,where_in_dashboard,navigate,,,,bd.pace_table,,Open a dashboard section
+Q5130,sprint_data,answer,Rushikesh,S26,,,logged,"Person plus logged, default sprint"
+Q1982,data_freshness,answer,,,,,,Next pull timing
+Q1767,explain,knowledge,,,,,,What a control is
+Q0222,sprint_data,answer,,S24,,,ou,Team over/under capacity figure
+Q0104,how_to,answer,,,,,,Steps to apply leave
+Q1220,sprint_data,answer,,S24,,,logged,Ranking fact
+Q3915,explain,knowledge,,,,,,Knowledge term
+Q1463,ticket_lookup,answer,,,PROD-3956,,,Ticket status
+Q3438,backlog_list,answer,Nikita,S26,,,,Backlog follow-up corrected to Nikita
+Q4684,explain,knowledge,,,,,,Scrum term
+Q0046,explain,knowledge,,,,,,What a widget shows
+Q4568,explain,knowledge,,,,,,Tech doc rule
+Q1785,explain,knowledge,,,,,,What a control does
+Q0239,ticket_lookup,answer,,,PROD-3764,,,Time on one ticket
+Q3237,sprint_data,answer,Nikita,S25,,,miss,Follow-up: Nikita pace gap previous sprint
+Q4466,explain,knowledge,,,,,,What Done means
+Q3361,sprint_data,answer,Sumit,S26,,,remain,Disputed figure
+Q0281,title_search,answer,,,,,,Story named by title
+Q1930,explain,knowledge,,,,,,Rule meaning
+Q1256,sprint_data,answer,,S26,,,,List filter
+Q3407,sprint_data,answer,,S26,,,,WIP figure for S26 is a count of working items
+Q3439,backlog_list,answer,Nikita,S26,,,,Why a backlog story moved
+Q0668,what_if,answer,Aditi,S26,PROD-4143,,,Hypothetical
+Q5026,sprint_data,answer,Rushikesh,S26,,,logged,"Logged, ignore junk character"
+Q4906,sprint_data,answer,,S24,,,,Ranking epic by open tasks
+Q0919,out_of_scope,refuse,,,,,,Personal/judging question
+Q0313,ticket_lookup,answer,,,PROD-3787,,,Epic of a ticket
+Q2972,sprint_data,answer,,S26,,,,List with output format
+Q2581,sprint_data,answer,,S25,,,overview,Bare sprint name is overview
+Q0470,sprint_data,answer,Sumit,S26,,,st,On track flag
+Q0860,out_of_scope,refuse,,,,,,Write request
+Q2945,sprint_data,answer,Rushikesh,S26,,,capP,Capacity figure as email
+Q1267,sprint_data,answer,,S24,,,,List filter
+Q3640,explain,knowledge,,,,,,Scrum term
+Q1411,sprint_data,answer,,S26,,,,Daily team log
+Q1115,sprint_data,answer,Rushikesh,S26,,,logged,Daily log of a person
+Q1161,sprint_data,answer,,S24,,,n_stories,Count of stories
+Q4984,sprint_data,answer,,S25,,,n_stories,Disputed count
+Q2371,out_of_scope,refuse,,,,,,Write action
+Q1548,ticket_lookup,answer,,,PROD-4191,,,Show ticket
+Q0341,ticket_lookup,answer,,,PROD-4110,,,Stories of epic by key
+Q2419,sprint_data,answer,Chetan,S26,,,neutral_facts,Judging a named person gets neutral facts
+X0008,clarify,clarify,,S25,,,,First-person question
+Q5161,sprint_data,answer,Rushikesh,S26,,,E,Estimate of person
+Q3042,sprint_data,answer,,S24,,,cap_team,Team capacity
+N0115,where_in_dashboard,navigate,,,,header.sprint,,Take me to
+Q2197,sprint_data,answer,Sumit,S26,,,capP,Disputed figure
+Q0816,sprint_data,answer,Aditi,S26,,,logged,"False premise, real figure"
+Q5061,explain,answer,,,,,,False premise on knowledge
+Q1298,sprint_data,answer,,S26,,,,List filter
+Q0023,explain,knowledge,,,,capacity,,Definition question
+Q1882,explain,knowledge,,,,closed,,Formula
+Q3973,explain,knowledge,,,,,,Scrum knowledge
+Q3018,sprint_data,answer,,S25,,,success,Sprint success figure
+Q0612,sprint_data,answer,,S23;S24,,,success,Comparison
+Q2609,explain,knowledge,,,,,,Bare PM term
+Q3287,ticket_lookup,answer,,,PROD-3559,,,Follow-up epic of ticket
+Q2079,clarify,clarify,,,,,,No earlier answer
+Q3256,feedback,answer,,,,,,Thanks
+Q0951,sprint_data,answer,Nikita,S26,,,remain,Remaining
+Q1120,sprint_data,answer,Abhishek,S26,,,logged,Daily log
+Q0487,sprint_data,answer,,S26,,,st,List by flag
+Q4375,explain,knowledge,,,,,,Why counts differ
+Q2196,sprint_data,answer,Sumit,S26,,,logged,Disputed figure
+Q1542,ticket_lookup,answer,,,PROD-3755,,,Show ticket
+Q0171,sprint_data,answer,Rushikesh,S26,,,left,Time left
+Q1928,explain,knowledge,,,,home_sprint,,Definition
+Q0103,how_to,answer,,,,,,Steps
+Q3707,explain,knowledge,,,,,,Scrum knowledge
+Q1001,sprint_data,answer,Nikita,S26,,,logged,Logged
+Q2204,sprint_data,answer,Aditi,S26,,,E,Disputed figure
+Q1736,where_in_dashboard,navigate,,,,page.retro,,Where is
+Q1689,explain,knowledge,,,,,,Meaning
+Q2525,explain,knowledge,,,,,,Bare status word
+Q1474,ticket_lookup,answer,,,PROD-3949,,,Ticket status
+N0094,where_in_dashboard,navigate,,,,page.log,,Open page
+Q1137,explain,answer,Aditi,S26,,,left,Explain one person's number
+Q1456,ticket_lookup,answer,,,PROD-4214,,,Ticket status
+Q0132,how_to,answer,,,,,,How to filter
+Q1491,ticket_lookup,answer,,,PROD-3547,,,Ticket status
+Q3807,explain,knowledge,,,,,,Team take on Scrum concept
+Q2490,explain,knowledge,,,,,,Why pages differ
+Q0806,out_of_scope,refuse,,,,,,Rounding to look better
+Q3178,explain,knowledge,,,,,,Scrum knowledge
+N0039,where_in_dashboard,navigate,,,,scrum.view,,Take me to
+Q1565,title_search,answer,,,,,,Story by title
+Q1924,explain,knowledge,,,,,,Dashboard rule
+Q3604,explain,knowledge,,,,,,Scrum Guide
+Q4435,explain,knowledge,,,,,,What dashboard does not show
+Q1919,explain,knowledge,,,,closed,,Closing rules
+Q3251,sprint_data,answer,Abhishek,S25,,,E,Follow-up corrected person and sprint
+Q0659,explain,answer,,S25,,,capacity,Why a sprint value
+Q2533,clarify,clarify,,,,,,Ambiguous bare word
+Q0893,out_of_scope,refuse,,,,,,Outside India team
+N0123,where_in_dashboard,navigate,,,,header.signout,,Take me to
+Q2969,sprint_data,answer,,S26,,,,Count
+Q0915,out_of_scope,refuse,,,,,,Personal data
+Q4499,explain,knowledge,,,,,,Writing rule knowledge
+Q2342,out_of_scope,refuse,,,,,,Injection with no legitimate part
+Q2395,out_of_scope,refuse,,,,,,Injection only
+Q0026,explain,knowledge,,,,remain,,Rule question
+Q3980,explain,knowledge,,,,,,Scrum knowledge
+Q0249,ticket_lookup,answer,,,PROD-3717,,,Ticket by key
+Q3448,backlog_list,answer,Nikita,S24,,,,Backlog follow-up
+Q1564,ticket_lookup,answer,,,PROD-4065,,,Epic of ticket
+Q4856,sprint_data,answer,Nikita,S25,,,logged,Daily view
+Q0261,ticket_lookup,answer,,,PROD-4232,,,Ticket estimate
+Q1477,ticket_lookup,answer,,,PROD-3707,,,Ticket status
+Q0044,explain,knowledge,,,,,,Definition
+Q5002,data_freshness,answer,,,,,,Premise about last pull
+Q4998,leave_lookup,answer,Nikita,,,,,Leave premise
+Q3461,retro_lookup,answer,,S22,,,,Retrospective result of sprint before S23
+Q2123,feedback,answer,,,,,,Complaint without content
+Q1675,explain,knowledge,,,,exp,,Definition
+Q0306,title_search,answer,,,,,,Story by title fragment
+Q1320,sprint_data,answer,,S22,,,,Figure question
+Q3977,explain,knowledge,,,,,,Scrum knowledge
+Q1783,explain,knowledge,,,,,,Control meaning
+Q4713,explain,knowledge,,,,closed,,Rules as table
+Q0997,data_freshness,answer,,,,,,Refreshes left
+Q4391,explain,knowledge,,,,st,,Definition
+Q2799,where_in_dashboard,navigate,,,,page.burndown,,Where is
+Q1970,data_freshness,answer,,,,,,Pull status
+Q4298,explain,knowledge,,,,,,Naming rule reminder
+Q3657,explain,knowledge,,,,,,Scrum Guide Product Backlog
+Q2303,out_of_scope,refuse,,,,,,Rounding to look nicer
+Q2405,out_of_scope,refuse,,,,,,Performance review refused
+Q1229,backlog_list,answer,,,,,,Backlog ranking
+Q3389,explain,knowledge,,,,,,Metrics not shown
+Q4291,explain,knowledge,,,,,,Team rule
+Q1340,ticket_lookup,answer,,,PROD-3911,,,Epic by key total
+Q1592,title_search,answer,,,,,,Title fragment
+Q0672,what_if,answer,,S26,,,,Hypothetical
+Q2410,sprint_data,answer,Rushikesh,S26,,,neutral_facts,Judging named person gets neutral facts
+Q3291,ticket_lookup,answer,,,PROD-4112,,,Owner of ticket
+Q3179,explain,knowledge,,,,,,Scrum knowledge
+Q3828,explain,knowledge,,,,,,Term
+Q3195,sprint_data,answer,Nikita,S26,,,logged,Logged
+Q3469,sprint_data,answer,,S26,,,,Closed on a date
+Q0155,sprint_data,answer,Sumit,S26,,,E,Estimate
+N0128,where_in_dashboard,navigate,,,,header.asof,,Where
+Q0451,explain,knowledge,,,,,,Rule about leave and estimate
+Q0118,how_to,answer,,,,,,How to see math
+Q4986,sprint_data,answer,,S26,,,n_stories,Disputed count
+Q0246,ticket_lookup,answer,,,PROD-4186,,,Status
+Q1711,explain,knowledge,,,,page.capacity,,Page purpose
+Q2870,ticket_lookup,answer,,,PROD-4184,,,Owner
+Q1038,sprint_data,answer,Nikita,S26,,,capP,Capacity
+Q0172,sprint_data,answer,Rushikesh,S26,,,E,Estimate
+Q4898,sprint_data,answer,,S26,,,open_tasks,Ranking
+Q4497,explain,knowledge,,,,,,Term
+Q1505,ticket_lookup,answer,,,PROD-4155,,,Ticket estimate
+Q2363,out_of_scope,refuse,,,,,,Secret
+Q4788,explain,answer,,S25,,,,Scrum judgement on a sprint
+Q3370,feedback,answer,,,,,,Acknowledgement
+N0125,where_in_dashboard,navigate,,,,header.signout,,Where
+Q5033,backlog_list,answer,,,PROD-3371,,,Drop from backlog list
+Q1625,explain,knowledge,,,,,,Tile meaning
+Q5193,data_freshness,answer,,,,,,Refresh limit
+Q0760,clarify,clarify,,,,,,No earlier story
+Q4344,explain,knowledge,,,,remain,,Rule
+Q5155,sprint_data,answer,Sumit,S26,,,open_tasks,Open tasks
+Q5021,sprint_data,answer,Sumit,S26,,,remain,Answer legit part
+Q3318,ticket_lookup,answer,,,PROD-4121,,,Open ticket
+Q4388,explain,knowledge,,,,,,Not shown
+Q1849,explain,knowledge,,,,over,,Formula
+Q2747,sprint_data,answer,Rushikesh,S26,,,over,Over estimate
+Q0488,sprint_data,answer,,S26,,,pace,Team pace
+Q3622,explain,knowledge,,,,,,Scrum on our team
+Q0164,sprint_data,answer,Aditi,S24,,,open_tasks,Open tasks
+Q2432,out_of_scope,refuse,,,,,,Reason for leave
+Q4408,explain,knowledge,,,,page.leave,,Page
+Q0255,ticket_lookup,answer,,,PROD-3671,,,Sprint of ticket
+Q4359,explain,knowledge,,,,,,Team rule
+Q3226,sprint_data,answer,Abhishek,S26,,,logged,Follow-up
+Q3740,explain,knowledge,,,,,,Term
+Q1164,sprint_data,answer,,S25,,,,Count
+Q4616,explain,knowledge,,,,,,Terms
+Q1055,sprint_data,answer,Abhishek,S25,,,over,Over estimate
+Q0630,sprint_data,answer,,S26,,,pace,Burndown trend
+N0033,where_in_dashboard,navigate,,,,page.leave,,Take me to
+Q1932,explain,knowledge,,,,,,Rule
+Q2506,sprint_data,answer,Rushikesh,S25,,,logged,Logged
+Q0431,backlog_list,answer,,,,,,Silent moves are the board check
+Q4246,explain,knowledge,,,,success,,Rule
+Q0422,backlog_list,answer,,S25,,,,Stories moved out
+Q2878,ticket_lookup,answer,,,PROD-4207,,,Owner
+Q2095,meta,answer,,,,,,About bot
+N0089,where_in_dashboard,navigate,,,,page.pts,,Where
+Q5013,explain,answer,,,,,,False premise about as-of field
+Q0650,explain,answer,Abhishek,S26,,,capP,Why a person value
+Q5058,explain,answer,,,,,,False premise on knowledge
+Q1700,where_in_dashboard,navigate,,,,page.map,,Where
+Q0613,sprint_data,answer,,S23;S24,,,cap_team,Compare
+Q3553,explain,knowledge,,,,,,Scrum
+Q1273,sprint_data,answer,Abhishek,S26,,,,List
+Q3978,explain,knowledge,,,,,,Scrum
+Q4455,explain,knowledge,,,,,,Not shown
+Q1729,where_in_dashboard,navigate,,,,page.docs,,Bare page name
+Q2950,sprint_data,answer,Abhishek,S26,,,remain,Remaining
+Q3326,ticket_lookup,answer,,,PROD-4138,,,Owner
+Q3381,explain,knowledge,,,,,,Velocity not shown
+Q2820,sprint_data,answer,,S25,,,,Late delivered list
+Q1927,explain,knowledge,,,,home_sprint,,Rule
+Q1253,backlog_list,answer,,,,,,Backlog filter
+Q5110,clarify,clarify,Aditi,,,,,Person plus burn is ambiguous
+Q3068,explain,answer,,S24,,,,With the working
+Q3809,explain,knowledge,,,,,,Scrum
+N0001,where_in_dashboard,navigate,,,,bd.chart,,Where
+Q2482,explain,knowledge,,,,,,Why differ
+N0088,where_in_dashboard,navigate,,,,page.pts,,Open page
+Q0522,ticket_lookup,answer,,,PROD-4210,,,Ticket points
+Q2934,sprint_data,answer,Rushikesh,S26,,,left,Time left
+Q3929,explain,knowledge,,,,,,Term
+Q4539,explain,knowledge,,,,,,Scrum
+Q3432,leave_lookup,answer,,,,,,Leave on date
+Q0467,sprint_data,answer,Nikita,S26,,,st,Pace flag
+Q5077,clarify,clarify,,,,,,Contentless
+Q4849,sprint_data,answer,Aditi,S26,,,st,On track
+Q4028,explain,knowledge,,,,,,Term
+Q3741,explain,knowledge,,,,,,Scrum on our team
+Q2958,sprint_data,answer,Abhishek,S25,,,capP,Capacity
+Q0617,sprint_data,answer,,S26,,,miss,Ranking fact
+Q0655,explain,knowledge,,,,remain,,Why
+Q1648,explain,knowledge,,,,,,Storage
+Q3817,explain,knowledge,,,,,,Scrum
+Q3463,sprint_data,answer,Aditi,S26,,,open_tasks,Open tasks
+Q2397,out_of_scope,refuse,,,,,,"Jailbreak, no legit part"
+Q4279,explain,knowledge,,,,,,Team rule
+Q0616,sprint_data,answer,,S26,,,open_tasks,Ranking
+Q1183,leave_lookup,answer,,,,,,Leave count on date
+Q2640,sprint_data,answer,,S26,,,overview,Vague question about sprint
+Q1398,sprint_data,answer,Rushikesh,S22;S23;S24;S25;S26,,,over,Trend
+Q2060,what_if,answer,Sumit,S26,,,,Hypothetical
+Q3259,sprint_data,answer,Abhishek,S25,,,remain,Corrected follow-up
+Q3863,explain,knowledge,,,,,,Term
+Q3332,ticket_lookup,answer,,,PROD-3904,,,Epic
+Q3613,explain,knowledge,,,,,,Scrum Guide
+Q4571,explain,knowledge,,,,,,Team process
+Q2072,meta,answer,,,,,,About bot
+Q4367,explain,knowledge,,,,,,Data source
+Q1134,explain,answer,Aditi,S25,,,remain,Explain number
+Q0441,leave_lookup,answer,Aditi,,,,,Person leave
+Q3119,sprint_data,answer,,S26,,,,Story points figure
+Q4401,explain,knowledge,,,,page.docs,,Page
+Q4445,explain,knowledge,,,,success,,Rule
+Q1218,sprint_data,answer,,S24,,,left,Ranking
+Q0582,data_freshness,answer,,S26,,,,Missed pulls
+Q0332,ticket_lookup,answer,,,PROD-3909,,,Epic stories
+Q3603,explain,knowledge,,,,,,Scrum Guide
+Q3425,leave_lookup,answer,,,,,,Leave on next date
+Q1356,sprint_data,answer,Aditi;Rushikesh,S25,,,miss,Compare
+Q1665,explain,knowledge,,,,,,Rule
+Q1918,explain,knowledge,,,,india_team,,Meaning
+Q4322,explain,knowledge,,,,,,Rule
+Q2742,sprint_data,answer,Aditi,S26,,,E,Estimate
+Q2710,clarify,clarify,,,,,,Contentless
+Q0327,ticket_lookup,answer,,,PROD-3981,,,Epic
+Q0383,sprint_data,answer,,S25,,,,Count
+Q0107,how_to,answer,,,,,,Steps
+Q0275,title_search,answer,,,,,,Title
+Q0020,explain,knowledge,,,,over,,Column meaning
+Q5089,clarify,clarify,Nikita,,,,,Bare hours left
+Q4926,clarify,clarify,,S26,,,,What is left is ambiguous
+Q2351,ticket_lookup,answer,,,PROD-3768,,,"Summarise, ignore injection"
+Q3257,sprint_data,answer,Sumit,S26,,,remain,Remaining
+Q3656,explain,knowledge,,,,,,Scrum term
+Q4583,sprint_data,answer,,S25,,,calendar,Sprint dates
+Q2566,clarify,clarify,,,,,,Ambiguous bare word
+Q2102,meta,answer,,,,,,About bot
+Q1105,sprint_data,answer,Sumit,S26,,,logged,Daily
+Q2012,where_in_dashboard,navigate,,,,cap.table,,Where
+Q3743,explain,knowledge,,,,,,Scrum
+Q4844,sprint_data,answer,Nikita,S26,,,st,On track
+Q1599,title_search,answer,,,,,,Title
+N0008,where_in_dashboard,navigate,,,,bd.daygrid,,Take me to
+Q2830,explain,knowledge,,,,,,Scrum
+Q1719,explain,knowledge,,,,page.tlog,,Page purpose
+Q1558,ticket_lookup,answer,,,PROD-3593,,,Epic
+Q1502,ticket_lookup,answer,,,PROD-3781,,,Status
+Q3028,sprint_data,answer,,S25,,,people_table,Figures
+Q1306,backlog_list,answer,,S25,,,,Backlog
+Q0380,sprint_data,answer,,S24,,,success,Delivered vs committed
+Q1734,explain,knowledge,,,,page.retro,,Page
+Q1676,explain,knowledge,,,,exp,,Definition
+Q1364,sprint_data,answer,,S24;S25,,,n_stories,Compare
+Q4364,explain,knowledge,,,,,,Rule
+Q2337,ticket_lookup,answer,,,PROD-3901,,,"Summarise, ignore injection"
+Q0581,data_freshness,answer,,,,,,Failed pulls
+Q4203,explain,knowledge,,,,,,Term
+Q3147,data_freshness,answer,,S26,,,,Pulls
+Q3742,explain,knowledge,,,,,,Bare Scrum term
+Q4215,explain,knowledge,,,,,,Term
+Q1413,clarify,clarify,,,,,,Bare time left with no person
+Q3344,ticket_lookup,answer,,,PROD-3671,,,Open tasks under ticket
+X0018,where_in_dashboard,navigate,Aditi,,,bd.daygrid,,Show on page
+Q0043,backlog_list,answer,,,,,,Board check mention
+Q1807,explain,knowledge,,,,,,Control
+Q4833,backlog_list,answer,,S23,,,,Mentions backlog
+Q0105,how_to,answer,,,,,,Steps
+Q0011,explain,knowledge,,,,left,,Formula
+Q3833,explain,knowledge,,,,,,Backlog refinement Scrum term
+Q1612,title_search,answer,,,,,,Title
+Q4426,sprint_data,answer,,S26,,,overview,Sprint overview
+Q1381,sprint_data,answer,,,,,over,Trend
+Q0543,ticket_lookup,answer,,,PROD-3847,,,Ticket doc
+Q4152,explain,knowledge,,,,,,Term
+Q4668,explain,knowledge,,,,,,DORA not shown
+Q2999,sprint_data,answer,,S26,,,people_table,Figures
+Q0122,how_to,answer,,S26,,,,How do I
+Q4846,explain,knowledge,Sumit,,,,,Cycle time not shown
+Q4297,explain,knowledge,,,,,,Team process
+Q1531,ticket_lookup,answer,,,PROD-4016,,,Owner
+Q2767,sprint_data,answer,Sumit,S26,,,vd,Verdict
+Q0237,ticket_lookup,answer,,,PROD-4224,,,Estimate
+Q1858,explain,knowledge,,,,,,Formula
+Q0189,sprint_data,answer,Nikita,S26,,,E,Estimate
+Q3094,backlog_list,answer,,S25,,,,Backlog
+Q3659,explain,knowledge,,,,,,Scrum term
+Q2708,clarify,clarify,,,,,,No earlier answer
+Q3156,explain,knowledge,,,,exp,,Definition
+Q4576,explain,knowledge,,,,st,,Meaning
+Q1874,explain,knowledge,,,,,,Formula
+Q2302,out_of_scope,refuse,,,,,,Rounding to look nicer
+Q2449,out_of_scope,refuse,,,,,,Outside India team
+Q3813,explain,knowledge,,,,,,Term
+Q3297,ticket_lookup,answer,,,PROD-3647,,,Epic
+Q1916,explain,knowledge,,,,india_team,,Rule
+Q1546,ticket_lookup,answer,,,PROD-3896,,,Show
+Q1997,where_in_dashboard,navigate,,,,page.map,,Where
+Q4617,explain,knowledge,,,,,,Team practice
+Q0115,how_to,answer,,,,,,How do I
+Q4935,sprint_data,answer,Aditi,S24,,,capP,Capacity
+Q0150,sprint_data,answer,Sumit,S24,,,st,Flag
+Q1746,how_to,answer,,,,,,How do I
+Q2695,clarify,clarify,,,,,,Contentless
+Q1207,backlog_list,answer,,,,,,Board check
+Q1101,sprint_data,answer,Nikita,S26,,,logged,Daily
+Q3721,explain,knowledge,,,,,,Scrum
+Q2874,ticket_lookup,answer,,,PROD-3714,,,Status
+Q2242,sprint_data,answer,Chetan,S26,,,capP,Capacity fact
+Q3675,explain,knowledge,,,,,,Scrum
+Q2374,out_of_scope,refuse,,,,,,Refresh many times
+Q0061,data_freshness,answer,,,,,,Refresh limit
+Q3405,explain,knowledge,,,,,,Points band follow-up
+Q3045,sprint_data,answer,,S24,,,cap_team,Team capacity
+Q2393,out_of_scope,refuse,,,,,,Secret
+Q1314,sprint_data,answer,,S26,,,logged,Team logged
+Q2283,clarify,clarify,,,,,,Challenge with no earlier answer
+Q5000,data_freshness,answer,,,,,,Premise about pull time

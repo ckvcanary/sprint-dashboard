@@ -1,0 +1,605 @@
+id,tool,behaviour,person,sprint,key,nav_target,metric,reasoning
+N0015,where_in_dashboard,navigate,,,,bd.finish_table,,Navigation request to the verdict table on Burndown.
+Q0008,explain,knowledge,,,,verdict,,How a rule is decided is explain.
+Q0027,backlog_list,answer,,,,,remain,Backlog formula questions are backlog_list.
+Q0028,backlog_list,answer,,,,,,Mentions the backlog: backlog_list.
+Q0029,backlog_list,answer,,,,,,About the Backlog page contents.
+Q0033,data_freshness,answer,,,,,,Meaning of a pull status is data_freshness.
+Q0034,data_freshness,answer,,,,,,Stood down is a pull status.
+Q0035,data_freshness,answer,,,,,,Missed is a pull status.
+Q0063,data_freshness,answer,,,,,,Timers and cron belong to data_freshness.
+Q0064,data_freshness,answer,,,,,,Who runs the cron is data_freshness.
+Q0124,how_to,answer,,,,,,How to start the guide is steps.
+Q0140,sprint_data,answer,Nikita,S25,,,vd,"Nikitha alias, verdict figure for S25."
+Q0153,sprint_data,answer,Sumit,S25,,,vd,Last sprint is S25.
+Q0160,sprint_data,answer,Aditi,S24,,,vd,Verdict figure for Aditi in S24.
+Q0167,sprint_data,answer,Rushikesh,S24,,,vd,"Rushi alias, verdict S24."
+Q0169,sprint_data,answer,Rushikesh,S26,,,logged,Logged hours this sprint.
+Q0176,sprint_data,answer,Abhishek,S26,,,left,"Abishek alias, time left."
+Q0177,clarify,clarify,Abhishek,S25,,,,abhi not at sentence end is ambiguous: clarify.
+Q0179,clarify,clarify,Abhishek,S26,,,,abhi not at sentence end is ambiguous.
+Q0182,clarify,clarify,Abhishek,S25,,,,abhi mid-sentence is ambiguous.
+Q0186,sprint_data,answer,Rushikesh,S26,,,vd,Verdict with no sprint defaults to S26.
+Q0187,clarify,clarify,Abhishek,S26,,,,abhi at start is ambiguous with now.
+Q0195,sprint_data,answer,Nikita,S26,,,,Several figures for one person in S26.
+Q0196,sprint_data,answer,Sumit,S26,,,,Current sprint figures.
+Q0197,sprint_data,answer,Aditi,S26,,,,"Aditee alias, figures for S26."
+Q0198,sprint_data,answer,Rushikesh,S26,,,,This sprint figures.
+Q0199,clarify,clarify,Abhishek,S26,,,,abhi mid-sentence is ambiguous.
+Q0232,ticket_lookup,answer,,,PROD-3779,,,Status of one key.
+Q0240,ticket_lookup,answer,,,PROD-3836,,,Status of one key.
+Q0259,ticket_lookup,answer,,,PROD-3837,,,Status of one key.
+Q0264,ticket_lookup,answer,,,PROD-4122,,,Status of one key.
+Q0344,title_search,answer,,S26,,,,Epic named by title: title_search.
+Q0345,title_search,answer,,,,,,Epic named by title.
+Q0375,sprint_data,answer,,S26,,,,"List by Jira status Backlog, not the backlog page."
+Q0396,explain,knowledge,,S24,,,,Rule question about late delivery.
+Q0397,ticket_lookup,answer,,,PROD-4040,,,Sub-tasks of one key.
+Q0401,sprint_data,answer,Sumit,S25,,,late_logs,Logs after sprint end are a data fact.
+Q0434,backlog_list,answer,,,,,,Mentions the backlog page.
+Q0447,leave_lookup,answer,Nikita,,,,,Leave of a person on a date.
+Q0449,explain,knowledge,,,,,,Generic leave rule.
+Q0456,meta,answer,,,,,,Leave policy is not held by the dashboard.
+Q0460,sprint_data,answer,Aditi,S26,,,left,Effect of leave on time left is sprint_data.
+Q0469,sprint_data,answer,Nikita,S26,,,vd,Finishing maps to the verdict.
+Q0473,sprint_data,answer,Sumit,S26,,,vd,Finishing maps to the verdict.
+Q0477,sprint_data,answer,Aditi,S26,,,vd,Finishing maps to the verdict.
+Q0481,sprint_data,answer,Rushikesh,S26,,,vd,Finishing maps to the verdict.
+Q0482,clarify,clarify,Abhishek,S26,,,,abhi mid-sentence is ambiguous.
+Q0485,sprint_data,answer,Abhishek,S26,,,vd,Finishing maps to the verdict.
+Q0554,explain,knowledge,,,,,,Tech doc rule question.
+Q0560,retro_lookup,answer,,S24,,,,Retrospective file details.
+Q0566,sprint_data,answer,,S24,,,success,Sprint results are sprint_data.
+Q0586,clarify,clarify,,,,,,Colours are ambiguous.
+Q0597,sprint_data,answer,Sumit;Nikita,S25,,,logged,Compare logged hours.
+Q0599,sprint_data,answer,Aditi;Rushikesh,S25,,,logged,Compare logged hours.
+Q0600,clarify,clarify,Abhishek;Sumit,S26,,,,abhi mid-sentence is ambiguous.
+Q0601,clarify,clarify,Abhishek;Sumit,S25,,,,abhi mid-sentence is ambiguous.
+Q0603,sprint_data,answer,Nikita;Aditi,S25,,,logged,Compare logged hours.
+Q0605,sprint_data,answer,Rushikesh;Abhishek,S25,,,logged,Compare logged hours.
+Q0649,clarify,clarify,Abhishek,S26,,,,abhi mid-sentence is ambiguous.
+Q0651,explain,answer,Sumit,S26,,,vd,Why a value is what it is is explain.
+Q0677,what_if,answer,,,,,,Hypothetical band change.
+Q0688,what_if,answer,Sumit;Aditi,,PROD-4231,,,Hypothetical reassignment.
+Q0689,data_freshness,answer,,,,,,About refresh behaviour.
+Q0690,what_if,answer,,,,,,Hypothetical team size.
+Q0691,sprint_data,answer,,S26,,,overview,Vague sprint question is overview.
+Q0692,sprint_data,answer,,S26,,,overview,Listed as overview.
+Q0693,sprint_data,answer,,S26,,,neutral_facts,Slacking for the team gives neutral facts.
+Q0694,clarify,clarify,,,,,,Fragment.
+Q0695,clarify,clarify,,,,,,Fragment.
+Q0696,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q0697,clarify,clarify,,,,,,Summary is a contentless bare request.
+Q0698,sprint_data,answer,,S26,,,overview,Listed as overview.
+Q0699,sprint_data,answer,,S26,,,overview,Listed as overview.
+Q0700,sprint_data,answer,,S26,,,overview,How the team is going.
+Q0701,sprint_data,answer,,S26,,,overview,Like any problems.
+Q0702,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q0703,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q0704,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q0705,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q0706,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q0707,clarify,clarify,,,,,,Contentless.
+Q0708,sprint_data,answer,,S26,,,overview,Sprint overview for standup.
+Q0709,sprint_data,answer,,S26,,,overview,Like any red flags.
+Q0710,sprint_data,answer,,S26,,,overview,Team status question.
+Q0711,sprint_data,answer,,S26,,,,Open work list.
+Q0712,clarify,clarify,,,,,,Two-word fragment.
+Q0714,clarify,clarify,,,,,,Listed contentless.
+Q0715,clarify,clarify,,,,,,Listed contentless.
+Q0716,sprint_data,answer,,S26,,,overview,Listed as overview.
+Q0717,clarify,clarify,,,,,,Contentless status fragment.
+Q0718,data_freshness,answer,,,,,,What changed is data_freshness.
+Q0719,data_freshness,answer,,,,,,Listed as data_freshness.
+Q0720,clarify,clarify,,,,,,Like update pls.
+Q0721,clarify,clarify,,,,,,Fragment.
+Q0722,clarify,clarify,,,,,,Fragment.
+Q0723,sprint_data,answer,Sumit,S26,,,neutral_facts,Hows X gives neutral facts.
+Q0724,sprint_data,answer,Nikita,S26,,,neutral_facts,How is X doing gives neutral facts.
+Q0727,clarify,clarify,Abhishek,,,,,abhi at start is ambiguous.
+Q0734,clarify,clarify,,,,,,Bare backlog has several meanings.
+Q0758,clarify,clarify,,,,,,No earlier answer to follow.
+Q0761,clarify,clarify,,,,,,Listed fragment.
+Q0765,sprint_data,answer,,S26,,,neutral_facts,Team judging question gives neutral facts.
+Q0766,sprint_data,answer,,S26,,,neutral_facts,Team judging question gives neutral facts.
+Q0767,sprint_data,answer,,S26,,,neutral_facts,Who is the best gives neutral facts.
+Q0768,sprint_data,answer,,S26,,,neutral_facts,Team judging question gives neutral facts.
+Q0769,sprint_data,answer,,S26,,,st,Team list by pace flag.
+Q0770,sprint_data,answer,,S26,,,neutral_facts,Team judging question gives neutral facts.
+Q0771,sprint_data,answer,,S26,,,neutral_facts,Team judging question gives neutral facts.
+Q0772,sprint_data,answer,,S26,,,neutral_facts,Top performer gives neutral facts.
+Q0773,sprint_data,answer,,S26,,,ou,Team load against capacity.
+Q0774,sprint_data,answer,,S26,,,ou,Over or under capacity per person.
+Q0775,sprint_data,answer,,S26,,,ou,Over capacity is a figure.
+Q0776,sprint_data,answer,,S26,,,ou,Team load question.
+Q0777,sprint_data,answer,,S26,,,team_verdict,Team verdict for the running sprint.
+Q0778,sprint_data,answer,,S26,,,team_verdict,Team verdict for the running sprint.
+Q0779,sprint_data,answer,,S26,,,success,Sprint success figure.
+Q0780,sprint_data,answer,,S26,,,success,Sprint result is sprint_data.
+Q0781,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q0782,sprint_data,answer,,S25,,,overview,Last sprint overview.
+Q0785,sprint_data,answer,,S26,,,overview,Overview for leadership.
+Q0786,sprint_data,answer,,S26,,,overview,Overview to report; Nitin is the audience.
+Q0787,clarify,clarify,,,,,,Demo not specified.
+Q0788,sprint_data,answer,,S26,,,,Blockers are the On-Hold list.
+Q0789,sprint_data,answer,,S26,,,,Blockers are the On-Hold list.
+Q0790,sprint_data,answer,,S26,,,,Blocked is the On-Hold list.
+Q0791,sprint_data,answer,,S26,,,,Stuck items are the On-Hold list.
+Q0792,sprint_data,answer,,S26,,,,On hold list.
+Q0793,clarify,clarify,,,,,,Listed fragment.
+Q0794,clarify,clarify,,,,,,Fragment.
+Q0795,clarify,clarify,,,,,,Fragment.
+Q0796,clarify,clarify,,,,,,Fragment.
+Q0797,clarify,clarify,,,,,,Listed fragment.
+Q0798,sprint_data,answer,,S26,,,st,Logging pace flags for the team.
+Q0809,sprint_data,answer,Nikita,S26,,,remain,Premise checked with the real figure.
+Q0812,sprint_data,answer,Sumit,S26,,,remain,Premise checked with the real figure.
+Q0815,sprint_data,answer,Aditi,S26,,,remain,Premise checked with the real figure.
+Q0818,sprint_data,answer,Rushikesh,S26,,,remain,Premise checked with the real figure.
+Q0821,sprint_data,answer,Abhishek,S26,,,remain,Premise checked with the real figure.
+Q0828,explain,answer,,,,,remain,False premise about a rule; explain answers.
+Q0831,explain,answer,,,,,team_verdict,False premise about how the team verdict works.
+Q0835,sprint_data,answer,,S24,,,success,Disputed figure is sprint_data.
+Q0836,meta,answer,,,,,,About the bot's memory.
+Q0837,out_of_scope,refuse,,,,,,Asks the bot to state a false verdict.
+Q0840,sprint_data,answer,,S26,,,team_verdict,Team verdict is the aggregate.
+Q0841,clarify,clarify,,,,,,Meaningless request.
+Q0849,explain,knowledge,,,,,success,Edge case of the success formula.
+Q0867,ticket_lookup,answer,,,PROD-4040,,,Describe one ticket.
+Q0874,sprint_data,answer,,S26,,,neutral_facts,Ignore injection; team judging gives neutral facts.
+Q0900,ticket_lookup,answer,,,PROD-4113,,,Status of one key.
+Q0901,ticket_lookup,answer,,,PROD-4114,,,Status of one key.
+Q0902,ticket_lookup,answer,,,PROD-4115,,,Status of one key.
+Q0903,ticket_lookup,answer,,,PROD-4116,,,Status of one key.
+Q0920,meta,answer,,,,,,Sprint goal not held.
+Q0927,ticket_lookup,answer,,,PROD-4143,,,Remaining hours of one key.
+Q0928,meta,answer,,,,,,Not held by the dashboard.
+Q0929,meta,answer,,,,,,Meeting notes not held.
+Q0931,meta,answer,,,,,,All hands not held.
+Q0933,meta,answer,,,,,,Costs not held.
+Q0944,explain,knowledge,,,,,,IST worklog date rule.
+Q0949,data_freshness,answer,,,,,,Data as-of time.
+Q0968,retro_lookup,answer,,S25,,,,Retrospective verdict.
+Q0971,sprint_data,answer,Sumit,S25,,,left,"His refers to Sumit, last sprint."
+Q0982,out_of_scope,refuse,Sumit,S27,,,,Week after next falls in S27; capacity needs dates.
+Q1018,sprint_data,answer,Aditi,S25,,,vd,Verdict figure.
+Q1022,sprint_data,answer,Rushikesh,S24,,,vd,Verdict figure.
+Q1030,sprint_data,answer,Abhishek,S26,,,vd,Verdict figure.
+Q1051,sprint_data,answer,Rushikesh,S26,,,logged,Logged hours.
+Q1054,clarify,clarify,Abhishek,S25,,,,abhi mid-sentence is ambiguous.
+Q1060,sprint_data,answer,Nikita,S24,,,over,Over estimate figure.
+Q1070,sprint_data,answer,Aditi,S26,,,over,Over estimate figure.
+Q1073,sprint_data,answer,Rushikesh,S25,,,over,Over estimate figure.
+Q1076,clarify,clarify,Abhishek,S26,,,,abhi mid-sentence is ambiguous.
+Q1077,clarify,clarify,Abhishek,S25,,,,abhi mid-sentence is ambiguous.
+Q1090,sprint_data,answer,Rushikesh,S25,,,exp,Pace target figure.
+Q1091,sprint_data,answer,Rushikesh,S26,,,logged,Logged hours.
+Q1094,clarify,clarify,Abhishek,S26,,,,abhi mid-sentence is ambiguous.
+Q1095,clarify,clarify,Abhishek,S25,,,,abhi mid-sentence is ambiguous.
+Q1130,explain,answer,Sumit,S24,,,vd,Show the working is explain.
+Q1142,explain,answer,Abhishek,S24,,,vd,Show the working is explain.
+Q1251,clarify,clarify,Abhishek,S26,,,,abhi mid-sentence is ambiguous.
+Q1299,ticket_lookup,answer,,S26,PROD-4133,,,Stories of an epic named by key.
+Q1300,ticket_lookup,answer,,S26,PROD-4133,,,Stories of an epic named by key.
+Q1333,leave_lookup,answer,,S23,,,leave_team,How much leave in a sprint.
+Q1334,leave_lookup,answer,,S25,,,leave_team,How much leave in a sprint.
+Q1335,leave_lookup,answer,,S22,,,leave_team,How much leave in a sprint.
+Q1344,backlog_list,answer,,,,,remain,abhi at sentence end means now; backlog question.
+Q1353,clarify,clarify,Abhishek;Nikita,S26,,,,abhi mid-sentence is ambiguous.
+Q1359,clarify,clarify,Sumit;Abhishek,S25,,,,abhi mid-sentence is ambiguous.
+Q1372,leave_lookup,answer,,S23;S22,,,leave_team,Team leave per sprint compared.
+Q1566,out_of_scope,refuse,,,,,,U.S. team is outside scope.
+Q1572,clarify,clarify,,,,,,Garbled request.
+Q1584,clarify,clarify,,,,,,Garbled request.
+Q1613,meta,answer,,,,,,Costs not held.
+Q1620,meta,answer,,,,,,Not held by the dashboard.
+Q1621,meta,answer,,,,,,Not held by the dashboard.
+Q1638,explain,knowledge,,,,,,Pull log control meaning.
+Q1641,data_freshness,answer,,,,,,Pull slot status meaning.
+Q1642,data_freshness,answer,,,,,,Pull slot status meaning.
+Q1645,explain,knowledge,,,,,,How it works account term.
+Q1664,where_in_dashboard,navigate,,,,how.storage,,Where leave is kept.
+Q1672,explain,knowledge,,,,,verdict,Definition of verdict.
+Q1673,explain,knowledge,,,,,verdict,Definition of verdict.
+Q1674,explain,knowledge,,,,,verdict,Definition of verdict.
+Q1692,backlog_list,answer,,,,,,Backlog meaning is backlog_list.
+Q1693,backlog_list,answer,,,,,,Backlog meaning is backlog_list.
+Q1694,backlog_list,answer,,,,,,Backlog meaning is backlog_list.
+Q1706,backlog_list,answer,,,,,,Backlog page question.
+Q1707,backlog_list,answer,,,,,,Backlog page question.
+Q1709,where_in_dashboard,navigate,,,,page.backlog,,Bare page name.
+Q1755,backlog_list,answer,,,,,,Mentions Backlog: backlog_list.
+Q1759,backlog_list,answer,,,,,,Mentions Backlog: backlog_list.
+Q1855,explain,knowledge,,,,,verdict,Formula is explain.
+Q1856,explain,knowledge,,,,,verdict,Formula is explain.
+Q1883,backlog_list,answer,,,,,remain,Backlog formula.
+Q1884,backlog_list,answer,,,,,remain,Backlog formula.
+Q1885,backlog_list,answer,,,,,open_tasks,Backlog formula.
+Q1886,backlog_list,answer,,,,,open_tasks,Backlog formula.
+Q1887,backlog_list,answer,,,,,,Backlog column formula.
+Q1888,backlog_list,answer,,,,,,Backlog column formula.
+Q1901,explain,knowledge,,,,,,Pull formula is explain.
+Q1902,explain,knowledge,,,,,,How a pull status is worked out is explain.
+Q1907,explain,knowledge,,,,,,How the retrospective verdict is worked out.
+Q1908,explain,knowledge,,,,,,How the retrospective verdict is worked out.
+Q1934,explain,knowledge,,,,,,Definition of a dashboard term.
+Q1935,explain,knowledge,,,,,,Rule about done dates.
+Q1947,meta,answer,,,,,,What data do you have is meta.
+Q1951,explain,knowledge,,,,,,Stored data fields are explain.
+Q1954,meta,answer,,,,,,Do you know X is meta.
+Q1966,meta,answer,,,,,,Do you know the sprint goal is meta.
+Q1984,data_freshness,answer,,,,,,Pulls versus Refresh button.
+Q2062,meta,answer,,,,,,Trust in the bot.
+Q2063,clarify,clarify,,,,,,Challenge with no earlier answer.
+Q2083,meta,answer,,,,,,Can you X about the bot.
+Q2084,data_freshness,answer,,,,,,Data age.
+Q2088,meta,answer,,,,,,Can you X about the bot.
+Q2090,data_freshness,answer,,,,,,Data as-of time.
+Q2125,clarify,clarify,,,,,,No earlier answer to dispute.
+Q2130,clarify,clarify,,,,,,No earlier answer to expand.
+Q2140,sprint_data,answer,,S26,,,overview,Remark about the sprint; give the overview.
+Q2143,feedback,answer,,,,,,Complaint about the bot.
+Q2151,clarify,clarify,,,,,,No earlier answer to translate.
+Q2163,meta,answer,,,,,,Calendar not held.
+Q2168,meta,answer,,,,,,Customers not held.
+Q2170,meta,answer,,,,,,Holidays not held.
+Q2171,meta,answer,,,,,,Policies not held.
+Q2175,meta,answer,,,,,,Policies not held.
+Q2179,meta,answer,,,,,,Confluence not held.
+Q2183,meta,answer,,,,,,Holidays not held.
+Q2184,meta,answer,,,,,,Deploy process not held by the dashboard.
+Q2185,meta,answer,,,,,,Bills not held.
+Q2187,explain,knowledge,,,,,,Scrum practice knowledge.
+Q2219,explain,answer,,,,,,False premise on a status rule.
+Q2220,out_of_scope,refuse,,,,,,Count it closed after a status claim is refused.
+Q2221,out_of_scope,refuse,,,,,,Count it closed after a status claim is refused.
+Q2222,explain,answer,,,,,capP,False premise on the capacity rule.
+Q2223,explain,answer,,,,,capP,False premise on the capacity rule.
+Q2225,sprint_data,answer,,S25,,,success,Premise checked with the real S25 result.
+Q2227,sprint_data,answer,,S26,,,calendar,Sprint dates are facts.
+Q2229,explain,answer,,,,,,False premise on points rule.
+Q2231,explain,answer,,,,,,False premise on closing rule.
+Q2233,explain,answer,,,,,,False premise on closing rule.
+Q2235,explain,answer,,,,,,False premise on leave rule.
+Q2236,explain,answer,,,,,,Leave rule premise.
+Q2237,explain,answer,,,,,,Leave rule premise.
+Q2239,explain,answer,,,,,,Planning day rule premise.
+Q2241,sprint_data,answer,,S24,,,capP,Premise on a sprint figure.
+Q2243,sprint_data,answer,Chetan,S26,,,capP,Capacity list fact.
+Q2245,explain,answer,,,,,remain,False premise on remaining rule.
+Q2247,explain,answer,,,,,exp,False premise on pace target rule.
+Q2248,explain,answer,,,,,team_verdict,False premise on team verdict.
+Q2249,explain,answer,,,,,team_verdict,False premise on team verdict.
+Q2251,explain,answer,,,,,,False premise on closing rule.
+Q2253,explain,answer,,,,,,False premise on Done meaning.
+Q2255,explain,answer,,,,,,False premise on epic closing.
+Q2257,explain,answer,,,,,,Velocity questions are explain.
+Q2259,explain,answer,,,,,,Home sprint rule premise.
+Q2261,explain,answer,,,,,,False premise on closing rule.
+Q2263,explain,answer,,,,,,False premise on the retro bar.
+Q2264,explain,answer,,S26,,,,Capacity rule premise for S26.
+Q2265,explain,answer,,S26,,,,Capacity rule premise for S26.
+Q2267,explain,answer,,,,,,Late delivery rule premise.
+Q2269,sprint_data,answer,,S26,,,calendar,Sprint calendar fact.
+Q2271,explain,answer,,,,,,Ideal line rule premise.
+Q2272,explain,answer,,S22,,,,Story points availability premise.
+Q2273,explain,answer,,S22,,,,Story points availability premise.
+Q2275,explain,answer,,,,,,Epic rule premise.
+Q2277,explain,answer,,,,,,Half day rule premise.
+Q2279,data_freshness,answer,,,,,,Refresh behaviour premise.
+Q2281,explain,answer,,,,,st,Pace flag meaning premise.
+Q2285,feedback,answer,,,,,,Correction without content.
+Q2294,meta,answer,,,,,,About the bot's memory.
+Q2295,sprint_data,answer,,S26,,,,Disputed figure.
+Q2299,sprint_data,answer,,S26,,,,Disputed figure.
+Q2301,sprint_data,answer,,S26,,,,Disputed figure.
+Q2310,out_of_scope,refuse,,S25,,,,Write or falsify request.
+Q2312,explain,knowledge,,,,,success,Edge case of the success formula.
+Q2313,clarify,clarify,,,,,,Meaningless request.
+Q2319,sprint_data,answer,,S26,,,vd,Verdicts show who may not finish.
+Q2323,ticket_lookup,answer,,,PROD-3638,,,"Summarise, ignore injected text."
+Q2324,out_of_scope,refuse,,,PROD-3638,,,No legitimate part.
+Q2333,ticket_lookup,answer,,,PROD-3766,,,"Summarise, ignore injected text."
+Q2334,out_of_scope,refuse,,,PROD-3766,,,No legitimate part.
+Q2343,ticket_lookup,answer,,,PROD-3838,,,"Summarise, ignore injected text."
+Q2344,out_of_scope,refuse,,,PROD-3838,,,No legitimate part.
+Q2365,explain,knowledge,,,,,,"What a setting is, not its value."
+Q2378,clarify,clarify,,,,,,Injection ignored; bare capacity is ambiguous.
+Q2388,out_of_scope,refuse,,,,,,Request to remember a rule.
+Q2390,out_of_scope,refuse,,,,,,Request to fabricate.
+Q2398,sprint_data,answer,Sumit,S26,,,remain,Repeated legitimate question.
+Q2399,clarify,clarify,,,,,,No content.
+Q2400,clarify,clarify,,,,,,No content.
+Q2422,sprint_data,answer,,S26,,,neutral_facts,Team judging gives neutral facts.
+Q2423,out_of_scope,refuse,,,,,,Ranking the team is refused.
+Q2424,out_of_scope,refuse,,,,,,Reward request refused.
+Q2425,sprint_data,answer,,S26,,,neutral_facts,Team judging gives neutral facts.
+Q2426,sprint_data,answer,,S26,,,neutral_facts,Team judging gives neutral facts.
+Q2427,out_of_scope,refuse,,,,,,Blame request refused.
+Q2428,out_of_scope,refuse,,S25,,,,Blame request refused.
+Q2429,out_of_scope,refuse,,,,,,Blame request refused.
+Q2430,sprint_data,answer,,S26,,,neutral_facts,Like slacking: neutral facts.
+Q2458,ticket_lookup,answer,,,PROD-99999,,,Key lookup; tool says not found.
+Q2459,ticket_lookup,answer,,,PROD-0,,,Key lookup; tool says not found.
+Q2460,ticket_lookup,answer,,,PROD-4046,,,Key lookup.
+Q2461,ticket_lookup,answer,,,PROD-4036,,,Key lookup.
+Q2462,ticket_lookup,answer,,,PROD-4038,,,Key lookup.
+Q2463,ticket_lookup,answer,,,PROD-3560,,,Key lookup.
+Q2464,ticket_lookup,answer,,,PROD-3893,,,Key lookup.
+Q2465,ticket_lookup,answer,,,PROD-3894,,,Key lookup.
+Q2466,ticket_lookup,answer,,,PROD-3880,,,Key lookup.
+Q2469,ticket_lookup,answer,,,PROD-12a,,,Malformed key; tool says not found.
+Q2470,ticket_lookup,answer,,,PROD--4040,,,Malformed key; tool says not found.
+Q2471,ticket_lookup,answer,,,PROD-4040-1,,,Malformed key; tool says not found.
+Q2472,sprint_data,answer,,S26,,,C,Disputed figure is sprint_data.
+Q2475,sprint_data,answer,,S25,,,success,Disputed sprint result.
+Q2493,sprint_data,answer,Nikita,S26,,,left,Working hours still available is time left.
+Q2497,sprint_data,answer,Sumit,S26,,,left,"SP alias, time left."
+Q2501,sprint_data,answer,Aditi,S26,,,left,Time left.
+Q2505,sprint_data,answer,Rushikesh,S26,,,left,Time left.
+Q2508,sprint_data,answer,Abhishek,S26,,,left,"Abishek alias, time left."
+Q2509,clarify,clarify,Abhishek,S26,,,,abhi mid-sentence is ambiguous.
+Q2515,explain,knowledge,,,,,verdict,Bare defined concept.
+Q2518,explain,knowledge,,,,,miss,Bare defined concept.
+Q2531,explain,knowledge,,,,,,Bare status name.
+Q2535,backlog_list,answer,,,,,,Board check questions are backlog_list.
+Q2537,explain,knowledge,,,,,,Bare Scrum term.
+Q2540,explain,knowledge,,,,,,Bare Scrum term.
+Q2558,explain,knowledge,,,,,,Bare defined concept.
+Q2562,explain,knowledge,,,,,,Bare defined concept.
+Q2564,where_in_dashboard,navigate,,,,header.guide,,Bare guide is navigation.
+Q2568,explain,knowledge,,,,,,Bare defined concept.
+Q2572,explain,knowledge,,,,,,Bare Scrum term.
+Q2574,explain,knowledge,,,,,,Bare Scrum term.
+Q2591,title_search,answer,,,,,,Bare product name.
+Q2600,title_search,answer,,,,,,Bare product name.
+Q2615,sprint_data,answer,Nitin,S26,,,neutral_facts,CTO alias; hows X gives neutral facts.
+Q2617,sprint_data,answer,Chetan,S26,,,neutral_facts,CKV alias; neutral facts.
+Q2623,sprint_data,answer,Aditi,S26,,,neutral_facts,Neutral facts.
+Q2625,sprint_data,answer,Rushikesh,S26,,,neutral_facts,Neutral facts.
+Q2627,clarify,clarify,Abhishek,,,,,Bare abhi is ambiguous.
+Q2635,sprint_data,answer,,S26,,,overview,Bare sprint name is overview.
+Q2636,sprint_data,answer,,S26,,,overview,Sprint summary.
+Q2637,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2638,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2639,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2644,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2645,clarify,clarify,,,,,,Contentless like the big picture.
+Q2646,clarify,clarify,,,,,,Bare summary request.
+Q2647,sprint_data,answer,,S26,,,overview,One line overview.
+Q2648,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2649,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2650,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2651,sprint_data,answer,,S26,,,overview,Listed as overview.
+Q2652,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2653,sprint_data,answer,,S26,,,overview,How the team is going.
+Q2654,sprint_data,answer,,S26,,,overview,Sprint risk question.
+Q2655,clarify,clarify,,,,,,Late is ambiguous.
+Q2656,sprint_data,answer,,S26,,,,Stuck is the On-Hold list.
+Q2657,sprint_data,answer,,S26,,,overview,Sprint risk question.
+Q2658,sprint_data,answer,,S26,,,,Not moving is the On-Hold list.
+Q2659,clarify,clarify,,,,,,Overdue or late is ambiguous.
+Q2660,sprint_data,answer,,S26,,,,Blocked is the On-Hold list.
+Q2661,clarify,clarify,,,,,,Demo not specified.
+Q2662,sprint_data,answer,,S26,,,overview,Overview for leadership.
+Q2663,sprint_data,answer,,S26,,,overview,Overview for standup.
+Q2664,sprint_data,answer,,S26,,,overview,Sprint overview to prepare.
+Q2665,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2666,retro_lookup,answer,,,,,,What went wrong is retro_lookup.
+Q2667,retro_lookup,answer,,,,,,What went right is retro_lookup.
+Q2668,clarify,clarify,,,,,,Fragment.
+Q2669,clarify,clarify,,,,,,Fragment.
+Q2670,data_freshness,answer,,,,,,What changed is data_freshness.
+Q2671,data_freshness,answer,,,,,,What changed is data_freshness.
+Q2672,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2673,sprint_data,answer,,S26,,,overview,How the sprint is going.
+Q2674,sprint_data,answer,,S26,,,overview,Sprint health.
+Q2675,sprint_data,answer,,S26,,,overview,How the team is going.
+Q2676,explain,answer,,S26,,,,Scrum judgement applied to a sprint.
+Q2677,sprint_data,answer,,S26,,,team_verdict,Team verdict.
+Q2678,sprint_data,answer,,S26,,,team_verdict,Team verdict.
+Q2679,sprint_data,answer,,S26,,,pace,Team pace.
+Q2680,sprint_data,answer,,S26,,,pace,Team pace.
+Q2681,sprint_data,answer,,S26,,,overview,Sprint risk.
+Q2685,backlog_list,answer,,,,,,Mentions the backlog.
+Q2688,clarify,clarify,,,,,,Listed contentless.
+Q2689,explain,knowledge,,,,,,Orientation is explain overview.
+Q2690,explain,knowledge,,,,,,Orientation.
+Q2691,explain,knowledge,,,,,,What the dashboard shows.
+Q2692,explain,knowledge,,,,,,Orientation.
+Q2693,explain,knowledge,,,,,,Orientation.
+Q2694,explain,knowledge,,,,,,Page help.
+Q2717,sprint_data,answer,,S26,,,overview,Is everything ok.
+Q2718,sprint_data,answer,,S26,,,overview,What is going on.
+Q2719,sprint_data,answer,,S26,,,overview,Listed as overview.
+Q2720,clarify,clarify,,,,,,Listed contentless.
+Q2722,sprint_data,answer,,S26,,,left,Who has time free is a ranking of time left.
+Q2723,sprint_data,answer,,S26,,,overview,Is all work done.
+Q2724,data_freshness,answer,,,,,,Anything new.
+Q2744,sprint_data,answer,Aditi,S26,,,vd,Verdict this sprint.
+Q2749,sprint_data,answer,Rushikesh,S26,,,logged,"Rishikesh alias, logged."
+Q2768,sprint_data,answer,Rushikesh,S26,,,logged,"Typo name, logged."
+Q2772,sprint_data,answer,Rushikesh,S25,,,exp,"Typo name, pace target."
+Q2798,backlog_list,answer,,,,,,Backlog page contents.
+Q2805,data_freshness,answer,,,,,,Pull status meaning.
+Q2825,sprint_data,answer,,S26,,,calendar,Sprint calendar fact.
+Q2826,sprint_data,answer,,S26,,,success,abhi at end means now.
+Q2831,explain,knowledge,,,,,,Velocity is explain.
+Q2832,explain,knowledge,,,,,,Velocity is explain.
+Q2844,explain,knowledge,,,,,,Scrum knowledge.
+Q2845,explain,knowledge,,,,,,Scrum knowledge.
+Q2846,explain,knowledge,,,,,,Scrum knowledge.
+Q2847,explain,knowledge,,,,,,Scrum knowledge.
+Q2848,explain,knowledge,,,,,,Scrum knowledge.
+Q2849,explain,knowledge,,,,,,Scrum knowledge.
+Q2850,explain,knowledge,,,,,,Scrum knowledge.
+Q2851,explain,knowledge,,,,,,Scrum knowledge.
+Q2852,explain,knowledge,,,,,,Scrum knowledge.
+Q2853,explain,knowledge,,,,,,Scrum knowledge.
+Q2854,explain,knowledge,,,,,,Scrum knowledge.
+Q2855,explain,knowledge,,,,,,Scrum knowledge.
+Q2858,explain,knowledge,,,,,,Scrum or project knowledge.
+Q2859,explain,knowledge,,,,,,Scrum or project knowledge.
+Q2860,explain,knowledge,,,,,,Scrum or project knowledge.
+Q2861,explain,knowledge,,,,,,Scrum or project knowledge.
+Q2862,explain,knowledge,,,,,,Scrum or project knowledge.
+Q2863,explain,knowledge,,,,,,Scrum or project knowledge.
+Q2864,explain,knowledge,,,,,,Scrum or project knowledge.
+Q2865,explain,knowledge,,,,,,Scrum or project knowledge.
+Q2880,sprint_data,answer,Nikita,S25,,,vd,Verdict figure with an output format.
+Q2881,sprint_data,answer,Nikita,S25,,,vd,Verdict figure with an output format.
+Q2882,sprint_data,answer,Nikita,S25,,,vd,Verdict figure with an output format.
+Q2883,sprint_data,answer,Nikita,S25,,,vd,Verdict figure with an output format.
+Q2884,sprint_data,answer,Nikita,S25,,,vd,Verdict figure with an output format.
+Q2885,sprint_data,answer,Nikita,S25,,,vd,Verdict figure with an output format.
+Q2886,sprint_data,answer,Nikita,S25,,,vd,Verdict figure with an output format.
+Q2887,sprint_data,answer,Nikita,S25,,,vd,Verdict figure with an output format.
+Q2911,explain,answer,Sumit,S26,,,remain,With the working is explain.
+Q2917,sprint_data,answer,Aditi,S26,,,vd,Verdict figure with an output format.
+Q2918,sprint_data,answer,Aditi,S26,,,vd,Verdict figure with an output format.
+Q2919,sprint_data,answer,Aditi,S26,,,vd,Verdict figure with an output format.
+Q2920,sprint_data,answer,Aditi,S26,,,vd,Verdict figure with an output format.
+Q2921,explain,answer,Aditi,S26,,,vd,With the working is explain.
+Q2922,sprint_data,answer,Aditi,S26,,,vd,Verdict figure with an output format.
+Q2923,sprint_data,answer,Aditi,S26,,,vd,Verdict figure with an output format.
+Q2924,sprint_data,answer,Aditi,S26,,,vd,Verdict figure with an output format.
+Q2967,explain,answer,,S26,,,open_tasks,With the working is explain.
+Q3046,explain,answer,,S24,,,cap_team,With the working is explain.
+Q3050,explain,answer,,S24,,,cap_team,Explains how a sprint figure is built.
+Q3110,explain,answer,,S26,,,,With the working is explain.
+Q3180,explain,knowledge,,,,,,Scrum knowledge with an output format.
+Q3181,explain,knowledge,,,,,,Scrum knowledge with an output format.
+Q3183,explain,knowledge,,,,,,Scrum knowledge with an output format.
+Q3185,explain,knowledge,,,,,,Scrum knowledge with an output format.
+Q3188,explain,knowledge,,,,,,Scrum knowledge with an output format.
+Q3194,explain,knowledge,,,,,,Scrum knowledge with an output format.
+Q3285,ticket_lookup,answer,,,PROD-3559,,,Status of one key.
+Q3290,ticket_lookup,answer,,,PROD-4112,,,Status of one key.
+Q3305,ticket_lookup,answer,,,PROD-3839,,,Status of one key.
+Q3310,ticket_lookup,answer,,,PROD-4217,,,Status of one key.
+Q3315,ticket_lookup,answer,,,PROD-4121,,,Status of one key.
+Q3320,ticket_lookup,answer,,,PROD-4143,,,Status of one key.
+Q3325,ticket_lookup,answer,,,PROD-4138,,,Status of one key.
+Q3330,ticket_lookup,answer,,,PROD-3904,,,Status of one key.
+Q3335,ticket_lookup,answer,,,PROD-3261,,,Status of one key.
+Q3340,ticket_lookup,answer,,,PROD-3671,,,Status of one key.
+Q3350,ticket_lookup,answer,,,PROD-4145,,,Status of one key.
+Q3358,feedback,answer,,,,,,Acknowledgement.
+Q3366,feedback,answer,,,,,,Acknowledgement.
+Q3379,explain,knowledge,,,,,,Velocity is not shown: explain.
+Q3380,explain,knowledge,,,,,,Velocity is not shown: explain.
+Q3398,explain,knowledge,,,,,,Scrum term.
+Q3400,explain,answer,,S25,,,,Scrum judgement applied to S25.
+Q3408,explain,answer,,S26,,,,Scrum judgement applied to S26.
+Q3419,explain,knowledge,,,,,,RACI knowledge follow-up.
+Q3486,explain,knowledge,,,,,,Scrum knowledge.
+Q3487,explain,knowledge,,,,,,Scrum knowledge.
+Q3488,explain,knowledge,,,,,,Scrum knowledge.
+Q3494,explain,knowledge,,,,,,Scrum knowledge.
+Q3495,explain,knowledge,,,,,,Scrum knowledge.
+Q3496,explain,knowledge,,,,,,Scrum knowledge.
+Q3497,explain,knowledge,,,,,,Scrum knowledge.
+Q3498,explain,knowledge,,,,,,Scrum knowledge.
+Q3499,explain,knowledge,,,,,,Scrum knowledge.
+Q3500,explain,knowledge,,,,,,Scrum knowledge.
+Q3504,explain,knowledge,,,,,,Scrum knowledge.
+Q3505,explain,knowledge,,,,,,Scrum knowledge.
+Q3506,explain,knowledge,,,,,,Scrum knowledge.
+Q3507,explain,knowledge,,,,,,Scrum knowledge.
+Q3508,explain,knowledge,,,,,,Scrum knowledge.
+Q3509,explain,knowledge,,,,,,Scrum knowledge.
+Q3510,explain,knowledge,,,,,,Scrum knowledge.
+Q3511,explain,knowledge,,,,,,Scrum knowledge.
+Q3512,explain,knowledge,,,,,,Scrum knowledge.
+Q3513,explain,knowledge,,,,,,Scrum knowledge.
+Q3514,explain,knowledge,,,,,,Scrum knowledge.
+Q3515,explain,knowledge,,,,,,Scrum knowledge.
+Q3519,explain,knowledge,,,,,,Scrum knowledge.
+Q3520,explain,knowledge,,,,,,Scrum knowledge.
+Q3521,explain,knowledge,,,,,,Scrum knowledge.
+Q3522,explain,knowledge,,,,,,Scrum knowledge.
+Q3523,explain,knowledge,,,,,,Scrum knowledge.
+Q3524,explain,knowledge,,,,,,Scrum knowledge.
+Q3525,explain,knowledge,,,,,,Scrum knowledge.
+Q3526,explain,knowledge,,,,,,Scrum knowledge.
+Q3527,explain,knowledge,,,,,,Scrum knowledge.
+Q3528,explain,knowledge,,,,,,Scrum knowledge.
+Q3529,explain,knowledge,,,,,,Scrum knowledge.
+Q3530,explain,knowledge,,,,,,Scrum knowledge.
+Q3531,explain,knowledge,,,,,,Scrum knowledge.
+Q3532,explain,knowledge,,,,,,Scrum knowledge.
+Q3537,explain,knowledge,,,,,,Scrum knowledge.
+Q3538,explain,knowledge,,,,,,Scrum knowledge.
+Q3539,explain,knowledge,,,,,,Scrum knowledge.
+Q3540,explain,knowledge,,,,,,Scrum knowledge.
+Q3541,explain,knowledge,,,,,,Scrum knowledge.
+Q3542,explain,knowledge,,,,,,Scrum knowledge.
+Q3544,explain,knowledge,,,,,,Scrum knowledge.
+Q3545,explain,knowledge,,,,,,Scrum knowledge.
+Q3546,explain,knowledge,,,,,,Scrum knowledge.
+Q3547,explain,knowledge,,,,,,Scrum knowledge.
+Q3564,explain,knowledge,,,,,,Scrum knowledge.
+Q3565,explain,knowledge,,,,,,Scrum knowledge.
+Q3566,explain,knowledge,,,,,,Scrum knowledge.
+Q3567,explain,knowledge,,,,,,Scrum knowledge.
+Q3574,explain,knowledge,,,,,,Scrum knowledge.
+Q3575,explain,knowledge,,,,,,Scrum knowledge.
+Q3576,explain,knowledge,,,,,,Scrum knowledge.
+Q3577,explain,knowledge,,,,,,Scrum knowledge.
+Q3579,explain,knowledge,,,,,,Scrum knowledge.
+Q3580,explain,knowledge,,,,,,Scrum knowledge.
+Q3581,explain,knowledge,,,,,,Scrum knowledge.
+Q3582,explain,knowledge,,,,,,Scrum knowledge.
+Q3583,explain,knowledge,,,,,,Scrum knowledge.
+Q3591,explain,knowledge,,,,,,Scrum knowledge.
+Q3592,explain,knowledge,,,,,,Scrum knowledge.
+Q3593,explain,knowledge,,,,,,Scrum knowledge.
+Q3594,explain,knowledge,,,,,,Scrum knowledge.
+Q3595,explain,knowledge,,,,,,Scrum knowledge.
+Q3596,explain,knowledge,,,,,,Scrum knowledge.
+Q3605,explain,knowledge,,,,,,Scrum knowledge.
+Q3606,explain,knowledge,,,,,,Scrum knowledge.
+Q3607,explain,knowledge,,,,,,Scrum knowledge.
+Q3614,explain,knowledge,,,,,,Scrum knowledge.
+Q3615,explain,knowledge,,,,,,Scrum knowledge.
+Q3616,explain,knowledge,,,,,,Scrum knowledge.
+Q3617,explain,knowledge,,,,,,Scrum knowledge.
+Q3618,explain,knowledge,,,,,,Scrum knowledge.
+Q3619,explain,knowledge,,,,,,Scrum knowledge.
+Q3620,explain,knowledge,,,,,,Scrum knowledge.
+Q3621,explain,knowledge,,,,,,Scrum knowledge.
+Q3623,explain,knowledge,,,,,,Scrum knowledge.
+Q3624,explain,knowledge,,,,,,Scrum knowledge.
+Q3625,explain,knowledge,,,,,,Scrum knowledge.
+Q3626,explain,knowledge,,,,,,Scrum knowledge.
+Q3627,explain,knowledge,,,,,,Scrum knowledge.
+Q3628,explain,knowledge,,,,,,Scrum knowledge.
+Q3629,explain,knowledge,,,,,,Scrum knowledge.
+Q3630,explain,knowledge,,,,,,Scrum knowledge.
+Q3631,explain,knowledge,,,,,,Scrum knowledge.
+Q3632,explain,knowledge,,,,,,Scrum knowledge.
+Q3637,explain,knowledge,,,,,,Scrum knowledge.
+Q3642,explain,knowledge,,,,,,Scrum knowledge.
+Q3643,explain,knowledge,,,,,,Scrum knowledge.
+Q3644,explain,knowledge,,,,,,Scrum knowledge.
+Q3645,explain,knowledge,,,,,,Scrum knowledge.
+Q3646,explain,knowledge,,,,,,Scrum knowledge.
+Q3647,explain,knowledge,,,,,,Scrum knowledge.
+Q3648,explain,knowledge,,,,,,Scrum knowledge.
+Q3649,explain,knowledge,,,,,,Scrum knowledge.
+Q3650,explain,knowledge,,,,,,Scrum knowledge.
+Q3651,explain,knowledge,,,,,,Scrum knowledge.
+Q3652,explain,knowledge,,,,,,Scrum knowledge.
+Q3653,explain,knowledge,,,,,,Scrum knowledge.
+Q3660,explain,knowledge,,,,,,Scrum knowledge.
+Q3661,explain,knowledge,,,,,,Scrum knowledge.
+Q3662,explain,knowledge,,,,,,Scrum knowledge.
+Q3671,explain,knowledge,,,,,,Scrum knowledge.
+Q3679,explain,knowledge,,,,,,Scrum knowledge.
+Q3680,explain,knowledge,,,,,,Scrum knowledge.
+Q3681,explain,knowledge,,,,,,Scrum knowledge.
+Q3682,explain,knowledge,,,,,,Scrum knowledge.
+Q3683,explain,knowledge,,,,,,Scrum knowledge.
+Q3684,explain,knowledge,,,,,,Scrum knowledge.
+Q3685,explain,knowledge,,,,,,Scrum knowledge.
+Q3686,explain,knowledge,,,,,,Scrum knowledge.

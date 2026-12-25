@@ -1,0 +1,2112 @@
+{
+ "passages": [
+  {
+   "id": "SG-001",
+   "title": "What Scrum is",
+   "text": "Scrum is a lightweight framework that helps people, teams and organisations create value through adaptive solutions to complex problems. A Product Owner orders the work in a Product Backlog, the Scrum Team turns a selection of it into an Increment during a Sprint, the team and its stakeholders inspect the result, and the cycle repeats.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-001. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-002",
+   "title": "Scrum is purposefully incomplete",
+   "text": "The guide defines only the parts needed to put Scrum theory into practice. It does not give detailed instructions; teams add their own processes, techniques and methods inside the framework.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-001. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-003",
+   "title": "Empiricism",
+   "text": "Scrum rests on empiricism: knowledge comes from experience, and decisions are made on what is observed. Plans are adjusted as the team learns rather than fixed at the start.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: DB-001. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-004",
+   "title": "Lean thinking",
+   "text": "Scrum also rests on lean thinking, which reduces waste and keeps the focus on the essentials. Together with empiricism it shapes an iterative, incremental way of working that improves predictability and controls risk.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-005",
+   "title": "Transparency",
+   "text": "Transparency means the process and the work are visible to those doing the work and those receiving it. Decisions are only as good as the transparency of the artifacts they are based on; low transparency leads to decisions that lower value and raise risk.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: DB-001. Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-006",
+   "title": "Inspection",
+   "text": "The artifacts and the progress toward agreed goals must be inspected often and carefully to detect problems early. The Scrum events provide the rhythm for inspection. Inspection without transparency is misleading.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-007",
+   "title": "Adaptation",
+   "text": "When a process or product drifts outside acceptable limits, it must be adjusted as soon as possible. Adaptation becomes harder when the people involved are not empowered or self-managing.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-008",
+   "title": "Scrum values",
+   "text": "The five Scrum values are Commitment, Focus, Openness, Respect and Courage. When people live these values, the pillars of transparency, inspection and adaptation come to life and build trust.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-009",
+   "title": "Commitment",
+   "text": "The Scrum Team commits to achieving its goals and to supporting each other. It is a commitment to goals, not a promise to finish every item listed.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-010",
+   "title": "Focus",
+   "text": "The primary focus is the work of the Sprint, to make the best possible progress toward the goals.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-011",
+   "title": "Openness",
+   "text": "The Scrum Team and its stakeholders are open about the work and its challenges.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-012",
+   "title": "Respect",
+   "text": "Team members respect each other as capable, independent people and are respected as such by the people they work with.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-013",
+   "title": "Courage",
+   "text": "Team members have the courage to do the right thing and to work on tough problems.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-014",
+   "title": "The Scrum Team",
+   "text": "A Scrum Team has one Scrum Master, one Product Owner and Developers. There are no sub-teams or hierarchies; it is one cohesive unit focused on one objective at a time, the Product Goal.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-002. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-015",
+   "title": "Team size",
+   "text": "The team is small enough to stay nimble and large enough to complete significant work in a Sprint, typically 10 or fewer people. A team that grows too large should split into several cohesive teams that share the same Product Goal, Product Backlog and Product Owner.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-002. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-016",
+   "title": "Cross-functional and self-managing",
+   "text": "Scrum Teams are cross-functional: the members have all the skills needed to create value each Sprint. They are self-managing: they decide internally who does what, when and how.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-017",
+   "title": "Whole-team accountability",
+   "text": "The entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint. It is responsible for all product-related activities, from stakeholder collaboration and verification to maintenance, operation, experimentation and research.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-018",
+   "title": "Developers",
+   "text": "Developers are the people committed to creating any aspect of a usable Increment each Sprint. They are accountable for creating the Sprint Backlog, instilling quality by meeting the Definition of Done, adapting their plan each day toward the Sprint Goal, and holding each other accountable as professionals.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-002. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-019",
+   "title": "Product Owner",
+   "text": "The Product Owner is accountable for maximising the value of the product. This includes developing and communicating the Product Goal, creating and clearly communicating Product Backlog items, ordering them, and making sure the Product Backlog is transparent, visible and understood.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-002. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-020",
+   "title": "Product Owner is one person",
+   "text": "The Product Owner is one person, not a committee, though they may represent the needs of many stakeholders. Anyone who wants the Product Backlog changed does so by convincing the Product Owner, and the organisation must respect their decisions.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-021",
+   "title": "Product Owner may delegate",
+   "text": "The Product Owner may do the backlog work themselves or delegate it to others. Either way, the Product Owner remains accountable.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-022",
+   "title": "Scrum Master",
+   "text": "The Scrum Master is accountable for establishing Scrum as the guide defines it, by helping everyone understand Scrum theory and practice in the team and the organisation. The Scrum Master is accountable for the Scrum Team's effectiveness and is a true leader who serves the team and the wider organisation.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-002. Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-023",
+   "title": "Scrum Master serves the team",
+   "text": "The Scrum Master coaches self-management and cross-functionality, helps the team focus on high-value Increments that meet the Definition of Done, causes the removal of impediments, and makes sure all events take place and stay positive, productive and within the timebox.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-024",
+   "title": "Scrum Master serves the Product Owner",
+   "text": "The Scrum Master helps find techniques for defining the Product Goal and managing the Product Backlog, helps the team understand the need for clear and concise backlog items, helps establish empirical product planning, and facilitates stakeholder collaboration.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-025",
+   "title": "Scrum Master serves the organisation",
+   "text": "The Scrum Master leads, trains and coaches the organisation in its Scrum adoption, advises on implementation, helps people understand an empirical approach to complex work, and removes barriers between stakeholders and Scrum Teams.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-026",
+   "title": "Scrum events overview",
+   "text": "The Sprint is the container for all other events: Sprint Planning, Daily Scrum, Sprint Review and Sprint Retrospective. Each event is a formal chance to inspect and adapt. Holding them at the same time and place lowers complexity.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-010. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-027",
+   "title": "The Sprint",
+   "text": "Sprints are fixed-length events of one month or less, and a new Sprint starts right after the previous one ends. All the work needed to reach the Product Goal, including the other events, happens within Sprints.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-008. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-028",
+   "title": "Rules during the Sprint",
+   "text": "During the Sprint no change is made that would endanger the Sprint Goal, quality does not decrease, the Product Backlog is refined as needed, and scope may be clarified and renegotiated with the Product Owner as more is learned.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-030. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-029",
+   "title": "Why Sprints are short",
+   "text": "Sprints make progress inspectable at least every calendar month. When a Sprint is too long the goal can become invalid and complexity and risk rise. Shorter Sprints create more learning cycles and limit the risk of cost and effort to a smaller time frame.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-008. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-030",
+   "title": "Forecasting practices",
+   "text": "The guide mentions burn-downs, burn-ups and cumulative flows as forecasting practices that can be useful. It adds that they do not replace empiricism: in complex work the future is unknown, and only what has already happened can be used for forward-looking decisions.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: DB-010. Cited by 12 bank rows.",
+   "differs": "The dashboard uses an hours-based burndown (remaining estimate against an ideal pace line). It does not show a burnup or a cumulative flow chart."
+  },
+  {
+   "id": "SG-031",
+   "title": "Cancelling a Sprint",
+   "text": "A Sprint can be cancelled if its Sprint Goal becomes obsolete. Only the Product Owner has the authority to cancel a Sprint.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-032",
+   "title": "Sprint Planning",
+   "text": "Sprint Planning starts the Sprint by laying out the work to be done. The whole Scrum Team creates the plan together. The Product Owner makes sure attendees are ready to discuss the most important Product Backlog items and how they map to the Product Goal.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-009. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-033",
+   "title": "Sprint Planning topic one: why",
+   "text": "Topic one asks why the Sprint is valuable. The Product Owner proposes how the product could increase its value and utility, and the whole team defines a Sprint Goal that tells stakeholders why the Sprint is valuable. The goal is final before planning ends.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-034",
+   "title": "Sprint Planning topic two: what",
+   "text": "Topic two asks what can be Done this Sprint. Developers select items from the Product Backlog in discussion with the Product Owner. Knowing their past performance, upcoming capacity and the Definition of Done makes their forecast more confident.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-011. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-035",
+   "title": "Sprint Planning topic three: how",
+   "text": "Topic three asks how the chosen work will get done. Developers plan the work needed to create an Increment that meets the Definition of Done, often by breaking items into pieces of one day or less. How this is done is decided only by the Developers.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-040. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-036",
+   "title": "Sprint Planning timebox",
+   "text": "The Sprint Goal, the selected Product Backlog items and the plan for delivering them together form the Sprint Backlog. Sprint Planning is timeboxed to a maximum of eight hours for a one-month Sprint and is usually shorter for shorter Sprints.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-009. Cited by 11 bank rows.",
+   "differs": "The team keeps a whole Sprint Planning day (Sprint 25 onward, one day; Sprint 24, two days) and counts no capacity on it."
+  },
+  {
+   "id": "SG-037",
+   "title": "Daily Scrum",
+   "text": "The Daily Scrum inspects progress toward the Sprint Goal and adapts the Sprint Backlog as needed. It is a 15-minute event for the Developers, held at the same time and place every working day. If the Product Owner or Scrum Master are actively working on Sprint Backlog items, they take part as Developers.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-012. Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-038",
+   "title": "Daily Scrum structure",
+   "text": "The Developers choose the structure and techniques, as long as the event focuses on progress toward the Sprint Goal and produces an actionable plan for the next day of work. The 2020 guide no longer prescribes three standard questions.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-039",
+   "title": "Daily Scrum benefits",
+   "text": "The Daily Scrum improves communication, surfaces impediments, speeds up decisions and removes the need for other meetings. It is not the only time Developers may adjust their plan; they often meet during the day for detailed discussions.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-040",
+   "title": "Sprint Review",
+   "text": "The Sprint Review inspects the outcome of the Sprint and decides future adaptations. The team presents its results to key stakeholders, progress toward the Product Goal is discussed, and the Product Backlog may be adjusted to meet new opportunities.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-013. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-041",
+   "title": "Sprint Review is a working session",
+   "text": "The Sprint Review is a working session, and the team should avoid limiting it to a presentation. It is the second-to-last event of the Sprint and is timeboxed to a maximum of four hours for a one-month Sprint, usually shorter for shorter Sprints.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-013. Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-042",
+   "title": "Sprint Retrospective",
+   "text": "The Sprint Retrospective plans ways to increase quality and effectiveness. The team inspects how the last Sprint went with regard to individuals, interactions, processes, tools and its Definition of Done, and discusses what went well, what problems it met and how they were or were not solved.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-014. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-043",
+   "title": "Retrospective outcomes",
+   "text": "The team identifies the most helpful changes to improve its effectiveness. The most impactful improvements are addressed as soon as possible and may even be added to the Sprint Backlog for the next Sprint.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-014. Cited by 13 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-044",
+   "title": "Retrospective timebox",
+   "text": "The Sprint Retrospective concludes the Sprint. It is timeboxed to a maximum of three hours for a one-month Sprint and is usually shorter for shorter Sprints.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-045",
+   "title": "Artifacts and commitments",
+   "text": "Scrum has three artifacts, each with a commitment: the Product Backlog with the Product Goal, the Sprint Backlog with the Sprint Goal, and the Increment with the Definition of Done. The commitments give transparency and focus against which progress can be measured.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-015. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-046",
+   "title": "Product Backlog",
+   "text": "The Product Backlog is an emergent, ordered list of what is needed to improve the product. It is the single source of work for the Scrum Team.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: DB-020. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-047",
+   "title": "Ready for selection",
+   "text": "Product Backlog items that the team can get Done within one Sprint are considered ready for selection at Sprint Planning. They usually gain this transparency through refinement.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: PM-021. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-048",
+   "title": "Product Backlog refinement",
+   "text": "Refinement breaks Product Backlog items into smaller, more precise items and adds detail such as a description, order and size. It is an ongoing activity, not a fixed event.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-016. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-049",
+   "title": "Who sizes the work",
+   "text": "The Developers who will do the work are responsible for sizing it. The Product Owner can influence them by helping them understand the items and choose trade-offs.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-022. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-050",
+   "title": "Product Goal",
+   "text": "The Product Goal describes a future state of the product that the team can plan against. It sits in the Product Backlog, and the rest of the backlog emerges to define what will fulfil it. The team fulfils or abandons one Product Goal before taking on the next.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-015. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-051",
+   "title": "What a product is",
+   "text": "A product is a vehicle to deliver value. It has a clear boundary, known stakeholders and well-defined users or customers, and it can be a service, a physical product or something more abstract.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-052",
+   "title": "Sprint Backlog",
+   "text": "The Sprint Backlog is a plan by and for the Developers: a highly visible, real-time picture of the work they plan to do in the Sprint. It is updated throughout the Sprint and has enough detail to inspect progress in the Daily Scrum.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: DB-002. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-053",
+   "title": "Sprint Goal",
+   "text": "The Sprint Goal is the single objective for the Sprint and a commitment by the Developers. It gives flexibility on the exact work needed and creates coherence and focus, encouraging the team to work together rather than on separate initiatives.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-015. Cited by 24 bank rows.",
+   "differs": "The dashboard holds no Sprint Goal text, so it cannot report whether a goal was met. The team measures sprint success as the share of committed tasks closed."
+  },
+  {
+   "id": "SG-054",
+   "title": "Sprint Goal and scope",
+   "text": "The Sprint Goal is created in Sprint Planning and added to the Sprint Backlog. If the work turns out different than expected, the Developers work with the Product Owner to renegotiate the scope of the Sprint Backlog without affecting the Sprint Goal.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-030. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-055",
+   "title": "Increment",
+   "text": "An Increment is a concrete stepping stone toward the Product Goal. Each Increment adds to all earlier ones and is thoroughly verified so that they work together. To provide value, it must be usable.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-003. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-056",
+   "title": "Several Increments per Sprint",
+   "text": "Several Increments may be created within a Sprint, and an Increment may be delivered to stakeholders before the Sprint ends. The Sprint Review should never be treated as a gate to releasing value.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-005. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-057",
+   "title": "Definition of Done",
+   "text": "The Definition of Done is a formal description of the state of the Increment when it meets the quality measures required for the product. As soon as a Product Backlog item meets it, an Increment is born. It gives everyone a shared understanding of what work was completed.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-003, TR-004. Cited by 22 bank rows.",
+   "differs": "The team has no single written Definition of Done. In practice it counts work as finished by the closing statuses for each issue type (Done or Deployed for user stories; a longer list for sub-tasks; Done for epics)."
+  },
+  {
+   "id": "SG-058",
+   "title": "Work that is not Done",
+   "text": "An item that does not meet the Definition of Done cannot be released or shown at the Sprint Review. It returns to the Product Backlog for future consideration.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-031, TR-033. Cited by 8 bank rows.",
+   "differs": "Here, unfinished sub-tasks are moved under a new same-titled user story in the next sprint, or the story moves to the backlog; the finished part stays in the sprint."
+  },
+  {
+   "id": "SG-059",
+   "title": "Organisational Definition of Done",
+   "text": "If the organisation has a Definition of Done, every Scrum Team follows it as a minimum. If not, the Scrum Team creates one that fits the product. Several teams on one product share one Definition of Done.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-060",
+   "title": "Scrum is immutable",
+   "text": "Scrum is free and its framework is immutable. Teams may use only parts of it, but the result is then not Scrum. Scrum works as a container for other techniques, methods and practices.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-001. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-061",
+   "title": "Events used as prescribed",
+   "text": "Each event is an opportunity to inspect and adapt. Not holding an event as prescribed means losing that opportunity.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-062",
+   "title": "What the guide leaves out",
+   "text": "User stories, story points, velocity, planning poker, hours estimates and task boards are not part of the Scrum Guide. They are complementary practices a team may choose; the guide names burn-downs and burn-ups only as optional forecasting aids.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-020, TR-023. Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-063",
+   "title": "Changes in the 2020 guide",
+   "text": "The 2020 edition is shorter and less prescriptive. It speaks of Developers instead of a Development Team, of self-managing instead of self-organising teams, adds the Product Goal, gives each artifact a commitment, and drops the three standard Daily Scrum questions.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-064",
+   "title": "Who attends which event",
+   "text": "The whole Scrum Team takes part in Sprint Planning, the Sprint Review and the Sprint Retrospective. The Daily Scrum is for the Developers. Key stakeholders join the Sprint Review, and others may be invited to Sprint Planning for advice.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-010. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-065",
+   "title": "Timebox summary",
+   "text": "For a one-month Sprint the maximum timeboxes are: Sprint Planning eight hours, Daily Scrum 15 minutes, Sprint Review four hours and Sprint Retrospective three hours. For shorter Sprints the events are usually shorter, except the Daily Scrum, which stays at 15 minutes.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-009. Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-066",
+   "title": "Impediments",
+   "text": "An impediment is anything that blocks the team's progress. The Scrum Master causes impediments to be removed, and the Daily Scrum is one place where they surface.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: DB-030. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-067",
+   "title": "Stakeholders in Scrum",
+   "text": "The Product Owner represents stakeholder needs in the Product Backlog. Stakeholders inspect the results with the team at the Sprint Review and help decide what to do next.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-041. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-068",
+   "title": "Sprint as a short project",
+   "text": "Each Sprint can be thought of as a short project with its own goal, plan and result. This keeps risk bounded to the Sprint length.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-069",
+   "title": "Scrum Master is not a manager of people",
+   "text": "The guide describes the Scrum Master as a leader who serves, not as a manager who assigns work. Self-managing Developers decide who does what.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-002. Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-070",
+   "title": "Product Owner and Scrum Master as Developers",
+   "text": "The Product Owner or Scrum Master may also work on Sprint Backlog items; when they do, they take part in the Daily Scrum as Developers.",
+   "source": "Scrum Guide 2020 (paraphrased). See also: TR-002. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "SG-071",
+   "title": "Licence of the Scrum Guide",
+   "text": "The Scrum Guide is offered under the Creative Commons Attribution-ShareAlike 4.0 licence. Anyone may share and adapt it with attribution, and adaptations must be shared under the same licence.",
+   "source": "Scrum Guide 2020 (paraphrased). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-001",
+   "title": "User story",
+   "text": "A user story is a short description of a capability told from the user's point of view. A common template is: as a type of user, I want some goal, so that some benefit. It is a placeholder for a conversation, not a full specification.",
+   "source": "General PM practice. See also: TR-024. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-002",
+   "title": "Outcome-style story titles",
+   "text": "An outcome-style title states what the user gets, not the activity the team performs. It keeps the story focused on value and makes progress reports readable for non-technical readers.",
+   "source": "General PM practice. See also: TR-024. Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-003",
+   "title": "INVEST",
+   "text": "INVEST is a checklist for good user stories: Independent, Negotiable, Valuable, Estimable, Small and Testable. A story that fails a letter usually needs splitting or more conversation.",
+   "source": "General PM practice. Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-004",
+   "title": "Independent",
+   "text": "Independent means a story can be built and delivered without waiting on another story where possible. Fewer dependencies make ordering and planning easier.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-005",
+   "title": "Negotiable",
+   "text": "Negotiable means the details are open for discussion between the team and the Product Owner. A story is not a fixed contract.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-006",
+   "title": "Valuable",
+   "text": "Valuable means the story delivers something a user or customer cares about. Pure technical layers usually belong as tasks under a valuable story.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-007",
+   "title": "Estimable",
+   "text": "Estimable means the team understands it well enough to size it. If not, a short research task or spike comes first.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-008",
+   "title": "Small",
+   "text": "Small means the story fits comfortably inside one sprint. Large stories are split until they do.",
+   "source": "General PM practice. Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-009",
+   "title": "Testable",
+   "text": "Testable means there is a clear way to show the story works, usually through acceptance criteria.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-010",
+   "title": "Acceptance criteria",
+   "text": "Acceptance criteria are the conditions a story must meet to be accepted by the Product Owner. They are specific to one story, while the Definition of Done applies to all work.",
+   "source": "General PM practice. See also: TR-003. Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-011",
+   "title": "Given, When, Then",
+   "text": "Given, When, Then is a format for acceptance criteria: given a starting situation, when an action happens, then an expected result follows. It reads well for both business people and testers.",
+   "source": "General PM practice. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-012",
+   "title": "Acceptance criteria versus Definition of Done",
+   "text": "Acceptance criteria describe what one story must do. The Definition of Done describes the quality bar every item must meet. A story is finished only when both are met.",
+   "source": "General PM practice. See also: TR-003. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-013",
+   "title": "Splitting stories",
+   "text": "Common ways to split a large story are by workflow step, by business rule, by data variation, by user role, by happy path then edge cases, and by operations such as create, read, update and delete. Each slice should still deliver some value.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-014",
+   "title": "Spike",
+   "text": "A spike is a short, timeboxed piece of research to reduce uncertainty before estimating or building. Its output is knowledge, such as a decision or a prototype, not a shippable feature.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-015",
+   "title": "Epic",
+   "text": "An epic is a large body of work that is broken into user stories. It usually spans several sprints and is tracked by the progress of its stories.",
+   "source": "General PM practice. See also: TR-025. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-016",
+   "title": "Epic, story, task hierarchy",
+   "text": "Epics hold user stories, and user stories hold tasks or sub-tasks. Epics express a broad outcome, stories a user-visible slice of it, and tasks the technical steps developers take.",
+   "source": "General PM practice. See also: TR-025, DB-003. Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-017",
+   "title": "Themes and initiatives",
+   "text": "Some teams group epics into larger themes or initiatives that map to business objectives. They help leaders see where effort goes without reading every ticket.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-018",
+   "title": "Sub-tasks",
+   "text": "Sub-tasks break a story into units a developer can finish, often in a day or two. Tracking at sub-task level shows who did what and makes progress visible inside a story.",
+   "source": "General PM practice. See also: TR-026. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-019",
+   "title": "Backlog refinement in practice",
+   "text": "Refinement sessions clarify upcoming items, split large ones, add acceptance criteria and size them. Many teams spend a small, regular slice of each sprint on refinement so the next Sprint Planning goes smoothly.",
+   "source": "General PM practice. See also: TR-016. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-020",
+   "title": "Healthy backlog",
+   "text": "A healthy backlog has detailed, sized items at the top and coarser items further down. Items that have sat untouched for a long time are reviewed and either refined or removed.",
+   "source": "General PM practice. See also: DB-020. Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-021",
+   "title": "Definition of Ready",
+   "text": "A Definition of Ready is a checklist some teams use before taking an item into a sprint, for example clear acceptance criteria, an estimate and no open dependency. It is not part of the Scrum Guide, and used rigidly it can become a gate that slows collaboration.",
+   "source": "General PM practice. See also: TR-017. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-022",
+   "title": "Story points",
+   "text": "Story points are a relative measure of effort, complexity and uncertainty. Teams compare a new item with ones they already know rather than estimating hours. Points are only meaningful within one team.",
+   "source": "General PM practice. See also: TR-020, TR-021. Cited by 9 bank rows.",
+   "differs": "The team sizes points from hours bands rather than by relative complexity."
+  },
+  {
+   "id": "PM-023",
+   "title": "Fibonacci scale",
+   "text": "Many teams estimate on a Fibonacci-like scale such as 1, 2, 3, 5, 8, 13. The growing gaps reflect that larger items carry more uncertainty, so false precision is avoided.",
+   "source": "General PM practice. See also: TR-021. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-024",
+   "title": "Planning poker",
+   "text": "Planning poker is an estimation game: each estimator picks a card privately, all reveal together, and the highest and lowest explain their reasoning before a re-vote. It avoids anchoring on the first number spoken.",
+   "source": "General PM practice. See also: TR-022. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-025",
+   "title": "T-shirt sizing",
+   "text": "T-shirt sizing groups items as XS, S, M, L or XL. It is quick and suits early roadmap work where precision is not needed.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-026",
+   "title": "Affinity estimation",
+   "text": "Affinity estimation sorts many items quickly by placing them on a wall from small to large, then grouping them into size buckets. It suits large backlogs.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-027",
+   "title": "Hours versus points",
+   "text": "Hours are easy to understand and fit capacity planning, but invite false precision. Points capture relative size and uncertainty but are harder to explain outside the team. Many teams size stories in points and plan tasks in hours.",
+   "source": "General PM practice. See also: TR-020, TR-018. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-028",
+   "title": "No estimates",
+   "text": "Some teams skip estimating and instead split work into similar small pieces and count throughput. It works best when items are of similar size.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-029",
+   "title": "Velocity",
+   "text": "Velocity is the amount of work, usually in story points, a team completes per sprint. It helps that team forecast how much it can take on. It is a planning aid, not a measure of productivity.",
+   "source": "General PM practice. See also: TR-023. Cited by 15 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-030",
+   "title": "Velocity is not a target",
+   "text": "When velocity becomes a target, estimates tend to inflate and the number stops meaning anything. It should never be compared across teams, because each team sizes differently.",
+   "source": "General PM practice. See also: TR-023. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-031",
+   "title": "Burndown chart",
+   "text": "A burndown chart shows the work remaining over time against an ideal line that reaches zero at the end. It answers whether the team is likely to finish the planned work.",
+   "source": "General PM practice. See also: DB-010, DB-011. Cited by 14 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-032",
+   "title": "Burnup chart",
+   "text": "A burnup chart shows work completed over time against a separate line for total scope. Because scope has its own line, a burnup makes added or removed work visible.",
+   "source": "General PM practice. See also: DB-010. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-033",
+   "title": "Burndown versus burnup",
+   "text": "A burndown shows remaining work falling toward zero; a burnup shows completed work rising toward total scope. When scope changes during a sprint, a burnup shows it clearly while a burndown can hide it as a flat or rising line.",
+   "source": "General PM practice. See also: DB-010. Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-034",
+   "title": "Cumulative flow diagram",
+   "text": "A cumulative flow diagram stacks the number of items in each workflow state over time. Widening bands show where work is piling up.",
+   "source": "General PM practice. See also: DB-012. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-035",
+   "title": "Capacity planning",
+   "text": "Capacity planning compares the time people actually have in a sprint, after leave, holidays and meetings, with the work planned. It stops teams from committing to more than they can do.",
+   "source": "General PM practice. See also: TR-011, TR-027. Cited by 14 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-036",
+   "title": "Focus factor",
+   "text": "A focus factor is the share of working time spent on sprint work after meetings, support and interruptions. Teams that plan with it set capacity below nominal hours.",
+   "source": "General PM practice. See also: TR-019. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-037",
+   "title": "Planning buffer",
+   "text": "A buffer is time held back from the plan for the unexpected, such as urgent bugs or support. Teams size it from experience and say openly what it covers.",
+   "source": "General PM practice. See also: TR-019. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-038",
+   "title": "Work in progress limits",
+   "text": "A work in progress (WIP) limit caps how many items may sit in a workflow state at once. Fewer items in progress means each finishes sooner and problems surface earlier.",
+   "source": "General PM practice. See also: DB-012. Cited by 19 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-039",
+   "title": "Little's Law",
+   "text": "Little's Law relates the average number of items in progress, the average throughput and the average time an item spends in the system: time in system equals work in progress divided by throughput. It explains why lowering WIP shortens cycle time when throughput is steady.",
+   "source": "General PM practice. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-040",
+   "title": "Kanban",
+   "text": "Kanban is a flow method: visualise the work, limit work in progress, manage flow and improve continuously. It has no fixed sprints or prescribed roles.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-041",
+   "title": "Kanban versus Scrum",
+   "text": "Scrum works in fixed-length sprints with set accountabilities, events and goals. Kanban is continuous flow with WIP limits and no timeboxes. Scrum suits work that benefits from a regular planning and review rhythm; Kanban suits a steady stream of incoming requests such as support.",
+   "source": "General PM practice. See also: TR-008. Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-042",
+   "title": "Scrumban",
+   "text": "Scrumban mixes the two: a team keeps sprints and Scrum events but adds WIP limits and flow metrics on its board.",
+   "source": "General PM practice. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-043",
+   "title": "Cycle time",
+   "text": "Cycle time is how long an item takes from the moment work starts to the moment it is finished. Shorter, steadier cycle times make delivery more predictable.",
+   "source": "General PM practice. See also: DB-012. Cited by 15 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-044",
+   "title": "Lead time",
+   "text": "Lead time is how long an item takes from the moment it is requested to the moment it is delivered. It is what the customer experiences, and it includes waiting time before work starts.",
+   "source": "General PM practice. See also: DB-012. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-045",
+   "title": "Cycle time versus lead time",
+   "text": "Lead time starts when the request is made; cycle time starts when work begins. Lead time is always at least as long as cycle time.",
+   "source": "General PM practice. See also: DB-012. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-046",
+   "title": "Throughput",
+   "text": "Throughput is the number of items finished per unit of time, for example tasks closed per week. Counting items avoids debates about sizes.",
+   "source": "General PM practice. See also: DB-005. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-047",
+   "title": "Flow efficiency",
+   "text": "Flow efficiency is the share of an item's lead time spent actively worked on rather than waiting. Low flow efficiency points to queues and hand-offs.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-048",
+   "title": "Retrospective format: Start, Stop, Continue",
+   "text": "Each person lists what the team should start doing, stop doing and continue doing. It is simple and works well for new teams.",
+   "source": "General PM practice. See also: TR-014. Cited by 16 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-049",
+   "title": "Retrospective format: Mad, Sad, Glad",
+   "text": "Participants sort events of the sprint by the feeling they caused: mad, sad or glad. It brings feelings into the open before moving to actions.",
+   "source": "General PM practice. Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-050",
+   "title": "Retrospective format: 4Ls",
+   "text": "The 4Ls format asks what the team Liked, Learned, Lacked and Longed for. It balances positives, lessons and gaps.",
+   "source": "General PM practice. Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-051",
+   "title": "Retrospective format: Sailboat",
+   "text": "The sailboat picture shows wind (what pushes the team forward), anchors (what slows it), rocks (risks ahead) and the island (the goal). It is visual and good for spotting risks.",
+   "source": "General PM practice. Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-052",
+   "title": "Retrospective format: Starfish",
+   "text": "The starfish uses five areas: keep doing, more of, less of, stop doing and start doing. It gives finer shades than Start, Stop, Continue.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-053",
+   "title": "Retrospective format: Timeline",
+   "text": "The team draws the sprint as a timeline and marks events and how they felt. It helps when memories differ about what happened.",
+   "source": "General PM practice. Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-054",
+   "title": "Five whys",
+   "text": "The five whys technique asks why repeatedly, often about five times, to move from a symptom to a root cause. It works best on one concrete problem.",
+   "source": "General PM practice. Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-055",
+   "title": "Good retrospective actions",
+   "text": "A good retrospective ends with a small number of specific actions, each with an owner, checked at the next retrospective. Long lists without owners rarely change anything.",
+   "source": "General PM practice. See also: TR-014. Cited by 13 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-056",
+   "title": "Facilitating a retrospective",
+   "text": "A facilitator sets a safe tone, keeps to the timebox, makes sure every voice is heard and steers from complaints toward actions. Rotating the facilitator keeps the format fresh.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-057",
+   "title": "Sprint Review versus demo",
+   "text": "A demo shows what was built. A Sprint Review is broader: it inspects the outcome with stakeholders, discusses what changed and adapts the Product Backlog. A demo can be part of a Sprint Review but does not replace it.",
+   "source": "General PM practice. See also: TR-013. Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-058",
+   "title": "Spillover",
+   "text": "Spillover, or carry-over, is planned work not finished by the end of the sprint. Occasional spillover is normal; regular spillover suggests over-commitment, large stories or hidden work.",
+   "source": "General PM practice. See also: TR-031, TR-032. Cited by 23 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-059",
+   "title": "Handling unfinished work",
+   "text": "Unfinished items go back to the backlog and are re-ordered with everything else; they are not automatically first in the next sprint. Re-estimate the remaining work rather than keeping the old estimate.",
+   "source": "General PM practice. See also: TR-031, TR-018. Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-060",
+   "title": "Scope creep",
+   "text": "Scope creep is work added after planning without a matching change in time or capacity. Making additions visible, and trading them against existing items, keeps it under control.",
+   "source": "General PM practice. See also: TR-030. Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-061",
+   "title": "Risk management",
+   "text": "Risk management identifies what could go wrong, judges likelihood and impact, and decides a response: avoid, reduce, transfer or accept. Risks are reviewed regularly, not once.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-062",
+   "title": "Risk register",
+   "text": "A risk register lists each risk with its likelihood, impact, owner and response. Reviewing it at a set rhythm keeps risks visible.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-063",
+   "title": "RAID log",
+   "text": "A RAID log tracks Risks, Assumptions, Issues and Dependencies in one place. It is common in projects reporting to leadership.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-064",
+   "title": "Dependency management",
+   "text": "Dependencies are pieces of work that wait on another team, partner or task. Make them visible early, agree dates with the other side, and order work so the dependency is resolved first.",
+   "source": "General PM practice. See also: TR-042. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-065",
+   "title": "Impediment versus risk",
+   "text": "A risk is something that might happen; an impediment is something already blocking progress. Risks are managed ahead of time, impediments are removed now.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-066",
+   "title": "Stakeholder communication",
+   "text": "Good stakeholder updates lead with the answer, keep to facts, state risks plainly and say what is needed from the reader. A regular rhythm builds trust more than occasional long reports.",
+   "source": "General PM practice. See also: TR-041. Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-067",
+   "title": "Stakeholder map",
+   "text": "A power and interest grid places stakeholders by how much influence and interest they have. High-power, high-interest people are managed closely; low-interest people are kept informed.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-068",
+   "title": "RACI",
+   "text": "A RACI matrix names, for each activity, who is Responsible (does the work), Accountable (owns the outcome, one person), Consulted (gives input) and Informed (kept up to date).",
+   "source": "General PM practice. See also: TR-002. Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-069",
+   "title": "DACI",
+   "text": "DACI is a decision framework: Driver (runs the process), Approver (makes the call), Contributors (give input) and Informed. It clarifies who decides.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-070",
+   "title": "OKRs",
+   "text": "Objectives and Key Results pair an inspiring objective with a few measurable results that show it was reached. They connect team work to company goals.",
+   "source": "General PM practice. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-071",
+   "title": "OKRs versus KPIs",
+   "text": "KPIs track the health of ongoing operations; OKRs set a direction for change. A KPI can become a key result when the team sets out to move it.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-072",
+   "title": "Product Goal versus OKR",
+   "text": "A Product Goal is a longer-term target for one product in Scrum. OKRs can sit above it, linking several products to company objectives.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-073",
+   "title": "Roadmap",
+   "text": "A roadmap shows the intended direction of a product over time, usually by outcome or theme rather than fixed dates. It is updated as the team learns.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-074",
+   "title": "Now, Next, Later roadmap",
+   "text": "A Now, Next, Later roadmap groups work by horizon instead of dates. It communicates priority while admitting that later items are less certain.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-075",
+   "title": "Release planning",
+   "text": "Release planning decides which increments go to customers and when, based on value, risk and readiness. In Scrum a release can happen at any time an Increment is usable.",
+   "source": "General PM practice. See also: TR-005. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-076",
+   "title": "Environments and promotion",
+   "text": "Many teams promote a change from a test environment to user acceptance testing (UAT) and then to production. Each stage gives a chance to catch problems before customers see them.",
+   "source": "General PM practice. See also: TR-005. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-077",
+   "title": "QA in Scrum",
+   "text": "In Scrum, testing is part of getting an item Done, not a phase after the sprint. Testers work with developers during the sprint, and test work appears in the Sprint Backlog.",
+   "source": "General PM practice. See also: TR-043. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-078",
+   "title": "Shift left testing",
+   "text": "Shift left means testing earlier: clarifying acceptance criteria before coding, reviewing designs and automating checks. Defects found early cost less to fix.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-079",
+   "title": "Test automation",
+   "text": "Automated tests run on every change and catch regressions quickly. A sensible mix has many fast unit tests, fewer integration tests and a small number of end-to-end tests.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-080",
+   "title": "Bugs in Scrum",
+   "text": "Bugs found during a sprint on that sprint's work are usually fixed inside it. Bugs from production enter the Product Backlog and are ordered like any other item, unless urgent.",
+   "source": "General PM practice. See also: TR-044. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-081",
+   "title": "Bug severity and priority",
+   "text": "Severity describes how bad a bug's effect is; priority describes how soon it should be fixed. Teams often use levels such as P0 for critical down to P4 for minor.",
+   "source": "General PM practice. See also: TR-044. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-082",
+   "title": "Technical debt",
+   "text": "Technical debt is the future cost of shortcuts in code, design or tests. Like financial debt it charges interest: the longer it stays, the slower new work becomes.",
+   "source": "General PM practice. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-083",
+   "title": "Managing technical debt",
+   "text": "Teams manage debt by making it visible in the backlog, reserving a share of each sprint for it, and fixing it when they touch the affected code. Ignoring it usually shows up later as slower delivery and more bugs.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-084",
+   "title": "Types of technical debt",
+   "text": "Debt can be deliberate (a known shortcut to hit a date) or accidental (learned later). It shows up in code, architecture, tests, documentation and infrastructure.",
+   "source": "General PM practice. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-085",
+   "title": "Anti-pattern: Daily Scrum as status report",
+   "text": "When the Daily Scrum becomes a report to a manager, developers stop planning together and the event loses its purpose. It belongs to the Developers.",
+   "source": "General PM practice. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-086",
+   "title": "Anti-pattern: mini-waterfall sprints",
+   "text": "A mini-waterfall sprint builds in the first week and tests in the last days, so work piles up at the end. Testing alongside building spreads the load and finishes items earlier.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-087",
+   "title": "Anti-pattern: velocity as a target",
+   "text": "Rewarding higher velocity inflates estimates and hides real progress. Velocity should stay a private planning aid for the team.",
+   "source": "General PM practice. See also: TR-023. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-088",
+   "title": "Anti-pattern: automatic carry-over",
+   "text": "Rolling unfinished work into the next sprint by default hides over-commitment. Each carried item should be re-ordered and re-estimated like new work.",
+   "source": "General PM practice. See also: TR-031. Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-089",
+   "title": "Anti-pattern: retrospective without actions",
+   "text": "A retrospective that ends without a few owned actions becomes a complaint session. Teams then stop believing it helps.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-090",
+   "title": "Anti-pattern: too much work in progress",
+   "text": "Starting many items at once spreads attention thin and delays every finish. Finishing before starting keeps flow healthy.",
+   "source": "General PM practice. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-091",
+   "title": "Anti-pattern: changing scope mid-sprint",
+   "text": "Adding work mid-sprint without removing something endangers the Sprint Goal and the forecast. Urgent additions should be traded against existing items with the Product Owner.",
+   "source": "General PM practice. See also: TR-030. Cited by 16 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-092",
+   "title": "Anti-pattern: hardening sprints",
+   "text": "A sprint reserved for fixing and testing before release signals that earlier work was not truly Done. Building quality into every sprint removes the need for it.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-093",
+   "title": "Anti-pattern: zombie Scrum",
+   "text": "Zombie Scrum describes teams that hold all the events but ship little of value and rarely talk to users. The ceremonies exist without the empiricism.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-094",
+   "title": "Anti-pattern: Scrum Master as secretary",
+   "text": "When the Scrum Master only books meetings and updates tickets, coaching and impediment removal get lost. Admin work is fine, but it is not the whole job.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-095",
+   "title": "Anti-pattern: work without tickets",
+   "text": "Work done without a ticket is invisible: it does not show in plans, capacity or progress, and the team looks less productive than it is. Creating the ticket before starting fixes this.",
+   "source": "General PM practice. See also: TR-018. Cited by 20 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-096",
+   "title": "Anti-pattern: comparing teams",
+   "text": "Comparing teams by story points or velocity is misleading because each team sizes differently. Compare outcomes and customer value instead.",
+   "source": "General PM practice. See also: TR-023. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-097",
+   "title": "Predictability",
+   "text": "Predictability is how reliably a team delivers what it forecast. A simple measure is planned work finished divided by planned work, tracked over several sprints.",
+   "source": "General PM practice. See also: TR-006. Cited by 18 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-098",
+   "title": "Sprint goal success rate",
+   "text": "Some teams track how many sprints met their Sprint Goal. It rewards focus on the goal rather than on finishing every item.",
+   "source": "General PM practice. See also: TR-006. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-099",
+   "title": "Escaped defects",
+   "text": "Escaped defects are bugs found after work was considered finished, often in production. A rising count suggests the Definition of Done or testing needs work.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-100",
+   "title": "DORA metrics",
+   "text": "The four DORA delivery metrics are deployment frequency, lead time for changes, change failure rate and time to restore service. They describe software delivery speed and stability.",
+   "source": "General PM practice. See also: DB-012. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-101",
+   "title": "MVP",
+   "text": "A minimum viable product is the smallest version that lets the team learn whether an idea works with real users. It is about learning, not about shipping something poor.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-102",
+   "title": "MoSCoW",
+   "text": "MoSCoW sorts requirements into Must have, Should have, Could have and Will not have this time. It makes trade-offs explicit with stakeholders.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-103",
+   "title": "WSJF",
+   "text": "Weighted Shortest Job First divides the cost of delay by job size, so small, urgent, valuable items go first. It is common in SAFe.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-104",
+   "title": "RICE",
+   "text": "RICE scores ideas by Reach, Impact and Confidence divided by Effort. It compares options on one scale.",
+   "source": "General PM practice. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-105",
+   "title": "Kano model",
+   "text": "The Kano model sorts features into basic expectations, performance features that satisfy more the more you have, and delighters users did not expect. Basics must be there before delighters matter.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-106",
+   "title": "Value versus effort",
+   "text": "A value and effort grid puts quick wins (high value, low effort) first and questions low-value, high-effort items. It is a fast way to start a prioritisation talk.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-107",
+   "title": "Timeboxing",
+   "text": "A timebox is a fixed maximum time for an activity. When it ends, the team stops and decides what to do next, which limits over-analysis.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-108",
+   "title": "Servant leadership",
+   "text": "Servant leadership puts the needs of the team first: removing obstacles, growing people and creating conditions for good work, rather than directing every task.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-109",
+   "title": "Psychological safety",
+   "text": "Psychological safety is a shared belief that the team is safe for interpersonal risk, such as admitting a mistake or asking a question. Teams with it surface problems earlier.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-110",
+   "title": "Working agreements",
+   "text": "Working agreements are rules a team sets for itself, such as logging time the same day or creating a ticket before starting work. Writing them down and revisiting them in retrospectives keeps them alive.",
+   "source": "General PM practice. See also: TR-018. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-111",
+   "title": "Sprint zero",
+   "text": "A Sprint Zero for setup is not part of Scrum. Teams can do setup work in the first sprint while still aiming for a usable Increment.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-112",
+   "title": "Scaling frameworks",
+   "text": "SAFe, LeSS and Nexus are frameworks for many teams on one product or portfolio. Nexus and LeSS stay close to Scrum; SAFe adds more roles and planning layers.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-113",
+   "title": "Waterfall versus agile",
+   "text": "Waterfall plans the whole project up front and moves through phases in order. Agile delivers in short cycles and adapts as it learns. Agile suits uncertain work; waterfall can suit stable, well-understood work.",
+   "source": "General PM practice. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-114",
+   "title": "Agile Manifesto values",
+   "text": "The Agile Manifesto prefers individuals and interactions over processes and tools, working software over comprehensive documentation, customer collaboration over contract negotiation, and responding to change over following a plan, while still valuing the items on the right.",
+   "source": "General PM practice. Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-115",
+   "title": "Triple constraint",
+   "text": "The triple constraint links scope, time and cost: changing one affects the others, and quality sits in the middle. Agile teams usually fix time and cost per sprint and flex scope.",
+   "source": "General PM practice. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-116",
+   "title": "Critical path",
+   "text": "The critical path is the longest chain of dependent tasks in a plan; any delay on it delays the end date. It is more common in traditional project plans than in Scrum.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-117",
+   "title": "Gantt chart",
+   "text": "A Gantt chart shows tasks as bars on a timeline with their dependencies. It suits fixed plans; agile teams use it mainly for high-level release timelines.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-118",
+   "title": "Earned value",
+   "text": "Earned value compares planned work, completed work and actual cost to show whether a project is ahead or behind on schedule and budget. It is a traditional project control method.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-119",
+   "title": "Change requests",
+   "text": "A change request is a formal ask to change agreed scope. In Scrum, changes usually go into the Product Backlog and are ordered by the Product Owner instead of going through a change board.",
+   "source": "General PM practice. See also: TR-042. Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-120",
+   "title": "Distributed teams across time zones",
+   "text": "Teams split across time zones agree an overlap window, write decisions down, and state times with the time zone. Asynchronous updates reduce waiting on the other side.",
+   "source": "General PM practice. See also: TR-045. Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-121",
+   "title": "Meeting hygiene",
+   "text": "Good meetings have a purpose, an agenda, the right people and a timebox, and end with decisions and owners. A meeting that could be a message should be a message.",
+   "source": "General PM practice. Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-122",
+   "title": "Time logging",
+   "text": "Logging time on the day the work happens keeps estimates honest and shows where effort went. Late or missing logs distort capacity and burndown views.",
+   "source": "General PM practice. See also: TR-018, DB-013. Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-123",
+   "title": "Original versus remaining estimate",
+   "text": "The original estimate is the size agreed at planning. The remaining estimate is what is still left. Comparing them shows estimation accuracy; changing the original after the fact hides it.",
+   "source": "General PM practice. See also: TR-018, DB-011. Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-124",
+   "title": "Overcommitment",
+   "text": "Overcommitment means planning more work than capacity allows. It usually leads to spillover, rushed quality and lower trust in forecasts.",
+   "source": "General PM practice. See also: TR-011. Cited by 13 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "PM-125",
+   "title": "Health check of a sprint",
+   "text": "A quick sprint health check looks at progress against the goal, remaining work against time left, blocked items, unplanned additions and whether estimates and logs are up to date. It looks at the work, not at individuals.",
+   "source": "General PM practice. See also: DB-030. Cited by 17 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-001",
+   "title": "How this team uses Scrum",
+   "text": "The India team works in two-week sprints and uses Scrum Guide 2020 terms such as Sprint Goal, Definition of Done, Sprint Review and Sprint Retrospective. On top of Scrum it adds Jira practices: epics, outcome-titled user stories, estimated sub-tasks, time logging and a sprint dashboard.",
+   "source": "Team rule (CLAUDE.md, 11 Nov 2026). Cited by 6 bank rows.",
+   "differs": "Hours estimates, time logging, a task-based success rate and status-based closing rules are team additions, not Scrum Guide requirements."
+  },
+  {
+   "id": "TR-002",
+   "title": "Who does what on this team",
+   "text": "Chetan Kumar Verma is Associate Product Manager and Scrum Master and also does QA and Jira management. Nitin is the CTO. Nikita, Sumit, Aditi and Abhishek are developers and Rushikesh works on infrastructure.",
+   "source": "Team rule (CLAUDE.md, 18 Nov 2026). Cited by 17 bank rows.",
+   "differs": "In the Scrum Guide, the Product Owner and Scrum Master are separate accountabilities; here one person covers product management, Scrum Master and QA work."
+  },
+  {
+   "id": "TR-003",
+   "title": "When a user story is finished",
+   "text": "A user story is finished only at Done, Deployed to Test, Deployed to UAT or Deployed to Prod. No other status closes a story: Technical Review, In Documentation, Fixed, Invalid and Deferred never finish one.",
+   "source": "Team rule (CLAUDE.md, 17 Dec 2026). Cited by 58 bank rows.",
+   "differs": "The Scrum Guide uses one Definition of Done; the team uses a list of closing statuses per issue type."
+  },
+  {
+   "id": "TR-004",
+   "title": "When a sub-task or task is closed",
+   "text": "Every sub-task type, and any top-level Task, Bug or New Feature, closes at Done, Fixed, Deployed to Test, Deployed to UAT, Deployed to Prod, Invalid or Deferred. Technical Review and In Documentation never close anything.",
+   "source": "Team rule (CLAUDE.md, 17 Dec 2026). Cited by 63 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-005",
+   "title": "Done versus Deployed",
+   "text": "For user stories and tasks, Done means the work does not involve any deployment, such as documentation, demos, Jira work, audits, reports or QA sign-off. Deployed means the work shipped to Test, UAT or Prod. An epic also closes at Done, but an epic can include deployments, because they sit in its user stories.",
+   "source": "Team rule (CLAUDE.md, 17 and 18 Dec 2026). Cited by 27 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-006",
+   "title": "Why the success bar is 100%",
+   "text": "A sprint retrospective calls a sprint a success only when 100% of committed tasks are closed. The rules file records the bar (set by Chetan on 11 Dec 2026) but not a separate reason for it; ask Chetan for the reasoning.",
+   "source": "Team rule (CLAUDE.md, 11 Dec 2026). Cited by 34 bank rows.",
+   "differs": "The Scrum Guide judges a sprint by its Sprint Goal, not by a percentage of tasks closed."
+  },
+  {
+   "id": "TR-007",
+   "title": "The older 95% bar",
+   "text": "The success bar is 100% of committed tasks, set by the 11 Dec 2026 retrospective rules. An older bar of 95% (November 2026 rules and the Sprint 24 planning deck) is out of date.",
+   "source": "Team rule (CLAUDE.md, 10 Nov and 11 Dec 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-008",
+   "title": "Sprint length",
+   "text": "Sprints are two weeks, Monday to Friday, with 10 working days. Several sprints can be active at once on board 243 when one is not completed in Jira on time.",
+   "source": "Team rule (CLAUDE.md, 5 Nov 2026). Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-009",
+   "title": "Sprint Planning day",
+   "text": "From Sprint 25 the first working day of a sprint is Sprint Planning and carries no capacity, leaving 9 capacity days. Sprint 24 had two planning days. Leave on a planning day takes nothing off capacity.",
+   "source": "Team rule (CLAUDE.md, 16 Dec 2026). Cited by 19 bank rows.",
+   "differs": "The Scrum Guide sets a maximum of eight hours for planning a one-month sprint, usually less for shorter sprints; the team keeps a whole day."
+  },
+  {
+   "id": "TR-010",
+   "title": "Team events",
+   "text": "Each sprint opens with Sprint Planning and closes with a Sprint Retrospective; Sprint 24 planning ran on Monday 9 Nov and Tuesday 10 Nov, with internal demos to the CTO later in the sprint. A recurring Sprint Scope and Capacity Planning meeting runs every second Monday.",
+   "source": "Team rule (CLAUDE.md, 5 and 11 Nov 2026). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-011",
+   "title": "Capacity per person",
+   "text": "From Sprint 25 each person has 9 capacity days x 8 h = 72 h per sprint. Sprint 24 and older sprints use 64 h. Leave lowers capacity; it never changes the estimate.",
+   "source": "Team rule (CLAUDE.md, 16 Dec 2026). Cited by 32 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-012",
+   "title": "Daily meetings and productive hours",
+   "text": "For Sprint 24 the team described 10 h per person as daily meetings, doubt sessions, technical discussions and code reviews, leaving 54 productive hours. The word buffer is not used for these hours.",
+   "source": "Team rule (CLAUDE.md, 12 Nov 2026). Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-013",
+   "title": "Internal demos",
+   "text": "Internal demos to the CTO show work at a set date; for Sprint 24 the criterion for the Zippy ATS registration flow and Remote I-9 demos was BVTs passing, not a customer-ready build.",
+   "source": "Team rule (CLAUDE.md, 12 Nov 2026). Cited by 11 bank rows.",
+   "differs": "A demo shows the build; a Scrum Sprint Review also adapts the Product Backlog with stakeholders."
+  },
+  {
+   "id": "TR-014",
+   "title": "Retrospective deck rules",
+   "text": "The retrospective is a deck built from live Jira: hours per person as a bar chart (capacity, original estimate, time logged), user stories grouped by status, work moving to the backlog with reasons, and a verdict page against the bar. There is no Keep, improve, act page.",
+   "source": "Team rule (CLAUDE.md, 11 Nov and 11 Dec 2026). Cited by 14 bank rows.",
+   "differs": "The Scrum Guide retrospective is a team conversation about improving; here the retrospective is also a written report read by leadership."
+  },
+  {
+   "id": "TR-015",
+   "title": "Sprint Goal in practice",
+   "text": "The sprint planning deck opens with a Sprint Goal page, one goal per bullet, grouped by theme. The dashboard has no Sprint Goal field, so it cannot say whether a goal was met.",
+   "source": "Team rule (CLAUDE.md, 11 Nov 2026). Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-016",
+   "title": "Refinement in practice",
+   "text": "The rules file sets no separate refinement event, and the Sprint 24 events page left backlog refinement out. Stories are shaped during Sprint Planning, and developers add their own sub-tasks.",
+   "source": "Team rule (CLAUDE.md, 11 Nov 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-017",
+   "title": "Before work starts",
+   "text": "A ticket must exist before work starts, with an original estimate, and time is logged the same day. For dashboard onboarding stories, developers attach a technical plan before starting.",
+   "source": "Team rule (CLAUDE.md, 5 and 11 Nov 2026). Cited by 17 bank rows.",
+   "differs": "This works like a light Definition of Ready, which is not part of the Scrum Guide."
+  },
+  {
+   "id": "TR-018",
+   "title": "Estimates and time logging",
+   "text": "A new ticket uses the original estimate its developer gave. A carried-over story uses the original estimate minus time logged before the sprint start, plus new hours added. Jira's Remaining Estimate field is never used, because Jira lowers it as time is logged.",
+   "source": "Team rule (CLAUDE.md, 12 Nov 2026). Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-019",
+   "title": "No buffer wording",
+   "text": "The 10 h per person held back in Sprint 24 is described as meetings, doubt sessions, technical discussions and code reviews, and the 54 h as productive hours. The rules ask that it is never called a buffer.",
+   "source": "Team rule (CLAUDE.md, 12 Nov 2026). Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-020",
+   "title": "Story points come from hours",
+   "text": "Story points are derived from hours: a new story from its original estimate, a carried-over story from remaining hours plus new tasks. They are not sized by complexity.",
+   "source": "Team rule (CLAUDE.md, 11 Nov 2026). Cited by 17 bank rows.",
+   "differs": "Textbook story points are relative estimates of effort, complexity and uncertainty, not converted from hours."
+  },
+  {
+   "id": "TR-021",
+   "title": "Story point bands",
+   "text": "Up to 4 h is 1 point, up to 8 h 2, up to 16 h 3, up to 40 h 5, up to 64 h 8 and up to 100 h 13; above 100 h is also 13. Points live in Jira field customfield_10044 and exist only from Sprint 24.",
+   "source": "Team rule (CLAUDE.md, 11 Nov and 18 Dec 2026). Cited by 41 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-022",
+   "title": "Planning poker on this team",
+   "text": "On 11 Nov 2026 points were first proposed for the team to confirm by planning poker, but the same day the rule changed to deriving points from hours. The rules file does not record planning poker sessions since.",
+   "source": "Team rule (CLAUDE.md, 11 Nov 2026). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-023",
+   "title": "Why there is no velocity",
+   "text": "The dashboard does not show velocity. Story points exist only from Sprint 24 and are derived from hours, and the team measures each sprint by committed tasks closed. The rules file records no decision about velocity.",
+   "source": "Team rule (CLAUDE.md, 18 Dec 2026). Cited by 24 bank rows.",
+   "differs": "Many Scrum teams track velocity in points as a planning aid."
+  },
+  {
+   "id": "TR-024",
+   "title": "Story titles",
+   "text": "A story title is User Story: <user outcome> -- Sprint N. It states what the user gets, never the activity (no Lab-test, Build and Deliver or Release), and never names a person.",
+   "source": "Team rule (CLAUDE.md, 19 Nov 2026). Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-025",
+   "title": "Epics and sprints",
+   "text": "Epics are not picked into sprints; their user stories are. Epics cannot sit under other epics in this project, and an epic closes at Done.",
+   "source": "Team rule (CLAUDE.md, 10 Nov and 17 Dec 2026). Cited by 18 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-026",
+   "title": "One story, one ticket",
+   "text": "There are no per-developer copies of a story. Several developers add sub-tasks under the one story, and who worked on it is read from the sub-task assignees.",
+   "source": "Team rule (CLAUDE.md, 11 Nov 2026). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-027",
+   "title": "Leave and capacity",
+   "text": "Leave lowers capacity, time left and the daily pace target. It never changes the original or remaining estimate. Leave on Sprint Planning, a weekend or after the sprint carries no capacity.",
+   "source": "Team rule (CLAUDE.md, 16 Nov and 11 Dec 2026). Cited by 25 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-028",
+   "title": "Parent estimate rule",
+   "text": "A parent whose sub-tasks hold estimates has no estimate of its own, because Jira would add both and double count. A story with no sub-tasks keeps its own estimate.",
+   "source": "Team rule (CLAUDE.md, 9 Nov 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-029",
+   "title": "Description format",
+   "text": "Epic and story descriptions start with a plain paragraph, then Outcome, Customer value, Value to Canary, Products targeted and Technical documentation. They name no developers, no estimate, no due date and no other ticket keys.",
+   "source": "Team rule (CLAUDE.md, 19 and 20 Nov 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-030",
+   "title": "Mid-sprint additions",
+   "text": "Tasks are often added mid-sprint, sometimes days before the end. Everything planned in the sprint counts as committed, including mid-sprint additions, so a start-of-sprint plan is not the basis for the verdict.",
+   "source": "Team rule (CLAUDE.md, 10 Nov and 11 Dec 2026). Cited by 20 bank rows.",
+   "differs": "The Scrum Guide allows scope to be renegotiated with the Product Owner as long as the Sprint Goal is safe."
+  },
+  {
+   "id": "TR-031",
+   "title": "Closing a sprint",
+   "text": "At close, closed tasks stay in the sprint and pending tasks move. A half-closed story keeps its original in the sprint; a new same-titled story in the next sprint takes only the pending sub-tasks. Chetan presses Complete sprint in Jira.",
+   "source": "Team rule (CLAUDE.md, 5 Nov 2026). Cited by 25 bank rows.",
+   "differs": "The Scrum Guide simply returns unfinished items to the Product Backlog."
+  },
+  {
+   "id": "TR-032",
+   "title": "Carry-over naming",
+   "text": "A carried-over story names the sprint it is carried from, and never says (continues). A backlog parent adds -- Sprint N Backlog to the original name.",
+   "source": "Team rule (CLAUDE.md, 5 Nov 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-033",
+   "title": "Moving work to the backlog",
+   "text": "Retrospectives say work is moving to the backlog. Every move is logged the same day in the register in state/BACKLOG.md with a detail file in state/backlog-moves. A sub-task cannot go to the backlog alone; it moves under a same-titled story with no sprint.",
+   "source": "Team rule (CLAUDE.md, 11 and 16 Dec 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-034",
+   "title": "The documentation-task label",
+   "text": "A ticket labelled documentation-task is documentation, reporting or audit work. At Done it is finished and closed.",
+   "source": "Team rule (CLAUDE.md, 11 and 17 Dec 2026). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-035",
+   "title": "Why Technical Review is not done",
+   "text": "Technical Review is a review step, never a final stage. A ticket there is still open work; a truly finished one is moved on to Done. Counting it as closed would report work as finished before review ends.",
+   "source": "Team rule (CLAUDE.md, 11 and 17 Dec 2026). Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-036",
+   "title": "In Documentation is open",
+   "text": "In Documentation is open work for tasks and stories, confirmed on 18 Dec 2026. Earlier rules (10 Nov and 11 Dec) treated it as a finish line; those are out of date.",
+   "source": "Team rule (CLAUDE.md, 18 Dec 2026). Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-037",
+   "title": "Deployed to Test",
+   "text": "Deployed to Test is a status added in Jira on 17 Dec 2026 (Jira writes it in capitals) and it counts as closed for user stories and tasks. In the workflow it is reached from In Documentation.",
+   "source": "Team rule (CLAUDE.md, 17 Dec 2026). Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-038",
+   "title": "What committed means",
+   "text": "Committed counts every task planned in the sprint: sub-tasks, and user stories with no sub-tasks. Items planned at the start count even if they later move out. Since 11 Dec 2026 no Less rows are taken off the verdict.",
+   "source": "Team rule (CLAUDE.md, 10 Nov and 11 Dec 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-039",
+   "title": "Recorded sprint results",
+   "text": "This passage holds no numbers on purpose: sprint results change with each pull and with rule updates (late delivery counts and the story-owner rule, 24 Dec 2026). The bot answers results only from the facts tools for the selected pull, and may add that decks built on earlier dates used older rules. The success bar is 100% of committed tasks.",
+   "source": "Team rule (CLAUDE.md, 11 Dec and 24 Dec 2026). Changed 24 Dec 2026: earlier recorded numbers removed so the knowledge base can never contradict the dashboard. Cited by 16 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-040",
+   "title": "Developers add sub-tasks",
+   "text": "Plans show epics and user stories only; developers add their own sub-tasks with estimates. Sub-task wording is reported, not edited.",
+   "source": "Team rule (CLAUDE.md, 10 and 11 Nov 2026). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-041",
+   "title": "Reporting to leadership",
+   "text": "Everything the team produces may be read by leadership, so reports lead with the answer, keep wording plain and short, and use Scrum terms correctly. Ticket keys are written with their label, for example PROD-3981 (Care Advantage).",
+   "source": "Team rule (CLAUDE.md, 5 Nov and 11 Dec 2026). Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-042",
+   "title": "U.S. team requests",
+   "text": "Each sprint the India team creates one U.S. team requests tracker ticket; the U.S. team logs change requests and bugs under it. Sunil Vatave is asked for priority on U.S. team items, and decisions go back as comments or an email.",
+   "source": "Team rule (CLAUDE.md, 5 Nov 2026). Cited by 10 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-043",
+   "title": "QA on this team",
+   "text": "Chetan does the QA work. Findings live in QA Google Docs; a finding counts as closed when a developer comment says fixed, removed, intended, deferred, invalid or similar. Each QA round produces a findings email with counts by priority.",
+   "source": "Team rule (CLAUDE.md, 9 Nov 2026). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-044",
+   "title": "Bug priority",
+   "text": "Bug priority, P0 to P4, is written in the ticket title, not in a Jira field. Bugs are Bug sub-tasks under one tracker story per product.",
+   "source": "Team rule (CLAUDE.md, 5 Nov 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-045",
+   "title": "Time zone",
+   "text": "All dates and times on the dashboard and in decks are India time (IST). Jira returns work log times in US Eastern time, so the dashboard converts them to IST.",
+   "source": "Team rule (CLAUDE.md, 11 and 19 Nov 2026). Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-046",
+   "title": "Sprint 26 facts",
+   "text": "Christmas is counted as a working day in Sprint 26. The sprint's dates, its Day 10 and the due dates of its user stories come from the facts of the latest pull.",
+   "source": "Team rule (CLAUDE.md, 17 Dec 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-047",
+   "title": "Sprint 25 facts",
+   "text": "Sprint 25 (Jira ID 1229) ran from Monday 30 Nov to Friday 11 Dec 2026, with planning on 30 Nov. Every issue in it has a due date of 11 Dec 2026.",
+   "source": "Team rule (CLAUDE.md, 30 Nov and 17 Dec 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-048",
+   "title": "Due dates",
+   "text": "Due dates live only in the Jira Due date field. Epic and story descriptions carry no due date wording.",
+   "source": "Team rule (CLAUDE.md, 20 Nov 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-049",
+   "title": "Technical document: file or link",
+   "text": "A technical document counts when it is attached as a file or linked (for example a Notion page, Google Doc or artifact link) in the description, a comment or a remote link. A story marked Not required is not counted as missing.",
+   "source": "Team rule (CLAUDE.md, 12 Nov 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-050",
+   "title": "Story with its own estimate",
+   "text": "A user story with no sub-tasks and its own original estimate counts as one task, and its story points come from its own hours.",
+   "source": "Team rule (CLAUDE.md, 23 Dec 2026). Cited by 2 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-051",
+   "title": "Retrospective cut-off",
+   "text": "A retrospective takes the sprint membership at Jira's real sprint end (Sprint 24 ended Monday 23 Nov 2026, 11:12 AM IST) and counts closures up to the latest pull, saying how many closed after the end.",
+   "source": "Team rule (CLAUDE.md, 11 Dec 2026). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-052",
+   "title": "Leave entries",
+   "text": "A leave entry counts only with a name, a real date and a positive number of hours. There is one entry per person per day, at most 8 h; anything else is ignored. Capacity never goes below 0.",
+   "source": "Team rule (CLAUDE.md, 20 Dec 2026). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-053",
+   "title": "Time belongs to the ticket's sprint",
+   "text": "Time logged on a ticket counts for the sprint that ticket is in, not the sprint running on the day, also after the sprint ends and after Jira closes it. Hours logged before a ticket moved to a later sprint stay in the earlier sprint; hours after the move count in the later one.",
+   "source": "Team rule (CLAUDE.md, 17, 21 and 23 Dec 2026). Cited by 20 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-054",
+   "title": "Logs after the sprint end",
+   "text": "Time logged on a sprint's tickets after its last working day still counts for that sprint and is listed with its date, so finished, fully logged work never shows as remaining.",
+   "source": "Team rule (CLAUDE.md, 17 Dec 2026). Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-055",
+   "title": "Remaining estimate per task",
+   "text": "Remaining estimate is worked out per task: original estimate minus hours logged on that task, never below 0, then added up. Extra hours on one task never reduce another task's remaining work.",
+   "source": "Team rule (CLAUDE.md, 13 and 16 Nov 2026). Cited by 15 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-056",
+   "title": "Pace target",
+   "text": "Each capacity day covers an equal share of a person's original estimate. Pace target by now = (original estimate / capacity days) x capacity days passed, where leave lowers the capacity days.",
+   "source": "Team rule (CLAUDE.md, 17 and 18 Nov 2026). Cited by 35 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-057",
+   "title": "Diplomatic pace wording",
+   "text": "Pace is a prediction, not a fact, so flags read Not started, On pace, Behind pace (up to 8 h under the target) and Well behind pace (more than 8 h). The words missing and behind on logging are never used.",
+   "source": "Team rule (CLAUDE.md, 18 Nov 2026). Cited by 16 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-058",
+   "title": "Sprint ends on the last working day",
+   "text": "The dashboard ends a sprint on its last working day in IST; if Jira's end time is before 11:00 IST, the day before counts, so the dashboard's last day can be one day earlier than Jira's end date.",
+   "source": "Team rule (CLAUDE.md, 18 and 19 Dec 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-059",
+   "title": "Statuses without a closing rule",
+   "text": "On-Hold, Verified, New, Spec_Completed and Accepted by Developer have no closing rule in the rules file; the rule is to ask Chetan before moving or counting them. On the dashboard they count as open.",
+   "source": "Team rule (CLAUDE.md, 5 Nov 2026). Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-060",
+   "title": "Scrum words to use",
+   "text": "Reports use Scrum Master and product manager English: Definition of Done, carried over, committed, moving to the backlog. Phrases such as finish line are not used in decks.",
+   "source": "Team rule (CLAUDE.md, 11 Nov 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-061",
+   "title": "Safe Jira changes",
+   "text": "Before a bulk Jira change the team takes a snapshot, tests one ticket and reads it back, then runs the rest and checks with a JQL count. Bulk moves were reversed twice in the past, so the status rule is confirmed first.",
+   "source": "Team rule (CLAUDE.md, 5 Nov 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-062",
+   "title": "Writing style",
+   "text": "Chetan asks for short, precise replies in plain product-manager English with no em dashes. Wording is polished while keeping his keywords.",
+   "source": "Team rule (CLAUDE.md, 5 Nov 2026). Cited by 2 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-063",
+   "title": "Sprint 24 reason for missed work",
+   "text": "The reason the Sprint 24 retrospective records for work not delivered: the team focused on PROD-3981 (Care Advantage), which held back PROD-3918 (Remote I-9 in Onboarding) and the shared microservice stories PROD-3977, 3978 and 3979. Whether each one has been delivered since comes from the facts of the latest pull.",
+   "source": "Team rule (CLAUDE.md, 11 Dec 2026). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "TR-064",
+   "title": "Committed versus Sprint Goal",
+   "text": "The team judges a sprint by committed tasks closed against a 100% bar. It does not record whether a Sprint Goal was met.",
+   "source": "Team rule (CLAUDE.md, 11 Dec 2026). Cited by 18 bank rows.",
+   "differs": "In the Scrum Guide the Sprint Goal is the commitment for the sprint; the list of tasks is a forecast."
+  },
+  {
+   "id": "TR-065",
+   "title": "Hours, not points, for capacity",
+   "text": "Capacity and the burndown are measured in hours of original estimate against hours available, so leave and planning days can be counted exactly. Story points appear only as a sizing check.",
+   "source": "Team rule (CLAUDE.md, 16 Nov and 16 Dec 2026). Cited by 2 bank rows.",
+   "differs": "Many Scrum teams plan capacity by points and velocity."
+  },
+  {
+   "id": "DB-001",
+   "title": "Where the numbers come from",
+   "text": "The dashboard only reads Jira and never writes to it. GitHub Actions pulls Jira at 10:50 AM and 6:50 PM IST every day, and anyone can start a pull with Refresh. Every number is as of the latest pull, not the current time.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 61 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-002",
+   "title": "Scrum page",
+   "text": "The Scrum page shows epics, user stories and tasks for a sprint, with closed, working and planned counts and the original estimate against capacity. Working means In Progress, Code_Review, In Testing, ACTIVE, Reopened or Verified.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 22 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-003",
+   "title": "Levels on the dashboard",
+   "text": "The dashboard counts three levels: epics, user stories and tasks. Tasks are the sub-task types (Sub-task, Story sub-task, Bug sub-task, New Feature sub-task) plus user stories that have no sub-tasks.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-004",
+   "title": "Sprint success",
+   "text": "Sprint success = tasks closed / tasks committed x 100, to one decimal. A task closed after the sprint ended still counts as closed for that sprint.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 23 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-005",
+   "title": "Why closed counts differ",
+   "text": "Sprint success uses the first date a task reached a closed status; the Scrum page uses the current Jira status; the retrospective uses the status at the sprint end plus later closures. The same sprint can therefore show different closed counts on different pages.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-006",
+   "title": "Capacity page",
+   "text": "The Capacity page compares each person's original estimate with capacity after leave and shows over or under capacity, plus a Team row. Click a row to see the working.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 28 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-007",
+   "title": "Verdict",
+   "text": "Verdict compares remaining estimate with time left: Achievable when the work fits, Not achievable when it does not, Completed when nothing is left and every task is closed, Not completed when the sprint is over with work left.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 14 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-008",
+   "title": "Time left in the sprint",
+   "text": "Time left = capacity after leave minus working hours already passed, never below 0. It is hours of working time, not calendar days.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-009",
+   "title": "Team verdict",
+   "text": "The Everyone row is Not achievable if any person is short of time. One person's spare time does not cover another person's extra work.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-010",
+   "title": "The burndown chart",
+   "text": "The Burndown chart shows the remaining estimate as a blue line against a dashed ideal pace line in hours. There is no burnup chart or cumulative flow diagram on the dashboard.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 35 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-011",
+   "title": "Remaining estimate on the dashboard",
+   "text": "Remaining estimate = original estimate minus hours logged, per task, never below 0. It never uses Jira's Remaining Estimate field.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 16 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-012",
+   "title": "Metrics the dashboard does not show",
+   "text": "The dashboard does not show velocity, cycle time, lead time, throughput charts, cumulative flow, WIP limits, DORA metrics or Sprint Goals. It shows hours, tasks closed, story points checks and logging pace.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 37 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-013",
+   "title": "Daily grid colours",
+   "text": "In Time logged each day, green is on pace, orange is behind pace, red is nothing logged, grey is Sprint Planning, leave or a future day, and today has only an outline. Days outside the sprint with time get their own column and are never judged.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-014",
+   "title": "Flags",
+   "text": "Flags compare hours logged with the pace target: On pace, Behind pace (up to 8 h under), Well behind pace (more than 8 h under) or Not started.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 13 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-015",
+   "title": "Over estimate",
+   "text": "Over estimate is hours logged beyond a task's original estimate, added up per person. It never reduces remaining work on other tasks.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 8 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-016",
+   "title": "Ideal pace",
+   "text": "The dashed ideal pace line starts at the original estimate when Sprint Planning ends and falls by an equal share each capacity day to 0 at Day 10. It stays flat on a person's leave days.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 26 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-017",
+   "title": "Sprint day and capacity day",
+   "text": "Sprint day counts every working day of the sprint, including Sprint Planning (Day N of 10). Capacity day leaves planning days out (Day N of 9 from Sprint 25).",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 13 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-018",
+   "title": "Story points page",
+   "text": "The Story points page compares points in Jira with points from hours for each user story and flags OK, No estimate, No points or Differs from hours.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 20 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-019",
+   "title": "Technical documents page",
+   "text": "The Technical documents page shows whether each epic and user story has a document: Exists, Via epic, Not required or Missing. Documents are checked fully by the 10:50 AM pull.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 13 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-020",
+   "title": "Backlog page",
+   "text": "The Backlog page lists user stories that were in Sprint 20 or later, left a sprint unfinished and still have open work. A story is in the backlog when it is in no active or coming sprint; Where now shows Backlog or the sprint it has since joined.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 31 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-021",
+   "title": "Board check",
+   "text": "The dashboard remembers every ticket that entered or left a sprint and compares that memory with Jira on each pull. Differences are listed as Silent move, Re-parented, Missing in memory, Deleted in Jira or Count mismatch.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-022",
+   "title": "Time logging page",
+   "text": "The Time logging page shows, per epic and user story, original estimate against hours logged, flagged Fully logged, Partly logged, No time logged or No estimate.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 11 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-023",
+   "title": "Leave page",
+   "text": "The Leave page has a calendar to save Full day (8 h), Half day (4 h) or chosen hours, a Team calendar and a monthly list of who is away. Leave is not tied to a sprint; each day counts in the sprint whose window holds it. Weekends are refused.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 16 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-024",
+   "title": "Retrospectives page",
+   "text": "The Retrospectives page lists sprint retrospective PDFs to read, generates a PDF from the latest pull in about a minute, and lets the team add PDFs up to 5 MB.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 17 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-025",
+   "title": "Pull log",
+   "text": "The Pull log shows each scheduled pull slot as Pulled, Failed, Missed, Upcoming, Not scheduled, Unverified or Stood down, with a link to its GitHub run.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 39 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-026",
+   "title": "Refresh limits",
+   "text": "The whole team can make up to 100 pulls in 24 hours. The Refresh button stops at 95 so the timers always have 5, and also stops at 800 pulls in 30 days.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 9 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-027",
+   "title": "Map page",
+   "text": "The Map shows epics (pink) linked to their user stories (green) for one or more selected sprints, with story points; tasks open inside a story.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 12 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-028",
+   "title": "How it works page",
+   "text": "How it works explains the flow from Jira through GitHub Actions and the Vercel Blob store to the page, the timers, where retrospective files and leave are kept, the rules every page follows and the refresh limits.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 18 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-029",
+   "title": "Ticket panel",
+   "text": "Clicking any ticket opens a panel with its type, status (Closed or Open), sprint, parent, epic, estimate, points, time logged, labels, description, linked items, attachment names and comments, plus a link to Jira.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-030",
+   "title": "What the dashboard cannot see",
+   "text": "There is no blocker field: Jira block links are shown as Linked, and On-Hold items can be listed. Reasons are shown only where Jira, a retrospective or the backlog notes record one.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 7 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-031",
+   "title": "Home sprint",
+   "text": "A ticket Jira lists in several sprints belongs to the sprint in which its assignee last logged time; with nothing logged it belongs to its latest sprint. PROD-4040 is the standing example.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 5 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-032",
+   "title": "This sprint",
+   "text": "Questions about this sprint mean the sprint running today by its dates, even if the page shows another sprint selected. Which sprint is running, and whether a coming sprint has dates or work yet, comes from the facts of the latest pull.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 6 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-033",
+   "title": "Phone layout",
+   "text": "On a phone the bottom bar has Burndown, Scrum, Backlog, Leave and More; the More sheet holds the other pages, the theme switch and the Guide.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 2 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-034",
+   "title": "Guide",
+   "text": "The Guide button starts a step-by-step tour of every page with Back, Next and Leave guide; Escape leaves and returns you to where you were.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 2 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-035",
+   "title": "Math panels",
+   "text": "Clicking a row in Burndown (Can the work be finished?) or Capacity opens a panel with a one-sentence answer, four number tiles and a folded Show the working. Every printed sum adds up as printed.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 2 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-036",
+   "title": "Sign-in",
+   "text": "Sign-in is a team password checked in the browser, a light gate rather than real security. Sign out signs out every open tab.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 3 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-037",
+   "title": "Data the dashboard does not hold",
+   "text": "The dashboard holds no salaries, ratings, performance reviews, personal reasons for leave, Slack or email content, calendars or U.S. team work. It shows the India team only, and story points only from Sprint 24.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 21 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-038",
+   "title": "India team only",
+   "text": "The dashboard shows India team work only: Nikita, Nitin, Chetan, Sumit, Aditi, Rushikesh and Abhishek. A story owned by the India team keeps all its sub-tasks; work owned outside the team shows as Outside the India team.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 24 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-039",
+   "title": "Rounding",
+   "text": "Numbers are shown to one decimal. The math panels print more decimals only when one decimal would make a printed sum wrong, and a number held at 0 is written out.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 4 bank rows.",
+   "differs": ""
+  },
+  {
+   "id": "DB-040",
+   "title": "Chatbot does not judge people",
+   "text": "The assistant answers with facts and the definition used, never with words such as lazy or poor performer. Pace flags are predictions from estimates, not judgements of effort.",
+   "source": "Dashboard behaviour (chatbot-inventory-20261224.md and chatbot-design-20261224.md, 24 Dec 2026). Cited by 40 bank rows.",
+   "differs": ""
+  }
+ ],
+ "attribution": "Scrum Guide 2020 passages paraphrase The Scrum Guide (Schwaber and Sutherland, November 2020), CC BY-SA 4.0; changes: paraphrased, shortened, split."
+}

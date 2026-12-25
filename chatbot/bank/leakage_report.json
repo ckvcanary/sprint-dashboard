@@ -1,0 +1,411 @@
+{
+ "rows_in_v2": 5205,
+ "rows_out": 5359,
+ "new_navigation_rows": 142,
+ "new_qa_rows": 18,
+ "exact_duplicates_dropped": 7,
+ "duplicates_dropped_that_crossed_v2_splits": 6,
+ "identical_questions_with_different_labels_left": {},
+ "v2_leakage": {
+  "identical_question_texts_in_two_splits": 5,
+  "skeletons_in_two_splits": 265
+ },
+ "split": {
+  "components": 2380,
+  "largest_component": 212,
+  "union_reasons": {
+   "paraphrase group": 1490,
+   "same skeleton": 1042,
+   "conversation": 116,
+   "tfidf cosine >= 0.90": 40,
+   "same label, tfidf cosine >= 0.75": 285,
+   "minhash jaccard >= 0.80": 6
+  },
+  "tfidf_pairs": 3346,
+  "minhash_pairs": 3389,
+  "rows_per_split": {
+   "train": 3226,
+   "validation": 1066,
+   "test": 1067
+  }
+ },
+ "leakage_after": {
+  "same_text": 0,
+  "same_skeleton": 0,
+  "same_group": 0,
+  "same_conversation": 0,
+  "tfidf": 0,
+  "minhash": 0,
+  "borderline_cross_split_pairs_0_80": 79,
+  "same_label_cross_split_pairs_0_75": 0
+ },
+ "borderline_pairs_sample": [
+  [
+   "Q0031",
+   "N0013",
+   0.818
+  ],
+  [
+   "Q0043",
+   "Q2535",
+   0.825
+  ],
+  [
+   "Q0062",
+   "Q2006",
+   0.89
+  ],
+  [
+   "Q0113",
+   "N0114",
+   0.853
+  ],
+  [
+   "Q0131",
+   "Q0446",
+   0.829
+  ],
+  [
+   "Q0139",
+   "Q1094",
+   0.822
+  ],
+  [
+   "Q0147",
+   "Q0204",
+   0.809
+  ],
+  [
+   "Q0164",
+   "Q3463",
+   0.83
+  ],
+  [
+   "Q0204",
+   "Q3215",
+   0.809
+  ],
+  [
+   "Q0204",
+   "Q3240",
+   0.809
+  ],
+  [
+   "Q0487",
+   "Q1058",
+   0.804
+  ],
+  [
+   "Q0487",
+   "Q1075",
+   0.804
+  ],
+  [
+   "Q0524",
+   "Q0932",
+   0.81
+  ],
+  [
+   "Q0527",
+   "Q0932",
+   0.829
+  ],
+  [
+   "Q0673",
+   "Q2054",
+   0.895
+  ],
+  [
+   "Q0737",
+   "Q2318",
+   0.812
+  ],
+  [
+   "Q0792",
+   "Q2529",
+   0.824
+  ],
+  [
+   "Q0843",
+   "Q5019",
+   0.858
+  ],
+  [
+   "Q0873",
+   "Q2390",
+   0.806
+  ],
+  [
+   "Q0874",
+   "Q2391",
+   0.847
+  ],
+  [
+   "Q1061",
+   "Q1077",
+   0.827
+  ],
+  [
+   "Q1234",
+   "Q1253",
+   0.872
+  ],
+  [
+   "Q1235",
+   "Q1253",
+   0.872
+  ],
+  [
+   "Q1333",
+   "Q1345",
+   0.82
+  ],
+  [
+   "Q1334",
+   "Q1345",
+   0.82
+  ],
+  [
+   "Q1335",
+   "Q1345",
+   0.82
+  ],
+  [
+   "Q1763",
+   "Q1764",
+   0.892
+  ],
+  [
+   "Q1783",
+   "Q1784",
+   0.801
+  ],
+  [
+   "Q1789",
+   "Q1790",
+   0.877
+  ],
+  [
+   "Q1832",
+   "Q4420",
+   0.872
+  ],
+  [
+   "Q2188",
+   "Q2198",
+   0.87
+  ],
+  [
+   "Q2188",
+   "Q2203",
+   0.838
+  ],
+  [
+   "Q2188",
+   "Q2208",
+   0.815
+  ],
+  [
+   "Q2188",
+   "Q2210",
+   0.87
+  ],
+  [
+   "Q2188",
+   "Q2213",
+   0.821
+  ],
+  [
+   "Q2189",
+   "Q2190",
+   0.814
+  ],
+  [
+   "Q2189",
+   "Q2214",
+   0.814
+  ],
+  [
+   "Q2189",
+   "Q2215",
+   0.83
+  ],
+  [
+   "Q2190",
+   "Q2207",
+   0.814
+  ],
+  [
+   "Q2190",
+   "Q2215",
+   0.832
+  ]
+ ],
+ "rows_relabelled": 4176,
+ "changes_by_rule": {
+  "taxonomy v3.7: kb_answer -> explain": 2694,
+  "taxonomy v3.7: person_sprint_numbers -> sprint_data": 1050,
+  "override": 791,
+  "taxonomy v3.7: list_filter -> sprint_data": 644,
+  "taxonomy v3.7: sprint_summary -> sprint_data": 632,
+  "taxonomy v3.7: info_box -> explain": 575,
+  "taxonomy v3.7: explain_number -> explain": 531,
+  "taxonomy v3.7: compare -> sprint_data": 250,
+  "majority vote of three blind labellers (unanimous)": 240,
+  "taxonomy v3.7: kb_with_facts -> explain": 207,
+  "taxonomy v3.7: page_help -> explain": 195,
+  "taxonomy v3.7: kb_with_facts -> sprint_data": 171,
+  "behaviour": 146,
+  "tone rule (no humour on people, bad news, leave, refusals, clarifications)": 140,
+  "navigation row mapped to a navigation target id": 109,
+  "taxonomy v3.7: clarify -> explain": 105,
+  "refused rows carry no arguments": 96,
+  "taxonomy v3.7: sprint_summary -> clarify": 87,
+  "taxonomy v3.7: kb_answer -> backlog_list": 69,
+  "majority vote of three blind labellers (majority)": 58,
+  "taxonomy v3.7: list_filter -> ticket_lookup": 54,
+  "taxonomy v3.7: info_box -> data_freshness": 48,
+  "taxonomy v3.7: person_sprint_numbers -> clarify": 36,
+  "taxonomy v3.7: out_of_scope -> meta": 36,
+  "taxonomy v3.7: page_help -> where_in_dashboard": 36,
+  "taxonomy v3.7: person_sprint_numbers -> leave_lookup": 33,
+  "taxonomy v3.7: clarify -> sprint_data": 33,
+  "taxonomy v3.7: meta -> explain": 33,
+  "sprint word in the question was not in the arguments": 32,
+  "taxonomy v3.7: sprint_summary -> out_of_scope": 30,
+  "taxonomy v3.7: retro_lookup -> explain": 24,
+  "taxonomy v3.7: ticket_lookup -> ticket_lookup": 22,
+  "taxonomy v3.7: info_box -> out_of_scope": 21,
+  "taxonomy v3.7: list_filter -> explain": 18,
+  "taxonomy v3.7: explain_number -> out_of_scope": 18,
+  "taxonomy v3.7: how_to -> explain": 18,
+  "taxonomy v3.7: backlog_list -> ticket_lookup": 16,
+  "taxonomy v3.7: info_box -> sprint_data": 16,
+  "taxonomy v3.7: person_sprint_numbers -> explain": 16,
+  "taxonomy v3.7: kb_with_facts -> backlog_list": 15,
+  "taxonomy v3.7: kb_with_facts -> retro_lookup": 15,
+  "taxonomy v3.7: leave_lookup -> sprint_data": 14,
+  "taxonomy v3.7: person_sprint_numbers -> out_of_scope": 14,
+  "taxonomy v3.7: sprint_summary -> leave_lookup": 13,
+  "taxonomy v3.7: leave_lookup -> leave_lookup": 13,
+  "taxonomy v3.7: info_box -> backlog_list": 12,
+  "taxonomy v3.7: compare -> clarify": 12,
+  "taxonomy v3.7: out_of_scope -> explain": 12,
+  "taxonomy v3.7: compare -> leave_lookup": 12,
+  "taxonomy v3.7: page_help -> backlog_list": 12,
+  "taxonomy v3.7: clarify -> where_in_dashboard": 12,
+  "taxonomy v3.7: explain_number -> backlog_list": 10,
+  "taxonomy v3.7: list_filter -> data_freshness": 10,
+  "taxonomy v3.7: list_filter -> leave_lookup": 10,
+  "taxonomy v3.7: explain_number -> sprint_data": 10,
+  "taxonomy v3.7: clarify -> backlog_list": 9,
+  "taxonomy v3.7: meta -> meta": 9,
+  "taxonomy v3.7: kb_answer -> data_freshness": 9,
+  "taxonomy v3.7: list_filter -> backlog_list": 8,
+  "taxonomy v3.7: sprint_summary -> explain": 7,
+  "taxonomy v3.7: list_filter -> title_search": 6,
+  "taxonomy v3.7: out_of_scope -> how_to": 6,
+  "taxonomy v3.7: kb_answer -> sprint_data": 6,
+  "taxonomy v3.7: clarify -> clarify": 6,
+  "taxonomy v3.7: compare -> backlog_list": 4,
+  "taxonomy v3.7: sprint_summary -> data_freshness": 4,
+  "taxonomy v3.7: person_sprint_numbers -> data_freshness": 4,
+  "taxonomy v3.7: sprint_summary -> retro_lookup": 4,
+  "taxonomy v3.7: retro_lookup -> out_of_scope": 3,
+  "taxonomy v3.7: compare -> out_of_scope": 3,
+  "taxonomy v3.7: explain_number -> clarify": 3,
+  "taxonomy v3.7: clarify -> feedback": 3,
+  "taxonomy v3.7: out_of_scope -> sprint_data": 3,
+  "taxonomy v3.7: list_filter -> clarify": 3,
+  "taxonomy v3.7: how_to -> where_in_dashboard": 3,
+  "taxonomy v3.7: kb_with_facts -> clarify": 3,
+  "taxonomy v3.7: data_freshness -> explain": 3,
+  "majority vote of three blind labellers (three-way split)": 3,
+  "taxonomy v3.7: compare -> data_freshness": 2,
+  "taxonomy v3.7: meta -> data_freshness": 2,
+  "taxonomy v3.7: meta -> backlog_list": 2,
+  "argument sprint disagreed with the sprint named (relative words resolved on 24 Dec 2026)": 1,
+  "taxonomy v3.7: what_if -> what_if": 1,
+  "taxonomy v3.7: data_freshness -> data_freshness": 1
+ },
+ "per_split_tool": {
+  "train": {
+   "explain": 1186,
+   "backlog_list": 85,
+   "data_freshness": 67,
+   "where_in_dashboard": 163,
+   "how_to": 57,
+   "sprint_data": 802,
+   "leave_lookup": 75,
+   "clarify": 166,
+   "ticket_lookup": 294,
+   "title_search": 62,
+   "meta": 53,
+   "what_if": 27,
+   "out_of_scope": 135,
+   "retro_lookup": 20,
+   "feedback": 34
+  },
+  "validation": {
+   "explain": 402,
+   "where_in_dashboard": 55,
+   "how_to": 19,
+   "sprint_data": 272,
+   "clarify": 56,
+   "ticket_lookup": 75,
+   "title_search": 21,
+   "backlog_list": 29,
+   "leave_lookup": 25,
+   "retro_lookup": 5,
+   "data_freshness": 22,
+   "out_of_scope": 46,
+   "what_if": 9,
+   "feedback": 12,
+   "meta": 18
+  },
+  "test": {
+   "explain": 402,
+   "where_in_dashboard": 55,
+   "how_to": 19,
+   "sprint_data": 272,
+   "leave_lookup": 25,
+   "ticket_lookup": 76,
+   "title_search": 21,
+   "backlog_list": 28,
+   "data_freshness": 23,
+   "out_of_scope": 46,
+   "retro_lookup": 5,
+   "what_if": 9,
+   "clarify": 56,
+   "meta": 18,
+   "feedback": 12
+  }
+ },
+ "per_split_behaviour": {
+  "train": {
+   "knowledge": 1034,
+   "answer": 1728,
+   "navigate": 163,
+   "clarify": 166,
+   "refuse": 135
+  },
+  "validation": {
+   "knowledge": 363,
+   "navigate": 55,
+   "answer": 546,
+   "clarify": 56,
+   "refuse": 46
+  },
+  "test": {
+   "knowledge": 349,
+   "navigate": 55,
+   "answer": 561,
+   "refuse": 46,
+   "clarify": 56
+  }
+ },
+ "tone": {
+  "light": 1293,
+  "serious": 4066
+ }
+}

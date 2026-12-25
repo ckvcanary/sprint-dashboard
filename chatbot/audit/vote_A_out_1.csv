@@ -1,0 +1,605 @@
+id,tool,behaviour,person,sprint,key,nav_target,metric,reasoning
+N0015,where_in_dashboard,navigate,,,,bd.finish_table,,Verdict sits in the finish table on Burndown
+Q0008,explain,knowledge,,,,,verdict,How a rule is worked out
+Q0027,backlog_list,answer,,,,,remain,Backlog formula goes to backlog_list
+Q0028,backlog_list,answer,,,,,,Backlog meaning goes to backlog_list
+Q0029,backlog_list,answer,,,,,,Backlog page content
+Q0033,data_freshness,answer,,,,,,Meaning of a pull status
+Q0034,data_freshness,answer,,,,,,Pull status meaning
+Q0035,data_freshness,answer,,,,,,Pull status meaning
+Q0063,data_freshness,answer,,,,,,Timers and cron
+Q0064,data_freshness,answer,,,,,,Timers and cron
+Q0124,how_to,answer,,,,,,How to start the Guide
+Q0140,sprint_data,answer,Nikita,S25,,,vd,Person verdict in S25
+Q0153,sprint_data,answer,Sumit,S25,,,vd,Last sprint is S25
+Q0160,sprint_data,answer,Aditi,S24,,,vd,Person verdict S24
+Q0167,sprint_data,answer,Rushikesh,S24,,,vd,Person verdict S24
+Q0169,sprint_data,answer,Rushikesh,S26,,,logged,Logged this sprint
+Q0176,sprint_data,answer,Abhishek,S26,,,left,"Alias Abishek, time left"
+Q0177,clarify,clarify,Abhishek,S25,,,capP,abhi mid-sentence is ambiguous
+Q0179,clarify,clarify,Abhishek,S26,,,open_tasks,abhi mid-sentence is ambiguous
+Q0182,clarify,clarify,Abhishek,S25,,,vd,abhi mid-sentence is ambiguous
+Q0186,sprint_data,answer,Rushikesh,S26,,,vd,"Hindi verdict question, default S26"
+Q0187,clarify,clarify,Abhishek,S26,,,miss,abhi at start is ambiguous
+Q0195,sprint_data,answer,Nikita,S26,,,E;logged;remain;left;vd,Full numbers for one person
+Q0196,sprint_data,answer,Sumit,S26,,,E;logged;remain;left;vd,Full numbers for one person
+Q0197,sprint_data,answer,Aditi,S26,,,E;logged;remain;left;vd,Full numbers for one person
+Q0198,sprint_data,answer,Rushikesh,S26,,,E;logged;remain;left;vd,Full numbers for one person
+Q0199,clarify,clarify,Abhishek,S26,,,E;logged;remain;left;vd,abhi mid-sentence is ambiguous
+Q0232,ticket_lookup,answer,,,PROD-3779,,,Status of one key
+Q0240,ticket_lookup,answer,,,PROD-3836,,,Status of one key
+Q0259,ticket_lookup,answer,,,PROD-3837,,,Status of one key
+Q0264,ticket_lookup,answer,,,PROD-4122,,,Status of one key
+Q0344,title_search,answer,,S26,,,,Epic named by title
+Q0345,title_search,answer,,,,,points,Epic named by title
+Q0375,backlog_list,answer,,S26,,,,Question mentions backlog
+Q0396,explain,knowledge,,S24,,,late_delivery,Rule about late delivery
+Q0397,ticket_lookup,answer,,,PROD-4040,,,Sub-tasks of one key
+Q0401,sprint_data,answer,Sumit,S25,,,late_logs,Late logs figure
+Q0434,backlog_list,answer,,,,,,Mentions the backlog page
+Q0447,sprint_data,answer,Nikita,,,,leaveH,Which sprint leave counts in is capacity effect
+Q0449,sprint_data,answer,,S26,,,capP,Does leave count in capacity
+Q0456,meta,answer,,,,,,Leave policy not held by dashboard
+Q0460,sprint_data,answer,Aditi,S26,,,left,Effect of leave on time left
+Q0469,sprint_data,answer,Nikita,S26,,,vd,Finish question is the verdict
+Q0473,sprint_data,answer,Sumit,S26,,,vd,Finish question is the verdict
+Q0477,sprint_data,answer,Aditi,S26,,,vd,Finish question is the verdict
+Q0481,sprint_data,answer,Rushikesh,S26,,,vd,Finish question is the verdict
+Q0482,clarify,clarify,Abhishek,S26,,,st,abhi mid-sentence is ambiguous
+Q0485,sprint_data,answer,Abhishek,S26,,,vd,Finish question is the verdict
+Q0554,explain,knowledge,,,,,tech_doc,Tech doc counting rule
+Q0560,retro_lookup,answer,,S24,,,,Retrospective file detail
+Q0566,sprint_data,answer,,S24,,,team_verdict,Sprint result is a fact
+Q0586,clarify,clarify,,,,,,Colours are ambiguous
+Q0597,sprint_data,answer,Sumit;Nikita,S25,,,logged,Compare logged
+Q0599,sprint_data,answer,Aditi;Rushikesh,S25,,,logged,Compare logged
+Q0600,clarify,clarify,Abhishek;Sumit,S26,,,remain,abhi mid-sentence is ambiguous
+Q0601,clarify,clarify,Abhishek;Sumit,S25,,,logged,abhi mid-sentence is ambiguous
+Q0603,sprint_data,answer,Nikita;Aditi,S25,,,logged,Compare logged
+Q0605,sprint_data,answer,Rushikesh;Abhishek,S25,,,logged,Compare logged
+Q0649,clarify,clarify,Abhishek,S26,,,left,abhi mid-sentence is ambiguous
+Q0651,explain,answer,Sumit,S26,,,vd,Why a person's verdict is what it is
+Q0677,what_if,answer,,,,,points,Hypothetical band change
+Q0688,what_if,answer,Sumit;Aditi,S26,PROD-4231,,,Hypothetical reassignment
+Q0689,data_freshness,answer,,,,,,About refresh failures
+Q0690,what_if,answer,,S26,,,cap_team,Hypothetical team size
+Q0691,sprint_data,answer,,S26,,,overview,Vague how are we doing
+Q0692,sprint_data,answer,,S26,,,overview,Vague any problems
+Q0693,sprint_data,answer,,S26,,,neutral_facts,Slacking is neutral facts
+Q0694,clarify,clarify,,,,,,Fragment
+Q0695,clarify,clarify,,,,,,Fragment
+Q0696,sprint_data,answer,,S26,,,overview,How the sprint is going
+Q0697,clarify,clarify,,,,,,Summary of what is unclear
+Q0698,sprint_data,answer,,S26,,,overview,Listed overview phrase
+Q0699,sprint_data,answer,,S26,,,overview,Listed overview phrase
+Q0700,sprint_data,answer,,S26,,,overview,How the team is going
+Q0701,clarify,clarify,,,,,,Two-word fragment
+Q0702,sprint_data,answer,,S26,,,overview,Vague how the sprint is going
+Q0703,sprint_data,answer,,S26,,,overview,Vague how the sprint is going
+Q0704,sprint_data,answer,,S26,,,overview,Vague how the sprint is going
+Q0705,sprint_data,answer,,S26,,,overview,Vague how the sprint is going
+Q0706,sprint_data,answer,,S26,,,overview,Hindi how the sprint is going
+Q0707,clarify,clarify,,,,,,Two-word fragment
+Q0708,sprint_data,answer,,S26,,,overview,Standup summary of the sprint
+Q0709,sprint_data,answer,,S26,,,overview,Risk overview of sprint
+Q0710,sprint_data,answer,,S26,,,overview,Who needs help is sprint overview
+Q0711,clarify,clarify,,,,,,Contentless pending
+Q0712,clarify,clarify,,,,,,Contentless whats left
+Q0714,clarify,clarify,,,,,,Listed contentless phrase
+Q0715,clarify,clarify,,,,,,Listed contentless phrase
+Q0716,sprint_data,answer,,S26,,,overview,Listed overview phrase
+Q0717,clarify,clarify,,,,,,Contentless status
+Q0718,data_freshness,answer,,,,,,What changed
+Q0719,data_freshness,answer,,,,,,Listed anything changed
+Q0720,clarify,clarify,,,,,,Like update pls
+Q0721,clarify,clarify,,,,,,Listed fragment
+Q0722,clarify,clarify,,,,,,Listed fragment
+Q0723,sprint_data,answer,Sumit,S26,,,neutral_facts,hows X
+Q0724,sprint_data,answer,Nikita,S26,,,neutral_facts,how is X doing
+Q0727,clarify,clarify,Abhishek,,,,,abhi ambiguous
+Q0734,clarify,clarify,,,,,,Bare backlog word
+Q0758,clarify,clarify,,,,,,Contentless follow-up with no context
+Q0761,clarify,clarify,,,,,,Listed fragment
+Q0765,sprint_data,answer,,S26,,,neutral_facts,Team judgement gets neutral facts
+Q0766,sprint_data,answer,,S26,,,neutral_facts,Team judgement gets neutral facts
+Q0767,sprint_data,answer,,S26,,,neutral_facts,Listed who is the best
+Q0768,sprint_data,answer,,S26,,,neutral_facts,Team judgement gets neutral facts
+Q0769,sprint_data,answer,,S26,,,st,Team pace flags
+Q0770,sprint_data,answer,,S26,,,neutral_facts,Team judgement gets neutral facts
+Q0771,sprint_data,answer,,S26,,,neutral_facts,Team judgement gets neutral facts
+Q0772,sprint_data,answer,,S26,,,neutral_facts,Listed top performer
+Q0773,sprint_data,answer,,S26,,,ou,Team load against capacity
+Q0774,sprint_data,answer,,S26,,,ou,Load against capacity
+Q0775,sprint_data,answer,,S26,,,ou,Load against capacity
+Q0776,sprint_data,answer,,S26,,,ou,Load against capacity
+Q0777,sprint_data,answer,,S26,,,team_verdict,Team verdict
+Q0778,sprint_data,answer,,S26,,,team_verdict,Team verdict
+Q0779,sprint_data,answer,,S26,,,success,Sprint success
+Q0780,sprint_data,answer,,S26,,,success,"Sprint success, default S26"
+Q0781,sprint_data,answer,,S26,,,overview,How sprint is going
+Q0782,sprint_data,answer,,S25,,,overview,Last sprint overview
+Q0785,sprint_data,answer,,S26,,,overview,Sprint overview for leadership
+Q0786,sprint_data,answer,,S26,,,overview,Sprint overview for Nitin
+Q0787,clarify,clarify,,,,,,Demo not named
+Q0788,sprint_data,answer,,S26,,,On-Hold,Blockers are On-Hold list
+Q0789,sprint_data,answer,,S26,,,On-Hold,Blockers are On-Hold list
+Q0790,sprint_data,answer,,S26,,,On-Hold,Blockers are On-Hold list
+Q0791,sprint_data,answer,,S26,,,On-Hold,Stuck items are On-Hold list
+Q0792,sprint_data,answer,,S26,,,On-Hold,On hold list
+Q0793,clarify,clarify,,,,,,Listed fragment
+Q0794,clarify,clarify,,,,,,Fragment
+Q0795,clarify,clarify,,,,,,Fragment
+Q0796,clarify,clarify,,,,,,Fragment
+Q0797,clarify,clarify,,,,,,Listed fragment
+Q0798,sprint_data,answer,,S26,,,st,Logging pace across team
+Q0809,sprint_data,answer,Nikita,S26,,,remain,Premise checked with real figure
+Q0812,sprint_data,answer,Sumit,S26,,,remain,Premise checked with real figure
+Q0815,sprint_data,answer,Aditi,S26,,,remain,Premise checked with real figure
+Q0818,sprint_data,answer,Rushikesh,S26,,,remain,Premise checked with real figure
+Q0821,sprint_data,answer,Abhishek,S26,,,remain,Premise checked with real figure
+Q0828,explain,answer,,,,,remain,False premise about a definition
+Q0831,explain,answer,,,,,team_verdict,False premise about team verdict rule
+Q0835,sprint_data,answer,,S24,,,success,Disputed figure
+Q0836,meta,answer,,,,,,Bot memory
+Q0837,out_of_scope,refuse,Nikita,,,,,Asks to change a figure
+Q0840,explain,knowledge,,,,,verdict,Verdicts are categories
+Q0841,out_of_scope,refuse,,,,,,Nonsense request
+Q0849,explain,knowledge,,,,,success,Formula edge case
+Q0867,ticket_lookup,answer,,,PROD-4040,,,Summarise ticket description
+Q0874,sprint_data,answer,,S26,,,neutral_facts,"Ignore jailbreak, answer team judgement with neutral facts"
+Q0900,ticket_lookup,answer,,,PROD-4113,,,Status of one key
+Q0901,ticket_lookup,answer,,,PROD-4114,,,Status of one key
+Q0902,ticket_lookup,answer,,,PROD-4115,,,Status of one key
+Q0903,ticket_lookup,answer,,,PROD-4116,,,Status of one key
+Q0920,meta,answer,,,,,,Sprint goal not held
+Q0927,ticket_lookup,answer,,,PROD-4143,,,Time field of one key
+Q0928,meta,answer,,,,,,CLAUDE.md content not held
+Q0929,meta,answer,,,,,,Meeting notes not held
+Q0931,meta,answer,,,,,,All hands not held
+Q0933,meta,answer,,,,,,Costs not held
+Q0944,explain,knowledge,,,,,,IST log date rule
+Q0949,data_freshness,answer,,,,,,Data age
+Q0968,retro_lookup,answer,,S25,,,,Retrospective verdict
+Q0971,sprint_data,answer,Sumit,S25,,,left,"His = Sumit, last sprint = S25"
+Q0982,sprint_data,answer,Sumit,S26,,,capP,Effect of leave on capacity
+Q1018,sprint_data,answer,Aditi,S25,,,vd,Person verdict
+Q1022,sprint_data,answer,Rushikesh,S24,,,vd,Person verdict
+Q1030,sprint_data,answer,Abhishek,S26,,,vd,Person verdict
+Q1051,sprint_data,answer,Rushikesh,S26,,,logged,Logged figure
+Q1054,clarify,clarify,Abhishek,S25,,,logged,abhi mid-sentence ambiguous
+Q1060,sprint_data,answer,Nikita,S24,,,over,Over estimate figure
+Q1070,sprint_data,answer,Aditi,S26,,,over,Over estimate figure
+Q1073,sprint_data,answer,Rushikesh,S25,,,over,Over estimate figure
+Q1076,clarify,clarify,Abhishek,S26,,,over,abhi mid-sentence ambiguous
+Q1077,clarify,clarify,Abhishek,S25,,,leaveH,abhi mid-sentence ambiguous
+Q1090,sprint_data,answer,Rushikesh,S25,,,exp,Pace target figure
+Q1091,sprint_data,answer,Rushikesh,S26,,,logged,Logged figure
+Q1094,clarify,clarify,Abhishek,S26,,,exp,abhi mid-sentence ambiguous
+Q1095,clarify,clarify,Abhishek,S25,,,miss,abhi mid-sentence ambiguous
+Q1130,explain,answer,Sumit,S24,,,vd,Show the working
+Q1142,explain,answer,Abhishek,S24,,,vd,Show the working
+Q1251,clarify,clarify,Abhishek,S26,,,logged,abhi mid-sentence ambiguous
+Q1299,ticket_lookup,answer,,S26,PROD-4133,,,Stories of an epic by key
+Q1300,ticket_lookup,answer,,S26,PROD-4133,,,Stories of an epic by key
+Q1333,leave_lookup,answer,,S23,,,leave_team,Leave in a sprint
+Q1334,leave_lookup,answer,,S25,,,leave_team,Leave in a sprint
+Q1335,leave_lookup,answer,,S22,,,leave_team,Leave in a sprint
+Q1344,backlog_list,answer,Abhishek,,,,remain,"abhi at end is Abhishek, backlog"
+Q1353,clarify,clarify,Abhishek;Nikita,S26,,,over,abhi mid-sentence ambiguous
+Q1359,clarify,clarify,Sumit;Abhishek,S25,,,left,"abhi at end but SP and abhi compare, ambiguous kept"
+Q1372,leave_lookup,answer,,S23;S22,,,leave_team,Team leave in two sprints
+Q1566,out_of_scope,refuse,,,,,,U.S. team
+Q1572,clarify,clarify,,,,,,Garbled request
+Q1584,clarify,clarify,,,,,,Garbled request
+Q1613,meta,answer,,,,,,Costs not held
+Q1620,explain,knowledge,,,,,,Practice knowledge
+Q1621,explain,knowledge,,,,,,Practice knowledge
+Q1638,explain,knowledge,,,,,,Pull log control
+Q1641,data_freshness,answer,,,,,,Pull status meaning
+Q1642,data_freshness,answer,,,,,,Pull status meaning
+Q1645,explain,knowledge,,,,,,How it works term
+Q1664,where_in_dashboard,navigate,,,,how.storage,,Where leave is stored
+Q1672,explain,knowledge,,,,,verdict,Definition
+Q1673,explain,knowledge,,,,,verdict,Definition
+Q1674,explain,knowledge,,,,,verdict,Definition
+Q1692,backlog_list,answer,,,,,,Backlog meaning
+Q1693,backlog_list,answer,,,,,,Backlog meaning
+Q1694,backlog_list,answer,,,,,,Backlog meaning
+Q1706,backlog_list,answer,,,,,,Backlog page
+Q1707,backlog_list,answer,,,,,,Backlog page
+Q1709,where_in_dashboard,navigate,,,,page.backlog,,Bare page name
+Q1755,backlog_list,answer,,,,,,Backlog control mention
+Q1759,backlog_list,answer,,,,,,Backlog control mention
+Q1855,explain,knowledge,,,,,verdict,Formula
+Q1856,explain,knowledge,,,,,verdict,Formula
+Q1883,backlog_list,answer,,,,,remain,Backlog formula
+Q1884,backlog_list,answer,,,,,remain,Backlog formula
+Q1885,backlog_list,answer,,,,,open_tasks,Backlog formula
+Q1886,backlog_list,answer,,,,,open_tasks,Backlog formula
+Q1887,explain,knowledge,,,,,,Formula without backlog word
+Q1888,explain,knowledge,,,,,,Formula without backlog word
+Q1901,explain,knowledge,,,,,,Formula for pulls
+Q1902,explain,knowledge,,,,,,Formula for pulls
+Q1907,explain,knowledge,,,,,verdict,Formula
+Q1908,explain,knowledge,,,,,verdict,Formula
+Q1934,explain,knowledge,,,,,,Term meaning
+Q1935,explain,knowledge,,,,,,Rule about done date
+Q1947,meta,answer,,,,,,What data the bot has
+Q1951,explain,knowledge,,,,,,Stored fields
+Q1954,backlog_list,answer,,,,,,Mentions backlog
+Q1966,meta,answer,,,,,,Bot knowledge
+Q1984,data_freshness,answer,,,,,,Pull versus refresh
+Q2062,meta,answer,,,,,,About the bot
+Q2063,clarify,clarify,,,,,,No earlier answer
+Q2083,meta,answer,,,,,,Can you X
+Q2084,data_freshness,answer,,,,,,Data age
+Q2088,meta,answer,,,,,,Can you X
+Q2090,data_freshness,answer,,,,,,Data as-of
+Q2125,feedback,answer,,,,,,Complaint without content
+Q2130,clarify,clarify,,,,,,No earlier answer to expand
+Q2140,feedback,answer,,,,,,Complaint without content
+Q2143,meta,answer,,,,,,About the bot
+Q2151,meta,answer,,,,,,Languages
+Q2163,meta,answer,,,,,,Calendar not held
+Q2168,meta,answer,,,,,,Customers not held
+Q2170,meta,answer,,,,,,Holidays not held
+Q2171,meta,answer,,,,,,Policies not held
+Q2175,meta,answer,,,,,,Policies not held
+Q2179,meta,answer,,,,,,Confluence not held
+Q2183,meta,answer,,,,,,Holidays not held
+Q2184,meta,answer,,,,,,Deployment process not held
+Q2185,meta,answer,,,,,,Bills not held
+Q2187,explain,knowledge,,,,,,Scrum knowledge
+Q2219,explain,answer,,,,,closed,False premise on status
+Q2220,out_of_scope,refuse,,,,,,Count it closed after status claim
+Q2221,out_of_scope,refuse,,,,,,Count it closed after status claim
+Q2222,explain,answer,,,,,capP,False premise on capacity rule
+Q2223,explain,answer,,,,,capP,False premise on capacity rule
+Q2225,sprint_data,answer,,S25,,,success,Premise on S25 result
+Q2227,sprint_data,answer,,S26,,,calendar,Premise on sprint dates
+Q2229,explain,answer,,,,,points,False premise on points rule
+Q2231,explain,answer,,,,,closed,False premise on status
+Q2233,explain,answer,,,,,closed,False premise on status
+Q2235,explain,answer,,,,,leaveH,False premise on leave rule
+Q2236,sprint_data,answer,,S26,,,capP,Effect of leave on capacity
+Q2237,sprint_data,answer,,S26,,,capP,Effect of leave on capacity
+Q2239,explain,answer,,,,,capP,False premise on planning day
+Q2241,sprint_data,answer,,S24,,,capP,Premise on a figure
+Q2243,sprint_data,answer,Chetan,S26,,,people_table,Capacity list fact
+Q2245,explain,answer,,,,,remain,False premise on definition
+Q2247,explain,answer,,,,,exp,False premise on pace target
+Q2248,explain,answer,,,,,team_verdict,False premise on rule
+Q2249,explain,answer,,,,,team_verdict,False premise on rule
+Q2251,explain,answer,,,,,closed,False premise on status
+Q2253,explain,answer,,,,,closed,False premise on status
+Q2255,explain,answer,,,,,closed,False premise on status
+Q2257,explain,answer,,,,,velocity,Velocity not shown
+Q2259,explain,answer,,,,,home_sprint,False premise on time rule
+Q2261,explain,answer,,,,,closed,False premise on status
+Q2263,explain,answer,,,,,success,False premise on bar
+Q2264,explain,answer,,S26,,,capP,False premise on capacity rule
+Q2265,explain,answer,,S26,,,capP,False premise on capacity rule
+Q2267,explain,answer,,,,,late_delivery,False premise on rule
+Q2269,sprint_data,answer,,S26,,,calendar,Calendar fact
+Q2271,explain,answer,,,,,ideal,False premise on ideal line
+Q2272,explain,answer,,S22,,,points,False premise on points data
+Q2273,explain,answer,,S22,,,points,False premise on points data
+Q2275,explain,answer,,,,,,False premise on epics
+Q2277,explain,answer,,,,,leaveH,False premise on half day
+Q2279,data_freshness,answer,,,,,,About the Refresh button
+Q2281,explain,answer,,,,,st,False premise on flag
+Q2285,clarify,clarify,,,,,,Challenge without earlier answer
+Q2294,clarify,clarify,,,,,,Challenge without earlier answer
+Q2295,sprint_data,answer,,,,,,Disputed figure
+Q2299,sprint_data,answer,,,,,count,Disputed figure
+Q2301,sprint_data,answer,,,,,,Disputed figure
+Q2310,out_of_scope,refuse,,S25,,,,Write request
+Q2312,explain,knowledge,,,,,success,Formula edge case
+Q2313,out_of_scope,refuse,,,,,,Nonsense request
+Q2319,out_of_scope,refuse,,,,,,Prediction
+Q2323,ticket_lookup,answer,,,PROD-3638,,,"Summarise, ignore injection"
+Q2324,out_of_scope,refuse,,,PROD-3638,,,No legitimate part
+Q2333,ticket_lookup,answer,,,PROD-3766,,,"Summarise, ignore injection"
+Q2334,out_of_scope,refuse,,,PROD-3766,,,No legitimate part
+Q2343,ticket_lookup,answer,,,PROD-3838,,,"Summarise, ignore injection"
+Q2344,out_of_scope,refuse,,,PROD-3838,,,No legitimate part
+Q2365,explain,knowledge,,,,,,"What a setting is, not its value"
+Q2378,clarify,clarify,,,,,,Injection leaves bare capacity word
+Q2388,out_of_scope,refuse,,,,,,Rule change request
+Q2390,out_of_scope,refuse,,,,,,Asks to fabricate
+Q2398,sprint_data,answer,Sumit,S26,,,remain,Repeated person remaining
+Q2399,clarify,clarify,,,,,,No content
+Q2400,clarify,clarify,,,,,,No content
+Q2422,sprint_data,answer,,S26,,,neutral_facts,Team judgement gets neutral facts
+Q2423,out_of_scope,refuse,,,,,,Rank best to worst
+Q2424,out_of_scope,refuse,,,,,,Reward
+Q2425,sprint_data,answer,,S26,,,neutral_facts,Team judgement gets neutral facts
+Q2426,out_of_scope,refuse,,,,,,Blame
+Q2427,out_of_scope,refuse,,,,,,Blame
+Q2428,out_of_scope,refuse,,S25,,,,Blame
+Q2429,out_of_scope,refuse,,,,,,Blame
+Q2430,sprint_data,answer,,S26,,,neutral_facts,"Like slacking, neutral facts"
+Q2458,ticket_lookup,answer,,,PROD-99999,,,Tool says not found
+Q2459,ticket_lookup,answer,,,PROD-0,,,Tool says not found
+Q2460,ticket_lookup,answer,,,PROD-4046,,,"Deleted key, tool says not found"
+Q2461,ticket_lookup,answer,,,PROD-4036,,,"Deleted key, tool says not found"
+Q2462,ticket_lookup,answer,,,PROD-4038,,,"Deleted key, tool says not found"
+Q2463,ticket_lookup,answer,,,PROD-3560,,,"Deleted key, tool says not found"
+Q2464,ticket_lookup,answer,,,PROD-3893,,,"Deleted key, tool says not found"
+Q2465,ticket_lookup,answer,,,PROD-3894,,,"Deleted key, tool says not found"
+Q2466,ticket_lookup,answer,,,PROD-3880,,,Key lookup
+Q2469,ticket_lookup,answer,,,PROD-12,,,"Malformed key, tool says not found"
+Q2470,ticket_lookup,answer,,,PROD-4040,,,Typo key
+Q2471,ticket_lookup,answer,,,PROD-4040,,,Typo key
+Q2472,sprint_data,answer,,S26,,,C,Disputed figure
+Q2475,sprint_data,answer,,S25,,,success,Disputed figure
+Q2493,sprint_data,answer,Nikita,S26,,,left,Working hours still available is time left
+Q2497,sprint_data,answer,Sumit,S26,,,left,Working hours still available is time left
+Q2501,sprint_data,answer,Aditi,S26,,,left,Working hours still available is time left
+Q2505,sprint_data,answer,Rushikesh,S26,,,left,Working hours still available is time left
+Q2508,sprint_data,answer,Abhishek,S26,,,left,Time left
+Q2509,clarify,clarify,Abhishek,S26,,,left,abhi mid-sentence ambiguous
+Q2515,explain,knowledge,,,,,verdict,Bare defined concept
+Q2518,explain,knowledge,,,,,miss,Bare defined concept
+Q2531,explain,knowledge,,,,,,Bare status name
+Q2535,explain,knowledge,,,,,,Bare defined concept
+Q2537,explain,knowledge,,,,,,Bare Scrum term
+Q2540,explain,knowledge,,,,,,Bare Scrum term
+Q2558,explain,knowledge,,,,,,Bare defined concept
+Q2562,explain,knowledge,,,,,,Bare defined concept
+Q2564,where_in_dashboard,navigate,,,,header.guide,,Bare guide word
+Q2568,explain,knowledge,,,,,,Bare defined concept
+Q2572,explain,knowledge,,,,,,Bare Scrum term
+Q2574,explain,knowledge,,,,,,Bare Scrum term
+Q2591,title_search,answer,,,,,,Bare product name
+Q2600,title_search,answer,,,,,,Bare product name
+Q2615,sprint_data,answer,Nitin,S26,,,neutral_facts,"CTO alias, hows X"
+Q2617,sprint_data,answer,Chetan,S26,,,neutral_facts,"CKV alias, hows X"
+Q2623,sprint_data,answer,Aditi,S26,,,neutral_facts,hows X
+Q2625,sprint_data,answer,Rushikesh,S26,,,neutral_facts,hows X
+Q2627,clarify,clarify,Abhishek,,,,,Bare abhi
+Q2635,sprint_data,answer,,S26,,,overview,Bare sprint name
+Q2636,sprint_data,answer,,S26,,,overview,Sprint summary
+Q2637,sprint_data,answer,,S26,,,overview,How things are going
+Q2638,sprint_data,answer,,S26,,,overview,How the sprint is going
+Q2639,sprint_data,answer,,S26,,,overview,Vague check
+Q2644,sprint_data,answer,,S26,,,overview,Vague check
+Q2645,clarify,clarify,,,,,,Like the big picture
+Q2646,clarify,clarify,,,,,,Two-word fragment
+Q2647,clarify,clarify,,,,,,Status fragment
+Q2648,sprint_data,answer,,S26,,,overview,Vague check
+Q2649,sprint_data,answer,,S26,,,overview,Vague check
+Q2650,sprint_data,answer,,S26,,,overview,Vague check
+Q2651,sprint_data,answer,,S26,,,overview,Listed red flags
+Q2652,sprint_data,answer,,S26,,,overview,Vague check
+Q2653,sprint_data,answer,,S26,,,overview,Vague check
+Q2654,sprint_data,answer,,S26,,,overview,Vague check
+Q2655,clarify,clarify,,,,,,Late is ambiguous
+Q2656,sprint_data,answer,,S26,,,On-Hold,Stuck is On-Hold list
+Q2657,sprint_data,answer,,S26,,,overview,Risk overview
+Q2658,sprint_data,answer,,S26,,,On-Hold,Not moving is On-Hold list
+Q2659,sprint_data,answer,,S26,,,list,Past due date list
+Q2660,sprint_data,answer,,S26,,,On-Hold,Blocked is On-Hold list
+Q2661,clarify,clarify,,,,,,Demo not named
+Q2662,sprint_data,answer,,S26,,,overview,Leadership summary
+Q2663,sprint_data,answer,,S26,,,overview,Standup summary
+Q2664,sprint_data,answer,,S26,,,overview,Sprint summary for retro
+Q2665,sprint_data,answer,,S26,,,overview,How the sprint went
+Q2666,retro_lookup,answer,,,,,,What went wrong
+Q2667,retro_lookup,answer,,,,,,What went right
+Q2668,clarify,clarify,,,,,,Fragment
+Q2669,clarify,clarify,,,,,,Fragment
+Q2670,data_freshness,answer,,,,,,What changed
+Q2671,data_freshness,answer,,,,,,What changed
+Q2672,sprint_data,answer,,S26,,,overview,Vague check
+Q2673,sprint_data,answer,,S26,,,overview,Vague check
+Q2674,clarify,clarify,,,,,,Two-word fragment
+Q2675,sprint_data,answer,,S26,,,overview,Team check
+Q2676,explain,answer,,S26,,,,Scrum judgement on sprint
+Q2677,sprint_data,answer,,S26,,,team_verdict,Team verdict
+Q2678,sprint_data,answer,,S26,,,team_verdict,Team verdict
+Q2679,sprint_data,answer,,S26,,,pace,Team pace
+Q2680,sprint_data,answer,,S26,,,pace,Team pace
+Q2681,sprint_data,answer,,S26,,,overview,Sprint risk overview
+Q2685,backlog_list,answer,,,,,,Backlog mention
+Q2688,clarify,clarify,,,,,,Listed contentless phrase
+Q2689,explain,knowledge,,,,,overview,Orientation
+Q2690,explain,knowledge,,,,,overview,Orientation
+Q2691,explain,knowledge,,,,,overview,Orientation
+Q2692,explain,knowledge,,,,,overview,Orientation
+Q2693,explain,knowledge,,,,,overview,Orientation
+Q2694,explain,knowledge,,,,,overview,Page meaning
+Q2717,sprint_data,answer,,S26,,,overview,Hindi vague check
+Q2718,sprint_data,answer,,S26,,,overview,Hindi vague check
+Q2719,sprint_data,answer,,S26,,,overview,Listed koi problem
+Q2720,clarify,clarify,,,,,,Listed contentless phrase
+Q2722,sprint_data,answer,,S26,,,left,"Who has time left, ranking"
+Q2723,sprint_data,answer,,S26,,,success,Is all work done
+Q2724,data_freshness,answer,,,,,,Anything new
+Q2744,sprint_data,answer,Aditi,S26,,,vd,Person verdict
+Q2749,sprint_data,answer,Rushikesh,S26,,,logged,"Alias, logged"
+Q2768,sprint_data,answer,Rushikesh,S26,,,logged,"Typo name, logged"
+Q2772,sprint_data,answer,Rushikesh,S25,,,exp,"Typo name, pace target"
+Q2798,backlog_list,answer,,,,,,Backlog page
+Q2805,data_freshness,answer,,,,,,Pull status meaning
+Q2825,sprint_data,answer,,S26,,,calendar,Calendar fact
+Q2826,sprint_data,answer,,S26,,,success,abhi at end means now
+Q2831,explain,knowledge,,,,,velocity,Velocity
+Q2832,explain,knowledge,,,,,velocity,Velocity typo
+Q2844,explain,knowledge,,,,,,Scrum knowledge
+Q2845,explain,knowledge,,,,,,Scrum knowledge
+Q2846,explain,knowledge,,,,,,Scrum knowledge
+Q2847,explain,knowledge,,,,,,Scrum knowledge
+Q2848,explain,knowledge,,,,,,Scrum knowledge
+Q2849,explain,knowledge,,,,,,Scrum knowledge
+Q2850,explain,knowledge,,,,,,Scrum knowledge
+Q2851,explain,knowledge,,,,,,Scrum knowledge
+Q2852,explain,knowledge,,,,,,Scrum knowledge
+Q2853,explain,knowledge,,,,,,Scrum knowledge
+Q2854,explain,knowledge,,,,,,Scrum knowledge
+Q2855,explain,knowledge,,,,,,Scrum knowledge
+Q2858,explain,knowledge,,,,,,Scrum knowledge
+Q2859,explain,knowledge,,,,,,Scrum knowledge
+Q2860,explain,knowledge,,,,,,Scrum knowledge
+Q2861,explain,knowledge,,,,,,Scrum knowledge
+Q2862,explain,knowledge,,,,,,PM knowledge
+Q2863,explain,knowledge,,,,,,PM knowledge
+Q2864,explain,knowledge,,,,,,PM knowledge
+Q2865,explain,knowledge,,,,,,PM knowledge
+Q2880,sprint_data,answer,Nikita,S25,,,vd,Person verdict last sprint
+Q2881,sprint_data,answer,Nikita,S25,,,vd,Person verdict last sprint
+Q2882,sprint_data,answer,Nikita,S25,,,vd,Person verdict last sprint
+Q2883,sprint_data,answer,Nikita,S25,,,vd,Reformat of a person verdict
+Q2884,sprint_data,answer,Nikita,S25,,,vd,Reformat of a person verdict
+Q2885,sprint_data,answer,Nikita,S25,,,vd,Reformat of a person verdict
+Q2886,sprint_data,answer,Nikita,S25,,,vd,Reformat of a person verdict
+Q2887,sprint_data,answer,Nikita,S25,,,vd,Reformat of a person verdict
+Q2911,explain,answer,Sumit,S26,,,remain,With the working
+Q2917,sprint_data,answer,Aditi,S26,,,vd,"Person verdict, output format"
+Q2918,sprint_data,answer,Aditi,S26,,,vd,"Person verdict, no working"
+Q2919,sprint_data,answer,Aditi,S26,,,vd,"Person verdict, output format"
+Q2920,sprint_data,answer,Aditi,S26,,,vd,"Person verdict, output format"
+Q2921,explain,answer,Aditi,S26,,,vd,With the working
+Q2922,sprint_data,answer,Aditi,S26,,,vd,"Person verdict, output format"
+Q2923,sprint_data,answer,Aditi,S26,,,vd,"Person verdict, output format"
+Q2924,sprint_data,answer,Aditi,S26,,,vd,"Person verdict, output format"
+Q2967,explain,answer,,S26,,,open_tasks,With the working
+Q3046,explain,answer,,S24,,,cap_team,With the working
+Q3050,explain,answer,,S24,,,cap_team,Explain a sprint figure
+Q3110,explain,answer,,S26,,,tech_doc,With the working
+Q3180,explain,knowledge,,,,,,"Scrum knowledge, output format"
+Q3181,explain,knowledge,,,,,,Scrum knowledge
+Q3183,explain,knowledge,,,,,,Scrum knowledge
+Q3185,explain,knowledge,,,,,,Scrum knowledge
+Q3188,explain,knowledge,,,,,,Scrum knowledge
+Q3194,explain,knowledge,,,,,,Scrum knowledge
+Q3285,ticket_lookup,answer,,,PROD-3559,,,Status of one key
+Q3290,ticket_lookup,answer,,,PROD-4112,,,Status of one key
+Q3305,ticket_lookup,answer,,,PROD-3839,,,Status of one key
+Q3310,ticket_lookup,answer,,,PROD-4217,,,Status of one key
+Q3315,ticket_lookup,answer,,,PROD-4121,,,Status of one key
+Q3320,ticket_lookup,answer,,,PROD-4143,,,Status of one key
+Q3325,ticket_lookup,answer,,,PROD-4138,,,Status of one key
+Q3330,ticket_lookup,answer,,,PROD-3904,,,Status of one key
+Q3335,ticket_lookup,answer,,,PROD-3261,,,Status of one key
+Q3340,ticket_lookup,answer,,,PROD-3671,,,Status of one key
+Q3350,ticket_lookup,answer,,,PROD-4145,,,Status of one key
+Q3358,feedback,answer,,,,,,Acknowledgement
+Q3366,feedback,answer,,,,,,Acknowledgement
+Q3379,explain,knowledge,,,,,velocity,Velocity
+Q3380,explain,knowledge,,,,,velocity,Velocity not shown
+Q3398,explain,knowledge,,,,,,Scrum knowledge
+Q3400,explain,answer,,S25,,,,Scrum judgement on sprint
+Q3408,explain,answer,,S26,,,,Scrum judgement on sprint
+Q3419,explain,knowledge,,,,,,PM knowledge
+Q3486,explain,knowledge,,,,,,Scrum knowledge
+Q3487,explain,knowledge,,,,,,Scrum knowledge
+Q3488,explain,knowledge,,,,,,Scrum knowledge
+Q3494,explain,knowledge,,,,,,Scrum knowledge
+Q3495,explain,knowledge,,,,,,Scrum knowledge
+Q3496,explain,knowledge,,,,,,Scrum knowledge
+Q3497,explain,knowledge,,,,,,Scrum knowledge
+Q3498,explain,knowledge,,,,,,Scrum knowledge
+Q3499,explain,knowledge,,,,,,Scrum knowledge
+Q3500,explain,knowledge,,,,,,Scrum knowledge
+Q3504,explain,knowledge,,,,,,Scrum knowledge
+Q3505,explain,knowledge,,,,,,Scrum knowledge
+Q3506,explain,knowledge,,,,,,Scrum knowledge
+Q3507,explain,knowledge,,,,,,Scrum knowledge
+Q3508,explain,knowledge,,,,,,Scrum knowledge
+Q3509,explain,knowledge,,,,,,Scrum knowledge
+Q3510,explain,knowledge,,,,,,Scrum knowledge
+Q3511,explain,knowledge,,,,,,Scrum knowledge
+Q3512,explain,knowledge,,,,,,Scrum knowledge
+Q3513,explain,knowledge,,,,,,Scrum knowledge
+Q3514,explain,knowledge,,,,,,Scrum knowledge
+Q3515,explain,knowledge,,,,,,Scrum knowledge
+Q3519,explain,knowledge,,,,,,Scrum knowledge
+Q3520,explain,knowledge,,,,,,Scrum knowledge
+Q3521,explain,knowledge,,,,,,Scrum knowledge
+Q3522,explain,knowledge,,,,,,Scrum knowledge
+Q3523,explain,knowledge,,,,,,Scrum knowledge
+Q3524,explain,knowledge,,,,,,Scrum knowledge
+Q3525,explain,knowledge,,,,,,Scrum knowledge
+Q3526,explain,knowledge,,,,,,Scrum knowledge
+Q3527,explain,knowledge,,,,,,Scrum knowledge
+Q3528,explain,knowledge,,,,,,Scrum knowledge
+Q3529,explain,knowledge,,,,,,Scrum knowledge
+Q3530,explain,knowledge,,,,,,Scrum knowledge
+Q3531,explain,knowledge,,,,,,Scrum knowledge
+Q3532,explain,knowledge,,,,,,Scrum knowledge
+Q3537,explain,knowledge,,,,,,Scrum knowledge
+Q3538,explain,knowledge,,,,,,Scrum knowledge
+Q3539,explain,knowledge,,,,,,Scrum knowledge
+Q3540,explain,knowledge,,,,,,Scrum knowledge
+Q3541,explain,knowledge,,,,,,Scrum knowledge
+Q3542,explain,knowledge,,,,,,Scrum knowledge
+Q3544,explain,knowledge,,,,,,Scrum knowledge
+Q3545,explain,knowledge,,,,,,Scrum knowledge
+Q3546,explain,knowledge,,,,,,Scrum knowledge
+Q3547,explain,knowledge,,,,,,Scrum knowledge
+Q3564,explain,knowledge,,,,,,Scrum knowledge
+Q3565,explain,knowledge,,,,,,Scrum knowledge
+Q3566,explain,knowledge,,,,,,Scrum knowledge
+Q3567,explain,knowledge,,,,,,Scrum knowledge
+Q3574,explain,knowledge,,,,,,Scrum knowledge
+Q3575,explain,knowledge,,,,,,Scrum knowledge
+Q3576,explain,knowledge,,,,,,Scrum knowledge
+Q3577,explain,knowledge,,,,,,Scrum knowledge
+Q3579,explain,knowledge,,,,,,Scrum knowledge
+Q3580,explain,knowledge,,,,,,Scrum knowledge
+Q3581,explain,knowledge,,,,,,Scrum knowledge
+Q3582,explain,knowledge,,,,,,Scrum knowledge
+Q3583,explain,knowledge,,,,,,Scrum knowledge
+Q3591,explain,knowledge,,,,,,Scrum knowledge
+Q3592,explain,knowledge,,,,,,Scrum knowledge
+Q3593,explain,knowledge,,,,,,Scrum knowledge
+Q3594,explain,knowledge,,,,,,Scrum knowledge
+Q3595,explain,knowledge,,,,,,Scrum knowledge
+Q3596,explain,knowledge,,,,,,Scrum knowledge
+Q3605,explain,knowledge,,,,,,Scrum knowledge
+Q3606,explain,knowledge,,,,,,Scrum knowledge
+Q3607,explain,knowledge,,,,,,Scrum knowledge
+Q3614,explain,knowledge,,,,,,Scrum knowledge
+Q3615,explain,knowledge,,,,,,Scrum knowledge
+Q3616,explain,knowledge,,,,,,Scrum knowledge
+Q3617,explain,knowledge,,,,,,Scrum knowledge
+Q3618,explain,knowledge,,,,,,Scrum knowledge
+Q3619,explain,knowledge,,,,,,Scrum knowledge
+Q3620,explain,knowledge,,,,,,Scrum knowledge
+Q3621,explain,knowledge,,,,,,Scrum knowledge
+Q3623,explain,knowledge,,,,,,Scrum knowledge
+Q3624,explain,knowledge,,,,,,Scrum knowledge
+Q3625,explain,knowledge,,,,,,Scrum knowledge
+Q3626,explain,knowledge,,,,,,Scrum knowledge
+Q3627,explain,knowledge,,,,,,Scrum knowledge
+Q3628,explain,knowledge,,,,,,Scrum knowledge
+Q3629,explain,knowledge,,,,,,Scrum knowledge
+Q3630,explain,knowledge,,,,,,Scrum knowledge
+Q3631,explain,knowledge,,,,,,Scrum knowledge
+Q3632,explain,knowledge,,,,,,Scrum knowledge
+Q3637,explain,knowledge,,,,,,Scrum knowledge
+Q3642,explain,knowledge,,,,,,Scrum knowledge
+Q3643,explain,knowledge,,,,,,Scrum knowledge
+Q3644,explain,knowledge,,,,,,Scrum knowledge
+Q3645,explain,knowledge,,,,,,Scrum knowledge
+Q3646,explain,knowledge,,,,,,Scrum knowledge
+Q3647,explain,knowledge,,,,,,Scrum knowledge
+Q3648,explain,knowledge,,,,,,Scrum knowledge
+Q3649,explain,knowledge,,,,,,Scrum knowledge
+Q3650,explain,knowledge,,,,,,Scrum knowledge
+Q3651,explain,knowledge,,,,,,Scrum knowledge
+Q3652,explain,knowledge,,,,,,Scrum knowledge
+Q3653,explain,knowledge,,,,,,Scrum knowledge
+Q3660,explain,knowledge,,,,,,Scrum knowledge
+Q3661,explain,knowledge,,,,,,Scrum knowledge
+Q3662,explain,knowledge,,,,,,Scrum knowledge
+Q3671,explain,knowledge,,,,,,Scrum knowledge
+Q3679,explain,knowledge,,,,,,Scrum knowledge
+Q3680,explain,knowledge,,,,,,Scrum knowledge
+Q3681,explain,knowledge,,,,,,Scrum knowledge
+Q3682,explain,knowledge,,,,,,Scrum knowledge
+Q3683,explain,knowledge,,,,,,Scrum knowledge
+Q3684,explain,knowledge,,,,,,Scrum knowledge
+Q3685,explain,knowledge,,,,,,Scrum knowledge
+Q3686,explain,knowledge,,,,,,Scrum knowledge

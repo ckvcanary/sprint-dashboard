@@ -107,3 +107,19 @@ def test_backlog_board_check_states_what_this_pull_read_and_compares_nothing(ctx
     pg.evaluate("b => { BK = b; tab = 'backlog'; show(); }", bk)
     t = pg.inner_text("#bchk"); assert "Read from Jira's change log" in t and "1 user story" in t and "1 task moved in under a story" in t and "difference" not in t.lower() and "remembered" not in t.lower(), t
     pg.evaluate("document.querySelector('[data-bko=\"PROD-1\"]').click()"); assert "Moved here from PROD-9 on 20 Dec 2026" in pg.inner_text("#v-backlog")
+
+
+def test_only_tiles_that_filter_the_list_have_a_hover_effect(cov):
+    """26 Dec 2026 (Chetan): a plain total is a quiet card; only a tile that filters the list below is a button that reacts to the pointer."""
+    for tab in ("pts", "docs", "tlog"):
+        go(cov, tab); seen = {"static": 0, "button": 0}
+        for el in cov.query_selector_all("#covtiles .cvtile"):
+            el.hover(); cov.wait_for_timeout(220)
+            static = "static" in (el.get_attribute("class") or "")
+            tag, border, tr, cur = el.evaluate("e => { const s = getComputedStyle(e); return [e.tagName, s.borderLeftColor, s.transform, s.cursor]; }")
+            rest = el.evaluate("e => { e.blur(); return getComputedStyle(e).borderLeftColor; }")
+            if static: assert tag == "DIV" and tr in ("none", "matrix(1, 0, 0, 1, 0, 0)") and cur == "default" and border == rest, (tab, tag, tr, cur)
+            else: assert tag == "BUTTON" and cur == "pointer", (tab, tag, cur)
+            seen["static" if static else "button"] += 1
+        assert seen["static"] + seen["button"] == 4, (tab, seen)
+        assert (seen["button"] == 0) == (tab == "none"), seen

@@ -1,0 +1,57 @@
+{
+ "sample": 1072,
+ "missing_from_relabel": [],
+ "tool_agreement": {
+  "k": 1054,
+  "n": 1072,
+  "rate": 0.9832089552238806,
+  "wilson_low": 0.9736143239643386,
+  "wilson_high": 0.9893528414167324
+ },
+ "behaviour_agreement": {
+  "k": 1052,
+  "n": 1072,
+  "rate": 0.9813432835820896,
+  "wilson_low": 0.9713585084631466,
+  "wilson_high": 0.9878906369743681
+ },
+ "entity_agreement": {
+  "k": 1059,
+  "n": 1072,
+  "rate": 0.9878731343283582,
+  "wilson_low": 0.979362768940247,
+  "wilson_high": 0.9928994462997146
+ },
+ "full_agreement": {
+  "k": 1045,
+  "n": 1072,
+  "rate": 0.9748134328358209,
+  "wilson_low": 0.9636026914048639,
+  "wilson_high": 0.982633384230204
+ },
+ "tool_agreement_accepting_alternatives": {
+  "k": 1054,
+  "n": 1072,
+  "rate": 0.9832089552238806,
+  "wilson_low": 0.9736143239643386,
+  "wilson_high": 0.9893528414167324
+ },
+ "full_agreement_accepting_alternatives": {
+  "k": 1047,
+  "n": 1072,
+  "rate": 0.976679104477612,
+  "wilson_low": 0.9657995796879274,
+  "wilson_high": 0.9841545158906967
+ },
+ "family_agreement": {
+  "k": 1054,
+  "n": 1072,
+  "rate": 0.9832089552238806,
+  "wilson_low": 0.9736143239643386,
+  "wilson_high": 0.9893528414167324
+ },
+ "kappa_family": 0.9784702208208229,
+ "kappa_tool": 0.9786588097110379,
+ "kappa_behaviour": 0.9697255531017186,
+ "disagreements": 27
+}

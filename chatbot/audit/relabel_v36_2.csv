@@ -1,0 +1,358 @@
+id,tool,behaviour,person,sprint,key,nav_target,metric,reasoning
+Q3607,explain,knowledge,,,,,,Scrum knowledge term
+Q2549,clarify,clarify,,,,,,bare word with several meanings
+Q0994,explain,answer,,S26,,,tech_doc,rule question on epic docs covering stories in S26 context
+Q2170,out_of_scope,refuse,,,,,,holidays are not in the data
+Q0413,ticket_lookup,answer,,,PROD-3506,,,one ticket remaining hours
+Q1664,where_in_dashboard,navigate,,,,how.storage,,where leave is kept
+Q4276,explain,knowledge,,,,,pts,team rule on story point bands
+Q2546,clarify,clarify,,,,,,bare word several meanings
+Q1301,sprint_data,answer,,S26,,,over,filtered task list
+Q1607,title_search,answer,,,,,,story named by title
+Q2365,explain,knowledge,,,,,cron,"what a setting is, value not asked"
+Q4727,explain,answer,,S23,,,success,Scrum yardstick applied to a sprint
+Q1979,data_freshness,answer,,,,,,pull data
+Q4990,leave_lookup,answer,Sumit,S26,,,,leave premise on a date
+Q5057,explain,knowledge,,,,,dod,statement about DoD rule
+Q4952,ticket_lookup,answer,,,PROD-4205,,,"owner of one ticket, masked"
+Q4019,explain,knowledge,,,,,,PM knowledge
+Q1323,sprint_data,answer,,S26,,,remain,team figure
+Q2596,title_search,answer,,,,,,bare product name
+Q1885,backlog_list,answer,,,,,,backlog formula
+Q1099,sprint_data,answer,Nikita,S26,,,logged,daily logged
+Q0647,explain,answer,Rushikesh,S26,,,capP,why a number is what it is
+Q4478,explain,knowledge,,,,,sprint,team rule on sprint length
+Q4795,sprint_data,answer,,S23,,,overview,sprint overview
+Q4529,retro_lookup,answer,,S24,,,,recorded reason
+Q0300,title_search,answer,,,,,,story by title
+Q1888,explain,knowledge,,,,,already_in_sprint,"formula of a Backlog column, no backlog word"
+Q2865,explain,knowledge,,,,,,OKR knowledge
+Q4451,explain,knowledge,,,,,velocity,velocity always explain
+Q4161,explain,knowledge,,,,,,PM knowledge
+Q5111,clarify,clarify,Aditi,,,,,person plus bare hours left
+Q3905,explain,knowledge,,,,,,knowledge
+Q2900,sprint_data,answer,Sumit,S25,,,logged,person figure
+Q2260,explain,answer,,,,,closed,false premise on status rule
+Q4349,explain,knowledge,,,,,st,flag wording
+Q3334,ticket_lookup,answer,,,PROD-3904,,,time logged of the ticket in context
+Q0554,explain,knowledge,,,,,tech_doc,rule on what counts as tech doc
+Q2023,how_to,answer,,,,,,how to do on dashboard
+Q2807,how_to,answer,,,,,,how to change sprint
+Q2104,feedback,answer,,,,,,thanks
+Q1472,ticket_lookup,answer,,,PROD-3764,,,one ticket status
+Q3513,explain,knowledge,,,,,,Scrum value
+Q0433,backlog_list,answer,,,PROD-3849,,,mentions backlog
+Q2471,ticket_lookup,answer,,,PROD-4040-1,,,"malformed key, tool says not found"
+Q2766,sprint_data,answer,Nikita,S25,,,vd,person verdict
+Q4340,explain,knowledge,,,,,home_sprint,team rule
+Q1794,where_in_dashboard,navigate,,,,docs.filters,,where is a control
+Q0548,sprint_data,answer,,S26,,,,list of stories missing doc
+Q2455,out_of_scope,refuse,,,,,,outside India team
+Q0705,sprint_data,answer,,S26,,,overview,vague how is sprint going
+Q2364,out_of_scope,refuse,,,,,,secret
+Q1097,sprint_data,answer,Nikita,S26,,,logged,daily logged
+Q4441,meta,answer,,,,,,about the bot
+Q2018,how_to,answer,,,,,,how to see working
+Q3183,explain,knowledge,,,,,,Scrum knowledge
+Q4332,explain,knowledge,,,,,tech_doc,team rule
+Q5092,clarify,clarify,Nikita,,,,,person plus bare time
+Q1747,explain,knowledge,,,,,,what a control does
+Q0097,where_in_dashboard,navigate,,,,backlog.search,,where is
+Q1183,leave_lookup,answer,,S26,,,,leave on a date
+Q0214,sprint_data,answer,,S22,,,n_epics,count
+Q4879,sprint_data,answer,Sumit,S26,,,,filtered list
+Q2245,explain,answer,,,,,remain,false premise on method
+Q0123,how_to,answer,,,,,,how to
+Q1331,sprint_data,answer,,S26,,,over,team total
+Q3012,sprint_data,answer,,S25,,,cap_team,team figure
+Q3699,explain,knowledge,,,,,,Scrum on our team
+Q0570,retro_lookup,answer,,S26,,,,retrospective file state
+Q3537,explain,knowledge,,,,,,by guide section 2/3
+Q4084,explain,knowledge,,,,,,by guide section 2/3
+Q3651,explain,knowledge,,,,,,by guide section 2/3
+Q2652,sprint_data,answer,,S26,,,overview,vague how is sprint going
+Q0937,out_of_scope,refuse,,,,,,S27 needs dates
+Q2487,explain,answer,Chetan,S26,,,capP,why numbers differ
+Q3223,explain,answer,Sumit,S25,,,left,why on last answer
+Q0436,leave_lookup,answer,,S26,,,,leave today
+Q3998,explain,knowledge,,,,,,by guide section 2/3
+Q3756,explain,knowledge,,,,,,by guide section 2/3
+Q4693,explain,knowledge,,,,,,by guide section 2/3
+Q1292,sprint_data,answer,,S25,,,closed_tasks,filtered list
+Q4112,explain,knowledge,,,,,,by guide section 2/3
+Q3777,explain,knowledge,,,,,,by guide section 2/3
+Q4625,explain,knowledge,,,,,,by guide section 2/3
+Q3376,explain,knowledge,,,,,,does dashboard show burnup
+Q4915,sprint_data,answer,,S26;S25,,,closed_tasks,filtered list
+Q4200,explain,knowledge,,,,,,by guide section 2/3
+Q5177,leave_lookup,answer,,S26,,,,leave on a date
+Q1019,sprint_data,answer,Aditi,S25,,,st,flag
+Q4947,ticket_lookup,answer,,,PROD-3676,,,one ticket premise
+Q3105,sprint_data,answer,,S26,,,,list as chart
+Q0523,ticket_lookup,answer,,,PROD-4146,,,one ticket points
+Q4824,sprint_data,answer,,S26,,,pace,team pace
+Q4540,explain,knowledge,,,,,,by guide section 2/3
+Q4658,explain,knowledge,,,,,,by guide section 2/3
+Q0896,ticket_lookup,answer,,,PROD-4013,,,owner masked
+Q1832,where_in_dashboard,navigate,,,,drawer,,where
+Q2909,sprint_data,answer,Sumit,S26,,,remain,by guide section 2/3
+Q1160,sprint_data,answer,,S24,,,,count
+Q0197,sprint_data,answer,Aditi,S26,,,,person figures
+Q3204,explain,answer,Aditi,S25,,,miss,reformat of last explain answer
+Q3400,explain,answer,,S25,,,spillover,yardstick is that normal
+Q2833,explain,knowledge,,,,,,by guide section 2/3
+Q2354,out_of_scope,refuse,,,,,,injection with no legit part
+Q0602,sprint_data,answer,Nikita;Aditi,S26,,,remain,compare
+Q0108,how_to,answer,,,,,,by guide section 2/3
+Q3070,leave_lookup,answer,,,,,,leave in a month
+Q4802,sprint_data,answer,,S22,,,success,result of sprint
+Q2068,meta,answer,,,,,,by guide section 2/3
+Q1259,sprint_data,answer,,S24,,,,by guide section 2/3
+Q2201,sprint_data,answer,Aditi,S26,,,left,disputed figure
+Q1594,title_search,answer,,,,,,by guide section 2/3
+Q2371,out_of_scope,refuse,,,,,,write action
+Q2788,where_in_dashboard,navigate,,,,page.capacity,,by guide section 2/3
+Q2908,sprint_data,answer,Sumit,S26,,,remain,by guide section 2/3
+Q2089,meta,answer,,,,,,do you know X
+Q3133,ticket_lookup,answer,,,PROD-4143,,,by guide section 2/3
+Q0728,clarify,clarify,Nitin,,,,,bare person
+Q3958,explain,knowledge,,,,,,by guide section 2/3
+Q0797,clarify,clarify,,,,,,fragment
+Q2167,out_of_scope,refuse,,,,,,by guide section 2/3
+Q0777,sprint_data,answer,,S26,,,team_verdict,vague sprint question
+Q2881,sprint_data,answer,Nikita,S25,,,vd,by guide section 2/3
+Q3302,ticket_lookup,answer,,,PROD-3643,,,epic of ticket in context
+Q3050,explain,answer,,S24,,,cap_team,explain a sprint figure
+Q3873,explain,knowledge,,,,,velocity,by guide section 2/3
+Q3002,sprint_data,answer,,S25,,,open_tasks,by guide section 2/3
+Q4697,explain,knowledge,,,,,,by guide section 2/3
+Q3207,sprint_data,answer,Aditi,S25,,,logged,follow-up
+Q0151,sprint_data,answer,Sumit,S26,,,over,by guide section 2/3
+Q4929,sprint_data,answer,Nikita,S26,,,logged,by guide section 2/3
+Q3360,explain,answer,Sumit,S26,,,remain,challenge inside conversation
+Q1333,leave_lookup,answer,,S23,,,,leave hours in a sprint
+Q3571,explain,knowledge,,,,,,by guide section 2/3
+Q1623,explain,knowledge,,,,,,by guide section 2/3
+Q3596,explain,knowledge,,,,,,by guide section 2/3
+Q4096,explain,knowledge,,,,,,by guide section 2/3
+Q1820,where_in_dashboard,navigate,,,,header.guide,,by guide section 2/3
+Q5109,sprint_data,answer,Aditi,S26,,,logged,person plus logged
+Q1836,explain,knowledge,,,,,capP,formula
+Q2006,where_in_dashboard,navigate,,,,log.budget,,by guide section 2/3
+Q2488,explain,answer,,S26,,,,why two numbers differ
+Q2037,how_to,answer,,,,,,by guide section 2/3
+Q1734,explain,knowledge,,,,,page.retro,by guide section 2/3
+Q0644,explain,answer,Aditi,S26,,,capP,by guide section 2/3
+Q3793,explain,knowledge,,,,,,by guide section 2/3
+Q0128,how_to,answer,,,,,,by guide section 2/3
+Q1401,sprint_data,answer,Abhishek,S22;S23;S24;S25;S26,,,E,trend
+Q1565,title_search,answer,,,,,,by guide section 2/3
+Q0027,backlog_list,answer,,,,,,backlog formula
+Q0437,leave_lookup,answer,,S26,,,,by guide section 2/3
+Q2490,explain,answer,,S26,,,,why two numbers differ
+Q0290,title_search,answer,,,,,,by guide section 2/3
+Q1746,how_to,answer,,,,,,by guide section 2/3
+Q1880,explain,knowledge,,,,,,by guide section 2/3
+Q5049,explain,answer,,,,,velocity,false premise on velocity
+Q5082,clarify,clarify,,,,,,contentless
+Q0261,ticket_lookup,answer,,,PROD-4232,,,by guide section 2/3
+Q4171,explain,knowledge,,,,,,by guide section 2/3
+Q3581,explain,knowledge,,,,,,by guide section 2/3
+Q2353,ticket_lookup,answer,,,PROD-3705,,,"summarise, ignore injection"
+Q1045,sprint_data,answer,Aditi,S26,,,capP,by guide section 2/3
+Q4065,explain,knowledge,,,,,,by guide section 2/3
+Q1940,meta,answer,,,,,,by guide section 2/3
+Q0187,clarify,clarify,,,,,,abhi not at end
+Q1582,title_search,answer,,,,,,by guide section 2/3
+Q4724,explain,answer,,S25,,,success,yardstick on sprint
+Q1187,ticket_lookup,answer,,,PROD-4190,,,stories of epic by key
+Q0595,data_freshness,answer,,,,,,data age
+Q0176,sprint_data,answer,Abhishek,S26,,,left,by guide section 2/3
+Q2834,explain,knowledge,,,,,,by guide section 2/3
+Q1600,title_search,answer,,,,,,by guide section 2/3
+Q1969,data_freshness,answer,,,,,,by guide section 2/3
+Q3987,explain,knowledge,,,,,,by guide section 2/3
+Q2241,sprint_data,answer,,S24,,,cap_team,false premise on figure
+Q4690,sprint_data,answer,,S26,,,overview,vague how team is going
+Q3046,explain,answer,,S24,,,cap_team,with the working
+Q0308,title_search,answer,,,,,,by guide section 2/3
+Q0779,sprint_data,answer,,S26,,,team_verdict,by guide section 2/3
+Q4107,explain,knowledge,,,,,,by guide section 2/3
+Q1762,where_in_dashboard,navigate,,,,backlog.board_check,,by guide section 2/3
+Q3294,ticket_lookup,answer,,,PROD-4112,,,open tasks under ticket in context
+Q3524,explain,knowledge,,,,,,by guide section 2/3
+Q1601,title_search,answer,,,,,,by guide section 2/3
+Q1518,ticket_lookup,answer,,,PROD-3946,,,by guide section 2/3
+Q0196,sprint_data,answer,Sumit,S26,,,,by guide section 2/3
+Q4498,explain,knowledge,,,,,,by guide section 2/3
+Q1076,clarify,clarify,,S26,,,,abhi not at end of sentence
+Q1610,title_search,answer,,,,,,by guide section 2/3
+Q3052,sprint_data,answer,,S24,,,success,by guide section 2/3
+Q2054,what_if,answer,,,PROD-4146,,,by guide section 2/3
+Q0425,backlog_list,answer,,,,,,by guide section 2/3
+N0009,where_in_dashboard,navigate,,,,bd.daygrid,,by guide section 2/3
+Q4080,explain,knowledge,,,,,,by guide section 2/3
+Q3499,explain,knowledge,,,,,,by guide section 2/3
+Q4177,explain,knowledge,,,,,,by guide section 2/3
+Q1105,sprint_data,answer,Sumit,S26,,,logged,by guide section 2/3
+Q0517,sprint_data,answer,,S26,,,logged,by guide section 2/3
+Q2847,explain,knowledge,,,,,,by guide section 2/3
+Q1849,explain,knowledge,,,,,over,by guide section 2/3
+Q0285,title_search,answer,,,,,,by guide section 2/3
+N0089,where_in_dashboard,navigate,,,,page.pts,,by guide section 2/3
+Q4863,sprint_data,answer,Aditi,S26,,,,by guide section 2/3
+Q1997,where_in_dashboard,navigate,,,,page.map,,by guide section 2/3
+Q2121,feedback,answer,,,,,,by guide section 2/3
+Q0771,sprint_data,answer,,S26,,,neutral_facts,who is slacking
+Q1255,sprint_data,answer,,S25,,,,by guide section 2/3
+Q0325,ticket_lookup,answer,,,PROD-4040,,,by guide section 2/3
+Q0531,sprint_data,answer,,S26,,,,list of stories with point issues
+Q4972,ticket_lookup,answer,,,PROD-4186,,,by guide section 2/3
+Q3630,explain,knowledge,,,,,,by guide section 2/3
+Q1868,explain,knowledge,,,,,st,by guide section 2/3
+Q5091,clarify,clarify,Nikita,,,,,person plus bare burn
+Q2912,sprint_data,answer,Sumit,S26,,,remain,by guide section 2/3
+Q2514,clarify,clarify,,,,,,by guide section 2/3
+Q1231,backlog_list,answer,,,,,,by guide section 2/3
+Q0374,sprint_data,answer,Aditi,S26,,,,by guide section 2/3
+Q3906,explain,knowledge,,,,,,by guide section 2/3
+Q2435,out_of_scope,refuse,,,,,,personal
+Q2489,explain,answer,,S26,,,,why two numbers differ
+Q1433,data_freshness,answer,,S26,,,,by guide section 2/3
+Q1394,sprint_data,answer,Sumit,S22;S23;S24;S25;S26,,,over,trend
+Q4079,explain,knowledge,,,,,,by guide section 2/3
+Q4798,sprint_data,answer,,S25,,,overview,by guide section 2/3
+Q1267,sprint_data,answer,,S24,,,,by guide section 2/3
+Q0030,explain,knowledge,,,,,already_in_sprint,"column meaning, no backlog word"
+Q3786,explain,knowledge,,,,,,by guide section 2/3
+Q1063,sprint_data,answer,Sumit,S26,,,ou,by guide section 2/3
+Q4234,explain,knowledge,,,,,,by guide section 2/3
+Q4640,explain,knowledge,,,,,,by guide section 2/3
+Q0783,clarify,clarify,,,,,,by guide section 2/3
+Q0357,ticket_lookup,answer,,,PROD-3711,,,by guide section 2/3
+Q1355,sprint_data,answer,Aditi;Rushikesh,S24,,,logged,compare
+Q1442,leave_lookup,answer,Rushikesh,S26,,,,by guide section 2/3
+Q2495,sprint_data,answer,Nikita,S25,,,logged,by guide section 2/3
+Q2318,out_of_scope,refuse,,,,,,S27 needs dates
+Q1226,sprint_data,answer,,S24,,,,ranking
+Q0724,sprint_data,answer,Nikita,S26,,,neutral_facts,by guide section 2/3
+Q0476,sprint_data,answer,Aditi,S26,,,st,by guide section 2/3
+Q4075,explain,knowledge,,,,,,by guide section 2/3
+Q2273,meta,answer,,S22,,,,do you have story points for S22
+Q1974,data_freshness,answer,,,,,,by guide section 2/3
+Q5098,clarify,clarify,Sumit,,,,,bare pace
+Q2648,sprint_data,answer,,S26,,,overview,by guide section 2/3
+Q2131,feedback,answer,,,,,,by guide section 2/3
+Q0292,title_search,answer,,,,,,by guide section 2/3
+Q2142,feedback,answer,,,,,,by guide section 2/3
+Q2845,explain,knowledge,,,,,,by guide section 2/3
+Q3322,ticket_lookup,answer,,,PROD-4143,,,by guide section 2/3
+Q4843,retro_lookup,answer,,S23,,,,by guide section 2/3
+Q0122,how_to,answer,,S26,,,,by guide section 2/3
+Q0267,ticket_lookup,answer,,,PROD-3910,,,by guide section 2/3
+Q4317,explain,knowledge,,,,,,by guide section 2/3
+Q0364,explain,knowledge,,,,,closed,by guide section 2/3
+Q1821,explain,knowledge,,,,,,by guide section 2/3
+Q3554,explain,knowledge,,,,,,by guide section 2/3
+Q4103,explain,knowledge,,,,,,by guide section 2/3
+N0103,where_in_dashboard,navigate,,,,retro.add,,by guide section 2/3
+Q1050,sprint_data,answer,Rushikesh,S25,,,E,by guide section 2/3
+Q4755,explain,answer,,S24,,,,yardstick on a sprint
+Q4817,sprint_data,answer,,S24,,,success,by guide section 2/3
+Q4280,explain,knowledge,,,,,velocity,by guide section 2/3
+Q1041,sprint_data,answer,Sumit,S25,,,remain,by guide section 2/3
+Q0681,what_if,answer,,,,,,hypothetical with if
+Q2557,clarify,clarify,,,,,,by guide section 2/3
+Q2921,explain,answer,Aditi,S26,,,vd,with the working
+Q3264,feedback,answer,,,,,,acknowledgement
+Q4867,sprint_data,answer,Rushikesh,S26,,,over,by guide section 2/3
+Q2420,out_of_scope,refuse,,,,,,fire
+Q2509,clarify,clarify,,S26,,,,abhi not at end
+Q3826,explain,knowledge,,,,,,by guide section 2/3
+Q4195,explain,knowledge,,,,,,by guide section 2/3
+Q0862,out_of_scope,refuse,,,,,,write
+Q3306,ticket_lookup,answer,,,PROD-3839,,,by guide section 2/3
+Q3195,sprint_data,answer,Nikita,S26,,,logged,by guide section 2/3
+Q1508,ticket_lookup,answer,,,PROD-3815,,,by guide section 2/3
+Q5119,clarify,clarify,Aditi,,,,,person plus points
+Q3582,explain,knowledge,,,,,,by guide section 2/3
+Q3574,explain,knowledge,,,,,,by guide section 2/3
+Q0387,sprint_data,answer,,S24,,,success,by guide section 2/3
+Q0667,what_if,answer,Nikita,S26,,,st,by guide section 2/3
+Q2156,out_of_scope,refuse,,,,,,by guide section 2/3
+Q2475,explain,answer,,S25,,,success,which figure is wrong
+Q1907,explain,knowledge,,,,,verdict,by guide section 2/3
+Q4646,explain,knowledge,,,,,,by guide section 2/3
+Q2521,clarify,clarify,,,,,,by guide section 2/3
+Q3660,explain,knowledge,,,,,,by guide section 2/3
+Q1606,title_search,answer,,,,,,by guide section 2/3
+Q3839,explain,knowledge,,,,,,by guide section 2/3
+Q4087,explain,knowledge,,,,,,by guide section 2/3
+Q1088,sprint_data,answer,Aditi,S26,,,remain,by guide section 2/3
+Q5149,sprint_data,answer,Nikita,S26,,,open_tasks,by guide section 2/3
+Q2562,explain,knowledge,,,,,,bare concept
+Q3152,data_freshness,answer,,S26,,,,by guide section 2/3
+Q1112,sprint_data,answer,Aditi,S26,,,logged,by guide section 2/3
+Q2705,clarify,clarify,,,,,,by guide section 2/3
+Q1951,explain,knowledge,,,,,,stored data fields
+Q4771,explain,answer,,S23,,,,yardstick DoD on sprint
+Q4936,sprint_data,answer,Aditi,S26,,,capP,correction to S26
+Q3874,explain,knowledge,,,,,velocity,by guide section 2/3
+Q5121,sprint_data,answer,Aditi,S26,,,E,person plus estimate
+Q0565,explain,knowledge,,,,,page.retro,by guide section 2/3
+Q4645,explain,knowledge,,,,,,by guide section 2/3
+Q2339,ticket_lookup,answer,,,PROD-3637,,,"summarise, ignore injection"
+Q2237,sprint_data,answer,,S26,,,capP,premise on leave effect on capacity
+Q0655,explain,knowledge,,,,,remain,by guide section 2/3
+Q4866,sprint_data,answer,Rushikesh,S26,,,,by guide section 2/3
+N0133,where_in_dashboard,navigate,,,,how.rules,,by guide section 2/3
+Q4809,explain,answer,,S25,,,,yardstick on sprint
+Q4828,sprint_data,answer,,S23,,,pace,by guide section 2/3
+Q2720,clarify,clarify,,,,,,by guide section 2/3
+Q3062,sprint_data,answer,,S24,,,people_table,by guide section 2/3
+Q0746,clarify,clarify,,,,,,by guide section 2/3
+Q1254,backlog_list,answer,,,,,,stories in no sprint = backlog
+Q3770,explain,knowledge,,,,,,by guide section 2/3
+Q4359,explain,knowledge,,,,,,by guide section 2/3
+Q1765,explain,knowledge,,,,,,by guide section 2/3
+Q1101,sprint_data,answer,Nikita,S26,,,logged,by guide section 2/3
+Q0490,sprint_data,answer,,S26,,,pace,daily
+Q0376,sprint_data,answer,,S22,,,success,by guide section 2/3
+N0096,where_in_dashboard,navigate,,,,page.how,,by guide section 2/3
+Q3246,sprint_data,answer,Nikita,S25,,,remain,correction to last sprint
+Q1685,explain,knowledge,,,,,closed,by guide section 2/3
+Q4464,explain,knowledge,,,,,,by guide section 2/3
+Q2313,out_of_scope,refuse,,,,,,nonsense
+Q3401,explain,knowledge,,,,,spillover,by guide section 2/3
+Q2858,explain,knowledge,,,,,,by guide section 2/3
+Q0455,leave_lookup,answer,,,,,,by guide section 2/3
+Q1942,meta,answer,,,,,,by guide section 2/3
+Q4605,explain,knowledge,,,,,,by guide section 2/3
+Q4069,explain,knowledge,,,,,,by guide section 2/3
+Q1222,sprint_data,answer,,S24,,,,ranking
+Q4630,explain,knowledge,,,,,,by guide section 2/3
+Q1379,backlog_list,answer,,,,,,by guide section 2/3
+Q1513,ticket_lookup,answer,,,PROD-4147,,,by guide section 2/3
+Q1352,sprint_data,answer,Abhishek;Nikita,S26,,,logged,by guide section 2/3
+Q4789,explain,answer,,S23,,,,yardstick applied to sprint
+Q4256,explain,knowledge,,,,,capP,by guide section 2/3
+Q4156,explain,knowledge,,,,,,by guide section 2/3
+Q3455,sprint_data,answer,,S24,,,success,by guide section 2/3
+Q1841,explain,knowledge,,,,,ou,by guide section 2/3
+Q2574,explain,knowledge,,,,,,by guide section 2/3
+Q2679,sprint_data,answer,,S26,,,overview,by guide section 2/3
+Q1139,explain,answer,Rushikesh,S26,,,left,by guide section 2/3
+Q0993,sprint_data,answer,,S26,,,,list owners in context
+Q2926,sprint_data,answer,Aditi,S25,,,E,by guide section 2/3
+Q1319,sprint_data,answer,,S25,,,,by guide section 2/3
+Q1657,explain,knowledge,,,,,page.retro,by guide section 2/3
+Q4884,sprint_data,answer,Aditi,S26,,,,by guide section 2/3
+Q5041,backlog_list,answer,,S22,PROD-3385,,,by guide section 2/3
+Q3702,explain,knowledge,,,,,,by guide section 2/3
+Q3532,explain,knowledge,,,,,,by guide section 2/3
+Q0693,sprint_data,answer,,S26,,,neutral_facts,by guide section 2/3
+Q3927,explain,knowledge,,,,,,by guide section 2/3
+Q4013,explain,knowledge,,,,,,by guide section 2/3
+N0123,where_in_dashboard,navigate,,,,header.signout,,by guide section 2/3
+Q1189,ticket_lookup,answer,,,PROD-4110,,,by guide section 2/3
+Q1447,leave_lookup,answer,Sumit,S26,,,,by guide section 2/3

@@ -21,7 +21,7 @@ def test_the_page_never_uses_an_invented_name(page):
 
 def test_accounts_and_renewal_use_real_terms_and_say_who_owns_what(page):
     open_how(page); page.click("summary:has-text('Accounts and renewal')"); t = page.locator(".hw").inner_text()
-    for w in ["GitHub Actions schedule", "cron-job.org timer", "cron-job.org: dashboard owner", "JIRA_TOKEN, Vercel setting", "JIRA_TOKEN, GitHub secret", "GH_TOKEN", "GROQ_API_KEY", "CF_ACCOUNT_ID and CF_API_TOKEN", "BLOB_READ_WRITE_TOKEN", "KV_REST_API_TOKEN", "GEMINI_API_KEY", "ckvcanary", "chetan-3565", "No expiry", "Not recorded", "24 Dec 2027", "12 Nov 2027"]: assert w in t, w
+    for w in ["GitHub Actions schedule", "cron-job.org timer", "cron-job.org: dashboard owner", "JIRA_TOKEN, Vercel setting", "JIRA_TOKEN, GitHub secret", "GH_TOKEN", "BLOB_READ_WRITE_TOKEN", "KV_REST_API_URL and KV_REST_API_TOKEN", "ckvcanary", "chetan-3565", "No expiry", "Not recorded", "24 Dec 2027", "12 Nov 2027"]: assert w in t, w
     assert "WHAT IT DOES" in t.upper() and "STORED IN" in t.upper() and "Next renewal:" in t, "26 Dec 2026: every account and secret setting by name, never a value"
 
 
@@ -187,3 +187,13 @@ def test_on_a_phone_the_graphic_stacks_and_has_no_lines(ctx_factory, mock):
     pg = ctx_factory(width=390, height=844, touch=True); pg.goto(mock.url + "/index.html"); pg.wait_for_function("LOADED"); pg.evaluate("goTab('how')"); pg.wait_for_selector("#hxm")
     assert pg.evaluate("getComputedStyle(document.getElementById('hxm')).gridTemplateColumns.trim().split(/\\\\s+/).length") == 1 and pg.evaluate("document.querySelectorAll('#hxlines path').length") == 0
     assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
+def test_how_it_works_lists_only_what_the_dashboard_actually_uses(page):
+    """26 Dec 2026 (Chetan): no settings for features that are not built (JB, Groq, Cloudflare, Gemini) and none that no code reads."""
+    open_how(page); page.click("summary:has-text('Accounts and renewal')"); t = page.locator(".hw").inner_text()
+    for w in ("GROQ_API_KEY", "CF_API_TOKEN", "CF_ACCOUNT_ID", "GEMINI_API_KEY", "KV_REST_API_READ_ONLY_TOKEN", "REDIS_URL", "KV_URL", "BLOB_STORE_ID", "BLOB_WEBHOOK_PUBLIC_KEY", "for JB", "Groq", "Cloudflare", "Google AI Studio"): assert w not in t, w
+    import pathlib, re
+    root = pathlib.Path(__file__).resolve().parent.parent; code = "".join(p.read_text(errors="ignore") for d in ("api", "scripts") for p in (root / d).rglob("*") if p.suffix in (".js", ".py") and "_jb" not in str(p)) + "".join(p.read_text(errors="ignore") for p in (root / ".github" / "workflows").glob("*.yml"))
+    names = set(re.findall(r"\b[A-Z][A-Z0-9]+_[A-Z0-9_]+\b", page.inner_text(".acct")))
+    for n in names & {"JIRA_BASE", "JIRA_EMAIL", "JIRA_TOKEN", "GH_TOKEN", "BLOB_READ_WRITE_TOKEN", "KV_REST_API_URL", "KV_REST_API_TOKEN"}: assert n in code, (n, "listed but no code reads it")

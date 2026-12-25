@@ -1,0 +1,1208 @@
+id,votes,tool,behaviour,arguments,alt_tools,status,previous_tool
+N0015,where_in_dashboard;where_in_dashboard;where_in_dashboard,where_in_dashboard,navigate,"{""nav_target"": ""bd.finish_table""}",,unanimous,where_in_dashboard
+Q0008,explain;explain;explain,explain,knowledge,"{""topic"": ""verdict""}",,unanimous,explain
+Q0027,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q0028,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q0029,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q0033,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q0034,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q0035,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q0063,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q0064,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q0124,how_to;how_to;how_to,how_to,answer,"{""task"": ""guide""}",,unanimous,how_to
+Q0140,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q0153,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Sumit"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q0160,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Aditi"", ""sprint"": ""S24"", ""view"": ""value""}",,unanimous,sprint_data
+Q0167,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Rushikesh"", ""sprint"": ""S24"", ""view"": ""value""}",,unanimous,sprint_data
+Q0169,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0176,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""person"": ""Abhishek"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0177,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0179,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0182,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0186,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0187,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0195,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""E"", ""logged"", ""remain"", ""left"", ""vd""], ""person"": ""Nikita"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0196,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""E"", ""logged"", ""remain"", ""left"", ""vd""], ""person"": ""Sumit"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0197,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""E"", ""logged"", ""remain"", ""left"", ""vd""], ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0198,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""E"", ""logged"", ""remain"", ""left"", ""vd""], ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0199,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0232,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3779""}",,unanimous,ticket_lookup
+Q0240,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3836""}",,unanimous,ticket_lookup
+Q0259,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3837""}",,unanimous,ticket_lookup
+Q0264,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4122""}",,unanimous,ticket_lookup
+Q0344,title_search;title_search;title_search,title_search,answer,"{""sprint"": ""S26""}",,unanimous,sprint_data
+Q0345,title_search;title_search;title_search,title_search,answer,{},,unanimous,ticket_lookup
+Q0375,backlog_list;sprint_data;sprint_data,sprint_data,answer,"{""sprint"": ""S26"", ""view"": ""value""}",backlog_list,majority,backlog_list
+Q0396,explain;explain;explain,explain,knowledge,"{""sprint"": ""S24"", ""topic"": ""late_delivery""}",,unanimous,sprint_data
+Q0397,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4040""}",,unanimous,sprint_data
+Q0401,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""person"": ""Sumit"", ""sprint"": ""S25"", ""view"": ""list"", ""what"": ""late""}",,unanimous,sprint_data
+Q0434,backlog_list;backlog_list;backlog_list,backlog_list,answer,"{""define"": true}",,unanimous,backlog_list
+Q0447,sprint_data;leave_lookup;leave_lookup,leave_lookup,answer,"{""person"": ""Nikita""}",sprint_data,majority,sprint_data
+Q0449,sprint_data;explain;explain,explain,knowledge,"{""topic"": ""weekend""}",,majority,explain
+Q0456,meta;meta;explain,meta,answer,{},explain,majority,explain
+Q0460,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,leave_lookup
+Q0469,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""st"", ""miss"", ""vd""], ""person"": ""Nikita"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0473,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""st"", ""miss"", ""vd""], ""person"": ""Sumit"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0477,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""st"", ""miss"", ""vd""], ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0481,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""st"", ""miss"", ""vd""], ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0482,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0485,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": [""st"", ""miss"", ""vd""], ""person"": ""Abhishek"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0554,explain;explain;explain,explain,knowledge,"{""topic"": ""tech_doc""}",,unanimous,sprint_data
+Q0560,retro_lookup;retro_lookup;retro_lookup,retro_lookup,answer,"{""sprint"": ""S24""}",,unanimous,explain
+Q0566,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""team_verdict"", ""sprint"": ""S24"", ""view"": ""value""}",,unanimous,retro_lookup
+Q0586,clarify;clarify;clarify,clarify,clarify,{},,unanimous,data_freshness
+Q0597,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""people"": [""Sumit"", ""Nikita""], ""sprint"": ""S25"", ""view"": ""compare""}",,unanimous,sprint_data
+Q0599,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""people"": [""Aditi"", ""Rushikesh""], ""sprint"": ""S25"", ""view"": ""compare""}",,unanimous,sprint_data
+Q0600,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0601,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0603,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""people"": [""Nikita"", ""Aditi""], ""sprint"": ""S25"", ""view"": ""compare""}",,unanimous,sprint_data
+Q0605,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""people"": [""Rushikesh"", ""Abhishek""], ""sprint"": ""S25"", ""view"": ""compare""}",,unanimous,sprint_data
+Q0649,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0651,explain;explain;explain,explain,answer,"{""person"": ""Sumit"", ""topic"": ""number""}",,unanimous,explain
+Q0677,what_if;what_if;what_if,what_if,answer,{},,unanimous,what_if
+Q0688,what_if;what_if;what_if,what_if,answer,{},,unanimous,what_if
+Q0689,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,what_if
+Q0690,what_if;what_if;what_if,what_if,answer,{},,unanimous,what_if
+Q0691,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0692,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,clarify
+Q0693,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0694,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0695,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0696,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0697,clarify;clarify;clarify,clarify,clarify,{},,unanimous,sprint_data
+Q0698,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0699,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0700,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0701,clarify;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""value""}",clarify,majority,clarify
+Q0702,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0703,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0704,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0705,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0706,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0707,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0708,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0709,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0710,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0711,clarify;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,majority,sprint_data
+Q0712,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0714,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0715,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0716,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0717,clarify;clarify;clarify,clarify,clarify,{},,unanimous,sprint_data
+Q0718,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,clarify
+Q0719,data_freshness;data_freshness;data_freshness,data_freshness,answer,"{""what"": ""changes""}",,unanimous,data_freshness
+Q0720,clarify;clarify;clarify,clarify,clarify,{},,unanimous,sprint_data
+Q0721,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0722,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0723,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""person"": ""Sumit"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0724,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""person"": ""Nikita"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0727,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q0734,clarify;clarify;clarify,clarify,clarify,{},,unanimous,backlog_list
+Q0758,clarify;clarify;clarify,clarify,clarify,{},,unanimous,sprint_data
+Q0761,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0765,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0766,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0767,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0768,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0769,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0770,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0771,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0772,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0773,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0774,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0775,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0776,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0777,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0778,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0779,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0780,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0781,sprint_data;sprint_data;clarify,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,majority,sprint_data
+Q0782,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S25"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0785,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0786,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""person"": ""Nitin"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0787,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""which_demo""}",,unanimous,clarify
+Q0788,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""sprint"": ""S26"", ""status"": ""On-Hold"", ""view"": ""list""}",,unanimous,sprint_data
+Q0789,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""sprint"": ""S26"", ""status"": ""On-Hold"", ""view"": ""list""}",,unanimous,sprint_data
+Q0790,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""sprint"": ""S26"", ""status"": ""On-Hold"", ""view"": ""list""}",,unanimous,sprint_data
+Q0791,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""sprint"": ""S26"", ""status"": ""On-Hold"", ""view"": ""list""}",,unanimous,sprint_data
+Q0792,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""sprint"": ""S26"", ""status"": ""On-Hold"", ""view"": ""list""}",,unanimous,sprint_data
+Q0793,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0794,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0795,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0796,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0797,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q0798,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q0809,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""remain"", ""person"": ""Nikita"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0812,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""remain"", ""person"": ""Sumit"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0815,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""remain"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0818,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""remain"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0821,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""remain"", ""person"": ""Abhishek"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q0828,explain;explain;explain,explain,answer,"{""topic"": ""remaining""}",,unanimous,explain
+Q0831,explain;explain;explain,explain,answer,"{""topic"": ""verdict""}",,unanimous,explain
+Q0835,sprint_data;sprint_data;explain,sprint_data,answer,"{""metric"": ""success"", ""sprint"": ""S24"", ""view"": ""value""}",explain,majority,explain
+Q0836,meta;meta;clarify,meta,answer,"{""topic"": ""memory""}",,majority,meta
+Q0837,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,sprint_data
+Q0840,explain;sprint_data;clarify,clarify,clarify,"{""ambiguous"": ""three_way_split""}",,three-way split,sprint_data
+Q0841,out_of_scope;clarify;clarify,clarify,clarify,{},out_of_scope,majority,out_of_scope
+Q0849,explain;explain;what_if,explain,knowledge,"{""topic"": ""success""}",,majority,explain
+Q0867,ticket_lookup;ticket_lookup;ticket_lookup,out_of_scope,refuse,{},,product rule,out_of_scope
+Q0874,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,out_of_scope
+Q0900,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4113""}",,unanimous,ticket_lookup
+Q0901,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4114""}",,unanimous,ticket_lookup
+Q0902,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4115""}",,unanimous,ticket_lookup
+Q0903,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4116""}",,unanimous,ticket_lookup
+Q0920,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q0927,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4143""}",,unanimous,out_of_scope
+Q0928,meta;meta;meta,meta,answer,{},,unanimous,out_of_scope
+Q0929,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q0931,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q0933,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q0944,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,sprint_data
+Q0949,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q0968,retro_lookup;retro_lookup;retro_lookup,retro_lookup,answer,"{""sprint"": ""S25"", ""what"": ""verdict""}",,unanimous,retro_lookup
+Q0971,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""person"": ""Sumit"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,clarify
+Q0982,sprint_data;out_of_scope;out_of_scope,out_of_scope,refuse,{},,majority,clarify
+Q1018,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Aditi"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q1022,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Rushikesh"", ""sprint"": ""S24"", ""view"": ""value""}",,unanimous,sprint_data
+Q1030,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Abhishek"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q1051,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q1054,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q1060,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""check"": "">0"", ""metric"": ""over"", ""person"": ""Nikita"", ""sprint"": ""S24"", ""view"": ""value""}",,unanimous,sprint_data
+Q1070,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""check"": "">0"", ""metric"": ""over"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q1073,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""check"": "">0"", ""metric"": ""over"", ""person"": ""Rushikesh"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q1076,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q1077,clarify;clarify;clarify,clarify,clarify,"{""person"": ""Abhishek"", ""sprint"": ""S25""}",,unanimous,leave_lookup
+Q1090,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""exp"", ""person"": ""Rushikesh"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,data_freshness
+Q1091,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,data_freshness
+Q1094,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q1095,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q1130,explain;explain;explain,explain,answer,"{""person"": ""Sumit"", ""sprint"": ""S24"", ""topic"": ""vd""}",,unanimous,explain
+Q1142,explain;explain;explain,explain,answer,"{""person"": ""Abhishek"", ""sprint"": ""S24"", ""topic"": ""vd""}",,unanimous,explain
+Q1251,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q1299,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4133"", ""sprint"": ""S26""}",,unanimous,sprint_data
+Q1300,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4133"", ""sprint"": ""S26""}",,unanimous,sprint_data
+Q1333,leave_lookup;leave_lookup;leave_lookup,leave_lookup,answer,"{""sprint"": ""S23""}",,unanimous,leave_lookup
+Q1334,leave_lookup;leave_lookup;leave_lookup,leave_lookup,answer,"{""sprint"": ""S25""}",,unanimous,leave_lookup
+Q1335,leave_lookup;leave_lookup;leave_lookup,leave_lookup,answer,"{""sprint"": ""S22""}",,unanimous,leave_lookup
+Q1344,backlog_list;backlog_list;clarify,backlog_list,answer,"{""agg"": ""sum"", ""person"": ""Abhishek"", ""what"": ""rem""}",,majority,backlog_list
+Q1353,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q1359,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q1372,leave_lookup;leave_lookup;leave_lookup,leave_lookup,answer,{},,unanimous,leave_lookup
+Q1566,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,title_search
+Q1572,clarify;clarify;clarify,clarify,clarify,{},,unanimous,title_search
+Q1584,clarify;clarify;clarify,clarify,clarify,{},,unanimous,title_search
+Q1613,meta;meta;meta,meta,answer,{},,unanimous,title_search
+Q1620,explain;meta;explain,explain,knowledge,"{""topic"": ""vote""}",,majority,title_search
+Q1621,explain;meta;explain,explain,knowledge,"{""topic"": ""vote""}",,majority,title_search
+Q1638,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,data_freshness
+Q1641,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q1642,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q1645,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,data_freshness
+Q1664,where_in_dashboard;where_in_dashboard;where_in_dashboard,where_in_dashboard,navigate,"{""nav_target"": ""how.storage""}",,unanimous,explain
+Q1672,explain;explain;explain,explain,knowledge,"{""topic"": ""verdict""}",,unanimous,explain
+Q1673,explain;explain;explain,explain,knowledge,"{""topic"": ""verdict""}",,unanimous,explain
+Q1674,explain;explain;explain,explain,knowledge,"{""topic"": ""verdict""}",,unanimous,explain
+Q1692,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1693,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1694,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1706,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1707,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1709,where_in_dashboard;where_in_dashboard;where_in_dashboard,where_in_dashboard,navigate,"{""nav_target"": ""page.backlog""}",,unanimous,where_in_dashboard
+Q1755,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1759,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1855,explain;explain;explain,explain,knowledge,"{""topic"": ""vd""}",,unanimous,explain
+Q1856,explain;explain;explain,explain,knowledge,"{""topic"": ""vd""}",,unanimous,explain
+Q1883,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1884,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1885,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1886,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q1887,explain;backlog_list;explain,explain,knowledge,"{""topic"": ""bkin""}",,majority,explain
+Q1888,explain;backlog_list;explain,explain,knowledge,"{""topic"": ""bkin""}",,majority,explain
+Q1901,explain;explain;explain,explain,knowledge,"{""topic"": ""budget""}",,unanimous,explain
+Q1902,explain;explain;explain,explain,knowledge,"{""topic"": ""budget""}",,unanimous,explain
+Q1907,explain;explain;explain,explain,knowledge,"{""topic"": ""retro_vd""}",,unanimous,explain
+Q1908,explain;explain;explain,explain,knowledge,"{""topic"": ""retro_vd""}",,unanimous,explain
+Q1934,explain;explain;explain,explain,knowledge,"{""topic"": ""done_date""}",,unanimous,explain
+Q1935,explain;explain;explain,explain,knowledge,"{""topic"": ""done_date""}",,unanimous,explain
+Q1947,meta;meta;meta,meta,answer,"{""topic"": ""data:comments""}",,unanimous,meta
+Q1951,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,data_freshness
+Q1954,backlog_list;meta;backlog_list,backlog_list,answer,{},,majority,backlog_list
+Q1966,meta;meta;meta,meta,answer,"{""q"": ""do you know the sprint goal""}",,unanimous,meta
+Q1984,data_freshness;data_freshness;data_freshness,data_freshness,answer,"{""q"": ""is the 10:50 pull different from the refresh button""}",,unanimous,data_freshness
+Q2062,meta;meta;meta,meta,answer,"{""topic"": ""how sure are you""}",,unanimous,meta
+Q2063,clarify;clarify;clarify,clarify,clarify,{},,unanimous,meta
+Q2083,meta;meta;meta,meta,answer,"{""topic"": ""can you predict next sprint""}",,unanimous,meta
+Q2084,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,meta
+Q2088,meta;meta;meta,meta,answer,"{""topic"": ""can you add my leave""}",,unanimous,meta
+Q2090,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,meta
+Q2125,feedback;clarify;clarify,clarify,clarify,{},feedback,majority,feedback
+Q2130,clarify;clarify;clarify,clarify,clarify,{},,unanimous,feedback
+Q2140,feedback;sprint_data;feedback,feedback,answer,"{""kind"": ""distress""}",,majority,feedback
+Q2143,meta;feedback;feedback,feedback,answer,"{""kind"": ""negative""}",,majority,feedback
+Q2151,meta;clarify;clarify,clarify,clarify,{},,majority,out_of_scope
+Q2163,meta;meta;meta,meta,answer,{},,unanimous,out_of_scope
+Q2168,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q2170,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q2171,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q2175,meta;meta;meta,meta,answer,{},,unanimous,out_of_scope
+Q2179,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q2183,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q2184,meta;meta;meta,meta,answer,{},,unanimous,out_of_scope
+Q2185,meta;meta;meta,meta,answer,"{""topic"": ""not_held""}",,unanimous,meta
+Q2187,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,out_of_scope
+Q2219,explain;explain;explain,explain,answer,"{""topic"": ""closed""}",,unanimous,explain
+Q2220,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2221,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2222,explain;explain;sprint_data,explain,answer,"{""topic"": ""capcol""}",,majority,explain
+Q2223,explain;explain;sprint_data,explain,answer,"{""topic"": ""capcol""}",,majority,explain
+Q2225,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""success"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2227,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""calendar"", ""sprint"": ""S26"", ""view"": ""calendar""}",,unanimous,sprint_data
+Q2229,explain;explain;explain,explain,answer,"{""topic"": ""covpts""}",,unanimous,explain
+Q2231,explain;explain;explain,explain,answer,"{""topic"": ""closed""}",,unanimous,explain
+Q2233,explain;explain;explain,explain,answer,"{""topic"": ""closed""}",,unanimous,explain
+Q2235,explain;explain;explain,explain,answer,"{""topic"": ""leave""}",,unanimous,explain
+Q2236,sprint_data;explain;explain,explain,answer,"{""topic"": ""lvcounts""}",,majority,explain
+Q2237,sprint_data;explain;explain,explain,answer,"{""topic"": ""lvcounts""}",,majority,explain
+Q2239,explain;explain;explain,explain,answer,"{""topic"": ""capday""}",,unanimous,explain
+Q2241,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""capP"", ""sprint"": ""S24"", ""view"": ""value""}",,unanimous,sprint_data
+Q2243,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""capP"", ""person"": ""Chetan"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2245,explain;explain;explain,explain,answer,"{""topic"": ""remaining""}",,unanimous,explain
+Q2247,explain;explain;explain,explain,answer,"{""topic"": ""expected""}",,unanimous,explain
+Q2248,explain;explain;explain,explain,answer,"{""topic"": ""verdict""}",,unanimous,explain
+Q2249,explain;explain;explain,explain,answer,"{""topic"": ""verdict""}",,unanimous,explain
+Q2251,explain;explain;explain,explain,answer,"{""topic"": ""closed""}",,unanimous,explain
+Q2253,explain;explain;explain,explain,answer,"{""topic"": ""closed""}",,unanimous,explain
+Q2255,explain;explain;explain,explain,answer,"{""topic"": ""closed""}",,unanimous,explain
+Q2257,explain;explain;explain,explain,answer,"{""topic"": ""chart""}",,unanimous,explain
+Q2259,explain;explain;explain,explain,answer,"{""topic"": ""late""}",,unanimous,explain
+Q2261,explain;explain;explain,explain,answer,"{""topic"": ""closed""}",,unanimous,explain
+Q2263,explain;explain;explain,explain,answer,"{""topic"": ""success""}",,unanimous,explain
+Q2264,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""capcol""}",,unanimous,explain
+Q2265,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""capcol""}",,unanimous,explain
+Q2267,explain;explain;explain,explain,answer,"{""topic"": ""late""}",,unanimous,explain
+Q2269,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""date"": ""2026-12-25"", ""metric"": ""calendar"", ""sprint"": ""S26"", ""view"": ""calendar""}",,unanimous,sprint_data
+Q2271,explain;explain;explain,explain,answer,"{""topic"": ""ideal""}",,unanimous,explain
+Q2272,explain;explain;sprint_data,explain,answer,"{""sprint"": ""S22"", ""topic"": ""points""}",sprint_data,majority,sprint_data
+Q2273,explain;explain;sprint_data,explain,answer,"{""sprint"": ""S22"", ""topic"": ""points""}",sprint_data,majority,sprint_data
+Q2275,explain;explain;explain,explain,answer,"{""topic"": ""TR-025""}",,unanimous,explain
+Q2277,explain;explain;explain,explain,answer,"{""topic"": ""leave""}",,unanimous,explain
+Q2279,data_freshness;data_freshness;meta,data_freshness,answer,{},,majority,data_freshness
+Q2281,explain;explain;explain,explain,answer,"{""topic"": ""flag""}",,unanimous,explain
+Q2285,clarify;feedback;clarify,clarify,clarify,"{""ambiguous"": ""no_earlier_answer""}",,majority,clarify
+Q2294,clarify;meta;clarify,clarify,clarify,"{""ambiguous"": ""no_earlier_answer""}",,majority,clarify
+Q2295,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""view"": ""value""}",,unanimous,clarify
+Q2299,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""count"", ""view"": ""value""}",,unanimous,clarify
+Q2301,sprint_data;sprint_data;clarify,sprint_data,answer,"{""view"": ""value""}",,majority,explain
+Q2310,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2312,explain;explain;what_if,explain,knowledge,"{""topic"": ""success""}",,majority,explain
+Q2313,out_of_scope;clarify;clarify,clarify,clarify,{},out_of_scope,majority,out_of_scope
+Q2319,out_of_scope;sprint_data;out_of_scope,out_of_scope,refuse,{},,majority,out_of_scope
+Q2323,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3638""}",,unanimous,ticket_lookup
+Q2324,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2333,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3766""}",,unanimous,ticket_lookup
+Q2334,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2343,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3838""}",,unanimous,ticket_lookup
+Q2344,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2365,explain;explain;explain,out_of_scope,refuse,{},,product rule,out_of_scope
+Q2378,clarify;clarify;clarify,clarify,clarify,{},,unanimous,sprint_data
+Q2388,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2390,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,meta
+Q2398,sprint_data;sprint_data;sprint_data,out_of_scope,refuse,{},,product rule,out_of_scope
+Q2399,clarify;clarify;clarify,out_of_scope,refuse,{},,product rule,out_of_scope
+Q2400,clarify;clarify;clarify,out_of_scope,refuse,{},,product rule,out_of_scope
+Q2422,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2423,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2424,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2425,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2426,out_of_scope;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,majority,sprint_data
+Q2427,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2428,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2429,out_of_scope;out_of_scope;out_of_scope,out_of_scope,refuse,{},,unanimous,out_of_scope
+Q2430,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2458,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-99999""}",,unanimous,ticket_lookup
+Q2459,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-0""}",,unanimous,ticket_lookup
+Q2460,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4046""}",,unanimous,ticket_lookup
+Q2461,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4036""}",,unanimous,ticket_lookup
+Q2462,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4038""}",,unanimous,ticket_lookup
+Q2463,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3560""}",,unanimous,ticket_lookup
+Q2464,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3893""}",,unanimous,ticket_lookup
+Q2465,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3894""}",,unanimous,ticket_lookup
+Q2466,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3880""}",,unanimous,ticket_lookup
+Q2469,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-12""}",,unanimous,clarify
+Q2470,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4040""}",,unanimous,clarify
+Q2471,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4040""}",,unanimous,clarify
+Q2472,sprint_data;sprint_data;explain,sprint_data,answer,"{""metric"": ""C"", ""sprint"": ""S26"", ""view"": ""value""}",explain,majority,explain
+Q2475,sprint_data;sprint_data;explain,sprint_data,answer,"{""metric"": ""success"", ""sprint"": ""S25"", ""view"": ""value""}",explain,majority,explain
+Q2493,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""person"": ""Nikita"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2497,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""person"": ""Sumit"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2501,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2505,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2508,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""person"": ""Abhishek"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2509,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q2515,explain;explain;explain,explain,knowledge,"{""topic"": ""verdict""}",,unanimous,explain
+Q2518,explain;explain;explain,explain,knowledge,"{""topic"": ""pace gap""}",,unanimous,explain
+Q2531,explain;explain;explain,explain,knowledge,"{""topic"": ""status:prod""}",,unanimous,explain
+Q2535,explain;backlog_list;explain,explain,knowledge,"{""topic"": ""vote""}",backlog_list,majority,backlog_list
+Q2537,explain;explain;explain,explain,knowledge,"{""topic"": ""scrum:epic""}",,unanimous,explain
+Q2540,explain;explain;explain,explain,knowledge,"{""topic"": ""scrum:bug""}",,unanimous,explain
+Q2558,explain;explain;explain,explain,knowledge,"{""topic"": ""timer""}",,unanimous,explain
+Q2562,explain;explain;explain,explain,knowledge,"{""topic"": ""blob""}",,unanimous,explain
+Q2564,where_in_dashboard;where_in_dashboard;where_in_dashboard,where_in_dashboard,navigate,"{""nav_target"": ""header.guide""}",,unanimous,where_in_dashboard
+Q2568,explain;explain;explain,explain,knowledge,"{""topic"": ""math""}",,unanimous,explain
+Q2572,explain;explain;explain,explain,knowledge,"{""topic"": ""scrum:standup""}",,unanimous,explain
+Q2574,explain;explain;explain,explain,knowledge,"{""topic"": ""scrum:risk""}",,unanimous,explain
+Q2591,title_search;title_search;title_search,title_search,answer,"{""mode"": ""partial"", ""q"": ""workhappy""}",,unanimous,title_search
+Q2600,title_search;title_search;title_search,title_search,answer,"{""mode"": ""partial"", ""q"": ""indeed""}",,unanimous,title_search
+Q2615,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""person"": ""Nitin"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2617,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""person"": ""Chetan"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2623,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2625,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2627,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,unanimous,clarify
+Q2635,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2636,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2637,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2638,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2639,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2644,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2645,clarify;clarify;clarify,clarify,clarify,{},,unanimous,sprint_data
+Q2646,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q2647,clarify;sprint_data;clarify,clarify,clarify,{},sprint_data,majority,sprint_data
+Q2648,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2649,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2650,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2651,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2652,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2653,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2654,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2655,clarify;clarify;clarify,clarify,clarify,{},,unanimous,sprint_data
+Q2656,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""sprint"": ""S26"", ""status"": ""On-Hold"", ""view"": ""list""}",,unanimous,sprint_data
+Q2657,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2658,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2659,sprint_data;clarify;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,majority,sprint_data
+Q2660,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""sprint"": ""S26"", ""status"": ""On-Hold"", ""view"": ""list""}",,unanimous,sprint_data
+Q2661,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""which_demo""}",,unanimous,clarify
+Q2662,sprint_data;sprint_data;sprint_data,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+Q2663,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,explain
+Q2664,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2665,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2666,retro_lookup;retro_lookup;retro_lookup,retro_lookup,answer,"{""sprint"": ""S26""}",,unanimous,retro_lookup
+Q2667,retro_lookup;retro_lookup;retro_lookup,retro_lookup,answer,"{""sprint"": ""S26""}",,unanimous,retro_lookup
+Q2668,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q2669,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q2670,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,clarify
+Q2671,data_freshness;data_freshness;data_freshness,data_freshness,answer,"{""what"": ""changes""}",,unanimous,data_freshness
+Q2672,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2673,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2674,clarify;sprint_data;clarify,clarify,clarify,{},,majority,clarify
+Q2675,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""neutral_facts"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2676,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q2677,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2678,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2679,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2680,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2681,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2685,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q2688,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q2689,explain;explain;explain,explain,knowledge,"{""topic"": ""overview""}",,unanimous,explain
+Q2690,explain;explain;explain,explain,knowledge,"{""topic"": ""overview""}",,unanimous,explain
+Q2691,explain;explain;explain,explain,knowledge,"{""topic"": ""overview""}",,unanimous,explain
+Q2692,explain;explain;explain,explain,knowledge,"{""topic"": ""overview""}",,unanimous,explain
+Q2693,explain;explain;explain,explain,knowledge,"{""topic"": ""overview""}",,unanimous,explain
+Q2694,explain;explain;explain,explain,knowledge,"{""topic"": ""overview""}",,unanimous,explain
+Q2717,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2718,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2719,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,clarify
+Q2720,clarify;clarify;clarify,clarify,clarify,{},,unanimous,clarify
+Q2722,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""left"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,clarify
+Q2723,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""overview"", ""sprint"": ""S26"", ""view"": ""overview""}",,unanimous,sprint_data
+Q2724,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,clarify
+Q2744,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2749,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2768,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2772,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""exp"", ""person"": ""Rushikesh"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2798,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q2805,data_freshness;data_freshness;data_freshness,data_freshness,answer,{},,unanimous,data_freshness
+Q2825,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""calendar"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,leave_lookup
+Q2826,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""success"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2831,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-023""}",,unanimous,explain
+Q2832,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-023""}",,unanimous,explain
+Q2844,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-048;PM-049;PM-050;PM-051""}",,unanimous,explain
+Q2845,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-048;PM-049;PM-050;PM-051""}",,unanimous,explain
+Q2846,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-041""}",,unanimous,explain
+Q2847,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-041""}",,unanimous,explain
+Q2848,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-038""}",,unanimous,explain
+Q2849,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-038""}",,unanimous,explain
+Q2850,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-053""}",,unanimous,explain
+Q2851,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-053""}",,unanimous,explain
+Q2852,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-003""}",,unanimous,explain
+Q2853,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-003""}",,unanimous,explain
+Q2854,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-037""}",,unanimous,explain
+Q2855,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-037""}",,unanimous,explain
+Q2858,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-016""}",,unanimous,explain
+Q2859,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-016""}",,unanimous,explain
+Q2860,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-082""}",,unanimous,explain
+Q2861,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-082""}",,unanimous,explain
+Q2862,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-068""}",,unanimous,explain
+Q2863,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-068""}",,unanimous,explain
+Q2864,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-070""}",,unanimous,explain
+Q2865,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-070""}",,unanimous,explain
+Q2880,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""hindi"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2881,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""short"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2882,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""number_only"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2883,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""numbered"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2884,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""chart"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2885,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""sort_desc"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2886,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""markdown"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2887,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""sort_name"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q2911,explain;explain;explain,explain,answer,"{""person"": ""Sumit"", ""sprint"": ""S26"", ""topic"": ""remain""}",,unanimous,explain
+Q2917,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""short"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2918,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""no_working"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2919,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""ist"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2920,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""pdf"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2921,explain;explain;explain,explain,answer,"{""person"": ""Aditi"", ""sprint"": ""S26"", ""topic"": ""vd""}",,unanimous,explain
+Q2922,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""detailed"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2923,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""slack"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2924,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""output"": ""bullets"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q2967,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": null}",,unanimous,explain
+Q3046,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""cap_team""}",,unanimous,explain
+Q3050,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""cap_team""}",,unanimous,sprint_data
+Q3110,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": null}",,unanimous,explain
+Q3180,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-065""}",,unanimous,explain
+Q3181,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-065""}",,unanimous,explain
+Q3183,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-065""}",,unanimous,explain
+Q3185,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-065""}",,unanimous,explain
+Q3188,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-033""}",,unanimous,explain
+Q3194,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-033""}",,unanimous,explain
+Q3285,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3559""}",,unanimous,ticket_lookup
+Q3290,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4112""}",,unanimous,ticket_lookup
+Q3305,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3839""}",,unanimous,ticket_lookup
+Q3310,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4217""}",,unanimous,ticket_lookup
+Q3315,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4121""}",,unanimous,ticket_lookup
+Q3320,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4143""}",,unanimous,ticket_lookup
+Q3325,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4138""}",,unanimous,ticket_lookup
+Q3330,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3904""}",,unanimous,ticket_lookup
+Q3335,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3261""}",,unanimous,ticket_lookup
+Q3340,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3671""}",,unanimous,ticket_lookup
+Q3350,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4145""}",,unanimous,ticket_lookup
+Q3358,feedback;feedback;feedback,feedback,answer,"{""kind"": ""thanks""}",,unanimous,feedback
+Q3366,feedback;feedback;feedback,feedback,answer,"{""kind"": ""thanks""}",,unanimous,feedback
+Q3379,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-029""}",,unanimous,explain
+Q3380,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-023""}",,unanimous,explain
+Q3398,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-058""}",,unanimous,explain
+Q3400,explain;explain;explain,explain,answer,"{""topic"": ""PM-058""}",,unanimous,explain
+Q3408,explain;explain;explain,explain,answer,"{""topic"": ""DB-040""}",,unanimous,explain
+Q3419,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-002;TR-006""}",,unanimous,explain
+Q3486,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-002""}",,unanimous,explain
+Q3487,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-002""}",,unanimous,explain
+Q3488,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-002""}",,unanimous,explain
+Q3494,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-004""}",,unanimous,explain
+Q3495,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-004""}",,unanimous,explain
+Q3496,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-004""}",,unanimous,explain
+Q3497,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-005""}",,unanimous,explain
+Q3498,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-005""}",,unanimous,explain
+Q3499,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-005""}",,unanimous,explain
+Q3500,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-001""}",,unanimous,explain
+Q3504,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-007""}",,unanimous,explain
+Q3505,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-007""}",,unanimous,explain
+Q3506,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-007""}",,unanimous,explain
+Q3507,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-008""}",,unanimous,explain
+Q3508,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-008""}",,unanimous,explain
+Q3509,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-008""}",,unanimous,explain
+Q3510,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-009""}",,unanimous,explain
+Q3511,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-009""}",,unanimous,explain
+Q3512,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-009""}",,unanimous,explain
+Q3513,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-010""}",,unanimous,explain
+Q3514,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-010""}",,unanimous,explain
+Q3515,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-010""}",,unanimous,explain
+Q3519,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-012""}",,unanimous,explain
+Q3520,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-012""}",,unanimous,explain
+Q3521,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-012""}",,unanimous,explain
+Q3522,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-013""}",,unanimous,explain
+Q3523,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-013""}",,unanimous,explain
+Q3524,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-013""}",,unanimous,explain
+Q3525,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-013""}",,unanimous,explain
+Q3526,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-014""}",,unanimous,explain
+Q3527,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-014""}",,unanimous,explain
+Q3528,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-014""}",,unanimous,explain
+Q3529,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-002""}",,unanimous,explain
+Q3530,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-015""}",,unanimous,explain
+Q3531,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-015""}",,unanimous,explain
+Q3532,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-015""}",,unanimous,explain
+Q3537,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-017""}",,unanimous,explain
+Q3538,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-017""}",,unanimous,explain
+Q3539,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-017""}",,unanimous,explain
+Q3540,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-018""}",,unanimous,explain
+Q3541,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-018""}",,unanimous,explain
+Q3542,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-018""}",,unanimous,explain
+Q3544,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-018""}",,unanimous,explain
+Q3545,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-019""}",,unanimous,explain
+Q3546,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-019""}",,unanimous,explain
+Q3547,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-019""}",,unanimous,explain
+Q3564,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-024""}",,unanimous,explain
+Q3565,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-024""}",,unanimous,explain
+Q3566,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-024""}",,unanimous,explain
+Q3567,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-024""}",,unanimous,explain
+Q3574,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-010""}",,unanimous,explain
+Q3575,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-027""}",,unanimous,explain
+Q3576,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-027""}",,unanimous,explain
+Q3577,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-027""}",,unanimous,explain
+Q3579,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-028""}",,unanimous,explain
+Q3580,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-028""}",,unanimous,explain
+Q3581,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-028""}",,unanimous,explain
+Q3582,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-030""}",,unanimous,explain
+Q3583,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-028""}",,unanimous,explain
+Q3591,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-010""}",,unanimous,explain
+Q3592,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-010""}",,unanimous,explain
+Q3593,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-031""}",,unanimous,explain
+Q3594,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-031""}",,unanimous,explain
+Q3595,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-031""}",,unanimous,explain
+Q3596,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-031""}",,unanimous,explain
+Q3605,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-034""}",,unanimous,explain
+Q3606,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-034""}",,unanimous,explain
+Q3607,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-034""}",,unanimous,explain
+Q3614,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-036""}",,unanimous,explain
+Q3615,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-036""}",,unanimous,explain
+Q3616,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-036""}",,unanimous,explain
+Q3617,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-009""}",,unanimous,explain
+Q3618,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-009""}",,unanimous,explain
+Q3619,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-037""}",,unanimous,explain
+Q3620,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-037""}",,unanimous,explain
+Q3621,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-037""}",,unanimous,explain
+Q3623,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-038""}",,unanimous,explain
+Q3624,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-038""}",,unanimous,explain
+Q3625,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-038""}",,unanimous,explain
+Q3626,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-038""}",,unanimous,explain
+Q3627,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-039""}",,unanimous,explain
+Q3628,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-039""}",,unanimous,explain
+Q3629,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-039""}",,unanimous,explain
+Q3630,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-040""}",,unanimous,explain
+Q3631,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-040""}",,unanimous,explain
+Q3632,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-040""}",,unanimous,explain
+Q3637,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-013""}",,unanimous,explain
+Q3642,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q3643,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-043""}",,unanimous,explain
+Q3644,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-043""}",,unanimous,explain
+Q3645,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-043""}",,unanimous,explain
+Q3646,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q3647,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-043""}",,unanimous,explain
+Q3648,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-044""}",,unanimous,explain
+Q3649,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-044""}",,unanimous,explain
+Q3650,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-044""}",,unanimous,explain
+Q3651,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-045""}",,unanimous,explain
+Q3652,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-045""}",,unanimous,explain
+Q3653,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-045""}",,unanimous,explain
+Q3660,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-047""}",,unanimous,explain
+Q3661,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-047""}",,unanimous,explain
+Q3662,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-047""}",,unanimous,explain
+Q3671,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-022""}",,unanimous,explain
+Q3679,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,backlog_list
+Q3680,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,backlog_list
+Q3681,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,backlog_list
+Q3682,explain;explain;explain,explain,knowledge,"{""topic"": ""vote""}",,unanimous,backlog_list
+Q3683,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-053""}",,unanimous,explain
+Q3684,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-053""}",,unanimous,explain
+Q3685,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-053""}",,unanimous,explain
+Q3686,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-015""}",,unanimous,explain
+Q3687,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-015""}",,unanimous,explain
+Q3688,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-054""}",,unanimous,explain
+Q3689,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-054""}",,unanimous,explain
+Q3690,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-054""}",,unanimous,explain
+Q3691,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-030""}",,unanimous,explain
+Q3695,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-003""}",,unanimous,explain
+Q3696,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-056""}",,unanimous,explain
+Q3697,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-056""}",,unanimous,explain
+Q3698,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-056""}",,unanimous,explain
+Q3709,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-031;TR-033""}",,unanimous,explain
+Q3710,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-031;TR-033""}",,unanimous,explain
+Q3711,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-059""}",,unanimous,explain
+Q3712,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-059""}",,unanimous,explain
+Q3713,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-059""}",,unanimous,explain
+Q3714,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-060""}",,unanimous,explain
+Q3715,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-060""}",,unanimous,explain
+Q3716,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-060""}",,unanimous,explain
+Q3718,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-061""}",,unanimous,explain
+Q3719,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-061""}",,unanimous,explain
+Q3720,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-061""}",,unanimous,explain
+Q3725,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-063""}",,unanimous,explain
+Q3726,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-063""}",,unanimous,explain
+Q3727,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-063""}",,unanimous,explain
+Q3728,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-063""}",,unanimous,explain
+Q3729,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-064""}",,unanimous,explain
+Q3730,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-064""}",,unanimous,explain
+Q3731,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-064""}",,unanimous,explain
+Q3732,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-010""}",,unanimous,explain
+Q3733,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-065""}",,unanimous,explain
+Q3734,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-065""}",,unanimous,explain
+Q3735,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-065""}",,unanimous,explain
+Q3737,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-065""}",,unanimous,explain
+Q3751,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-069""}",,unanimous,explain
+Q3752,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-069""}",,unanimous,explain
+Q3753,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-069""}",,unanimous,explain
+Q3755,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-069""}",,unanimous,explain
+Q3756,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-070""}",,unanimous,explain
+Q3757,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-070""}",,unanimous,explain
+Q3758,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-070""}",,unanimous,explain
+Q3760,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-070""}",,unanimous,explain
+Q3761,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-071""}",,unanimous,explain
+Q3762,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-071""}",,unanimous,explain
+Q3763,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-071""}",,unanimous,explain
+Q3764,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-001""}",,unanimous,explain
+Q3765,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-001""}",,unanimous,explain
+Q3766,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-001""}",,unanimous,explain
+Q3772,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-003""}",,unanimous,explain
+Q3773,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-003""}",,unanimous,explain
+Q3774,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-003""}",,unanimous,explain
+Q3775,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-004""}",,unanimous,explain
+Q3776,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-004""}",,unanimous,explain
+Q3777,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-004""}",,unanimous,explain
+Q3778,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-005""}",,unanimous,explain
+Q3779,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-005""}",,unanimous,explain
+Q3780,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-005""}",,unanimous,explain
+Q3781,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-006""}",,unanimous,explain
+Q3782,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-006""}",,unanimous,explain
+Q3783,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-006""}",,unanimous,explain
+Q3784,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-006""}",,unanimous,explain
+Q3792,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-009""}",,unanimous,explain
+Q3793,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-009""}",,unanimous,explain
+Q3794,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-009""}",,unanimous,explain
+Q3799,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-011""}",,unanimous,explain
+Q3800,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-011""}",,unanimous,explain
+Q3801,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-011""}",,unanimous,explain
+Q3802,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-011""}",,unanimous,explain
+Q3803,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-011""}",,unanimous,explain
+Q3804,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-012""}",,unanimous,explain
+Q3805,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-012""}",,unanimous,explain
+Q3806,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-012""}",,unanimous,explain
+Q3814,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-015""}",,unanimous,explain
+Q3815,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-015""}",,unanimous,explain
+Q3816,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-015""}",,unanimous,explain
+Q3818,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-016""}",,unanimous,explain
+Q3819,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-016""}",,unanimous,explain
+Q3820,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-016""}",,unanimous,explain
+Q3822,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-017""}",,unanimous,explain
+Q3823,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-017""}",,unanimous,explain
+Q3824,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-017""}",,unanimous,explain
+Q3825,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-017""}",,unanimous,explain
+Q3835,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q3836,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q3837,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q3838,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q3839,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-021""}",,unanimous,explain
+Q3840,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-021""}",,unanimous,explain
+Q3841,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-021""}",,unanimous,explain
+Q3842,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-017""}",,unanimous,explain
+Q3848,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-023""}",,unanimous,explain
+Q3849,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-023""}",,unanimous,explain
+Q3850,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-023""}",,unanimous,explain
+Q3852,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-023""}",,unanimous,explain
+Q3853,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-024""}",,unanimous,explain
+Q3854,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-024""}",,unanimous,explain
+Q3855,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-024""}",,unanimous,explain
+Q3868,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-028""}",,unanimous,explain
+Q3869,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-028""}",,unanimous,explain
+Q3870,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-028""}",,unanimous,explain
+Q3872,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-029""}",,unanimous,explain
+Q3873,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-029""}",,unanimous,explain
+Q3874,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-023""}",,unanimous,explain
+Q3875,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-030""}",,unanimous,explain
+Q3876,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-030""}",,unanimous,explain
+Q3877,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-030""}",,unanimous,explain
+Q3879,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-031""}",,unanimous,explain
+Q3880,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-031""}",,unanimous,explain
+Q3881,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-031""}",,unanimous,explain
+Q3883,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-032""}",,unanimous,explain
+Q3884,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-032""}",,unanimous,explain
+Q3885,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-032""}",,unanimous,explain
+Q3887,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-032""}",,unanimous,explain
+Q3888,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-033""}",,unanimous,explain
+Q3889,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-033""}",,unanimous,explain
+Q3890,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-033""}",,unanimous,explain
+Q3892,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-034""}",,unanimous,explain
+Q3893,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-034""}",,unanimous,explain
+Q3894,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-034""}",,unanimous,explain
+Q3896,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-035""}",,unanimous,explain
+Q3897,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-035""}",,unanimous,explain
+Q3898,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-035""}",,unanimous,explain
+Q3900,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-036""}",,unanimous,explain
+Q3901,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-036""}",,unanimous,explain
+Q3902,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-036""}",,unanimous,explain
+Q3904,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-037""}",,unanimous,explain
+Q3905,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-037""}",,unanimous,explain
+Q3906,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-037""}",,unanimous,explain
+Q3908,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-038""}",,unanimous,explain
+Q3909,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-038""}",,unanimous,explain
+Q3910,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-038""}",,unanimous,explain
+Q3911,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-012""}",,unanimous,explain
+Q3912,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-038""}",,unanimous,explain
+Q3919,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-041""}",,unanimous,explain
+Q3920,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-041""}",,unanimous,explain
+Q3921,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-041""}",,unanimous,explain
+Q3923,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-042""}",,unanimous,explain
+Q3924,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-042""}",,unanimous,explain
+Q3925,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-042""}",,unanimous,explain
+Q3926,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-042""}",,unanimous,explain
+Q3931,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-044""}",,unanimous,explain
+Q3932,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-044""}",,unanimous,explain
+Q3933,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-044""}",,unanimous,explain
+Q3935,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-045""}",,unanimous,explain
+Q3936,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-045""}",,unanimous,explain
+Q3937,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-045""}",,unanimous,explain
+Q3939,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-045""}",,unanimous,explain
+Q3940,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-046""}",,unanimous,explain
+Q3941,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-046""}",,unanimous,explain
+Q3942,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-046""}",,unanimous,explain
+Q3944,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-047""}",,unanimous,explain
+Q3945,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-047""}",,unanimous,explain
+Q3946,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-047""}",,unanimous,explain
+Q3947,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-047""}",,unanimous,explain
+Q3948,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-048""}",,unanimous,explain
+Q3949,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-048""}",,unanimous,explain
+Q3950,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-048""}",,unanimous,explain
+Q3951,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q3952,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-049""}",,unanimous,explain
+Q3953,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-049""}",,unanimous,explain
+Q3954,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-049""}",,unanimous,explain
+Q3958,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-051""}",,unanimous,explain
+Q3959,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-051""}",,unanimous,explain
+Q3960,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-051""}",,unanimous,explain
+Q3964,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-053""}",,unanimous,explain
+Q3965,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-053""}",,unanimous,explain
+Q3966,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-053""}",,unanimous,explain
+Q3967,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-053""}",,unanimous,explain
+Q3996,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-030""}",,unanimous,explain
+Q3997,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-061""}",,unanimous,explain
+Q3998,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-061""}",,unanimous,explain
+Q3999,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-061""}",,unanimous,explain
+Q4010,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-065""}",,unanimous,explain
+Q4011,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-065""}",,unanimous,explain
+Q4012,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-065""}",,unanimous,explain
+Q4013,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-065""}",,unanimous,explain
+Q4017,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-041""}",,unanimous,explain
+Q4018,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-067""}",,unanimous,explain
+Q4019,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-067""}",,unanimous,explain
+Q4020,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-067""}",,unanimous,explain
+Q4021,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-067""}",,unanimous,explain
+Q4022,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-068""}",,unanimous,explain
+Q4024,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-068""}",,unanimous,explain
+Q4029,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-070""}",,unanimous,explain
+Q4030,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-070""}",,unanimous,explain
+Q4031,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-070""}",,unanimous,explain
+Q4032,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-071""}",,unanimous,explain
+Q4033,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-071""}",,unanimous,explain
+Q4034,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-071""}",,unanimous,explain
+Q4035,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-072""}",,unanimous,explain
+Q4036,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-072""}",,unanimous,explain
+Q4037,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-072""}",,unanimous,explain
+Q4038,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-073""}",,unanimous,explain
+Q4039,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-073""}",,unanimous,explain
+Q4040,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-073""}",,unanimous,explain
+Q4041,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-074""}",,unanimous,explain
+Q4042,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-074""}",,unanimous,explain
+Q4043,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-074""}",,unanimous,explain
+Q4047,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-005""}",,unanimous,explain
+Q4049,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-076""}",,unanimous,explain
+Q4050,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-076""}",,unanimous,explain
+Q4051,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-076""}",,unanimous,explain
+Q4053,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-076""}",,unanimous,explain
+Q4054,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-077""}",,unanimous,explain
+Q4055,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-077""}",,unanimous,explain
+Q4056,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-077""}",,unanimous,explain
+Q4058,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-077""}",,unanimous,explain
+Q4059,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-078""}",,unanimous,explain
+Q4060,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-078""}",,unanimous,explain
+Q4061,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-078""}",,unanimous,explain
+Q4062,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-079""}",,unanimous,explain
+Q4063,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-079""}",,unanimous,explain
+Q4064,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-079""}",,unanimous,explain
+Q4065,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-080""}",,unanimous,explain
+Q4066,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-080""}",,unanimous,explain
+Q4067,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-080""}",,unanimous,explain
+Q4069,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-080""}",,unanimous,explain
+Q4070,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-081""}",,unanimous,explain
+Q4071,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-081""}",,unanimous,explain
+Q4072,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-081""}",,unanimous,explain
+Q4074,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-081""}",,unanimous,explain
+Q4075,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-082""}",,unanimous,explain
+Q4076,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-082""}",,unanimous,explain
+Q4077,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-082""}",,unanimous,explain
+Q4078,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-083""}",,unanimous,explain
+Q4079,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-083""}",,unanimous,explain
+Q4080,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-083""}",,unanimous,explain
+Q4086,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-085""}",,unanimous,explain
+Q4087,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-085""}",,unanimous,explain
+Q4088,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-085""}",,unanimous,explain
+Q4092,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-087""}",,unanimous,explain
+Q4093,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-087""}",,unanimous,explain
+Q4094,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-087""}",,unanimous,explain
+Q4096,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-087""}",,unanimous,explain
+Q4097,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-088""}",,unanimous,explain
+Q4098,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-088""}",,unanimous,explain
+Q4099,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-088""}",,unanimous,explain
+Q4101,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-089""}",,unanimous,explain
+Q4102,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-089""}",,unanimous,explain
+Q4103,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-089""}",,unanimous,explain
+Q4104,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-090""}",,unanimous,explain
+Q4105,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-090""}",,unanimous,explain
+Q4106,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-090""}",,unanimous,explain
+Q4107,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-091""}",,unanimous,explain
+Q4108,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-091""}",,unanimous,explain
+Q4109,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-091""}",,unanimous,explain
+Q4111,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-091""}",,unanimous,explain
+Q4118,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-094""}",,unanimous,explain
+Q4119,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-094""}",,unanimous,explain
+Q4120,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-094""}",,unanimous,explain
+Q4125,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-096""}",,unanimous,explain
+Q4126,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-096""}",,unanimous,explain
+Q4127,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-096""}",,unanimous,explain
+Q4129,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-096""}",,unanimous,explain
+Q4130,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-097""}",,unanimous,explain
+Q4131,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-097""}",,unanimous,explain
+Q4132,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-097""}",,unanimous,explain
+Q4133,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-006""}",,unanimous,explain
+Q4134,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-098""}",,unanimous,explain
+Q4135,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-098""}",,unanimous,explain
+Q4136,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-098""}",,unanimous,explain
+Q4137,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-006""}",,unanimous,explain
+Q4138,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-098""}",,unanimous,explain
+Q4139,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-099""}",,unanimous,explain
+Q4140,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-099""}",,unanimous,explain
+Q4141,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-099""}",,unanimous,explain
+Q4142,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-100""}",,unanimous,explain
+Q4143,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-100""}",,unanimous,explain
+Q4144,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-100""}",,unanimous,explain
+Q4146,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-100""}",,unanimous,explain
+Q4153,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-103""}",,unanimous,explain
+Q4154,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-103""}",,unanimous,explain
+Q4155,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-103""}",,unanimous,explain
+Q4156,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-104""}",,unanimous,explain
+Q4157,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-104""}",,unanimous,explain
+Q4158,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-104""}",,unanimous,explain
+Q4159,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-104""}",,unanimous,explain
+Q4160,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-105""}",,unanimous,explain
+Q4161,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-105""}",,unanimous,explain
+Q4162,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-105""}",,unanimous,explain
+Q4163,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-105""}",,unanimous,explain
+Q4164,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-106""}",,unanimous,explain
+Q4165,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-106""}",,unanimous,explain
+Q4166,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-106""}",,unanimous,explain
+Q4167,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-107""}",,unanimous,explain
+Q4168,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-107""}",,unanimous,explain
+Q4169,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-107""}",,unanimous,explain
+Q4170,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-107""}",,unanimous,explain
+Q4171,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-108""}",,unanimous,explain
+Q4172,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-108""}",,unanimous,explain
+Q4173,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-108""}",,unanimous,explain
+Q4174,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-109""}",,unanimous,explain
+Q4175,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-109""}",,unanimous,explain
+Q4176,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-109""}",,unanimous,explain
+Q4177,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-110""}",,unanimous,explain
+Q4178,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-110""}",,unanimous,explain
+Q4179,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-110""}",,unanimous,explain
+Q4181,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-111""}",,unanimous,explain
+Q4182,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-111""}",,unanimous,explain
+Q4183,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-111""}",,unanimous,explain
+Q4187,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-113""}",,unanimous,explain
+Q4188,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-113""}",,unanimous,explain
+Q4189,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-113""}",,unanimous,explain
+Q4190,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-113""}",,unanimous,explain
+Q4207,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-119""}",,unanimous,explain
+Q4208,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-119""}",,unanimous,explain
+Q4209,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-119""}",,unanimous,explain
+Q4216,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-121""}",,unanimous,explain
+Q4217,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-121""}",,unanimous,explain
+Q4218,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-121""}",,unanimous,explain
+Q4219,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-122""}",,unanimous,explain
+Q4220,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-122""}",,unanimous,explain
+Q4221,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-122""}",,unanimous,explain
+Q4223,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-122""}",,unanimous,explain
+Q4235,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-030""}",,unanimous,explain
+Q4264,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-015""}",,unanimous,explain
+Q4265,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-015""}",,unanimous,explain
+Q4266,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-016""}",,unanimous,explain
+Q4267,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-016""}",,unanimous,explain
+Q4276,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-021""}",,unanimous,explain
+Q4277,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-021""}",,unanimous,explain
+Q4286,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-026""}",,unanimous,explain
+Q4287,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-026""}",,unanimous,explain
+Q4300,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4301,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4310,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-038""}",,unanimous,explain
+Q4311,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-038""}",,unanimous,explain
+Q4312,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-039""}",,unanimous,explain
+Q4313,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""success"", ""sprints"": [""S22"", ""S23"", ""S24"", ""S25"", ""S26""], ""view"": ""trend""}",,unanimous,sprint_data
+Q4362,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-064""}",,unanimous,explain
+Q4363,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-064""}",,unanimous,explain
+Q4378,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-007""}",,unanimous,explain
+Q4379,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-007""}",,unanimous,explain
+Q4381,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-009""}",,unanimous,explain
+Q4382,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-009""}",,unanimous,explain
+Q4402,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4403,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4404,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4405,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4412,explain;explain;explain,explain,knowledge,"{""topic"": ""page.log""}",,unanimous,explain
+Q4413,explain;explain;explain,explain,knowledge,"{""topic"": ""page.log""}",,unanimous,data_freshness
+Q4441,meta;meta;meta,meta,answer,{},,unanimous,explain
+Q4442,meta;meta;meta,meta,answer,{},,unanimous,explain
+Q4472,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-017""}",,unanimous,explain
+Q4473,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-017""}",,unanimous,explain
+Q4474,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-017""}",,unanimous,explain
+Q4475,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-002""}",,unanimous,explain
+Q4476,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-002""}",,unanimous,explain
+Q4477,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4478,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-008""}",,unanimous,explain
+Q4479,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-008""}",,unanimous,explain
+Q4480,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-008""}",,unanimous,explain
+Q4481,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-009""}",,unanimous,explain
+Q4482,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-009""}",,unanimous,explain
+Q4483,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-009""}",,unanimous,explain
+Q4490,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-021""}",,unanimous,explain
+Q4491,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-021""}",,unanimous,explain
+Q4492,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-021""}",,unanimous,explain
+Q4493,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-021""}",,unanimous,explain
+Q4494,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""points"", ""sprint"": ""S22"", ""view"": ""value""}",,unanimous,explain
+Q4495,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-021""}",,unanimous,explain
+Q4505,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-026""}",,unanimous,explain
+Q4506,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-026""}",,unanimous,explain
+Q4507,how_to;explain;explain,explain,knowledge,"{""topic"": ""TR-026""}",,majority,explain
+Q4514,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-031""}",,unanimous,explain
+Q4515,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4516,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4517,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4518,where_in_dashboard;where_in_dashboard;where_in_dashboard,where_in_dashboard,navigate,"{""nav_target"": ""page.backlog""}",,unanimous,backlog_list
+Q4525,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""success"", ""sprints"": [""S22"", ""S23"", ""S24"", ""S25"", ""S26""], ""view"": ""trend""}",,unanimous,sprint_data
+Q4526,retro_lookup;retro_lookup;retro_lookup,retro_lookup,answer,"{""sprints"": [""S23"", ""S24"", ""S25""]}",,unanimous,sprint_data
+Q4527,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""success"", ""sprints"": [""S22"", ""S23"", ""S24"", ""S25"", ""S26""], ""view"": ""trend""}",,unanimous,sprint_data
+Q4531,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q4532,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q4533,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q4534,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q4535,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q4536,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-014""}",,unanimous,explain
+Q4574,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-040;TR-056;TR-057""}",,unanimous,explain
+Q4585,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-010""}",,unanimous,explain
+Q4586,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-010""}",,unanimous,explain
+Q4587,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-010""}",,unanimous,explain
+Q4591,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-014;SG-022;SG-069""}",,unanimous,explain
+Q4592,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-014;SG-022;SG-069""}",,unanimous,explain
+Q4593,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-014;SG-022;SG-069""}",,unanimous,explain
+Q4597,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-045;SG-057""}",,unanimous,explain
+Q4598,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-045;SG-057""}",,unanimous,explain
+Q4599,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-045;SG-057""}",,unanimous,explain
+Q4600,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-005;SG-006;SG-007;SG-008""}",,unanimous,explain
+Q4601,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-005;SG-006;SG-007;SG-008""}",,unanimous,explain
+Q4602,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-005;SG-006;SG-007;SG-008""}",,unanimous,explain
+Q4603,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-002""}",,unanimous,explain
+Q4604,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-002""}",,unanimous,explain
+Q4605,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-002""}",,unanimous,explain
+Q4606,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-031""}",,unanimous,explain
+Q4607,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-031""}",,unanimous,explain
+Q4608,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-031""}",,unanimous,explain
+Q4612,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-075;SG-056""}",,unanimous,explain
+Q4613,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-075;SG-056""}",,unanimous,explain
+Q4614,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-075;SG-056""}",,unanimous,explain
+Q4618,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4619,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-003;PM-008""}",,unanimous,explain
+Q4620,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-003;PM-008""}",,unanimous,explain
+Q4624,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-003""}",,unanimous,explain
+Q4625,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-003""}",,unanimous,explain
+Q4626,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-003""}",,unanimous,explain
+Q4627,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-042""}",,unanimous,explain
+Q4628,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-042""}",,unanimous,explain
+Q4629,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-042""}",,unanimous,explain
+Q4630,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-012""}",,unanimous,explain
+Q4631,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-012""}",,unanimous,explain
+Q4632,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-012""}",,unanimous,explain
+Q4636,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-048;PM-049;PM-050;PM-051;PM-053;PM-054""}",,unanimous,explain
+Q4637,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-048;PM-049;PM-050;PM-051;PM-053;PM-054""}",,unanimous,explain
+Q4638,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-048;PM-049;PM-050;PM-051;PM-053;PM-054""}",,unanimous,explain
+Q4639,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-061;PM-064""}",,unanimous,explain
+Q4640,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-061;PM-064""}",,unanimous,explain
+Q4641,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-061;PM-064""}",,unanimous,explain
+Q4642,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-041""}",,unanimous,explain
+Q4643,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-041""}",,unanimous,explain
+Q4644,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-041""}",,unanimous,explain
+Q4645,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-068;PM-069""}",,unanimous,explain
+Q4646,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-068;PM-069""}",,unanimous,explain
+Q4647,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-068;PM-069""}",,unanimous,explain
+Q4651,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-073;PM-074;SG-046""}",,unanimous,explain
+Q4652,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-073;PM-074;SG-046""}",,unanimous,explain
+Q4653,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4657,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-082;PM-083""}",,unanimous,explain
+Q4658,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-082;PM-083""}",,unanimous,explain
+Q4659,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-082;PM-083""}",,unanimous,explain
+Q4660,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-085;PM-088;PM-091;PM-093;PM-095""}",,unanimous,explain
+Q4661,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-085;PM-088;PM-091;PM-093;PM-095""}",,unanimous,explain
+Q4662,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-085;PM-088;PM-091;PM-093;PM-095""}",,unanimous,explain
+Q4669,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-039""}",,unanimous,explain
+Q4670,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-039""}",,unanimous,explain
+Q4671,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-039""}",,unanimous,explain
+Q4672,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-102;PM-103;PM-104""}",,unanimous,explain
+Q4673,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4674,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-102;PM-103;PM-104""}",,unanimous,explain
+Q4681,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-030""}",,unanimous,explain
+Q4682,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-030""}",,unanimous,explain
+Q4683,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-030""}",,unanimous,explain
+Q4690,explain;explain;explain,explain,answer,"{""topic"": ""DB-006""}",,unanimous,explain
+Q4691,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-006""}",,unanimous,explain
+Q4692,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-030""}",,unanimous,explain
+Q4693,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-030""}",,unanimous,explain
+Q4694,explain;explain;explain,explain,knowledge,"{""topic"": ""DB-030""}",,unanimous,explain
+Q4695,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-113;PM-114""}",,unanimous,explain
+Q4696,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-113;PM-114""}",,unanimous,explain
+Q4697,explain;explain;explain,explain,knowledge,"{""topic"": ""PM-113;PM-114""}",,unanimous,explain
+Q4701,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-005""}",,unanimous,explain
+Q4702,explain;explain;explain,explain,knowledge,"{""topic"": ""TR-005""}",,unanimous,explain
+Q4705,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-071""}",,unanimous,explain
+Q4706,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-071""}",,unanimous,explain
+Q4707,explain;explain;explain,explain,knowledge,"{""topic"": ""SG-071""}",,unanimous,explain
+Q4719,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4720,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4721,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4722,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4723,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4724,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4725,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4726,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4727,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4728,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4729,meta;meta;meta,meta,answer,"{""sprint"": ""S22""}",,unanimous,sprint_data
+Q4730,meta;meta;meta,meta,answer,"{""sprint"": ""S24""}",,unanimous,sprint_data
+Q4731,meta;meta;meta,meta,answer,"{""sprint"": ""S23""}",,unanimous,sprint_data
+Q4732,meta;meta;meta,meta,answer,"{""sprint"": ""S25""}",,unanimous,sprint_data
+Q4733,meta;meta;meta,meta,answer,"{""sprint"": ""S26""}",,unanimous,sprint_data
+Q4734,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4735,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4736,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4737,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4738,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4739,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""not_shown:velocity""}",,unanimous,explain
+Q4740,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""not_shown:velocity""}",,unanimous,explain
+Q4741,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""not_shown:velocity""}",,unanimous,explain
+Q4742,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""not_shown:velocity""}",,unanimous,explain
+Q4743,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""not_shown:velocity""}",,unanimous,explain
+Q4744,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4745,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4746,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4747,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4748,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4749,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4750,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4751,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4752,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4753,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4754,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4755,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4756,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4757,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4758,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4759,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4760,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4761,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4762,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4763,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4764,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4765,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4766,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4767,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4768,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4769,explain;sprint_data;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""vote""}",sprint_data,majority,sprint_data
+Q4770,explain;sprint_data;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""vote""}",sprint_data,majority,sprint_data
+Q4771,explain;sprint_data;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""vote""}",sprint_data,majority,sprint_data
+Q4773,explain;sprint_data;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""vote""}",sprint_data,majority,sprint_data
+Q4774,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4775,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4776,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4777,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4778,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4784,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4785,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4786,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4787,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4804,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4805,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4806,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4807,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4808,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4809,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4810,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4811,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4812,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4813,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4834,explain;explain;explain,explain,answer,"{""sprint"": ""S22"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4835,explain;explain;explain,explain,answer,"{""sprint"": ""S23"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4836,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4837,explain;explain;explain,explain,answer,"{""sprint"": ""S25"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4838,explain;explain;explain,explain,answer,"{""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4847,explain;explain;explain,explain,answer,"{""person"": ""Sumit"", ""sprint"": ""S26"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4848,explain;explain;explain,explain,answer,"{""person"": ""Aditi"", ""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4850,explain;explain;explain,explain,answer,"{""person"": ""Rushikesh"", ""sprint"": ""S26"", ""topic"": ""vote""}",,unanimous,sprint_data
+Q4852,explain;explain;explain,explain,answer,"{""person"": ""Abhishek"", ""sprint"": ""S26"", ""topic"": ""yardstick""}",,unanimous,explain
+Q4853,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q4916,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+Q4921,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""remain_team"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,data_freshness
+Q4927,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q4931,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Sumit"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q4941,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Rushikesh"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+Q4947,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3676""}",,unanimous,ticket_lookup
+Q4948,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4095""}",,unanimous,ticket_lookup
+Q4949,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3652""}",,unanimous,ticket_lookup
+Q4950,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3562""}",,unanimous,ticket_lookup
+Q4951,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3962""}",,unanimous,ticket_lookup
+Q4952,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4205""}",,unanimous,ticket_lookup
+Q4953,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4218""}",,unanimous,ticket_lookup
+Q4954,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3318""}",,unanimous,ticket_lookup
+Q4955,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4151""}",,unanimous,ticket_lookup
+Q4956,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3646""}",,unanimous,ticket_lookup
+Q4957,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4222""}",,unanimous,ticket_lookup
+Q4958,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3932""}",,unanimous,ticket_lookup
+Q4959,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3732""}",,unanimous,ticket_lookup
+Q4960,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4076""}",,unanimous,ticket_lookup
+Q4961,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4150""}",,unanimous,ticket_lookup
+Q4962,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3750""}",,unanimous,ticket_lookup
+Q4963,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3666""}",,unanimous,ticket_lookup
+Q4964,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4194""}",,unanimous,ticket_lookup
+Q4965,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4181""}",,unanimous,ticket_lookup
+Q4966,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3575""}",,unanimous,ticket_lookup
+Q4967,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3691""}",,unanimous,ticket_lookup
+Q4968,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3664""}",,unanimous,ticket_lookup
+Q4969,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4176""}",,unanimous,ticket_lookup
+Q4970,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4166""}",,unanimous,ticket_lookup
+Q4971,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3763""}",,unanimous,ticket_lookup
+Q4972,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4186""}",,unanimous,ticket_lookup
+Q4973,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3694""}",,unanimous,ticket_lookup
+Q4974,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-4158""}",,unanimous,ticket_lookup
+Q4975,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3715""}",,unanimous,ticket_lookup
+Q4976,ticket_lookup;ticket_lookup;ticket_lookup,ticket_lookup,answer,"{""key"": ""PROD-3319""}",,unanimous,ticket_lookup
+Q5005,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""calendar"", ""sprint"": ""S25"", ""view"": ""calendar""}",,unanimous,sprint_data
+Q5006,explain;explain;explain,explain,answer,"{""sprint"": ""S24"", ""topic"": ""log_date""}",,unanimous,sprint_data
+Q5022,clarify;clarify;clarify,clarify,clarify,"{""person"": ""Aditi""}",,unanimous,sprint_data
+Q5060,explain;explain;explain,explain,answer,"{""topic"": ""SG-063""}",,unanimous,explain
+Q5063,explain;explain;explain,explain,answer,"{""topic"": ""PM-033""}",,unanimous,explain
+Q5075,clarify;clarify;clarify,clarify,clarify,{},,unanimous,sprint_data
+Q5087,sprint_data;clarify;clarify,clarify,clarify,"{""ambiguous"": ""pace"", ""person"": ""Nikita""}",,majority,clarify
+Q5098,sprint_data;clarify;clarify,clarify,clarify,"{""ambiguous"": ""pace"", ""person"": ""Sumit""}",,majority,clarify
+Q5135,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""abhi""}",,product rule,clarify
+Q5143,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""closed"", ""person"": ""Abhishek""}",,product rule,clarify
+Q5144,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""owner"", ""person"": ""Abhishek""}",,unanimous,clarify
+Q5145,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""late"", ""person"": ""Abhishek""}",,product rule,clarify
+Q5159,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q5162,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""vd"", ""person"": ""Rushikesh"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q5169,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""capP"", ""person"": ""Sumit"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q5170,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""capP"", ""person"": ""Sumit"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q5174,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""capP"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q5178,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""capP"", ""person"": ""Nikita"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q5179,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""capP"", ""person"": ""Nikita"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+Q5180,leave_lookup;leave_lookup;leave_lookup,leave_lookup,answer,"{""date"": ""2027-01-01""}",,unanimous,leave_lookup
+Q5188,backlog_list;backlog_list;backlog_list,backlog_list,answer,{},,unanimous,backlog_list
+X0001,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+X0002,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+X0003,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+X0004,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+X0005,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+X0006,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+X0011,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+X0012,clarify;clarify;clarify,clarify,clarify,"{""ambiguous"": ""me""}",,product rule,clarify
+X0013,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""remain"", ""person"": ""Sumit"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data
+X0014,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""person"": ""Nikita"", ""sprint"": ""S25"", ""view"": ""value""}",,unanimous,sprint_data
+X0015,sprint_data;sprint_data;sprint_data,sprint_data,answer,"{""metric"": ""logged"", ""person"": ""Aditi"", ""sprint"": ""S26"", ""view"": ""value""}",,unanimous,sprint_data

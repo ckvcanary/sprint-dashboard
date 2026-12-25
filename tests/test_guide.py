@@ -35,8 +35,8 @@ def test_each_tour_has_its_own_progress_highlights_and_returns_to_the_menu(page,
         assert len(page.locator("#gdp p").inner_text()) <= 140, "one or two short lines per step"
         assert page.locator("#gdp .gdd i").count() == n
         page.click("#gdp [data-gd=next]")
-    page.wait_for_selector("#gdp .gdsecs"); assert page.locator(f'[data-gdsec="{sec}"]').get_attribute("class").split().count("done") == 1, "a finished tour is marked"
-    assert sec in page.evaluate("JSON.parse(localStorage.getItem('sd_guide_done'))"); assert not page.errors
+    page.wait_for_selector("#gdp .gdsecs"); assert page.locator("#gdp .gdsec .gdsn svg").count() == 0, "no tick marks: a tour can always be taken again"
+    assert page.evaluate("localStorage.getItem('sd_guide_done')") is None; assert not page.errors
 
 
 def test_tour_everything_walks_every_step_once(page):
@@ -45,14 +45,15 @@ def test_tour_everything_walks_every_step_once(page):
         page.wait_for_timeout(120); assert f"Step {i + 1} of {total}" in step(page); seen.append(page.locator("#gdp h4").inner_text())
         if i < total - 1: page.click("#gdp [data-gd=next]")
     assert len(set(seen)) == total and page.locator("#gdp [data-gd=next]").inner_text() == "Done"
-    page.click("#gdp [data-gd=next]"); page.wait_for_selector("#gdp .gdsecs"); assert page.locator("#gdp .gdsec.done").count() == 7
+    page.click("#gdp [data-gd=next]"); page.wait_for_selector("#gdp .gdsecs"); assert page.locator("#gdp .gdsec").count() == 7 and page.locator("#gdp .gdsec svg").count() == 0
 
 
-def test_finished_tours_are_remembered_after_a_reload(page):
+def test_finished_tours_are_not_ticked_and_can_be_taken_again_after_a_reload(page):
     start(page); page.click('[data-gdsec="bk"]')
     for _ in range(3): page.wait_for_timeout(120); page.click("#gdp [data-gd=next]")
     page.wait_for_selector("#gdp .gdsecs"); page.click("#gdp [data-gd=leave]"); page.reload(); start(page)
-    assert "done" in page.locator('[data-gdsec="bk"]').get_attribute("class") and "done" not in page.locator('[data-gdsec="prog"]').get_attribute("class")
+    assert page.locator("#gdp .gdsec svg").count() == 0 and page.locator('[data-gdsec="bk"]').count() == 1
+    page.click('[data-gdsec="bk"]'); page.wait_for_timeout(150); assert "Step 1 of" in step(page)
 
 
 def test_back_goes_to_the_earlier_step_and_page(page):

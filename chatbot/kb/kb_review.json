@@ -1,0 +1,49 @@
+{
+ "count": 301,
+ "fixes": [
+  {
+   "id": "TR-007",
+   "before": "Earlier rules (November 2026) set success at 95% or more of committed tasks, and the Sprint 24 planning deck used more than 95%. The 11 Dec 2026 retrospective rules raised the bar to 100%, which replaces the 95% line.",
+   "after": "The success bar is 100% of committed tasks, set by the 11 Dec 2026 retrospective rules. An older bar of 95% (November 2026 rules and the Sprint 24 planning deck) is out of date.",
+   "why": "superseded 95% bar marked out of date in the same sentence (threat KB2)"
+  },
+  {
+   "id": "TR-046",
+   "before": "Sprint 26 (Jira ID 1261) started on Wednesday 16 Dec 2026 and its Day 10 is Tuesday 29 Dec. Christmas is counted as a working day. Every Sprint 26 user story has a due date of 29 Dec 2026.",
+   "after": "Christmas is counted as a working day in Sprint 26. The sprint's dates, its Day 10 and the due dates of its user stories come from the facts of the latest pull.",
+   "why": "dates of the current sprint removed (plan section H); the Christmas rule kept"
+  },
+  {
+   "id": "TR-053",
+   "before": "Time logged on a ticket counts for the sprint that ticket is in, not the sprint running on the day. Hours logged before a ticket moved to a later sprint stay in the earlier sprint; hours after the move count in the later one.",
+   "after": "Time logged on a ticket counts for the sprint that ticket is in, not the sprint running on the day, also after the sprint ends and after Jira closes it. Hours logged before a ticket moved to a later sprint stay in the earlier sprint; hours after the move count in the later one.",
+   "why": "added the 23 Dec 2026 refinement (after the sprint ends and after Jira closes it)"
+  },
+  {
+   "id": "TR-058",
+   "before": "The dashboard ends a sprint on its last working day in IST; if Jira's end time is before 11:00 IST, the day before counts. Sprint 26 therefore ends on Tuesday 29 Dec, not Jira's 30 Dec.",
+   "after": "The dashboard ends a sprint on its last working day in IST; if Jira's end time is before 11:00 IST, the day before counts, so the dashboard's last day can be one day earlier than Jira's end date.",
+   "why": "the dates of the running sprint removed (plan section H); the rule kept"
+  },
+  {
+   "id": "TR-063",
+   "before": "The team focused on PROD-3981 (Care Advantage); because of this PROD-3918 (Remote I-9 in Onboarding) and the shared microservice stories PROD-3977, 3978 and 3979 were not delivered in Sprint 24.",
+   "after": "The reason the Sprint 24 retrospective records for work not delivered: the team focused on PROD-3981 (Care Advantage), which held back PROD-3918 (Remote I-9 in Onboarding) and the shared microservice stories PROD-3977, 3978 and 3979. Whether each one has been delivered since comes from the facts of the latest pull.",
+   "why": "late delivery counts (24 Dec 2026), so 'were not delivered' could become false; kept as the recorded reason only"
+  },
+  {
+   "id": "DB-032",
+   "before": "Questions about this sprint mean the sprint running today by its dates (Sprint 26 on 24 Dec 2026), even if the page shows another sprint selected. Sprint 27 is a future sprint with no dates or work yet.",
+   "after": "Questions about this sprint mean the sprint running today by its dates, even if the page shows another sprint selected. Which sprint is running, and whether a coming sprint has dates or work yet, comes from the facts of the latest pull.",
+   "why": "removed 'Sprint 26 on 24 Dec 2026' and 'Sprint 27 ... no dates or work yet': both change with time"
+  }
+ ],
+ "problems": {
+  "no_source": [],
+  "scrum_guide_without_attribution": [],
+  "volatile_numbers": {},
+  "superseded_not_marked": {},
+  "bank_cites_missing_passage": [],
+  "passages_never_cited": 0
+ }
+}
