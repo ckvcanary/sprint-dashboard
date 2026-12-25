@@ -993,9 +993,65 @@ def render(html_text, out_pdf):
     return problems
 
 
+def all_keys(D):
+    """Every ticket key the saved lists (hand-kept corrections, board memory, backlog list, coverage) could bring into a retrospective."""
+    L, Dc = (lambda v: v if isinstance(v, list) else []), (lambda v: v if isinstance(v, dict) else {})
+    ks = set()
+    for sp in Dc(D.get("planned")).values():
+        sp = Dc(sp)
+        for m in L(sp.get("missing")):
+            if isinstance(m, dict): ks.add(m.get("key")); ks.update(t.get("k") for t in L(m.get("tasks")) if isinstance(t, dict))
+        ks.update(L(sp.get("stories")))
+    ks.update(r.get("k") for r in L(Dc(D.get("memory")).get("rows")) if isinstance(r, dict))
+    for i in L(Dc(D.get("backlog")).get("items")):
+        if isinstance(i, dict): ks.add(i.get("k")); ks.update(t.get("k") for t in L(i.get("tasks")) if isinstance(t, dict))
+    for sp in Dc(Dc(D.get("coverage")).get("sprints")).values():
+        ks.update(x.get("k") for x in L(Dc(sp).get("stories")) if isinstance(x, dict))
+    return {k for k in ks if isinstance(k, str) and re.fullmatch(r"[A-Z]+-\d+", k)}
+
+
+def drop_keys(D, gone):
+    """Remove tickets that no longer exist in Jira from every saved list (25 Dec 2026: Sprint 25's retrospective listed PROD-4039 and its three tasks, deleted in Jira, as failures)."""
+    L, Dc = (lambda v: v if isinstance(v, list) else []), (lambda v: v if isinstance(v, dict) else {})
+    n = 0
+    for sp in Dc(D.get("planned")).values():
+        sp = Dc(sp)
+        if "missing" in sp:
+            before = sum(1 + len(L(m.get("tasks"))) for m in L(sp["missing"]) if isinstance(m, dict))
+            sp["missing"] = [dict(m, tasks=[t for t in L(m.get("tasks")) if isinstance(t, dict) and t.get("k") not in gone]) for m in L(sp["missing"]) if isinstance(m, dict) and m.get("key") not in gone]
+            n += before - sum(1 + len(m["tasks"]) for m in sp["missing"])
+        if "stories" in sp: sp["stories"] = [k for k in L(sp["stories"]) if k not in gone]
+        for f in ("reasons", "closed_at_end", "status_at_end"):
+            if isinstance(sp.get(f), dict): sp[f] = {k: v for k, v in sp[f].items() if k not in gone}
+    mem = Dc(D.get("memory"))
+    if "rows" in mem: mem["rows"] = [r for r in L(mem["rows"]) if not (isinstance(r, dict) and r.get("k") in gone)]
+    bk = Dc(D.get("backlog"))
+    if "items" in bk: bk["items"] = [dict(i, tasks=[t for t in L(i.get("tasks")) if isinstance(t, dict) and t.get("k") not in gone]) for i in L(bk["items"]) if isinstance(i, dict) and i.get("k") not in gone]
+    for sp in Dc(Dc(D.get("coverage")).get("sprints")).values():
+        if isinstance(sp, dict) and "stories" in sp: sp["stories"] = [x for x in L(sp["stories"]) if not (isinstance(x, dict) and x.get("k") in gone)]
+    return n
+
+
+def live_found(keys, search=None):
+    """The keys Jira still has, asked live in batches. Any failure raises: a retrospective must never be built on an unchecked list."""
+    if search is None:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import refresh; search = refresh.search
+    ks, found = sorted(keys), set()
+    for i in range(0, len(ks), 80):
+        for x in search("key in (%s)" % ",".join(ks[i:i + 80]), ["summary"]): found.add(x["key"])
+    return found
+
+
+def verify_live(D, search=None):
+    """Check every key in the saved lists against Jira now and drop the ones Jira no longer has. Returns the dropped keys."""
+    keys = all_keys(D); found = live_found(keys, search) if keys else set()
+    gone = keys - found; drop_keys(D, gone)
+    return sorted(gone)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--sprint"); ap.add_argument("--by", default="")
-    ap.add_argument("--out-dir", default=str(DATA / "retrospectives")); ap.add_argument("--html-only"); ap.add_argument("--delete"); ap.add_argument("--keep", action="store_true"); ap.add_argument("--data", default=str(DATA))
+    ap.add_argument("--out-dir", default=str(DATA / "retrospectives")); ap.add_argument("--html-only"); ap.add_argument("--delete"); ap.add_argument("--keep", action="store_true"); ap.add_argument("--data", default=str(DATA)); ap.add_argument("--verify", action="store_true")
     a = ap.parse_args(argv); out = pathlib.Path(a.out_dir); idx = out / "index.json"
     def read_index():
         try: return json.loads(idx.read_text())
@@ -1004,7 +1060,10 @@ def main(argv=None):
         if not re.fullmatch(r"Sprint\d{1,3}_Retrospective_\d{8}\.pdf", a.delete): raise SystemExit("Bad file name")
         ix = read_index(); ix["files"] = [f for f in ix.get("files", []) if f.get("id") != a.delete]
         (out / a.delete).unlink(missing_ok=True); out.mkdir(parents=True, exist_ok=True); idx.write_text(json.dumps(ix, indent=1)); print("deleted", a.delete); return 0
-    D = load_data(a.data); M = model(D, a.sprint); text, total = build_html(M)
+    D = load_data(a.data)
+    if a.verify:      # the Generate run asks Jira itself: tickets that no longer exist are dropped, and an unreachable Jira stops the run (nothing is built on an unchecked list)
+        gone = verify_live(D); print("Checked against Jira now;", len(gone), "saved ticket(s) no longer exist and were left out:", ", ".join(gone) or "none")
+    M = model(D, a.sprint); text, total = build_html(M)
     if a.html_only: pathlib.Path(a.html_only).write_text(text); print("html", total, "pages"); return 0
     today = dt.datetime.now(IST).strftime("%Y%m%d"); name = f"Sprint{M['n']}_Retrospective_{today}.pdf"; out.mkdir(parents=True, exist_ok=True)
     problems = render(text, out / name)

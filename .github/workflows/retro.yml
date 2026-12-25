@@ -60,13 +60,25 @@ jobs:
           SPRINT: ${{ inputs.sprint }}
           WHO: ${{ inputs.by }}
           DELETE: ${{ inputs.delete }}
+          JIRA_BASE: ${{ secrets.JIRA_BASE }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           git config user.name "dashboard-bot"
           git config user.email "dashboard-bot@users.noreply.github.com"
           for i in 1 2 3 4 5 6; do
             git fetch -q origin main && git reset -q --hard origin/main
             if [ -n "$DELETE" ]; then python3 scripts/retro_pdf.py --delete "$DELETE" --by "$WHO" || exit 1
-            else python3 scripts/retro_pdf.py --sprint "$SPRINT" --by "$WHO" || exit 1; fi
+            else
+              # 25 Dec 2026: a retrospective is built from a Jira snapshot taken NOW, never from the last scheduled pull or an old list.
+              # The pull goes to a scratch folder (the repository's data/ is not touched); every ticket in the saved lists is then checked against Jira and
+              # tickets Jira no longer has are left out. If Jira cannot be reached, the run stops.
+              SNAP="$RUNNER_TEMP/retro-snapshot"; rm -rf "$SNAP"; mkdir -p "$SNAP"; cp data/*.json "$SNAP"/
+              DASH_DATA_DIR="$SNAP" DASH_CACHE_FILE="$SNAP/jira_raw.json.gz" python3 scripts/refresh.py || { echo "Could not take a Jira snapshot: no retrospective built"; exit 1; }
+              python3 scripts/retro_pdf.py --sprint "$SPRINT" --by "$WHO" --data "$SNAP" --verify || exit 1
+            fi
             git add -A data/retrospectives
             git diff --cached --quiet && { echo "No change"; exit 0; }
             git commit -q -m "Retrospective: $WHO ${DELETE:-$SPRINT}"
