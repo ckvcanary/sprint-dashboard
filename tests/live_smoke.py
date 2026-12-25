@@ -51,12 +51,12 @@ if "--refresh" in sys.argv:
     before = meta["refreshedAt"]; t0 = time.time(); s, h, b = req(URL, "POST", {"Origin": BASE}, b"")
     try: state = json.loads(b).get("state")
     except ValueError: state = None
-    check("Relay accepts a real refresh", s in (200, 202) and state in ("started", "running", "fresh"), f"HTTP {s}, state {state}")
-    if state in ("started", "running"):
+    check("Relay accepts a real refresh", s in (200, 202) and state in ("started", "running", "fresh", "done"), f"HTTP {s}, state {state}")      # "done": the Vercel pull finished inside the request (25 Dec 2026)
+    if state in ("started", "running", "done"):
         done = None
         for _ in range(80):
             time.sleep(3); m2 = json.loads(data("meta")[2])
             if m2["refreshedAt"] != before: done = m2; break
         check("New data appeared on Vercel", bool(done), f"{time.time() - t0:.0f} s after the click" if done else "no change after 4 minutes")
-        if done: mp = json.loads(data("map")[2]); bdj = json.loads(data("burndown")[2]); rr = json.loads(data("runs")[2]); check("The new map, burndown and pull log match the new pull stamp", mp.get("asOf") == done["refreshedAt"] and all(v.get("asOf") == done["refreshedAt"] for v in bdj.values() if v.get("win")) and any(r.get("at") == done["refreshedAt"] and r.get("ok") and r.get("run") for r in rr))
+        if done: mp = json.loads(data("map")[2]); bdj = json.loads(data("burndown")[2]); rr = json.loads(data("runs")[2]); check("The new map, burndown and pull log match the new pull stamp", mp.get("asOf") == done["refreshedAt"] and all(v.get("asOf") == done["refreshedAt"] for v in bdj.values() if v.get("win")) and any(r.get("at") == done["refreshedAt"] and r.get("ok") and (r.get("run") or (r.get("ev") == "vercel" and r.get("pull"))) for r in rr))
 print("\nRESULT:", "ALL PASS" if all(res) else f"{res.count(False)} CHECK(S) FAILED"); sys.exit(0 if all(res) else 1)
