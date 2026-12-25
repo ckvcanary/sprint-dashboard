@@ -41,7 +41,7 @@ def test_f01_sprint_success_agrees_on_page_file_and_pdf_model(browser, real):
             pg.evaluate(f"selOne = '{sp}'; bdView = 'overall'; tab = 'bd'; show();")
             txt = pg.inner_text("#wsuccess")
             assert f"{M['closed']} closed / {M['committed']} committed" in txt, (sp, txt)
-            assert ("closed so far" in txt.lower()) == bool(M["so_far"]), (sp, txt)      # F09: a running sprint is never labelled like a final result
+            assert ("so far" in txt.lower()) == bool(M["so_far"]), (sp, txt)      # F09: a running sprint is never labelled like a final result
         assert not pg.errors, pg.errors
     finally: c.close()
 
@@ -155,7 +155,7 @@ def test_f05_missing_burndown_is_named(ctx_factory, mock):
 # F04 and D27: every backlog row says why it is here
 def test_f04_every_backlog_row_has_a_reason(page):
     page.click('[data-tab="backlog"]'); page.wait_for_selector("#v-backlog .bkrow")
-    t = page.inner_text("#v-backlog .bkt2"); assert "Not finished in Sprint 23" in t and "No reason recorded" in t
+    t = page.inner_text("#v-backlog .bkt2"); assert "Not finished in Sprint 23" in t and "Reason not recorded" in t
     assert "Care Advantage" not in (ROOT / "data" / "backlog_notes.json").read_text()
     assert not page.locator("#datawarn").is_visible()      # no empty warning strip when the data is fine
 
@@ -210,12 +210,10 @@ def test_ph11_info_buttons_have_a_44px_touch_area(ctx_factory, mock):
 # PH-12, PH-13, D22, D23: date range rules on the Leave page
 def test_ph12_leave_range_rules(page):
     page.evaluate("lvMe = 'Nikita'; tab = 'leave'; show();"); page.wait_for_selector("#lvedit")
-    assert page.locator("#lvfrom").count() == 0      # Single days shows no From and To
-    page.click('[data-lvpick="range"]'); page.fill("#lvfrom", "2026-11-20"); page.fill("#lvto", "2026-11-16"); page.dispatch_event("#lvto", "change")
-    assert "To must be on or after From" in page.inner_text("#lvrerr") and page.locator("#lvaddr").is_disabled()
-    page.fill("#lvto", "2026-11-20"); page.dispatch_event("#lvto", "change"); page.fill("#lvfrom", "2026-11-16"); page.dispatch_event("#lvfrom", "change"); page.click("#lvaddr")
-    assert page.evaluate("lvSel.length") == 5 and "Mon 16 Nov 2026" in page.inner_text("#lvedit")
-    page.fill("#lvfrom", "2026-11-23"); page.dispatch_event("#lvfrom", "change"); page.fill("#lvto", "2026-11-24"); page.dispatch_event("#lvto", "change"); page.click("#lvaddr")
+    assert page.locator("#lvfrom, #lvto, #lvaddr").count() == 0      # 25 Dec 2026: no From and To fields; two clicks select the range
+    page.click('#lvcal [data-d="2026-11-16"]'); page.click('#lvcal [data-d="2026-11-20"]')
+    assert page.evaluate("lvSel.length") == 5 and "Mon 16 Nov" in page.inner_text("#lvedit")
+    page.click('#lvcal [data-d="2026-11-23"]'); page.click('#lvcal [data-d="2026-11-24"]')
     assert page.evaluate("lvSel.length") == 2      # a new range replaces the selection
 
 
@@ -227,13 +225,14 @@ def test_ph14_scrum_headers_are_sticky(page):
 
 # PH-16: Burndown leads with one answer
 def test_ph16_burndown_hero(page):
-    page.evaluate("tab = 'bd'; bdView = 'overall'; show();"); h = page.inner_text("#bdhero"); assert "h of work left" in h and "time left" in h
+    page.evaluate("tab = 'bd'; bdView = 'overall'; show();"); assert page.locator("#bdhero").count() == 0, "25 Dec 2026: Overall is back to the earlier layout, with no Whole team card"
+    page.evaluate("bdView = 'person'; bdWho = 'Team'; renderBd();"); h = page.inner_text("#bdhero"); assert "h of work left" in h and "time left" in h
     page.evaluate("bdView = 'person'; bdWho = 'Sumit'; renderBd();"); assert page.locator("#bdhero .tag").count() == 1
 
 
 # D10: Per person with Everyone repeats nothing from Overall
 def test_d10_per_person_everyone_has_no_repeated_blocks(page):
-    page.evaluate("tab = 'bd'; bdView = 'overall'; show();")
+    page.evaluate("tab = 'bd'; bdView = 'person'; bdWho = 'Team'; show();")
     src = page.evaluate("tipHtml.toString()"); assert "working days" not in page.inner_text("#bdhero") and "The work left is ${f1(" not in src      # the hover card says the number of hours once (the Per person blocks stay, see the report)
 
 
@@ -244,10 +243,10 @@ def test_d11_f10_verdict_words(page):
     assert r[0] == 0 and r[1] == "Not achievable", r
 
 
-# D12, F15: future leave shows L; days over 12 h ask for a check
+# D12, F15 (25 Dec 2026: the 12 h flag is removed): future leave shows L; a long day shows its hours with no flag
 def test_d12_f15_daily_grid_marks(page):
     page.evaluate("(() => { const s = BD.S24, wd = workDays(s.win); setLeave({ _all: [{ name: 'Sumit', date: wd[wd.length - 1], hours: 8 }] }); s.people.Nikita.logs[wd[0]] = 13; tab = 'bd'; bdView = 'person'; bdWho = 'Team'; show(); })()")
-    assert page.locator("#dgrid .dgc.lvf").count() >= 1 and page.locator("#dgrid .dgc.chk").count() >= 1
+    assert page.locator("#dgrid .dgc.lvf").count() >= 1 and page.locator("#dgrid .dgc.chk").count() == 0
 
 
 # D16 and PH-23: one title on every page, no coloured dots
@@ -265,13 +264,13 @@ def test_d18_person_order_is_alphabetical(page):
 
 # D19: a story without sub-tasks is shown once in Scrum
 def test_d19_story_without_subtasks_shown_once(page):
-    # 25 Dec retest: no extra row for a story with no sub-tasks; a small "No sub-tasks" tag sits on the story row and the row does not open
+    # 25 Dec retest: no extra row for a story with no sub-tasks; no tag (Chetan, 25 Dec: the "No sub-tasks" tag is removed) and the row does not open
     page.click('[data-tab="people"]'); page.wait_for_selector("#v-people .pe")
     page.evaluate("pplView = 'tree'; pplAll = true; renderPeople();")
     assert page.locator("#v-people .ptr", has_text="No sub-tasks: this user story counts as one task").count() == 0
     solo = page.locator("#v-people details.ps.solo")
     if solo.count():
-        assert solo.first.locator(".nosub").inner_text() == "No sub-tasks" and solo.first.locator(".ptasks").count() == 0
+        assert solo.first.locator(".nosub").count() == 0 and solo.first.locator(".ptasks").count() == 0
         was = solo.first.get_attribute("open"); solo.first.locator("summary .tt").click(); assert solo.first.get_attribute("open") == was      # nothing to open: a click changes nothing
 
 
@@ -284,9 +283,9 @@ def test_d02_d09_d29_coverage_details(page):
 
 # D07: the (i) on the How it works update cards sits right after its label
 def test_d07_how_info_next_to_label(page):
-    page.evaluate("goTab('how')"); page.wait_for_selector("#hwstart .trg")
-    g = page.evaluate("[...document.querySelectorAll('#hwstart .trg .nhl')].map(l => { const tn = l.querySelector('.nw').firstChild, rg = document.createRange(); rg.selectNodeContents(tn); const rs = [...rg.getClientRects()], t = rs[rs.length - 1], b = l.querySelector('.ibtn').getBoundingClientRect(); return b.left - t.right; })")
-    assert g and all(0 <= x <= 14 for x in g), g
+    page.evaluate("goTab('how')"); page.wait_for_selector("#hxm .hxs")
+    g = page.evaluate("[...document.querySelectorAll('#hxm .hxs')].map(c => { const t = c.querySelector('b').getBoundingClientRect(), i = c.querySelector('.ibtn').getBoundingClientRect(); return Math.abs((t.top + t.height / 2) - (i.top + i.height / 2)); })")
+    assert g and all(x <= 3 for x in g), g
 
 
 # D24, PH-26, F17, F18: Retrospectives ask the name once, say why a button is off, list started sprints only
@@ -305,7 +304,7 @@ def test_d25_f07_pull_log(page):
 
 # F06: the dot turns amber when a scheduled pull has not arrived, and the age is always shown
 def test_f06_freshness(page):
-    assert "ago" in page.inner_text("#rfage")
+    assert "ago" in page.get_attribute("#rfval", "title")
     assert page.evaluate("staleWhy(Date.parse('2026-11-13T02:00:00Z'), Date.parse('2026-11-13T11:10:00Z'))").startswith("The 10:50 AM scheduled pull")
     assert page.evaluate("staleWhy(Date.parse('2026-11-13T11:04:00Z'), Date.parse('2026-11-13T11:10:00Z'))") == ""
 
@@ -314,7 +313,7 @@ def test_f06_freshness(page):
 def test_phone_polish(ctx_factory, mock):
     pg = ctx_factory(width=390, height=844, touch=True); pg.goto(mock.url + "/index.html"); pg.wait_for_function("LOADED")
     assert pg.evaluate("(() => { const e = document.createElement('ol'); e.className = 'rtgsteps'; document.body.appendChild(e); const g = getComputedStyle(e).gridTemplateColumns; e.remove(); return g.trim().split(/\\s+/).length; })()") == 1
-    pg.evaluate("goTab('how')"); assert "Tap any (i)" in pg.inner_text("#v-how")
+    pg.evaluate("goTab('how')"); assert pg.locator("#hxm").count() == 1
     pg.evaluate("goTab('people')"); assert pg.locator(".pfold button").first.inner_text() == "Expand all"
     assert "Have an estimate, no hours logged" in pg.evaluate("covTiles.toString()")
     pg.evaluate("startGuide(); guideStart(['nav'], false)"); pg.wait_for_function("/^Step 1 of/i.test(document.querySelector('#gdp .gdn').textContent)")
@@ -340,5 +339,5 @@ def test_vercel_pull_rows_are_proven_without_a_run_link(page):
 def test_f06_phone_header_shows_the_age_and_fits(ctx_factory, mock, w):
     pg = ctx_factory(width=w, height=640, touch=True); pg.goto(mock.url + "/index.html"); pg.wait_for_function("LOADED")
     # PH-24 (25 Dec 2026): Guide sits in the app bar row; the Last refreshed card is the slim row under it, full width, never overlapping Guide
-    r = pg.evaluate("(() => { const a = document.querySelector('.rfcard').getBoundingClientRect(), g = document.querySelector('#guidebtn').getBoundingClientRect(), age = document.querySelector('#rfage'); return [a.top >= g.bottom - .5, a.bottom <= 0.22 * innerHeight, age.getBoundingClientRect().width > 0, document.documentElement.scrollWidth <= innerWidth]; })()")
+    r = pg.evaluate("(() => { const a = document.querySelector('.rfcard').getBoundingClientRect(), g = document.querySelector('#guidebtn').getBoundingClientRect(), v = document.querySelector('#rfval'); return [a.top >= g.bottom - .5, a.bottom <= 0.22 * innerHeight, v.getBoundingClientRect().width > 0, document.documentElement.scrollWidth <= innerWidth]; })()")
     assert r == [True, True, True, True], r

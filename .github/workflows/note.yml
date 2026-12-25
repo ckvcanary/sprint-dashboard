@@ -1,0 +1,75 @@
+name: Update a backlog reason
+
+on:
+  workflow_dispatch:         # started by the relay (api/backlog-note.js) when someone adds, changes or removes a reason on the Backlog page
+    inputs:
+      name:
+        description: "Team member"
+        required: true
+      ticket:
+        description: "Ticket key, such as PROD-3957"
+        required: true
+      sprint:
+        description: "The sprint it left, such as S25"
+        required: true
+      text:
+        description: "The reason (empty removes it)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# No concurrency group (a group keeps one pending run and cancels the older one, which lost a save): every run re-reads the newest file and re-applies only its own change until its push lands.
+
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply the reason and save it
+        env:
+          NOTE_NAME: ${{ inputs.name }}
+          NOTE_TICKET: ${{ inputs.ticket }}
+          NOTE_SPRINT: ${{ inputs.sprint }}
+          NOTE_TEXT: ${{ inputs.text }}
+          WHO: ${{ inputs.name }}
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/apply_note.py
+            git add data/backlog_notes.json
+            git diff --cached --quiet && { echo "No change"; exit 0; }
+            git commit -q -m "Backlog reason: $WHO $NOTE_TICKET $NOTE_SPRINT"
+            git push -q origin HEAD:main && exit 0
+            echo "push attempt $i failed (someone saved at the same time), applying again on the newest file"; sleep $((2 + i))
+          done
+          echo "Could not save the reason"; exit 1
+      - name: Restore the Blob library
+        id: nodecache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: blob-lib-${{ hashFiles('package.json') }}
+      - name: Install the Blob library
+        if: steps.nodecache.outputs.cache-hit != 'true'
+        run: npm install --no-save --no-audit --no-fund --omit=dev @vercel/blob@2.9.0
+      - name: Put the newest reasons file in the Blob store (the page reads reasons from there, so a save shows at once)
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: |
+          for i in 1 2 3; do
+            git fetch -q origin main && git show origin/main:data/backlog_notes.json > data/backlog_notes.json
+            before=$(git rev-parse origin/main)
+            node scripts/blob_upload.js notes || { sleep 3; continue; }
+            git fetch -q origin main
+            [ "$(git rev-parse origin/main)" = "$before" ] || git diff --quiet "$before" origin/main -- data/backlog_notes.json && exit 0
+            echo "the reasons file changed while it was uploaded, uploading the newest one"
+          done
+          echo "::warning::The reasons file could not be put in the Blob store. It is saved on GitHub; the next pull shows it."; exit 1

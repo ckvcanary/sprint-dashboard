@@ -81,16 +81,16 @@ def open_page(browser, site, clock=None, saved=None):
 
 
 @pytest.mark.skipif(not NAMES, reason="no one outside the India team in the data")
-def test_no_page_panel_or_drawer_names_anyone_outside_the_india_team(browser, site):
+def test_no_page_panel_or_drawer_says_outside_the_india_team(browser, site):      # 25 Dec 2026 (Chetan): the label is gone; owners of sub-tasks under an India story are shown by name
     c, pg, errs = open_page(browser, site); found = []
     def look(where):
         t = pg.evaluate("() => document.body.innerText")
-        for m in set(x.group(1) for x in NAME_RE.finditer(t)): found.append(f"{where}: {m}")
+        if "Outside the India team" in t: found.append(f"{where}: Outside the India team")
     # the data the page keeps in memory: every assignee, reporter and comment author field
     left = pg.evaluate("""() => { const out = [], seen = new WeakSet(); const walk = (o, p) => { if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o);
         for (const [k, v] of Object.entries(o)) { if (['a', 'rp', 'epic_a'].includes(k) && typeof v === 'string') out.push(p + '.' + k + '=' + v); if (v && typeof v === 'object') walk(v, p + '.' + k); } };
         walk(D, 'map'); walk(BD, 'burndown'); try { walk(BK, 'backlog'); } catch (e) {} try { walk(COV, 'coverage'); } catch (e) {} return out; }""")
-    bad = [x for x in left if NAME_RE.search(x.split("=", 1)[1])]
+    bad = [x for x in left if x.split("=", 1)[1] == "Outside the India team"]
     assert not bad, bad[:10]
     sprints = pg.evaluate("SP.map(s => s.id).filter(id => /^S\\d+$/.test(id) && +id.slice(1) >= 22)")
     tabs = pg.evaluate("[...new Set([...document.querySelectorAll('[data-tab]')].map(x => x.dataset.tab))]")

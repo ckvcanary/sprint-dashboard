@@ -1,11 +1,12 @@
 // Puts the dashboard data into the private Vercel Blob store (24 Dec 2026). Run by GitHub Actions only, never from a laptop:
 //   node scripts/blob_upload.js pull      after a Jira pull: one new bundle with every data file, then data/pointer.json names it (2 writes per pull)
 //   node scripts/blob_upload.js leave     after a leave save: data/leave.json (1 write)
+//   node scripts/blob_upload.js notes     after a Backlog reason save: data/backlog_notes.json (1 write)
 // The token comes from the GitHub secret BLOB_READ_WRITE_TOKEN (the same store and token the Vercel functions use). It is never printed.
 // The free Vercel plan allows 2,000 Blob writes a month: a pull costs 2 (bundle and pointer), a leave save 1. Old bundles are deleted (deletes are free); the last 3 are kept.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const BUNDLED = ["map.json", "burndown.json", "meta.json", "runs.json", "backlog.json", "backlog_notes.json", "board_memory.json", "story_coverage.json", "tech_docs.json"];      // leave.json is written by the leave job on its own, so a pull never puts back an older leave file
-const POINTER = "data/pointer.json", LEAVE = "data/leave.json", KEEP = 3;
+const POINTER = "data/pointer.json", LEAVE = "data/leave.json", NOTES = "data/backlog_notes.json", KEEP = 3;
 
 async function readJson(blob, p) {
   try {
@@ -47,6 +48,12 @@ async function uploadLeave({ dir, blob }) {
   return { leave: true };
 }
 
+async function uploadNotes({ dir, blob }) {      // the Backlog reasons file on its own, so a saved reason shows at once without waiting for the next pull (1 write)
+  const text = fs.readFileSync(path.join(dir, "backlog_notes.json"), "utf8"); JSON.parse(text);
+  await blob.put(NOTES, text, { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 60 });
+  return { notes: true };
+}
+
 // node scripts/blob_upload.js fetch <dir>   writes the latest pull's files from the store into <dir> (25 Dec 2026): the archive job copies a Vercel pull into the repository with it,
 // and the GitHub pull merges the store's pull log into data/runs.json before it starts, so a row written by a Vercel pull is never lost. Reads only, no write.
 async function fetchLatest({ dir, blob }) {
@@ -60,14 +67,14 @@ async function fetchLatest({ dir, blob }) {
   return { fetched: n, bundle: ptr.bundle, refreshedAt: ptr.meta && ptr.meta.refreshedAt, src: ptr.src || "github" };
 }
 
-module.exports = { uploadPull, uploadLeave, fetchLatest, BUNDLED };
+module.exports = { uploadPull, uploadLeave, uploadNotes, fetchLatest, BUNDLED };
 
 if (require.main === module) {
   (async () => {
     if (!process.env.BLOB_READ_WRITE_TOKEN) { console.log("BLOB_READ_WRITE_TOKEN is not set: nothing uploaded"); process.exit(3); }
     const blob = require("@vercel/blob"), dir = path.join(__dirname, "..", "data"), mode = process.argv[2];
     const t0 = Date.now();
-    const out = mode === "leave" ? await uploadLeave({ dir, blob }) : mode === "fetch" ? await fetchLatest({ dir: process.argv[3] || path.join(dir, "..", ".blob-latest"), blob }) : await uploadPull({ dir, blob, runId: process.env.GITHUB_RUN_ID });
+    const out = mode === "leave" ? await uploadLeave({ dir, blob }) : mode === "notes" ? await uploadNotes({ dir, blob }) : mode === "fetch" ? await fetchLatest({ dir: process.argv[3] || path.join(dir, "..", ".blob-latest"), blob }) : await uploadPull({ dir, blob, runId: process.env.GITHUB_RUN_ID });
     console.log("uploaded to Blob in", Date.now() - t0, "ms:", JSON.stringify(out));
   })().catch(e => { console.log("Blob upload failed:", e && e.message); process.exit(1); });
 }

@@ -18,9 +18,9 @@ def test_team_filter_rules_on_made_up_data(ctx_factory, mock):
         { key: 'PROD-5', title: 'Owned by others, team tasks', sprint: 'S24', a: 'Robert', own: 0, s: 'Backlog', tasks: [{ key: 'PROD-51', a: 'Sumit', h: 2, s: 'Backlog' }] } ];
       BD.S24.people.Edgar = { E: 6, logs: {}, burn: {}, over: 0 }; BD.S24.tasks = (BD.S24.tasks || []).concat([{ k: 'PROD-12', a: 'Edgar', e: 6 }]);
       ingest();
-      return { keys: D.stories.map(s => s.key), tasks: D.stories.flatMap(s => s.tasks.map(t => t.key)), edgar: 'Edgar' in BD.S24.people, bdT: BD.S24.tasks.some(t => t.k === 'PROD-12' && t.a === 'Outside the India team'), named: JSON.stringify([D, BD]).includes('Edgar') }; }""")      # 24 Dec 2026: his sub-task stays but his name is replaced at load
+      return { keys: D.stories.map(s => s.key), tasks: D.stories.flatMap(s => s.tasks.map(t => t.key)), edgar: 'Edgar' in BD.S24.people, bdT: BD.S24.tasks.some(t => t.k === 'PROD-12' && t.a === 'Edgar'), named: JSON.stringify([D, BD]).includes('Edgar') }; }""")      # 24 Dec 2026: his sub-task stays but his name is replaced at load
     assert r["keys"] == ["PROD-1", "PROD-2", "PROD-4", "PROD-5"], r      # PROD-2 is Nikita's story: Robert's sub-task counts with it; PROD-3 (Robert's, no tasks) leaves
-    assert r["tasks"] == ["PROD-11", "PROD-12", "PROD-21", "PROD-51"] and not r["edgar"] and r["bdT"] and not r["named"], r      # Edgar is no person row and never named, but his sub-task under Nikita's story counts
+    assert r["tasks"] == ["PROD-11", "PROD-12", "PROD-21", "PROD-51"] and not r["edgar"] and r["bdT"], r      # Edgar is no person row, but his sub-task under Nikita's story counts and shows his name (25 Dec 2026)
 
 
 def test_people_outside_the_team_are_never_a_person_but_their_work_on_india_stories_counts(ctx_factory, mock):
@@ -52,8 +52,9 @@ def test_page_and_report_keep_the_same_stories_and_epics_in_the_burndown_data(ct
     D = {"map": {"stories": copy.deepcopy(stories), "epics": copy.deepcopy(epics)}, "bd": {"S24": copy.deepcopy(bd)}, "backlog": {}, "memory": {}, "coverage": {}, "planned": {}}
     R = rp.india_only(D)["bd"]["S24"]
     rep = {"t": sorted(x["k"] for x in R["tasks"]), "s": sorted(x["k"] + ":" + x["a"] for x in R["stories"]), "e": sorted(x["k"] + ":" + x["a"] for x in R["epics"])}
-    assert page == rep, (page, rep)
-    assert page["s"] == ["PROD-1:Nikita", "PROD-5:Outside the India team"] and page["t"] == ["PROD-11", "PROD-12", "PROD-51"], page
+    keys = lambda L: [x.split(":")[0] for x in L]
+    assert page["t"] == rep["t"] and keys(page["s"]) == keys(rep["s"]) and keys(page["e"]) == keys(rep["e"]), (page, rep)      # the same stories and epics stay (the report keeps its own owner label)
+    assert page["s"] == ["PROD-1:Nikita", "PROD-5:Robert"] and page["t"] == ["PROD-11", "PROD-12", "PROD-51"], page      # 25 Dec 2026: the page shows the owner's real name
 
 
 def test_pickers_never_offer_outside_the_india_team(ctx_factory, mock):

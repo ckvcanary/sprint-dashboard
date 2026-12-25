@@ -297,7 +297,7 @@ def _cli_round_trip(tmp_path):
     os.environ["RETRO_CHANNEL"] = "chrome"; out = tmp_path / "o"
     assert RP.main(["--sprint", "S25", "--by", "Chetan", "--out-dir", str(out)]) == 0
     ix = json.loads((out / "index.json").read_text()); f = ix["files"][0]
-    assert re.fullmatch(r"Sprint25_Retrospective_\d{8}\.pdf", f["id"]) and f["sprint"] == "S25" and f["by"] == "Chetan" and (out / f["id"]).read_bytes()[:5] == b"%PDF-" and f["size"] > 1000
+    assert re.fullmatch(r"Sprint25_Retrospective_\d{8}_\d{4}\.pdf", f["id"]) and f["sprint"] == "S25" and f["by"] == "Chetan" and (out / f["id"]).read_bytes()[:5] == b"%PDF-" and f["size"] > 1000
     assert RP.main(["--sprint", "S25", "--by", "Aditi", "--out-dir", str(out)]) == 0 and len(json.loads((out / "index.json").read_text())["files"]) == 1, "the same day replaces the file"
     assert RP.main(["--delete", f["id"], "--by", "Chetan", "--out-dir", str(out)]) == 0 and not (out / f["id"]).exists() and json.loads((out / "index.json").read_text())["files"] == []
     with pytest.raises(SystemExit): RP.main(["--delete", "../x.pdf", "--out-dir", str(out)])
@@ -404,7 +404,7 @@ def test_generating_shows_progress_then_the_file_with_view_download_delete(ctx_f
     pg.wait_for_selector("#rtv"); assert "data/retrospectives/Sprint25_Retrospective_20261223.pdf" in pg.locator("#rtv iframe").get_attribute("src"), "the new report opens in the app first"
     assert pg.locator("#rtv a[download], #rtv [download]").count() >= 1, "and it can be downloaded from the viewer"
     pg.click("#rtvx"); pg.wait_for_selector("#rtv", state="detached")
-    row = pg.locator("#rtt-S24 tbody tr"); assert "Sprint25_Retrospective_20261223.pdf" in row.inner_text() and "Generated" in row.inner_text() and "Chetan" in row.inner_text()
+    row = pg.locator("#rtt-S24 tbody tr"); assert "Sprint25_Retrospective_20261223.pdf" in row.inner_text() and "generated" in row.inner_text().lower() and "Chetan" in row.inner_text()
     assert pg.locator('#rtt-S24 a[download]').get_attribute("href") == "data/retrospectives/Sprint25_Retrospective_20261223.pdf"
     pg.click('#rtt-S24 button[data-rtv]'); pg.wait_for_selector("#rtv"); assert "data/retrospectives/Sprint25_Retrospective_20261223.pdf" in pg.locator("#rtv iframe").get_attribute("src"); pg.click("#rtvx")
     pg.click("[data-rtd]"); pg.click("[data-rtyes]"); pg.wait_for_function("document.querySelector('#rtt-S24') === null")
@@ -415,7 +415,7 @@ def test_one_list_shows_generated_and_uploaded_files_with_a_tag_each(ctx_factory
     rl = Relay(); rl.index = [{"id": "Sprint23_Retrospective_20261110.pdf", "sprint": "S23", "by": "Aditi", "at": "2026-11-10T10:00:00.000Z", "size": 5000}]
     pg, _ = open_gen(ctx_factory, mock, rl, [F("S23", "Sumit", "Sprint23_by_hand", "2026-11-12T10:00:00.000Z")])
     pg.wait_for_selector("#rtt-S23"); rows = pg.locator("#rtt-S23 tbody tr").all_inner_texts()
-    assert len(rows) == 2 and sum("Generated" in r for r in rows) == 1 and sum("Generated" not in r for r in rows) == 1
+    assert len(rows) == 2 and sum("generated" in r.lower() for r in rows) == 1 and sum("generated" not in r.lower() for r in rows) == 1
 
 
 def test_a_refused_generation_says_why_and_frees_the_button(ctx_factory, mock):
@@ -616,3 +616,22 @@ def test_the_layout_check_catches_a_number_broken_across_two_lines():
     os.environ["RETRO_CHANNEL"] = "chrome"
     bad = '<html><style>' + RP.CSS + '</style><body><section class="page"><div class="hd"><div class="num">1</div><div class="cap">X</div><div class="ttl">t</div></div><div class="body"><div style="width:9px;font-size:14px">2024</div></div><div class="foot"><span>a</span><span>b</span></div></section></body></html>'
     assert any("broken across lines" in x for x in prender(bad, None))
+
+
+# ---- 25 Dec 2026 (Chetan): file name with date AND time, equal-height controls, honest upload progress, no duplicate file name
+def test_a_second_file_with_the_same_name_is_blocked_with_a_clear_message(ctx_factory, mock):
+    rl = Relay(); pg, _ = open_gen(ctx_factory, mock, rl, [F("S23", "Sumit", "Sprint23_by_hand", "2026-11-12T10:00:00.000Z")])
+    pg.wait_for_selector("#rtt-S23"); pg.evaluate("rtFile = new File([new Uint8Array(10)], 'Sprint23_by_hand.pdf', { type: 'application/pdf' }); rtBy = 'Chetan'; rtUpSprint = 'S23'; renderRetro();")
+    pg.click("#rtgo"); assert "already in the list" in pg.inner_text("#rtmsg") and not pg.evaluate("RT.busy")
+    pg.evaluate("rtFile = new File([new Uint8Array(10)], 'another.pdf', { type: 'application/pdf' }); renderRetro();"); assert pg.locator("#rtgo").is_enabled()
+
+
+def test_the_add_and_generate_controls_are_the_same_height(ctx_factory, mock):
+    rl = Relay(); pg, _ = open_gen(ctx_factory, mock, rl, []); pg.wait_for_selector("#rtup")
+    h = pg.evaluate("[...document.querySelectorAll('#rtup .rtup .ctl, #rtup .rtup .rtdrop, #rtup .btn, #rtgen .rtup .ctl, #rtgen .btn')].map(e => Math.round(e.getBoundingClientRect().height))"); assert h and max(h) - min(h) <= 1, h
+
+
+def test_the_add_progress_never_reads_99_percent_in_the_first_seconds(ctx_factory, mock):
+    rl = Relay(); pg, _ = open_gen(ctx_factory, mock, rl, []); pg.wait_for_selector("#rtup")
+    pg.evaluate("RT.busy = true; RT.pct = 0; renderRetro(); rtProgress(80);"); assert pg.inner_text("#rtgo .rtpct") == "Adding 80%"
+    src = pg.evaluate("rtUpload.toString()"); assert "Math.min(80" in src and "Math.min(99" not in src, "bytes sent fill 0 to 80 percent only; the server wait fills the rest slowly"

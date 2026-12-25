@@ -6,7 +6,7 @@
 const REPO = "ckvcanary/sprint-dashboard", WORKFLOW = "retro.yml";
 const ORIGINS = ["https://ckvcanary.github.io", "https://sprint-dashboard-umber.vercel.app"];
 const PEOPLE = ["Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"], LIMIT = 10, DEL_LIMIT = 20, SHARED_LIMIT = 90, DAY_MS = 86400000;
-const FILE_RE = /^Sprint\d{1,3}_Retrospective_\d{8}\.pdf$/;
+const FILE_RE = /^Sprint\d{1,3}_Retrospective_\d{8}(?:_\d{4})?\.pdf$/;
 const gh = (path, opt = {}) => fetch("https://api.github.com/repos/" + REPO + path, Object.assign({}, opt, {
   headers: { Authorization: "Bearer " + process.env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "sprint-dashboard-relay", "Content-Type": "application/json" },
 }));

@@ -70,11 +70,16 @@ def test_status_pop_up_has_two_buttons_with_the_real_jira_statuses(page):
     g = tip.locator(".ttg"); assert g.count() == 4
     heads = [x.strip().lower() for x in g.locator(".ttgl").all_inner_texts()]; assert heads == ["epic", "user story", "sub-task, story sub-task, new feature sub-task", "bug sub-task"], heads
     chips = lambda i: g.nth(i).locator(".tchip").all_inner_texts()
-    assert chips(0) == ["Backlog", "In Progress", "In Testing", "In Documentation"]      # Done closes an epic
+    used = page.evaluate("() => { const f = a => [...new Set(a.map(x => x.s).filter(Boolean))], tk = D.stories.flatMap(s => s.tasks), sub = tk.filter(t => t.ty !== 'Bug sub-task').concat(D.stories.filter(s => !s.tasks.length)); return { epic: f(D.epics), story: f(D.stories), sub: f(sub), bug: f(tk.filter(t => t.ty === 'Bug sub-task')) }; }")
     st_all = ["Backlog", "Research", "Spec_Completed", "Accepted by Developer", "Ready for Development", "In Progress", "Code_Review", "In Testing", "Technical Review", "In Documentation", "Deployed to Test", "Deployed to UAT", "Deployed to Prod", "Done", "On-Hold"]
-    story = [x for x in st_all if x not in ("Done", "Deployed to Test", "Deployed to UAT", "Deployed to Prod")]; task = [x for x in story if x != "Done"]      # what is NOT closed for each kind
-    assert chips(1) == story and chips(2) == task and len(chips(3)) == 9 and {"New", "Triaged", "Won't Fix"} <= set(chips(3)) and not {"Fixed", "Invalid", "Deferred", "Done"} & set(chips(3))
-    assert "Technical Review" in chips(2) and "In Documentation" in chips(2)      # both stay open for a sub-task
+    closed_story = ("Done", "Deployed to Test", "Deployed to UAT", "Deployed to Prod")
+    # 25 Dec 2026: the open list names only statuses a ticket of that level is in today (no workflow status nobody uses)
+    none = lambda i: g.nth(i).locator(".ttnone").count() == 1
+    exp_epic = [x for x in ["Backlog", "In Progress", "In Testing", "In Documentation", "Done"] if x in used["epic"] and x != "Done"]
+    exp_story = [x for x in st_all if x in used["story"] and x not in closed_story]; exp_task = [x for x in st_all if x in used["sub"] and x not in closed_story]
+    assert (chips(0) == exp_epic) and (chips(1) == exp_story) and (chips(2) == exp_task), (chips(0), exp_epic, chips(1), exp_story, chips(2), exp_task)
+    assert not {"Fixed", "Invalid", "Deferred", "Done"} & set(chips(3)) and set(chips(3)) <= set(used["bug"])
+    assert not ({"Spec_Completed", "Ready for Development", "New", "Triaged", "Won't Fix"} - set(used["story"]) - set(used["sub"]) - set(used["bug"])) & set(sum([chips(i) for i in range(4)], [])), "a status nobody uses must not be listed"
     assert "stays open" not in tip.inner_text().lower() and tip.locator("p").count() == 0, "no explanatory paragraphs"
     # the pop-up stays open while the pointer moves into it, and the second button shows what counts as closed
     box = tip.bounding_box(); page.mouse.move(box["x"] + 30, box["y"] + 20); page.wait_for_timeout(300); assert tip.is_visible()

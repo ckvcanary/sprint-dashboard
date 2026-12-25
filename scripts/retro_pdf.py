@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds a sprint retrospective PDF from the dashboard's own data files (data/*.json), with no Jira call.
 
-  python3 scripts/retro_pdf.py --sprint S25 --by Chetan          writes data/retrospectives/Sprint25_Retrospective_<yyyymmdd>.pdf and updates index.json
+  python3 scripts/retro_pdf.py --sprint S25 --by Chetan          writes data/retrospectives/Sprint25_Retrospective_<yyyymmdd_hhmm>.pdf and updates index.json
   python3 scripts/retro_pdf.py --sprint S25 --html-only out.html  writes the HTML only (used by the tests)
   python3 scripts/retro_pdf.py --delete Sprint25_Retrospective_20261223.pdf --by Chetan   removes a generated file and its index line
 
@@ -1057,7 +1057,7 @@ def main(argv=None):
         try: return json.loads(idx.read_text())
         except Exception: return {"files": []}
     if a.delete:
-        if not re.fullmatch(r"Sprint\d{1,3}_Retrospective_\d{8}\.pdf", a.delete): raise SystemExit("Bad file name")
+        if not re.fullmatch(r"Sprint\d{1,3}_Retrospective_\d{8}(?:_\d{4})?\.pdf", a.delete): raise SystemExit("Bad file name")
         ix = read_index(); ix["files"] = [f for f in ix.get("files", []) if f.get("id") != a.delete]
         (out / a.delete).unlink(missing_ok=True); out.mkdir(parents=True, exist_ok=True); idx.write_text(json.dumps(ix, indent=1)); print("deleted", a.delete); return 0
     D = load_data(a.data)
@@ -1065,7 +1065,7 @@ def main(argv=None):
         gone = verify_live(D); print("Checked against Jira now;", len(gone), "saved ticket(s) no longer exist and were left out:", ", ".join(gone) or "none")
     M = model(D, a.sprint); text, total = build_html(M)
     if a.html_only: pathlib.Path(a.html_only).write_text(text); print("html", total, "pages"); return 0
-    today = dt.datetime.now(IST).strftime("%Y%m%d"); name = f"Sprint{M['n']}_Retrospective_{today}.pdf"; out.mkdir(parents=True, exist_ok=True)
+    today = dt.datetime.now(IST).strftime("%Y%m%d_%H%M"); name = f"Sprint{M['n']}_Retrospective_{today}.pdf"; out.mkdir(parents=True, exist_ok=True)
     problems = render(text, out / name)
     if problems:
         print("LAYOUT PROBLEMS:"); [print(" -", x) for x in problems]

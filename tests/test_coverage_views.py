@@ -99,10 +99,11 @@ def test_scrum_open_items_filter_search_and_open_a_row(ctx_factory, mock):
     first = pg.locator("#scbody tr.scrow").first; key = first.get_attribute("data-scoi"); first.hover(); first.click(); pg.wait_for_function("k => document.body.innerText.includes(k)", arg=key)
 
 
-def test_backlog_board_check_lists_every_difference(ctx_factory, mock):
+def test_backlog_board_check_states_what_this_pull_read_and_compares_nothing(ctx_factory, mock):
+    """25 Dec 2026 (Chetan): no comparison with an earlier pull. The strip says what the latest read of Jira's change log found."""
     pg = ctx_factory(); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card"); pg.wait_for_function("D.stories.length > 0")
-    bm = {"meta": {"rows": 12, "compared_at": "2026-12-23T10:00"}, "discrepancies": [{"key": "PROD-1", "sprint": "S26", "kind": "silent_move", "detail": "Left Sprint 26 with no change log entry", "seen_at": "x"}, {"key": None, "sprint": "S26", "kind": "count_mismatch", "detail": "Stories differ", "seen_at": "x"}]}
-    pg.evaluate("b => { BMEM = b; tab = 'backlog'; show(); }", bm)
-    t = pg.inner_text("#bchk"); assert "2 differences found" in t and "Silent move" in t and "Count mismatch" in t and "12 tickets remembered" in t
-    pg.evaluate("BMEM.discrepancies = []; renderBacklog()"); assert "Matches Jira" in pg.inner_text("#bchk")
-    pg.evaluate("BMEM = null; renderBacklog()"); assert pg.locator("#bchk").count() == 0
+    bk = {"asOf": "2026-12-25T08:25:00Z", "from": 20, "sprints": {"26": "active"}, "items": [{"k": "PROD-1", "t": "S", "ty": "Story", "ep": None, "epT": "", "a": "Nikita", "sp": None, "s": "Backlog", "cr": "2026-12-20", "lab": [], "left": 26, "leftOn": "2026-12-20", "now": [], "nt": 2, "eo": 4, "lg": 0, "rem": 4,
+          "tasks": [{"k": "PROD-2", "t": "T", "a": "Nikita", "s": "Backlog", "h": 2, "l": 0, "r": 2, "mv": {"from": "PROD-9", "on": "2026-12-20"}}, {"k": "PROD-3", "t": "T2", "a": "Nikita", "s": "Backlog", "h": 2, "l": 0, "r": 2}]}]}
+    pg.evaluate("b => { BK = b; tab = 'backlog'; show(); }", bk)
+    t = pg.inner_text("#bchk"); assert "Read from Jira's change log" in t and "1 user story" in t and "1 task moved in under a story" in t and "difference" not in t.lower() and "remembered" not in t.lower(), t
+    pg.evaluate("document.querySelector('[data-bko=\"PROD-1\"]').click()"); assert "Moved here from PROD-9 on 20 Dec 2026" in pg.inner_text("#v-backlog")

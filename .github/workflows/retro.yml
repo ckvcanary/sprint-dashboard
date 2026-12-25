@@ -48,6 +48,7 @@ jobs:
         if: ${{ inputs.delete == '' }}
         run: |
           pip install -q "playwright==1.60.0"
+          pip install -q pymupdf      # the report checker (scripts/retro_check.py) reads the finished PDF with it
           # The runner image already has Google Chrome: printing with it skips the browser download and the apt packages (about 60 s).
           # Only when it is missing (or will not start) is Playwright's own Chromium installed.
           if command -v google-chrome >/dev/null 2>&1 && python3 -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch(channel='chrome').close(); p.stop()"; then
@@ -78,6 +79,11 @@ jobs:
               SNAP="$RUNNER_TEMP/retro-snapshot"; rm -rf "$SNAP"; mkdir -p "$SNAP"; cp data/*.json "$SNAP"/
               DASH_DATA_DIR="$SNAP" DASH_CACHE_FILE="$SNAP/jira_raw.json.gz" python3 scripts/refresh.py || { echo "Could not take a Jira snapshot: no retrospective built"; exit 1; }
               python3 scripts/retro_pdf.py --sprint "$SPRINT" --by "$WHO" --data "$SNAP" --verify || exit 1
+              # 25 Dec 2026: the finished PDF is judged before it is saved (numbers agree across pages, contents and page numbers, stamps, overflow, wording, every ticket still in Jira).
+              # Any error stops the run and nothing is committed. Read-only: the generator itself is untouched.
+              NEW=$(ls -t data/retrospectives/Sprint*_Retrospective_*.pdf | head -1)
+              PULL=$(python3 -c "import json; print((json.load(open('$SNAP/meta.json')) or {}).get('refreshedAt') or '')")
+              python3 scripts/retro_check.py "$NEW" ${PULL:+--pull "$PULL"} --live --json "${NEW%.pdf}.check.json" || { echo "The report did not pass its checks: not saved"; git checkout -q -- data/retrospectives; git clean -fdq data/retrospectives; exit 1; }
             fi
             git add -A data/retrospectives
             git diff --cached --quiet && { echo "No change"; exit 0; }

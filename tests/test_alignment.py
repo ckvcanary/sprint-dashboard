@@ -87,15 +87,12 @@ def test_table_header_cells_are_one_line_and_equal_height(ctx_factory, mock, wid
 
 @pytest.mark.parametrize("width", [390, 1024, 1440])
 def test_how_it_works_cards_are_equal_and_spaced(ctx_factory, mock, width):
-    pg = open_all(ctx_factory, mock, width); pg.click('[data-tab="how"]'); pg.wait_for_selector("#hwstart")
-    h = pg.locator("#hwstart h3").bounding_box(); cards = pg.locator("#hwstart .chipc"); boxes = [cards.nth(i).bounding_box() for i in range(3)]
-    assert boxes[0]["y"] - (h["y"] + h["height"]) >= 12, "space between the heading and the cards"
-    if width > 900:
-        assert len({round(b["y"]) for b in boxes}) == 1 and len({round(b["width"]) for b in boxes}) == 1 and len({round(b["height"]) for b in boxes}) == 1, boxes
-    else:
-        assert len({round(b["x"]) for b in boxes}) == 1 and len({round(b["width"]) for b in boxes}) == 1, boxes
-    for i in range(3):
-        c = cards.nth(i); t = c.locator("b .nw").first.bounding_box(); ib = c.locator(".ibtn").bounding_box(); assert abs((t["y"] + t["height"] / 2) - (ib["y"] + ib["height"] / 2)) <= 3      # the (i) sits on the line of the label's last word (D07)
+    pg = open_all(ctx_factory, mock, width); pg.click('[data-tab="how"]'); pg.wait_for_selector("#hxm")
+    cards = pg.locator("#hxm .hxs"); boxes = [cards.nth(i).bounding_box() for i in range(cards.count())]
+    assert len(boxes) == 4 and len({round(b["width"]) for b in boxes}) == 1, boxes      # the four sources share one width
+    gaps = [boxes[i + 1]["y"] - (boxes[i]["y"] + boxes[i]["height"]) for i in range(3)]; assert min(gaps) >= 8 and max(gaps) - min(gaps) <= 2, gaps
+    for i in range(4):
+        c = cards.nth(i); t = c.locator("b").first.bounding_box(); ib = c.locator(".ibtn").bounding_box(); assert abs((t["y"] + t["height"] / 2) - (ib["y"] + ib["height"] / 2)) <= 3      # the (i) sits on the title line
 
 
 def test_tooltips_never_cover_their_button(ctx_factory, mock):

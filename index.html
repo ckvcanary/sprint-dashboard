@@ -274,6 +274,7 @@ html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-conte
 .tn{color:var(--muted);margin:2px 0 6px}
 .tc{margin-top:2px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:12px}.tcr{margin-top:8px}.tcrl{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
 .tcl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.tcn{margin-top:8px;color:var(--faint);font-size:11.5px}
+.ttnone{color:var(--muted);font-size:13px}
 .tchips{display:flex;flex-wrap:wrap;gap:5px}.tchip{border-radius:999px;padding:3px 9px;font-size:11.5px;line-height:1.35;background:color-mix(in srgb,currentColor 11%,transparent);border:1px solid color-mix(in srgb,currentColor 18%,transparent);white-space:nowrap}
 .tt{font-size:12.5px}.tth{font-weight:700;font-size:13px;margin-bottom:6px}.ttp{margin:0 0 6px;line-height:1.5;opacity:.85}
 .ttr{margin:9px 0}.ttn{display:flex;align-items:center;gap:7px;font-weight:600}.ttd{display:block;margin:2px 0 0 0;opacity:.8;line-height:1.45}
@@ -1189,7 +1190,7 @@ body.lvs{overflow:hidden}
 .bst.pl{background:var(--todayBg);border-color:var(--todayLine);color:var(--ink)}
 .bkh{border-left:3px solid var(--amber);padding-left:10px}
 #v-backlog .pplstats .stat{border-top:3px solid var(--amber)}
-.bkt .bkep{color:color-mix(in srgb,#be185d 75%,var(--ink))}
+.bkt .bkep{color:var(--epicInk)}      /* one epic colour on every page (Chetan, 25 Dec 2026) */
 .bst.bkne{background:color-mix(in srgb,var(--amber) 14%,transparent);border-color:color-mix(in srgb,var(--amber) 45%,transparent);color:var(--amber)}
 .bst.pl{background:color-mix(in srgb,var(--blue) 13%,transparent);border-color:color-mix(in srgb,var(--blue) 40%,transparent);color:var(--blue)}
 .bst.tn-plan{background:var(--soft);color:var(--muted)}
@@ -1353,6 +1354,8 @@ body.rtvopen{overflow:hidden}
 /* "Show the math" rows, grouped leave table and Backlog search (20 Dec 2026) */
 .mans{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;font-size:15.5px;line-height:1.45;font-weight:560}.mans b{flex:none;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
 .mans.ok b{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}.mans.bad b{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}.mans.nil b{background:var(--line);color:var(--muted)}
+.dwc em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}      /* the card text stays on one line (Chetan, 25 Dec) */
+.mdvd{display:none}      /* the worked sum under it already ends in this number: each number once (Chetan, 25 Dec) */
 .mtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 12px}
 .mtl{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);display:flex;flex-direction:column;gap:2px;min-width:0}.mtl span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .mtl b{font-size:22px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.mtl small{font-size:12px;color:var(--muted)}.mtl.bad{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}.mtl.bad b{color:var(--red)}
@@ -1822,8 +1825,6 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 /* D02 and D03: a chip with the class "info" no longer picks up the 18 px margin of the older burndown .info block, so every chip sits on the row centre */
 .cvc.info{margin:0}
 /* D26: the epic label under a backlog story reads at 4.5:1 or more in the dark theme */
-:root[data-theme="dark"] .bkt .bkep{color:#f9a8d4}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bkt .bkep{color:#f9a8d4}}
 /* D36: the level bar of a card never touches the ticket key */
 @media (max-width:1120px){.bkt2 tr td:first-child{padding-left:10px}.fit.bkt2 tr.bkrow>td:first-child{padding-left:12px!important}}      /* 25 Dec retest: at 721 to 1120 px a card rule set it to 0; 3 px bar + 9 px gap */
 .bchk .bch b{font-weight:600}.bchk .bch b .ibtn{font-weight:600}
@@ -1938,6 +1939,97 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
   .main>section>.pgtitle:first-child{font-size:22px;margin-bottom:8px}
 }
 
+
+/* ===== Light theme, one authoritative block (25 Dec 2026). It replaces the three stacked overrides above for light only. Principles: a quiet cool-neutral
+   surface scale (page, card, soft), ink and two greys that all clear WCAG AA (7.7:1 and 5:1 on white), one accent (Canary blue), status colours that keep
+   5:1 against their own tint, level colours that read on white (epic pink, user story green, task blue), a light side panel with a tinted selection. ===== */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#ffffff;--soft:#f8f9fb;--card:#ffffff;--page:#edf0f5;--track:#e9ecf1;--ink:#101828;--muted:#475467;--faint:#5b6577;--line:#e4e7ec;--lineStrong:#98a2b3;--ctlLine:#7a8699;
+  --epic:#fdf0f6;--epicInk:#9d174d;--epicLine:#f5c6da;--story:#ecf7f0;--storyInk:#166534;--storyLine:#bfe0cb;--task:#edf2ff;--taskInk:#1d4ed8;--taskLine:#c5d6fb;
+  --blue:#2251ff;--green:#157347;--red:#b42318;--amber:#b54708;--amberBg:#fff3e0;--orBg:#fde3c4;--orInk:#8a3d00;--todayBg:#dbe7ff;--todayBg2:#c9dbff;--todayLine:#7aa2ff;--wkBg:#efeaff;--wkLine:#d4c9f7;--wkInk:#43348f;--redBg:#fef0ee;--greenBg:#e8f5ee;
+  --cardShadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.06);--shadow:0 12px 32px rgba(16,24,40,.16);
+  --sb-bg:#ffffff;--sb-ink:#101828;--sb-muted:#475467;--sb-sel:#eaf0ff;--sb-line:#e4e7ec;--band:#eef1f6;--mapLine:#7a8699}}
+:root[data-theme="light"]{
+  --bg:#ffffff;--soft:#f8f9fb;--card:#ffffff;--page:#edf0f5;--track:#e9ecf1;--ink:#101828;--muted:#475467;--faint:#5b6577;--line:#e4e7ec;--lineStrong:#98a2b3;--ctlLine:#7a8699;
+  --epic:#fdf0f6;--epicInk:#9d174d;--epicLine:#f5c6da;--story:#ecf7f0;--storyInk:#166534;--storyLine:#bfe0cb;--task:#edf2ff;--taskInk:#1d4ed8;--taskLine:#c5d6fb;
+  --blue:#2251ff;--green:#157347;--red:#b42318;--amber:#b54708;--amberBg:#fff3e0;--orBg:#fde3c4;--orInk:#8a3d00;--todayBg:#dbe7ff;--todayBg2:#c9dbff;--todayLine:#7aa2ff;--wkBg:#efeaff;--wkLine:#d4c9f7;--wkInk:#43348f;--redBg:#fef0ee;--greenBg:#e8f5ee;
+  --cardShadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.06);--shadow:0 12px 32px rgba(16,24,40,.16);
+  --sb-bg:#ffffff;--sb-ink:#101828;--sb-muted:#475467;--sb-sel:#eaf0ff;--sb-line:#e4e7ec;--band:#eef1f6;--mapLine:#7a8699}
+
+/* ===== The working in a math panel is one compact table: label on the left, the working with its result on the right, each label and number once (Chetan, 25 Dec 2026) ===== */
+.mwork .mwgrid{display:block}
+.mwork .mdb{display:grid;grid-template-columns:176px minmax(0,1fr);gap:0 24px;padding:10px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;align-items:baseline}
+.mwork .mdb:first-child{border-top:0}
+.mwork .mdh{display:flex;flex-direction:column;gap:2px}
+.mwork .mdv:not(.mdvd){font:600 15px var(--sans);font-variant-numeric:tabular-nums;text-align:left;color:var(--ink)}
+.mwork .mdf>b,.mwork .mdf b{color:var(--ink);background:none;padding:0;font-weight:700}
+.mwork .mdbody{display:grid;gap:3px}.mwork .mdf{font:500 13px/1.55 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+@media (max-width:720px){.mwork .mdb{grid-template-columns:1fr auto;gap:2px 10px}.mwork .mdh{display:contents}.mwork .mdbody{grid-column:1/-1}.mwork .mdv:not(.mdvd){text-align:right}}
+
+/* ===== One Filter button (Technical documents, Story points, Time logging), 25 Dec 2026. The popover sits under the button, above sticky headers; on a phone it is a sheet above the tab bar. ===== */
+.cvbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:4px 0 8px;position:relative}
+.cvbar .cvqf{flex:1 1 280px;min-width:0}.cvbar .cvfw{flex:none;position:relative}
+.cvfbtn{width:auto!important;min-width:112px;gap:8px;justify-content:center;font-weight:600}.cvfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+.cvfn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12px var(--sans);font-variant-numeric:tabular-nums}
+.cvpop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(340px,calc(100vw - 32px));display:grid;gap:12px;padding:16px;background:var(--card,var(--bg));border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.cvpop[hidden]{display:none}.cvpop .field{width:100%}.cvpop .ctl{width:100%;min-width:0}
+.cvpf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px;border-top:1px solid var(--line)}
+.cvlink{border:0;background:none;color:var(--blue);font:600 13px var(--sans);cursor:pointer;padding:8px 0}.cvlink:hover{text-decoration:underline}
+.cvchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.cvchips:empty{display:none}
+.cvchip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.cvchip b{font-weight:600}.cvchip svg{width:10px;height:10px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}.cvchip:hover svg{stroke:var(--ink)}
+.cvempty{margin:14px 0;color:var(--muted)}
+.bkmv{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+@media (max-width:720px){
+  .cvbar{display:grid;grid-template-columns:minmax(0,1fr) auto}.cvbar .cvqf{flex:none;min-width:0}.cvfbtn{min-height:44px}
+  .cvpop{position:fixed;left:8px;right:8px;top:auto;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:min(70vh,70dvh);overflow:auto;z-index:70}
+  .cvchip{min-height:44px}.cvpop .ctl,.cvlink,.cvpf .btn{min-height:44px}
+}
+@media (prefers-reduced-motion:no-preference){.cvpop{animation:cvin .14s ease-out}@keyframes cvin{from{opacity:0;transform:translateY(-4px)}}}
+
+/* ===== Leave editor: one toolbar of equal-height controls (Chetan, 25 Dec 2026) ===== */
+.lvbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:10px}
+.lvbar .lvctl,.lvbar .lvfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0}.lvbar .lvfoot{margin-left:auto}
+.lvbar .seg,.lvbar .btn,.lvbar .ctl{height:40px;min-height:40px;box-sizing:border-box}.lvbar .seg{display:inline-flex;align-items:stretch}.lvbar .seg button{height:100%;padding:0 14px}
+.lvbar .btn{display:inline-flex;align-items:center;justify-content:center;padding:0 18px}
+@media (max-width:720px){.lvbar{display:grid;gap:12px}.lvbar .lvfoot{margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.lvbar .lvfoot #lvsave{grid-column:1/-1}.lvbar .seg,.lvbar .btn,.lvbar .ctl{height:44px;min-height:44px}.lvbar .seg{width:100%}.lvbar .seg button{flex:1}}
+
+/* ===== Retrospectives (25 Dec 2026): equal-height controls, a quiet tag, a calm progress bar ===== */
+.rtup .ctl,.rtup .rtdrop,.rtup .btn{height:40px;min-height:40px;box-sizing:border-box}.rtup .rtdrop{padding:0 14px}
+@media (max-width:720px){.rtup .ctl,.rtup .rtdrop,.rtup .btn{height:44px;min-height:44px}}
+.rttag{margin-left:10px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font:600 10.5px var(--sans);letter-spacing:.07em;text-transform:uppercase;vertical-align:middle}
+.rttag.up{background:var(--soft);color:var(--muted)}
+.rtgbar{height:6px;background:var(--track)}.rtgbar i{background:var(--blue);transition:width .6s ease}.rtgbar i::after{display:none}
+.rtgmeta{font-variant-numeric:tabular-nums}
+#rtgo .rtbar{background:var(--blue)}
+
+/* ===== How it works: the motion graphic and the simple flows (25 Dec 2026) ===== */
+.hxm{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) 150px minmax(0,1.2fr);gap:0 64px;align-items:center;margin:8px 0 24px;padding:28px 28px 40px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.hxsrc{display:grid;gap:12px;position:relative;z-index:1}.hxs{background:var(--bg)}.hxs .nh{display:flex;align-items:center;gap:8px}.hxs .hxt{margin-left:auto;width:20px;height:20px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hxhub{display:grid;place-items:center;position:relative;z-index:1}.hxcore{width:128px;height:128px;border-radius:50%;border:2px solid var(--ink);display:grid;place-content:center;text-align:center;background:var(--bg)}.hxcore b{font:700 20px var(--sans)}.hxcore small{color:var(--muted);font-size:12px}
+.hxout{position:relative;z-index:1;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--soft)}.hxout h3{margin:0 0 14px;font:700 24px var(--sans);letter-spacing:-.01em}
+.hxstore{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:14px}.hxstore span{color:var(--muted);font-size:13px}
+.hxpages{display:flex;flex-wrap:wrap;gap:8px}.hxpages span{padding:5px 11px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:13px}
+.hxlines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.hxl{fill:none;stroke:var(--lineStrong);stroke-width:1.2;stroke-dasharray:2 5;stroke-linecap:round}
+.hxpause{position:absolute;right:16px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:32px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--muted);font:600 12px var(--sans);cursor:pointer}.hxpause:hover{color:var(--ink)}.hxpause svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.hxlines.still .hxd{opacity:.0}
+@media (max-width:900px){.hxm{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 18px 22px}.hxlines,.hxpause{display:none}.hxhub{order:2}.hxout{order:3}}
+.hwflow{display:flex;align-items:stretch;gap:10px}.hwflow .fnode{flex:1;min-width:0}.hwflow .arr{display:grid;place-items:center;width:26px;flex:none;color:var(--muted)}.hwflow .arr svg{width:26px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.fnode .nh{display:flex;align-items:center;justify-content:flex-start;gap:8px}.fnode .nh .ibtn{margin-left:auto}.fnn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px var(--sans);flex:none}
+@media (max-width:860px){.hwflow{flex-direction:column}.hwflow .arr{transform:rotate(90deg);height:20px;width:auto}}
+
+.bchk,#v-backlog .bchk{border-top:1px solid var(--line)!important}      /* the Board check is a plain statement now, not a warning */
+
+#rtgen .rtup{grid-template-columns:minmax(0,220px) max-content}.rtup .btn{white-space:nowrap}
+@media (max-width:900px){#rtgen .rtup{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Backlog reason editor (25 Dec 2026) ===== */
+.bkrs{display:grid;gap:6px;margin-top:12px;justify-items:start}.bkrs .bkwhy{margin:0}.bkedb{padding:2px 0;font-size:13px}
+.bked{display:grid;gap:8px;width:min(620px,100%)}.bked textarea{width:100%;min-height:76px;padding:10px 12px;border:1px solid var(--lineStrong);border-radius:9px;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--sans);resize:vertical;box-sizing:border-box}
+.bked textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bkedr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}.bkedr .btn,.bkedr .ctl{height:40px;min-height:40px;box-sizing:border-box}.bkedr .bkedw{min-width:170px}.bkedr .bkcnt{margin-left:auto;color:var(--muted);font-size:12px;align-self:center;font-variant-numeric:tabular-nums}
+.bkednote{min-height:18px;color:var(--red);font-size:13px}
+@media (max-width:720px){.bkedr .btn,.bkedr .ctl{height:44px;min-height:44px}.bkedr .bkedw{flex:1 1 100%}}
 </style>
 
 <script>
@@ -2009,7 +2101,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
     <main class="main">
   <header class="hdr"><div class="brandbar"><svg class="clogo" role="img" aria-label="Canary" viewBox="0 0 703 209"><use href="#canary"/></svg></div><div class="hdrend" id="hdrend"></div><div class="hr"><div class="rfcard" aria-live="polite">
       <span class="dot" id="rfdot"></span>
-      <div class="rftx" id="rftx" title="Open the Pull log"><span class="fl">Last refreshed<span class="rfage" id="rfage"></span><span class="rfpull" id="rfpull"></span><button class="ibtn" type="button" data-tip="@refresh" aria-label="Refresh limits">i</button></span><div class="rfv" id="rfval" role="link" tabindex="0">Loading</div></div>
+      <div class="rftx" id="rftx" title="Open the Pull log"><span class="fl">Last refreshed<button class="ibtn" type="button" data-tip="@refresh" aria-label="Refresh limits">i</button></span><div class="rfv" id="rfval" role="link" tabindex="0">Loading</div></div>
       <button class="btn" id="rfbtn" type="button" aria-label="Refresh data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span id="rfbtxt">Refresh</span></button><span class="rfmini" aria-hidden="true"><i></i></span>
     </div><button class="btn ghost" id="guidebtn" type="button" title="Take a guided tour of the dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><path d="M12 17h.01"/></svg>Guide</button></div></header>
   <div class="bar" id="bar">
@@ -2080,7 +2172,7 @@ function teamOnly() {
   const own = {};      /* a user story owned by the India team counts with ALL its sub-tasks, also Edgar's or Robert's (Chetan, 24 Dec 2026) */
   ((D && D.stories) || []).forEach(s => { if (s) { own[s.key] = s.a; (s.tasks || []).forEach(t => { if (t) own[t.key] = s.a; }); } });
   const keepStory = s => { const had = Array.isArray(s.tasks) && s.tasks.length; if (had && !inTeam(s.a)) s.tasks = s.tasks.filter(t => t && inTeam(t.a)); return had ? s.tasks.length > 0 : inTeam(s.a); };      /* under a story owned by others only India sub-tasks stay; with none it leaves */
-  const mask = o => { if (o && o.a && !inTeam(o.a)) o.a = OUT; };      /* kept only for its India work: the owner's name is not shown (same wording as the retrospective) */
+  const mask = o => {};      /* 25 Dec 2026 (Chetan): names are never hidden and never replaced by 'Outside the India team'; a story owned by India shows every sub-task owner (Robert, Edgar) like any other */
   if (D && Array.isArray(D.stories)) { D.stories = D.stories.filter(s => s && keepStory(s)); D.stories.forEach(mask); }
   let bk = null; try { bk = BK; } catch (e) {}
   if (bk && Array.isArray(bk.items)) { bk.items = bk.items.filter(i => i && keepStory(Object.assign(i, { tasks: Array.isArray(i.tasks) ? i.tasks : [] }))); bk.items.forEach(mask); }
@@ -2098,15 +2190,13 @@ function teamOnly() {
   let cov = null; try { cov = COV; } catch (e) {}      // the coverage file loads later on the first draw
   if (cov && cov.sprints) Object.values(cov.sprints).forEach(c => { if (!c || typeof c !== 'object') return;
     if (Array.isArray(c.stories)) c.stories = c.stories.filter(keepSt); if (Array.isArray(c.tasks)) c.tasks = c.tasks.filter(keepTask);
-    if (Array.isArray(c.epics)) c.epics = c.epics.filter(e => keepEp(e) || (c.stories || []).some(s => s.ep === e.k)); ['stories', 'tasks', 'epics'].forEach(k => (c[k] || []).forEach(mask)); });
+    if (Array.isArray(c.epics)) c.epics = c.epics.filter(e => e && inTeam(e.a)); });      /* an epic owned outside the team gets no row of its own on the Documents, Points and Time logging pages; its India stories still show (Chetan, 25 Dec) */
   /* one masking for every assignee, after the filters above have used the real names: a sub-task done outside the India team under an India story counts,
      but no page, panel or drawer can print the person's name (the same label as the retrospective). Reporters and comment authors follow the same rule. */
   ((D && D.stories) || []).forEach(s => (s.tasks || []).forEach(mask));
   Object.values(BD || {}).forEach(b => { if (b && typeof b === 'object') ['tasks', 'stories', 'epics', 'lateLogs'].forEach(k => { if (Array.isArray(b[k])) b[k].forEach(mask); }); });
   if (bk && Array.isArray(bk.items)) bk.items.forEach(i => (i.tasks || []).forEach(mask));
   const outName = n => typeof n === 'string' && n && n !== OUT && !TEAM_IN.includes(n.trim().split(/\s+/)[0]);      /* 'Edgar Urias' or 'eddie': the first name decides */
-  if (D && D.info && typeof D.info === 'object') Object.values(D.info).forEach(i => { if (i && outName(i.rp)) i.rp = OUT; });
-  if (D && D.extra && typeof D.extra === 'object') Object.values(D.extra).forEach(x => ((x && Array.isArray(x.cm)) ? x.cm : []).forEach(c => { if (c && outName(c.a)) c.a = OUT; }));
 }
 function ingest() {
   teamOnly(); TYC = null; (D.epics || []).forEach(fixSt); (D.stories || []).forEach(s => { fixSt(s); (s.tasks || []).forEach(fixSt); }); Object.values(BD || {}).forEach(b => ((b && b.tasks) || []).forEach(fixSt)); if (BK) BK.items.forEach(i => { fixSt(i); (i.tasks || []).forEach(fixSt); });
@@ -2319,12 +2409,12 @@ function mdSplit(r, c) {
   return { passed, left };
 }
 function mdBlock(id, label, value, rule, lines, note, hot) {
-  return `<div class="mdb${hot ? ' hot' : ''}" data-p="${id}"><div class="mdh"><b>${label}</b><span class="mdv">${value}</span></div><div class="mdbody">${rule ? `<p class="mdr">${rule}</p>` : ''}${lines.map(l => `<p class="mdf">${mdEq(l)}</p>`).join('')}${note ? `<p class="mdn">${note}</p>` : ''}</div></div>`;
+  return `<div class="mdb${hot ? ' hot' : ''}" data-p="${id}"><div class="mdh"><b>${label}</b><span class="mdv${lines.some(l => / = /.test(l)) ? ' mdvd' : ''}">${value}</span></div><div class="mdbody">${rule ? `<p class="mdr">${rule}</p>` : ''}${lines.map(l => `<p class="mdf">${mdEq(l)}</p>`).join('')}${note ? `<p class="mdn">${note}</p>` : ''}</div></div>`;
 }
 const mdTag = (txt, cls, k) => `<span class="mdc${cls ? ' ' + cls : ''}"${k ? ` data-k="${k}"` : ''}>${txt}</span>`;      // a small tag: one fact, never a sentence
 const mdLbl = (l, v) => `<i>${l}</i> ${v}`;
 const mdPlace = x => `${esc(mdn(x.d))}, ${f1(x.h)} h leave: ${esc(x.why)}, so capacity is not reduced`;      // which day, how many hours, and why it does not lower capacity
-const mdTasks = (n, subs, st, ne) => mdTag(`${n} ${n === 1 ? 'task' : 'tasks'}`) + (ne ? mdTag(`${ne} without an estimate`, 'warn') : '');
+const mdTasks = (n, subs, st, ne) => (ne ? mdTag(`${ne} without an estimate`, 'warn') : '');
 // the bracketed operands of a worked sum become small tiles, so a line reads as a calculation; the text keeps its brackets (they are hidden, not removed)
 const mdEq = l => / = /.test(l) ? l.replace(/\(([^()×+−/]*)\)/g, (m, inner) => { const k = inner.match(/^(-?[\d.]+(?: h)?)(.*)$/); return k ? `<span class="mdo"><span class="par">(</span><b>${k[1]}</b>${k[2] ? `<i>${k[2]}</i>` : ''}<span class="par">)</span></span>` : m; }) : l;
 const mdWho = (name, h) => `<span class="mdo"><span class="par">(</span><i>${esc(name)}</i> <b>${h} h</b><span class="par">)</span></span>`;
@@ -2552,7 +2642,6 @@ function dayGrid(sel, sd, wd, plan, ad, s, gid = 'dgrid') {
       if (d < wd[0]) return { c: 'na', t: lg ? f1(lg) : '', tt: lg ? 'Sprint Planning day: ' + f1(lg) + ' h logged (not judged)' : 'Sprint Planning' };      // time logged on the planning day is shown, so the row adds up to its total
       if (d > ad) return lvh > 0 ? { c: 'na lvf', t: 'L', tt: 'Leave planned: ' + f1(lvh) + ' h' } : { c: 'na', t: '', tt: 'Not yet' };      /* D12: leave still to come shows as L, like the leave table */
       if (lvh >= DH) return lg ? { c: 'na chk', t: f1(lg), tt: 'Leave day, but ' + f1(lg) + ' h logged. Check this log.' } : { c: 'na', t: 'L', tt: 'Leave' };      /* F10: time logged on a leave day is flagged */
-      if (lg > 12) return { c: 'warn chk', t: f1(lg), tt: f1(lg) + ' h logged in one day. Check this log.' };      /* F15: more than 12 h in a day is flagged for a check, not judged as an error */
       const tg = r.dailyT * (DH - lvh) / DH;
       if (d === ad) return { c: 'now', t: lg ? f1(lg) : '', tt: 'Today, in progress: ' + f1(lg) + ' h so far, daily pace target ' + f1(tg) + ' h' };   // today is never judged: outline only
       if (lg + 0.05 >= tg) return { c: 'ok', t: f1(lg), tt: f1(lg) + ' h logged, daily pace target ' + f1(tg) + ' h' };
@@ -2599,9 +2688,10 @@ function placeNowLabel(nx, ny, tw, fs, box, lines, obst) {
   const hits = r => { let n = 0;
     lines.forEach(pts => { for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 3)); for (let k = 0; k <= steps; k++) { const x = ax + (bx - ax) * k / steps, y = ay + (by - ay) * k / steps; if (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) n++; } } });
     obst.forEach(o => { if (!(r[2] < o[0] || r[0] > o[2] || r[3] < o[1] || r[1] > o[3])) n += 5; }); return n; };
-  let best = null;
-  for (const sp of spots) { const r = rectOf(sp); if (!inside(r)) continue; const h = hits(r); if (!h) return { a: sp[0], x: sp[1], y: sp[2], h: 0 }; if (!best || h < best.h) best = { a: sp[0], x: sp[1], y: sp[2], h }; }
-  return best || { a: 'end', x: nx + 6, y: Math.max(y0 + fs, ny - 12), h: 99 };
+  let best = null, nearBest = null;
+  const near = r => Math.max(0, r[0] - (nx + 5), (nx - 5) - r[2]) + Math.max(0, r[1] - (ny + 5), (ny - 5) - r[3]) <= 28;      /* 25 Dec 2026: the label stays within about 30 px of its dot even when every close spot touches a line (the text has a background halo, so it stays readable) */
+  for (const sp of spots) { const r = rectOf(sp); if (!inside(r)) continue; const h = hits(r), n = near(r); if (!h && n) return { a: sp[0], x: sp[1], y: sp[2], h: 0 }; if (n && (!nearBest || h < nearBest.h)) nearBest = { a: sp[0], x: sp[1], y: sp[2], h }; if (!h) { if (!best || best.h) best = { a: sp[0], x: sp[1], y: sp[2], h: 0 }; } else if (!best || (best.h && h < best.h)) best = { a: sp[0], x: sp[1], y: sp[2], h }; }
+  return nearBest || best || { a: 'end', x: nx + 6, y: Math.max(y0 + fs, ny - 12), h: 99 };
 }
 function lineChart(rs, ctx) {
   const { sd, plan, wd, s, tasks, stories, epics, el, tot, ad, at, late } = ctx, retro = hasRetro(s, sd), slots = sd.length + (retro ? 1 : 0);
@@ -2631,7 +2721,7 @@ function lineChart(rs, ctx) {
   const nfs = nw ? 14 : 12, ntw = nl.length * nfs * 0.62, ny = Y(last[1]);
   const np = placeNowLabel(nx, ny, ntw, nfs, [L, Tp, W - R + 6, Tp + ph], [ip.map(p => [X(p[0]), Y(p[1])]), line.map(p => [X(p[0]), Y(p[1])])], [[X(0), Tp, X(plan), Tp + 22], [X(slots - 1), Tp, X(slots), Tp + 22]]);   // the label goes where it touches no line, no caption and no axis text
   g += `<circle id="nowdot" cx="${nx}" cy="${ny}" r="5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/><text id="nowlbl" x="${np.x}" y="${np.y}" text-anchor="${np.a}" font-size="${nfs}" font-weight="700" fill="var(--blue)" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${nl}</text>`;
-  g += `<rect id="guide" x="0" y="${Tp}" width="0" height="${ph}" fill="var(--ink)" opacity=".06" visibility="hidden"/><g id="guidelbl" visibility="hidden" pointer-events="none"><title>Currently open</title><rect class="gday" x="0" y="${Tp + ph + 3}" width="0" height="${nw ? fs * 2 + 12 : 54}" rx="8" fill="var(--blue)" fill-opacity=".14" stroke="var(--blue)" stroke-width="1.2"/><rect class="gtick" x="0" y="${Tp + ph - 2}" width="0" height="3" rx="1.5" fill="var(--blue)"/></g>`;      // the open day is marked on its own axis label, never inside the band captions
+  g += `<rect id="guidepin" x="0" y="${Tp}" width="0" height="${ph}" fill="var(--green)" opacity=".14" visibility="hidden" pointer-events="none"/><rect id="guide" x="0" y="${Tp}" width="0" height="${ph}" fill="var(--blue)" opacity=".10" visibility="hidden"/><g id="guidelbl" visibility="hidden" pointer-events="none"><title>Currently open</title><rect class="gday" x="0" y="${Tp + ph + 3}" width="0" height="${nw ? fs * 2 + 12 : 54}" rx="8" fill="var(--blue)" fill-opacity=".14" stroke="var(--blue)" stroke-width="1.2"/><rect class="gtick" x="0" y="${Tp + ph - 2}" width="0" height="3" rx="1.5" fill="var(--blue)"/></g>`;      // the open day is marked on its own axis label, never inside the band captions
   const days = []; for (let i = 0; i < slots; i++) {
     const d = i < sd.length ? sd[i] : s.end, future = d > ad, n = i - plan + 1, h = i < plan ? 0 : Math.min(Math.max(0, n) * DH, el);
     const partial = d === ad && i >= plan && h < Math.min(n * DH, tot) - 1e-9, rem = remAt(h), id = idealAt(h), hx = i < plan ? i + 1 : plan + h / DH;
@@ -2660,7 +2750,7 @@ function tipHtml(x) {
   else if (diff > 0) verdict = `<div class="tpv ok"><b>${f1(diff)} h ahead</b> of the ideal pace</div><p class="tpx">The work left is lower than the ideal pace line.</p>`;
   else verdict = `<div class="tpv bad"><b>${f1(-diff)} h behind</b> the ideal pace</div><p class="tpx">The work left is higher than the ideal pace line.</p>`;      /* D10: the number is said once */
   const tr = (l, o) => `<tr><td>${l}</td><td>${o.today}</td><td>${o.closed} of ${o.total}</td><td>${o.total - o.closed}</td></tr>`;
-  return head + verdict + `<div class="tps"><div class="tpt">Work left · ${x.partial ? 'now, as of the ' + esc(x.atTxt) + ' pull' : 'at the end of ' + esc(dayName(x.d) + ' ' + fmtD(x.d))}</div>
+  return head + verdict + `<div class="tps"><div class="tpt">Work left · ${x.partial ? 'now, as of the ' + esc(x.atTxt) + ' pull' : 'after every log dated up to ' + esc(dayName(x.d) + ' ' + fmtD(x.d)) + ', India time'}</div>
       <table class="mt"><tbody><tr><td><i class="ln d"></i>Ideal pace<small>work that should be left</small></td><td>${f1(x.ideal)} h</td></tr><tr><td><i class="ln b"></i>Remaining estimate<small>work actually left</small></td><td>${f1(x.rem)} h</td></tr></tbody></table></div>
     ${x.lateH > .05 ? `<p class="tpx">${f1(x.lateH)} h ${Math.abs(x.lateH - 1) < .05 ? 'was' : 'were'} logged after this day, so the line ends at ${f1(x.endRem)} h.</p>` : ''}<div class="tps"><div class="tpt">Tickets closed</div>
       <table class="mt"><thead><tr><th></th><th>On this day</th><th>Up to this day</th><th>Still open</th></tr></thead><tbody>${tr('Epics', c.epics)}${tr('User stories', c.stories)}${tr('Sub-tasks', c.tasks)}</tbody></table></div>
@@ -2674,7 +2764,8 @@ function setGuide(k, show) {
   const gd = $('#guide'); if (!gd || !BDV) return; if (!BDV.days[k]) return;
   const x0 = BDV.L + k / BDV.slots * BDV.pw, pinned = show && bdDay === k;
   gd.setAttribute('x', x0); gd.setAttribute('width', BDV.pw / BDV.slots); gd.setAttribute('visibility', show ? 'visible' : 'hidden');
-  gd.setAttribute('fill', pinned ? 'var(--blue)' : 'var(--ink)'); gd.setAttribute('opacity', pinned ? '.13' : '.06');   // the clicked day is light blue and says it is open; a hover stays grey
+  gd.setAttribute('fill', 'var(--blue)'); gd.setAttribute('opacity', pinned ? '.0' : '.10');      /* 25 Dec 2026 (Chetan): a hover is blue; the clicked day keeps its own light green shade (#guidepin) while the pointer is over other days */
+  const gp = $('#guidepin'); if (gp) { const on = bdDay != null && !!BDV.days[bdDay]; if (on) { gp.setAttribute('x', BDV.L + bdDay / BDV.slots * BDV.pw); gp.setAttribute('width', BDV.pw / BDV.slots); } gp.setAttribute('visibility', on ? 'visible' : 'hidden'); }
   const gl = $('#guidelbl'); if (gl) { gl.setAttribute('visibility', pinned ? 'visible' : 'hidden'); const inBand = k < BDV.plan || k === BDV.slots - 1, dy = inBand ? (BDV.bfs + 4) * 2 + 8 : 0;   // on a Planning or Retrospective day the label sits under that day's caption
     const sw = BDV.pw / BDV.slots; gl.querySelectorAll('rect').forEach(r => { r.setAttribute('x', x0 + 3); r.setAttribute('width', Math.max(0, sw - 6)); }); void dy; }
 }
@@ -2747,7 +2838,7 @@ function dayWidgets(sd, wd, plan, ad, s) {
   const sprintBig = !sdn ? 'Not started' : over ? 'Complete' : String(sdn), capBig = !sdn ? 'Not started' : over ? 'Complete' : !cdn ? 'Planning' : String(cdn);
   const sprintSub = !sdn ? '' : over ? '10 of 10' : dayName(d1) + ' ' + fmtD(d1), capSub = !sdn ? '' : over ? nm + ' of ' + nm : !cdn ? 'Sprint Planning, no capacity' : dayName(wd[cdn - 1]) + ' ' + fmtD(wd[cdn - 1]);
   const t0 = sd[0], t1 = sd[sd.length - 1], a0 = fmtD(t0), a1 = fmtD(t1), span = a0.split(' ')[1] === a1.split(' ')[1] ? a0.split(' ')[0] + ' – ' + a1 : a0 + ' – ' + a1;
-  return `<div class="dw" id="daywidgets"><div class="dwc sp tl" id="wtimeline"><span class="fl">Sprint timeline${tip('timeline')}</span><b>${esc(span)}</b><em>${esc(((s && s.name) || '') + (s && s.name ? ' · ' : '') + sd.length + ' working days')}</em></div><div class="dwc sp" id="wsprint"><span class="fl">Sprint day${tip('day')}</span><b>${sprintBig}${sdn && !over ? '<small> of 10</small>' : ''}</b><em>${esc(sprintSub)}</em></div><div class="dwc cp" id="wcap"><span class="fl">Capacity day${tip('capday')}</span><b>${capBig}${cdn && !over ? '<small> of ' + nm + '</small>' : ''}</b><em>${esc(capSub)}</em></div><div class="dwc sp su${sc && sc.soFar ? ' sofar' : ''}" id="wsuccess"><span class="fl">${sc && sc.soFar ? 'Closed so far' : 'Sprint success'}${tip('success')}</span><b>${!sc ? 'Not worked out' : nT ? pct + '<small>%</small>' : 'No tasks'}</b><em>${!sc ? 'Appears after the next Jira pull' : !nT ? '' : nC + ' closed / ' + nT + ' committed' + (sc.soFar ? ' at sprint end · sprint running' : sc.late ? ' · ' + sc.late + ' after the end' : '')}</em>${(() => { const pv = s && s.id ? prevSuccess(s.id) : []; return pv.length ? `<span class="prevs" id="prevsucc">Earlier: ${pv.map(x => `${esc(spName(x.k))} <span class="pv">${Math.round(x.c.nC / x.c.nT * 1000) / 10}%</span>`).join(' · ')}</span>` : ''; })()}</div></div>`;
+  return `<div class="dw" id="daywidgets"><div class="dwc sp tl" id="wtimeline"><span class="fl">Sprint timeline${tip('timeline')}</span><b>${esc(span)}</b><em>${esc(((s && s.name) || '') + (s && s.name ? ' · ' : '') + sd.length + ' working days')}</em></div><div class="dwc sp" id="wsprint"><span class="fl">Sprint day${tip('day')}</span><b>${sprintBig}${sdn && !over ? '<small> of 10</small>' : ''}</b><em>${esc(sprintSub)}</em></div><div class="dwc cp" id="wcap"><span class="fl">Capacity day${tip('capday')}</span><b>${capBig}${cdn && !over ? '<small> of ' + nm + '</small>' : ''}</b><em>${esc(capSub)}</em></div><div class="dwc sp su${sc && sc.soFar ? ' sofar' : ''}" id="wsuccess"><span class="fl">Sprint success${tip('success')}</span><b>${!sc ? 'Not worked out' : nT ? pct + '<small>%</small>' : 'No tasks'}</b><em>${!sc ? 'Appears after the next Jira pull' : !nT ? '' : nC + ' closed / ' + nT + ' committed' + (sc.soFar ? ' so far' : '')}</em></div></div>`;
 }
 /* PH-16 (24 Dec 2026): Burndown leads with one answer. Overall: the team's remaining estimate against the time left; Per person: that person's remaining hours with the verdict first */
 function heroBd(c, label, vd, vc, late) {
@@ -2854,7 +2945,7 @@ function renderBd() {
       return `<div class="sdc ${isPlan ? 'plan' : 'cap'} ${st}" title="${esc(dayName(d) + ' ' + fmtD(d) + (isPlan ? ', Sprint Planning, no capacity' : ''))}"><span class="w">${wkd[new Date(dUTC(d)).getUTCDay()]}</span><span class="n">${+d.slice(8)}</span><span class="l"><i class="lf">${lab}</i><i class="ls">${({ Planning: 'Plan', Today: 'Now' })[lab] || lab}</i></span></div>`; }).join('');
     const tiles = [['Capacity per person', CAP + ' h', wd.length * DH === CAP ? `${wd.length} days × ${DH} h` : 'Fixed for Sprint 24 and earlier'], ['Working time', '11:00 – 19:00', 'IST, every working day'], ['Capacity days', String(wd.length), plan ? `Days ${plan + 1} to ${plan + wd.length}` : `Days 1 to ${wd.length}`], ['Sprint Planning', plan ? plan + (plan > 1 ? ' days' : ' day') : 'None', plan ? `${plan > 1 ? 'Days 1 to ' + plan : 'Day 1'}, no capacity` : 'Capacity from day 1']]
       .map(([k, v, sub]) => `<div class="sfc"><span class="fl">${k}</span><b>${v}</b><small>${sub}</small></div>`).join('');
-    body = heroBd(aggOf(rs), 'Whole team', '', '', late) + bdPeople(rs, late) + dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtD(first))} to ${esc(fmtD(last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="sfacts">${tiles}</div></div>
+    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtD(first))} to ${esc(fmtD(last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="sfacts">${tiles}</div></div>
       <div class="panel" id="capov">${capBars('Whole team', rs.length + ' people', aggOf(rs), wd.length)}</div>
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Hours by person</h3></div>${isNarrow() ? groupBarsM(rs) : groupBars(rs)}</div>${leavePanel(rs)}`;
@@ -2869,9 +2960,9 @@ function renderBd() {
     + `<div class="panel" id="capper" style="margin-top:14px">${heroBd(aggOf(sel), nm, one1 ? one1.vd : '', one1 ? one1.vc : '', late)}${capBars(nm, n === 1 ? '1 person' : n + ' people', aggOf(sel), wd.length)}</div>`
     + `<div style="margin-top:16px">${dayGrid(sel, sd, wd, plan, ad, s)}</div>${lateNote(s, sel.map(r => r.name))}
     <div class="panel${bdFull ? ' fs' : ''}" id="lcpanel" style="margin-top:16px"><div class="lchead"><div class="cardhead"><h3>Remaining work vs ideal pace · ${esc(nm)}${tip('chart')}</h3></div><button type="button" class="fsbtn" id="fsbtn" data-fs aria-pressed="${bdFull}"><svg viewBox="0 0 24 24" aria-hidden="true">${bdFull ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg><span class="fst">${bdFull ? 'Exit full screen' : 'Full screen'}</span></button></div><div class="key" style="margin-bottom:6px"><span><i class="ln b"></i>Remaining estimate${tip('remaining')}</span><span><i class="ln d"></i>Ideal pace${tip('ideal')}</span></div>${lineChart(sel, { sd, plan, wd, s, tasks, stories, epics, el, tot, ad, at, late })}<div class="dayd" id="dayd" hidden></div></div>
-    <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Can the work be finished?</h3><span class="mhint">Open a row to see the math</span></div><table class="fit" id="tplan"><thead><tr><th>Name</th><th>${lab('Capacity (h)', 'capcol')}</th><th>Original estimate (h)</th><th>${lab('Remaining estimate (h)', 'remaining')}</th><th>${lab('Time left in the sprint (h)', 'left')}</th><th>${lab('Verdict', 'verdict')}</th></tr></thead><tbody>
-    ${sel.map(r => `${mrowOpen('bd', r.name, `<b>${esc(r.name)}</b>`)}${cl('Capacity (h)', 'capcol', f1(r.capP))}${cl('Original estimate (h)', '', f1(r.E))}${cl('Remaining estimate (h)', 'remaining', f1(r.remain))}${cl('Time left in the sprint (h)', 'left', f1(r.left))}${cl('Verdict', 'verdict', vcell(r), 'vd')}${mrowClose('bd', r.name, 6)}`).join('')}
-    ${tot_ ? `${mrowOpen('bd', 'Everyone', 'Everyone', 'tot')}${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remaining', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const sh = shortOf(sel), g = sh.reduce((a, r) => a + r.gap, 0); return late ? '' : `<span class="tag ${sh.length ? 'bad' : 'ok'}">${sh.length ? 'Not achievable' : 'Achievable'}</span><small class="vsm">${sh.length ? (sh.length === 1 ? '1 person' : sh.length + ' people') + ' short by ' + f1(g) + ' h' : f1(sum('left') - sum('remain')) + ' h to spare'}</small>`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table></div>
+    <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Can the work be finished?</h3><span class="mhint">Open a row to see the math</span></div><table class="fit" id="tplan"><thead><tr><th>Name</th><th>${lab('Capacity (h)', 'capcol')}</th><th>Original estimate (h)</th><th>${lab('Remaining estimate (h)', 'remcol')}</th><th>${lab('Time left in the sprint (h)', 'left')}</th><th>${lab('Verdict', 'verdict')}</th></tr></thead><tbody>
+    ${sel.map(r => `${mrowOpen('bd', r.name, `<b>${esc(r.name)}</b>`)}${cl('Capacity (h)', 'capcol', f1(r.capP))}${cl('Original estimate (h)', '', f1(r.E))}${cl('Remaining estimate (h)', 'remcol', f1(r.remain))}${cl('Time left in the sprint (h)', 'left', f1(r.left))}${cl('Verdict', 'verdict', vcell(r), 'vd')}${mrowClose('bd', r.name, 6)}`).join('')}
+    ${tot_ ? `${mrowOpen('bd', 'Everyone', 'Everyone', 'tot')}${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remcol', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const sh = shortOf(sel), g = sh.reduce((a, r) => a + r.gap, 0); return late ? '' : `<span class="tag ${sh.length ? 'bad' : 'ok'}">${sh.length ? 'Not achievable' : 'Achievable'}</span><small class="vsm">${sh.length ? (sh.length === 1 ? '1 person' : sh.length + ' people') + ' short by ' + f1(g) + ' h' : f1(sum('left') - sum('remain')) + ' h to spare'}</small>`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table></div>
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Logging pace</h3></div><table class="fit" id="tlog"><thead><tr><th>Name</th><th>Logged (h)</th><th>${lab('Over estimate (h)', 'over')}</th><th>${lab('Pace target by now (h)', 'expected')}</th><th>${lab('Pace gap (h)', 'missing')}</th><th>${lab('Leave (h)', 'leave')}</th><th>${lab('Flag', 'flag')}</th></tr></thead><tbody>
     ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Logged (h)', '', f1(r.logged) + (r.moved > .05 ? `<small class="vsm">incl. ${f1(r.moved)} h on tickets that moved on</small>` : ''))}${cl('Over estimate (h)', 'over', r.over > .05 ? f1(r.over) : '0')}${cl('Pace target by now (h)', 'expected', f1(r.exp))}${cl('Pace gap (h)', 'missing', r.miss > .05 ? f1(r.miss) : '0', r.cl)}${cl('Leave (h)', 'leave', r.leaveH > .05 ? f1(r.leaveH) : '0')}${cl('Flag', 'flag', `<span class="tag ${r.cl === 'ok' && r.st === 'Not started' ? 'nil' : r.cl}">${esc(r.st)}</span>`, 'fg')}</tr>`).join('')}
     ${tot_ ? `<tr class="tot"><td>Everyone</td>${cl('Logged (h)', '', f1(sum('logged')))}${cl('Over estimate (h)', 'over', f1(sum('over')))}${cl('Pace target by now (h)', 'expected', f1(sum('exp')))}${cl('Pace gap (h)', 'missing', f1(sum('miss')))}${cl('Leave (h)', 'leave', f1(sum('leaveH')))}<td></td></tr>` : ''}</tbody></table></div>${leavePanel(sel)}`;
@@ -3041,7 +3132,7 @@ function renderLog() {
       <div class="meter2" role="img" aria-label="${u.n} of ${LIMIT - RESERVE} refreshes used in the last 24 hours"><i class="u" style="width:${Math.min(100, u.n / (LIMIT - RESERVE) * 100)}%"></i><i class="l" style="width:${Math.max(0, 100 - u.n / (LIMIT - RESERVE) * 100)}%"></i></div>
       <div class="capl2"><span><i class="u"></i>Used <b>${u.n}</b></span><span><i class="l"></i>Left <b>${Math.max(0, LIMIT - RESERVE - u.n)}</b></span><span class="of">Last 24 hours</span></div></div>
     <div class="cnt"><div class="stat ok"><span class="fl">${lab('Pulled', 'pulled')}</span><b>${cnt.ok}</b>${cnt.unv ? `<small>${cnt.unv} unverified</small>` : ''}</div><div class="stat bad"><span class="fl">${lab('Failed', 'failed')}</span><b>${cnt.bad}</b></div><div class="stat warn"><span class="fl">${lab('Missed', 'missed')}</span><b>${cnt.warn}</b></div><div class="stat up"><span class="fl">${lab('Upcoming', 'upcoming')}</span><b>${cnt.up}</b></div></div>
-    <div class="panel"><div class="cardhead"><h3>${esc(name)}: scheduled pulls by working day</h3></div>${days.length ? `<table class="plt"><thead><tr><th>Day</th><th>Date</th><th>${lab('10:50 AM', 'slot')}</th><th>${lab('6:50 PM', 'slot')}</th></tr></thead><tbody>${days.map(d => `<tr><td><b>${dayName(d)}</b></td><td data-l="Date">${esc(fmtD(d))}</td>${[0, 1].map(i => { const c = cell(d, i); return `<td data-l="${SLOTN[i]}"><span class="chipg${c.run && ghRun(c.run) && proven(c.run) ? ' hasrun' : ''}"><span class="chip ${c.c}"${c.run ? ` data-hint="${esc((srcOf(c.run) ? 'Started by ' + srcOf(c.run) : 'Scheduled pull') + (c.run.bf ? '. Matched to its GitHub run later' : ''))}"` : ''}><i></i>${c.t}${c.run ? ' · ' + tonly(c.run.ms) : ''}</span>${c.run && ghRun(c.run) && proven(c.run) ? `<a class="runl ${c.c}" href="${RUN_URL(c.run.run)}" target="_blank" rel="noopener" aria-label="Open the GitHub run of this pull" data-hint="Open its GitHub run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></a>` : ''}</span>${c.run && srcOf(c.run) ? `<small class="psrc">${esc(srcOf(c.run))}</small>` : ''}${c.sd ? ` <small class="sdn">${c.sd} stood down</small>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>${wkNote}${exNote}${cnt.unv ? `<p class="plnote">Unverified: ${cnt.unv} ${cnt.unv === 1 ? 'slot was' : 'slots were'} recorded before 24 Dec 2026, when pulls did not yet save proof of their run, so the page cannot prove ${cnt.unv === 1 ? 'it' : 'they'} ran.</p>` : ''}` : '<div class="empty">No dates are recorded for this sprint.</div>'}</div>`;
+    <div class="panel"><div class="cardhead"><h3>${esc(name)}: scheduled pulls by working day</h3></div>${days.length ? `<table class="plt"><thead><tr><th>Day</th><th>Date</th><th>${lab('10:50 AM', 'slot')}</th><th>${lab('6:50 PM', 'slot')}</th></tr></thead><tbody>${days.map(d => `<tr><td><b>${dayName(d)}</b></td><td data-l="Date">${esc(fmtD(d))}</td>${[0, 1].map(i => { const c = cell(d, i); return `<td data-l="${SLOTN[i]}"><span class="chipg${c.run && ghRun(c.run) && proven(c.run) ? ' hasrun' : ''}"><span class="chip ${c.c}"${c.run ? ` data-hint="${esc((srcOf(c.run) ? 'Started by ' + srcOf(c.run) : 'Scheduled pull') + (c.run.bf ? '. Matched to its GitHub run later' : ''))}"` : ''}><i></i>${c.t}${c.run ? ' · ' + tonly(c.run.ms) : ''}</span>${c.run && ghRun(c.run) && proven(c.run) ? `<a class="runl ${c.c}" href="${RUN_URL(c.run.run)}" target="_blank" rel="noopener" aria-label="Open the GitHub run of this pull" data-hint="Open its GitHub run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></a>` : ''}</span>${c.run && srcOf(c.run) ? `<small class="psrc">${esc(srcOf(c.run))}${ghRun(c.run) && (c.run.src === 'cron-job.org' || c.run.src === 'catch-up') ? ' · ran on GitHub' : ''}</small>` : ''}${c.sd ? ` <small class="sdn">${c.sd} stood down</small>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>${wkNote}${exNote}${cnt.unv ? `<p class="plnote">Unverified: ${cnt.unv} ${cnt.unv === 1 ? 'slot was' : 'slots were'} recorded before 24 Dec 2026, when pulls did not yet save proof of their run, so the page cannot prove ${cnt.unv === 1 ? 'it' : 'they'} ran.</p>` : ''}` : '<div class="empty">No dates are recorded for this sprint.</div>'}</div>`;
 }
 
 
@@ -3160,7 +3251,7 @@ function renderPeople() { requestAnimationFrame(pehSet);
   else body = tree.map(x => { const it = x.stories.reduce((a, r) => a + r.items.length, 0);
     return `<details class="pe${x.key ? '' : ' nk'}" ${pplAll ? 'open' : ''}><summary><span class="kb ${x.key ? 'e' : 'n'}">${x.key ? 'Epic' : 'No epic'}</span><span class="tt">${x.key ? `<span class="kk">${esc(x.key)}</span>` : ''}${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span>${x.epic ? stChip(x.epic.s, 'e') : '<span class="pst pst0" aria-hidden="true"></span>'}<span class="pm">${!many && x.epic && x.epic.a !== pplWho ? `<span class="pown">Owner ${esc(x.epic.a || 'Unassigned')}</span>` : ''}${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span>${x.key ? `<button type="button" class="pdet" data-pk="e" data-pkey="${esc(x.key)}" aria-label="Details of epic ${esc(x.key)}">Details</button>` : ``}</summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
       const solo = r.items.length === 1 && r.items[0].self;      /* D19 (25 Dec 2026): a user story with no sub-tasks is one row; a small "No sub-tasks" tag says it counts as one task, and no extra row repeats it */
-      return `<details class="ps${solo ? ' solo' : ''}" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span>${stChip(st.s, 's')}<span class="pm">${solo ? '<span class="nosub" title="This user story has no sub-tasks, so it counts as one task">No sub-tasks</span>' : ''}${!many && st.a !== pplWho ? `<span class="pown">Owner ${esc(st.a || 'Unassigned')}</span>` : ''}${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary>${solo ? '' : `<div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div>`}</details>`; }).join('')}</div></details>`; }).join('');
+      return `<details class="ps${solo ? ' solo' : ''}" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span>${stChip(st.s, 's')}<span class="pm">${!many && st.a !== pplWho ? `<span class="pown">Owner ${esc(st.a || 'Unassigned')}</span>` : ''}${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary>${solo ? '' : `<div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div>`}</details>`; }).join('')}</div></details>`; }).join('');
   box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every dropdown"><button type="button" data-fold="open">Expand all</button><button type="button" data-fold="close">Collapse all</button></div>` : ''}</div>
     ${gone}<div id="pplpanel" role="tabpanel" aria-label="${esc({ epic: 'Epics', story: 'User stories', task: 'Tasks', tree: 'All levels' }[pplView] || '')}">${scTiles(ownE.filter(x => x.key && x.epic), ownS.map(r => r.s), flat, hours, capH, lvH, pc, { inCap, hoursIn, outside: many ? hours - hoursIn : 0, n: capNames.length })}
     ${body || '<div class="empty">No work is assigned to ' + esc(pplWho) + ' in ' + esc(spName(sp)) + '.</div>'}</div>`;
@@ -3169,19 +3260,37 @@ function renderPeople() { requestAnimationFrame(pehSet);
 
 let BMEM = null;
 const BM_KIND = { silent_move: 'Silent move', reparented: 'Re-parented', missing_in_memory: 'New on the board, not remembered yet', deleted_in_jira: 'Deleted in Jira', count_mismatch: 'Count mismatch' };
-function boardCheck() {
-  if (!BMEM || !BMEM.meta) return '';
-  const m = BMEM.meta, ds = Array.isArray(BMEM.discrepancies) ? BMEM.discrepancies.filter(d => d && typeof d === 'object') : [], n = ds.length, ca = String(m.compared_at || ''), ms = Date.parse(ca.length === 16 ? ca + ':00Z' : ca), when = isFinite(ms) ? 'Compared with Jira ' + esc(tfmt(ms)) : '';
-  const li = ds.slice(0, 12).map(d => `<li><span class="cvc warn">${esc(Object.hasOwn(BM_KIND, d.kind) ? BM_KIND[d.kind] : 'Other difference')}</span><span>${d.key ? (Object.hasOwn(S, d.key) || Object.hasOwn(T, d.key) ? `<button type="button" class="bkid" data-bki="${esc(d.key)}">${esc(d.key)}</button>` : esc(d.key)) : ''}${d.sprint != null && d.sprint !== '' ? ' · ' + esc(String(d.sprint).replace(/^S/, 'Sprint ')) : ''}</span><span>${esc(d.detail || '')}</span></li>`).join('');
-  return `<div class="bchk" id="bchk"><div class="bch"><b>${lab('Board check', 'bchk')}</b>${n ? `<span class="cvc warn">${n} ${n === 1 ? 'difference' : 'differences'} found</span>` : '<span class="cvc ok">Matches Jira</span>'}<span>${Number.isFinite(+m.rows) ? +m.rows : 0} tickets remembered</span><span>${when}</span></div>${n ? `<details class="bchkd"><summary>Show ${n === 1 ? 'the difference' : 'the ' + n + ' differences'}: ${esc([...new Set(ds.map(d => Object.hasOwn(BM_KIND, d.kind) ? BM_KIND[d.kind] : 'Other difference'))].join(', '))}</summary><ul>${li}</ul>${n > 12 ? `<span class="cvnote">Showing 12 of ${n}.</span>` : ''}</details>` : ''}</div>`;
+function boardCheck() {      /* 25 Dec 2026 (Chetan): no comparison with an earlier pull. The list is read from Jira's own change log at the moment of the pull; this strip says what that read found. */
+  if (!BK || !Array.isArray(BK.items)) return '';
+  const moved = BK.items.reduce((a, i) => a + (i.tasks || []).filter(t => t && t.mv).length, 0), ms = Date.parse(BK.asOf);
+  return `<div class="bchk" id="bchk"><div class="bch"><b>${lab('Board check', 'bchk')}</b><span class="cvc ok">Read from Jira's change log</span><span>${BK.items.length} user ${BK.items.length === 1 ? 'story' : 'stories'}</span><span>${moved} ${moved === 1 ? 'task' : 'tasks'} moved in under a story</span>${isFinite(ms) ? `<span>Pulled ${esc(tfmt(ms))}</span>` : ''}</div></div>`;
+}
+const NOTE_URL = /github\.io$/.test(location.hostname) ? 'https://sprint-dashboard-umber.vercel.app/api/backlog-note' : '/api/backlog-note';
+let bkEdit = '', bkNoteBusy = false, bkNoteMsg = '', bkDraft = null;      // the story whose reason is being written, whether a save is running, a message for the editor
+function bkEditor(i) {
+  const saved = (BKN[i.k] || {})['S' + i.left] || '', cur = bkDraft && bkDraft.k === i.k ? bkDraft.text : saved, me0 = bkDraft && bkDraft.k === i.k ? bkDraft.who : '', me = me0 || ((typeof lvMe === 'string' && LV_PEOPLE.includes(lvMe)) ? lvMe : (typeof rtBy === 'string' && LV_PEOPLE.includes(rtBy) ? rtBy : ''));
+  return `<div class="bked" data-bked="${esc(i.k)}"><label class="fl" for="bkedt">Why it left Sprint ${i.left}</label><textarea id="bkedt" maxlength="280" rows="3" placeholder="One or two plain sentences, for example: the team focused on CADC support, so this moved to the backlog.">${esc(cur)}</textarea>
+    <div class="bkedr"><label class="field bkedw"><span class="fl">Your name</span><select id="bkedwho" class="ctl"><option value="">Choose your name</option>${LV_PEOPLE.map(n => `<option${n === me ? ' selected' : ''}>${n}</option>`).join('')}</select></label><span class="bkcnt" id="bkcnt">${cur.length}/280</span>
+    <button type="button" class="btn ghost" data-bkedcancel>Cancel</button>${saved ? '<button type="button" class="btn ghost" data-bkedremove>Remove reason</button>' : ''}<button type="button" class="btn" data-bkedsave ${bkNoteBusy ? 'disabled aria-busy="true"' : ''}>${bkNoteBusy ? 'Saving' : 'Save reason'}</button></div><div class="bkednote" id="bkednote" role="status">${esc(bkNoteMsg)}</div></div>`;
+}
+async function bkSaveNote(i, remove) {
+  const who = ($('#bkedwho') || {}).value, text = remove ? '' : (($('#bkedt') || {}).value || '').replace(/\s+/g, ' ').trim();
+  bkDraft = { k: i.k, who: who || '', text: remove ? ((BKN[i.k] || {})['S' + i.left] || '') : (($('#bkedt') || {}).value || '') };
+  if (!who) { bkNoteMsg = 'Choose your name first.'; return renderBacklog(); }
+  if (!remove && text.length < 3) { bkNoteMsg = 'Write a short reason, at least a few words.'; return renderBacklog(); }
+  bkNoteBusy = true; bkNoteMsg = ''; renderBacklog(); let r = null, j = {};
+  try { r = await fetch(NOTE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: who, ticket: i.k, sprint: 'S' + i.left, text }) }); j = await r.json().catch(() => ({})); } catch (e) { r = null; }
+  bkNoteBusy = false;
+  if (r && r.ok && j.state === 'queued') { BKN[i.k] = Object.assign({}, BKN[i.k]); if (text) BKN[i.k]['S' + i.left] = text; else delete BKN[i.k]['S' + i.left]; bkEdit = ''; bkNoteMsg = ''; bkDraft = null; try { localStorage.setItem('sd_me', who); } catch (e) {} renderBacklog(); notify({ kind: 'success', title: remove ? 'Reason removed' : 'Reason saved', text: 'Everyone sees it in about a minute.' }); return; }
+  bkNoteMsg = !r ? 'The service could not be reached. Try again.' : r.status === 404 ? 'Saving reasons is not switched on yet.' : r.status === 429 ? 'Too many reasons were saved today. Try again tomorrow.' : (j.detail || 'The reason could not be saved. Try again.'); renderBacklog();
 }
 // ---------- Backlog: stories that left a sprint unfinished and are still open (data/backlog.json, written by refresh.py from Jira's change log)
 let bkSprint = 'All', bkWho = 'Everyone', bkWhere = 'All', bkOpen = new Set(), bkQ = '', bkShut = new Set(), bkTm = 0;      // bkQ: the search text; bkShut: stories the person closed while the search had opened them
 const bkIdea = i => !i.nt && !(i.eo > 0);                 // no open tasks and no estimate: listed last in its group
 const bkWhy = i => { const n = BKN[i.k] || {}; return n['S' + i.left] || ''; };
-/* F04 (24 Dec 2026): every row says why it is here. The recorded reason for the sprint it left; otherwise a factual line from Jira and a quiet "No reason recorded" tag */
+/* F04 (24 Dec 2026): every row says why it is here. The recorded reason for the sprint it left; otherwise a factual line from Jira and a quiet "Reason not recorded" tag */
 const bkAuto = i => 'Not finished in Sprint ' + i.left + (i.leftOn ? '; taken out on ' + fmtD(String(i.leftOn).slice(0, 10)) : '') + '.';
-const bkReason = (i, hl) => { const w = bkWhy(i); return w ? `<span class="bkwhy">${hl(w)}</span>` : `<span class="bkwhy auto">${hl(bkAuto(i))} <span class="bknr">No reason recorded</span></span>`; };
+const bkReason = (i, hl) => { const w = bkWhy(i); return w ? `<span class="bkwhy">${hl(w)}</span>` : `<span class="bkwhy auto">${hl(bkAuto(i))} <span class="bknr">Reason not recorded</span></span>`; };
 const bkPeople = i => { const o = Object.create(null); (i.tasks.length ? i.tasks : [{ a: i.a, r: i.rem }]).forEach(t => { const a = t.a || i.a || 'Unassigned'; o[a] = (o[a] || 0) + (t.r || 0); }); return o; };
 const repD = iso => { if (!iso) return '–'; const d = new Date(dUTC(iso.slice(0, 10))); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
 const stTone = st => { const u = String(st || '').toUpperCase(); return /^(IN PROGRESS|CODE_REVIEW|ACTIVE|REOPENED)$/.test(u) ? 'tn-prog' : /^(IN TESTING|TECHNICAL REVIEW|IN DOCUMENTATION)$/.test(u) ? 'tn-rev' : /ON-HOLD|ON HOLD|BLOCKED/.test(u) ? 'tn-hold' : /^(DONE|FIXED|DEPLOYED TO (TEST|UAT|PROD)|INVALID|DEFERRED)$/.test(u) ? 'tn-done' : 'tn-plan'; };      /* status chip tone by stage: planned grey, working blue, testing and review violet, on hold amber, closed green */
@@ -3220,8 +3329,8 @@ function renderBacklog(onlyResults) {
     const remCell = (() => { const n = (i.tasks.length ? i.tasks.filter(t => !(t.h > 0)).length : (i.eo > 0 ? 0 : 1)); return n === allT(i) ? neTag : f1(i.rem) + (n ? `<span class="vsm nw">${n} without estimate</span>` : ''); })();
     const tr = `<tr data-bkr="${esc(i.k)}" class="bkrow${open ? ' open' : ''}">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(i.k)}" title="Open the ticket panel">${hl(i.k)}</button>`)}<td data-l="User story" class="bkt"><button type="button" class="bkopen" data-bko="${esc(i.k)}" aria-expanded="${open}"><svg class="bkchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>${hl(i.t)}</span></button>${i.epT ? `<span class="bkep">${hl(i.ep + ' (' + i.epT + ')')}</span>` : ''}${bkReason(i, hl)}${one && (i.a || 'Unassigned') !== bkWho ? `<span class="bkother">Owned by ${esc(i.a || 'nobody')}. ${esc(bkWho)} has ${myT(i)} open ${myT(i) === 1 ? 'task' : 'tasks'} here (${f1(bkPeople(i)[bkWho] || 0)} h).</span>` : ''}</td>
       ${cl('Owner', '', hl(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(allT(i)), 'n')}${cl('Remaining (h)', 'bkrem', remCell, 'n')}${cl('Where now', '', i.now.length ? `<span class="bst pl">${hl(i.now.map(n => 'Sprint ' + n).join(', '))}</span>` : `<span class="bst">${hl('Backlog')}</span>`)}</tr>`;
-    const meta = `<tr class="bkmeta"><td colspan="${cols}"><dl class="bkdl"><div><dt>Status</dt><dd><span class="bst ${stTone(i.s)}">${hl(i.s)}</span></dd></div><div><dt>Story points</dt><dd>${i.sp != null ? String(i.sp) : '–'}</dd></div>${i.leftOn ? `<div><dt>Taken out on</dt><dd>${esc(repD(String(i.leftOn)))}</dd></div>` : ''}</dl></td></tr>`;
-    const tasks = open ? meta + (i.tasks.length ? i.tasks.map((t, ti) => `<tr class="bkx bktask${mm && mm.tasks[ti] ? ' hit' : ''}">${cl('Task', '', hl(t.k))}<td data-l="Title" class="bkt">${hl(t.t)} <span class="bst ${stTone(t.s)}">${hl(t.s)}</span></td>${cl('Owner', '', hl(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}<td class="bke" data-l="Where now"></td></tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no sub-tasks, so it counts as one open task. ${i.eo > 0 ? `Its own estimate is ${f1(i.eo)} h.` : 'It has no estimate yet.'}</span></td></tr>`) : '';
+    const meta = `<tr class="bkmeta"><td colspan="${cols}"><dl class="bkdl"><div><dt>Status</dt><dd><span class="bst ${stTone(i.s)}">${hl(i.s)}</span></dd></div><div><dt>Story points</dt><dd>${i.sp != null ? String(i.sp) : '–'}</dd></div>${i.leftOn ? `<div><dt>Taken out on</dt><dd>${esc(repD(String(i.leftOn)))}</dd></div>` : ''}</dl><div class="bkrs"><span class="fl">Reason</span>${bkEdit === i.k ? bkEditor(i) : `${bkWhy(i) ? `<span class="bkwhy">${hl(bkWhy(i))}</span>` : '<span class="bknr">Reason not recorded</span>'} <button type="button" class="cvlink bkedb" data-bkedit="${esc(i.k)}">${bkWhy(i) ? 'Edit reason' : 'Add a reason'}</button>`}</div></td></tr>`;
+    const tasks = open ? meta + (i.tasks.length ? i.tasks.map((t, ti) => `<tr class="bkx bktask${mm && mm.tasks[ti] ? ' hit' : ''}">${cl('Task', '', hl(t.k))}<td data-l="Title" class="bkt">${hl(t.t)} <span class="bst ${stTone(t.s)}">${hl(t.s)}</span>${t.mv ? `<small class="bkmv">Moved here from ${esc(t.mv.from)} on ${esc(repD(t.mv.on))}</small>` : ''}</td>${cl('Owner', '', hl(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}<td class="bke" data-l="Where now"></td></tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no sub-tasks, so it counts as one open task. ${i.eo > 0 ? `Its own estimate is ${f1(i.eo)} h.` : 'It has no estimate yet.'}</span></td></tr>`) : '';
     return tr + tasks;
   };
   const groups = lefts.filter(n => list.some(i => i.left === n)).map(n => { const g = list.filter(i => i.left === n).sort((x, y) => (one ? ((x.a || 'Unassigned') !== bkWho) - ((y.a || 'Unassigned') !== bkWho) : 0) || bkIdea(x) - bkIdea(y) || x.k.localeCompare(y.k)), h = g.reduce((a, i) => a + (one ? (bkPeople(i)[bkWho] || 0) : i.rem), 0), t = g.reduce((a, i) => a + (one ? myT(i) : allT(i)), 0), gne = g.reduce((a, i) => a + noEst(i), 0);
@@ -3259,9 +3368,13 @@ $('#v-backlog').addEventListener('input', e => {
   if (e.target.id !== 'bkq') return; bkQ = e.target.value; bkShut.clear();
   clearTimeout(bkTm); bkTm = setTimeout(() => renderBacklog(true), 90);      // the list under the box is drawn again as you type; the box itself is never replaced
 });
+$('#v-backlog').addEventListener('input', e => { if (e.target.id === 'bkedt') { const c = $('#bkcnt'); if (c) c.textContent = e.target.value.length + '/280'; } });
 $('#v-backlog').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.id === 'bkq' && bkQ) { e.preventDefault(); bkQ = ''; bkShut.clear(); clearTimeout(bkTm); renderBacklog(); const q = $('#bkq'); if (q) q.focus(); } });
 $('#v-backlog').addEventListener('click', e => {
   if (e.target.closest('[data-bkclear]')) { bkQ = ''; bkShut.clear(); clearTimeout(bkTm); renderBacklog(); const q = $('#bkq'); if (q) q.focus(); return; }
+  const ed = e.target.closest('[data-bkedit]'); if (ed) { bkEdit = ed.dataset.bkedit; bkNoteMsg = ''; bkDraft = null; bkOpen.add(bkEdit); renderBacklog(true); const t = $('#bkedt'); if (t) t.focus(); return; }
+  if (e.target.closest('[data-bkedcancel]')) { bkEdit = ''; bkNoteMsg = ''; bkDraft = null; renderBacklog(true); return; }
+  const sv = e.target.closest('[data-bkedsave], [data-bkedremove]'); if (sv) { const it = (BK ? BK.items : []).find(x => x.k === bkEdit); if (it && !bkNoteBusy) bkSaveNote(it, sv.hasAttribute('data-bkedremove')); return; }
   const bi = e.target.closest('[data-bki]'); if (bi) { const k = bi.dataset.bki; if (S[k]) openItem('s', k); else if (T[k]) openItem('t', k); return; }
   const o = e.target.closest('[data-bko]'); if (o) { const k = o.dataset.bko; if (o.getAttribute('aria-expanded') === 'true') { bkOpen.delete(k); bkShut.add(k); } else { bkOpen.add(k); bkShut.delete(k); } renderBacklog(true);
     const b = [...$('#v-backlog').querySelectorAll('[data-bko]')].find(x => x.dataset.bko === k); if (b) b.focus({ preventScroll: true }); }      // focus stays on the story just opened, so Tab moves on into its tasks
@@ -3292,7 +3405,7 @@ const rtAll = () => RT.files.concat((RT.gen || []).filter(f => !(RT.hide || []).
 const rtSleep = ms => new Promise(r => setTimeout(r, ms));
 // the index is read from the GitHub API while a file is being made (raw copies are kept for minutes) and from the site's own copy otherwise; a missing index means none were made yet
 async function loadGen(api) {
-  const GEN = /^Sprint\d{1,3}_Retrospective_\d{8}\.pdf$/; let j = null;
+  const GEN = /^Sprint\d{1,3}_Retrospective_\d{8}(?:_\d{4})?\.pdf$/; let j = null;
   if (api && LEAVE_REMOTE) { try { const r = await fetch(RTG_API, { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } }); if (r.ok) j = await r.json(); } catch (e) {} }
   if (!j) { try { const r = await fetch(RTG_DIR + 'index.json?t=' + Date.now(), { cache: 'no-store' }); if (r.status === 404) return []; if (r.ok) j = await r.json(); else return null; } catch (e) { return null; } }
   const files = (j && Array.isArray(j.files) ? j.files : []).filter(f => f && GEN.test(String(f.id)) && /^S\d+$/.test(String(f.sprint)));
@@ -3407,19 +3520,21 @@ function rtSend(url, body, onSent) {
 }
 function rtProgress(p) { RT.pct = p; const b = $('#rtgo'); if (!b) return; const s = b.querySelector('.rtpct'), bar = b.querySelector('.rtbar'); if (s) s.textContent = 'Adding ' + p + '%'; if (bar) bar.style.width = p + '%'; }
 async function rtUpload() {
-  if (!rtFile || !rtBy || !rtUpSprint || RT.busy) return; RT.busy = true; RT.pct = 0; rtSay(''); renderRetro();
+  if (!rtFile || !rtBy || !rtUpSprint || RT.busy) return;
+  { const nm = rtFile.name.toLowerCase(); if (rtAll().some(f => (f.name + '.pdf').toLowerCase() === nm || String(f.id).toLowerCase().endsWith('/' + nm))) { RT.msg = 'A file named ' + rtFile.name + ' is already in the list. Rename the file, or delete the old one first.'; RT.msgKind = 'err'; return renderRetro(); } }      /* a second file with the same name is never added (25 Dec 2026) */
+  RT.busy = true; RT.pct = 0; rtSay(''); renderRetro(); const rtTick = setInterval(() => { if (RT.busy && RT.pct >= 80 && RT.pct < 96) rtProgress(RT.pct + 1); }, 700);
   try {
     const base = RETRO_URL + '?sprint=' + encodeURIComponent(rtUpSprint) + '&by=' + encodeURIComponent(rtBy) + '&name=' + encodeURIComponent(rtFile.name), hd = { 'Content-Type': 'application/octet-stream' };
     const n = Math.max(1, Math.ceil(rtFile.size / RT_PART)), id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6); let r, j = {};
     for (let i = 1; i <= n; i++) {
       const part = rtFile.slice((i - 1) * RT_PART, i * RT_PART), done = (i - 1) * RT_PART;
-      r = await rtSend(n === 1 ? base : base + '&id=' + id + '&part=' + i + '&of=' + n, part, sent => rtProgress(Math.min(99, Math.round((done + sent) / rtFile.size * 100))));
+      r = await rtSend(n === 1 ? base : base + '&id=' + id + '&part=' + i + '&of=' + n, part, sent => rtProgress(Math.min(80, Math.round((done + sent) / rtFile.size * 80))));      /* 25 Dec 2026: the browser says every byte is sent long before the server has saved the file, so the bytes fill 0 to 80 % and the wait for the server fills the rest slowly, never past 96 % until the answer arrives */
       j = r.json; if (!r.ok) break;
     }
     if (r.ok && j.state === 'saved') { rtFile = null; RT.msg = ''; RT.msgKind = ''; notify({ kind: 'success', title: 'Retrospective added', text: 'Everyone can see it now.' }); await loadRetro(); }
     else RT.msg = r.status === 404 ? 'Retrospectives are not switched on yet.' : r.status === 429 ? (j.reason === 'parts' ? 'Too many large files are being added right now. Try again in an hour.' : 'The daily limit of 60 changes was reached. Try again tomorrow.') : r.status === 413 ? rtOver(rtFile ? rtFile.size : RT.max + 1) : (j.detail || 'The file could not be added. Try again.'), RT.msgKind = 'err';
   } catch (e) { RT.msg = 'The service could not be reached. Try again.'; RT.msgKind = 'err'; }
-  RT.busy = false; renderRetro();
+  clearInterval(rtTick); RT.busy = false; renderRetro();
 }
 async function rtDelete(id) {
   if (RT.deleting) return;
@@ -3555,8 +3670,8 @@ const lvLong = d => dayName(d) + ' ' + fmtD(d) + ' ' + d.slice(0, 4);      /* D2
 function lvPreset() { const hs = [...new Set(lvSel.map(d => lvSaved(lvMe, d)))]; if (hs.length === 1 && hs[0] > 0) { lvMode = hs[0] === 8 ? 'full' : hs[0] === 4 ? 'half' : 'custom'; if (lvMode === 'custom') lvHours = hs[0]; } }
 function lvSummary() {
   if (!lvMe) return 'Choose your name to update your leave.';
-  if (lvPick === 'range' && lvR0) return 'First day: ' + dayName(lvR0) + ' ' + fmtD(lvR0) + '. Now click the last day of the leave.';
-  if (!lvSel.length) return lvPick === 'range' ? 'Click the first day of the leave, then the last day. Weekends are skipped.' : 'Click a day to select it. Click more days, or hold Shift to select a range.';
+  if (lvR0 && lvSel.length === 1) return 'First day: ' + dayName(lvR0) + ' ' + fmtD(lvR0) + '. Click the last day of the leave, or save for this day only.';
+  if (!lvSel.length) return 'Click the first day of the leave, then the last day. Weekends are skipped. Hold Cmd or Ctrl to add single days.';
   const n = lvSel.length, names = [...lvSel].sort().slice(0, 3).map(d => dayName(d) + ' ' + fmtD(d)).join(', ') + (n > 3 ? ' and ' + (n - 3) + ' more' : '');
   return `${n} ${n === 1 ? 'day' : 'days'} selected: ${names}`;
 }
@@ -3575,12 +3690,11 @@ function lvEditor() {
   const n = lvSel.length, hasSaved = lvSel.some(d => lvSaved(lvMe, d) > 0), can = !!lvMe && n > 0 && !lvBusy;
   const seg = `<div class="seg lvseg" role="tablist" aria-label="Length of leave">${[['full', 'Full day · 8\u00a0h'], ['half', 'Half day · 4\u00a0h'], ['custom', 'Choose hours']].map(([k, l]) => `<button type="button" role="tab" data-lvmode="${k}" aria-selected="${lvMode === k}" ${can ? '' : 'disabled'}>${l}</button>`).join('')}</div>`;
   const custom = lvMode === 'custom' ? `<label class="lvhrs"><span class="fl">Hours per day</span><input id="lvh" class="ctl" type="number" min="0.5" max="8" step="0.5" value="${esc(lvHours)}" inputmode="decimal" ${can ? '' : 'disabled'}></label>` : '';
-  const dis = !lvMe || lvBusy ? 'disabled' : '', pick = `<div class="lvpick"><div class="seg lvpseg" role="tablist" aria-label="How to pick days">${[['days', 'Single days'], ['range', 'Date range']].map(([k, l]) => `<button type="button" role="tab" data-lvpick="${k}" aria-selected="${lvPick === k}" ${dis}>${l}</button>`).join('')}</div>${lvPick === 'range' ? `<div class="lvft"><label class="field"><span class="fl">From</span><input id="lvfrom" class="ctl" type="date" min="${lo}" max="${hi}" value="${esc(lvFrom)}" ${dis}><small class="lvdf" id="lvfromf">${lvFrom ? esc(lvLong(lvFrom)) : ''}</small></label><label class="field"><span class="fl">To</span><input id="lvto" class="ctl" type="date" min="${lo}" max="${hi}" value="${esc(lvTo)}" ${dis}><small class="lvdf" id="lvtof">${lvTo ? esc(lvLong(lvTo)) : ''}</small></label><button type="button" class="btn ghost" id="lvaddr" ${dis || !lvRangeOk() ? 'disabled' : ''}>Select these days</button><label class="lvaddc"><input type="checkbox" id="lvadd" ${lvAdd ? 'checked' : ''} ${dis}> Add another range</label><span class="lvrerr" id="lvrerr" role="alert">${lvFrom && lvTo && lvTo < lvFrom ? 'To must be on or after From.' : ''}</span></div>` : ''}</div>`;      /* PH-13: From and To appear only in Date range mode */
-  return `<div class="panel acc-blue" id="lvedit"><div class="cardhead"><h3>Update your leave</h3></div><div class="lvrow">${sel}${nav}</div>${pick}<div class="lvgrid${lvPick === 'range' ? ' rng' : ''}" id="lvcal">${cells}</div>
+  return `<div class="panel acc-blue" id="lvedit"><div class="cardhead"><h3>Update your leave</h3></div><div class="lvrow">${sel}${nav}</div><div class="lvgrid" id="lvcal">${cells}</div>
     <div class="lvleg"><span><i class="on"></i>On leave</span><span><i class="sel"></i>Selected</span><span><i class="wk"></i>Weekend</span><span><i class="td"></i>Today</span></div>
     <div class="lvdet" id="lvdet"><div class="lvsum" id="lvsum">${esc(lvSummary())}</div>
-      <div class="lvctl">${seg}${custom}</div>
-      <div class="lvfoot"><button type="button" class="btn" id="lvsave" ${can && lvValid() ? '' : 'disabled'}>${lvBusy ? 'Saving' : 'Save leave'}</button><button type="button" class="btn ghost" id="lvremove" ${can && hasSaved ? '' : 'disabled'}>Remove leave</button><button type="button" class="btn ghost" id="lvclear" ${n && !lvBusy ? '' : 'disabled'}>Clear selection</button><span class="lvwarn" id="lvwarn">${lvMode === 'custom' && !lvValid() ? 'Enter 0.5 to 8 hours, in steps of half an hour.' : ''}</span>${lvConfirm ? '<span class="lvconf" role="status">Confirming the saved leave</span>' : ''}</div></div></div>`;
+      <div class="lvbar"><div class="lvctl">${seg}${custom}</div>
+      <div class="lvfoot"><button type="button" class="btn" id="lvsave" ${can && lvValid() ? '' : 'disabled'}>${lvBusy ? 'Saving' : 'Save leave'}</button><button type="button" class="btn ghost" id="lvremove" ${can && hasSaved ? '' : 'disabled'}>Remove leave</button><button type="button" class="btn ghost" id="lvclear" ${n && !lvBusy ? '' : 'disabled'}>Clear selection</button><span class="lvwarn" id="lvwarn">${lvMode === 'custom' && !lvValid() ? 'Enter 0.5 to 8 hours, in steps of half an hour.' : ''}</span>${lvConfirm ? '<span class="lvconf" role="status">Confirming the saved leave</span>' : ''}</div></div></div></div>`;
 }
 function lvApply(raw, changes, who) {    // the same rule as scripts/apply_leave.py, so the page shows the result at once; `who` is the person the request was sent for, even if the name was changed meanwhile
   const o = {}; Object.keys(raw || {}).forEach(k => { if (Array.isArray(raw[k])) o[k] = raw[k].slice(); }); o._all = o._all || [];
@@ -3600,7 +3714,7 @@ async function lvSave(remove) {
   if (!r.ok) return fail('Leave was not saved', info.detail || ('The leave service answered ' + r.status + '.'));
   const match = j => { const f = flatLeave(j); return changes.every(c => { const h = (f.find(x => x.name === who && x.date === c.date) || {}).hours || 0; return +h === c.hours; }); };
   lvPending = { at: Date.now(), ok: match };      // until this site's copy of leave.json shows this save, the minute check must not put the older copy back
-  setLeave(lvApply(LEAVE_SRC, changes, who)); lvSel = []; lvLast = '';          // shown at once; confirmed below when the saved file shows it
+  setLeave(lvApply(LEAVE_SRC, changes, who)); lvSel = []; lvLast = ''; lvR0 = '';          // shown at once; confirmed below when the saved file shows it
   const mine = ++lvSaveSeq; lvBusy = false; lvConfirm++; if (tab === 'leave') renderLeave();      // the service has accepted it: the page is free again while the saved file is checked in the background
   let confirmed = false, apiOff = false;
   for (let i = 0; i < 24 && !confirmed && mine === lvSaveSeq; i++) { await new Promise(res => setTimeout(res, 4000));
@@ -3618,17 +3732,15 @@ $('#v-leave').addEventListener('click', e => {
   const d = e.target.closest('.lvd[data-d]');      // only the editor's day buttons select a day; the Team calendar cells are read-only
   if (d && !d.disabled) {
     const ds = d.dataset.d;
-    if (lvPick === 'range' && !e.shiftKey) {      // range mode: the first click marks the first day, the second click selects every working day up to the last
-      if (!lvR0) { if (!lvAdd) lvSel = []; lvR0 = ds; if (!lvSel.includes(ds)) lvSel.push(ds); } else { lvRange(lvR0, ds).forEach(x => { if (!lvSel.includes(x)) lvSel.push(x); }); lvR0 = ''; }      /* a new range replaces the selection unless Add another range is ticked */
-    }
-    else if (e.shiftKey && lvLast) { lvRange(lvLast, ds).forEach(x => { if (!lvSel.includes(x)) lvSel.push(x); }); }
-    else if (lvSel.includes(ds)) lvSel = lvSel.filter(x => x !== ds); else lvSel.push(ds);
+    if (e.metaKey || e.ctrlKey) { if (lvSel.includes(ds)) lvSel = lvSel.filter(x => x !== ds); else lvSel.push(ds); lvR0 = ''; }      /* Cmd or Ctrl: add or take away a single day */
+    else if (e.shiftKey && lvLast) { lvRange(lvLast, ds).forEach(x => { if (!lvSel.includes(x)) lvSel.push(x); }); lvR0 = ''; }
+    else if (lvR0 && lvR0 !== ds) { lvSel = lvRange(lvR0, ds); lvR0 = ''; }      /* the second click: every working day from the first day to this one (25 Dec 2026, Chetan: click the start, click the end) */
+    else if (lvR0 === ds) { lvSel = []; lvR0 = ''; }      // the first day clicked again: start over
+    else { lvSel = [ds]; lvR0 = ds; }      // the first click starts a new selection
     lvLast = ds; lvPreset(); return renderLeave();
   }
   const m = e.target.closest('[data-lvm]'); if (m && !m.disabled) { const [Y, M] = lvMonth.split('-').map(Number), n = new Date(Date.UTC(Y, M - 1 + +m.dataset.lvm, 1)); lvMonth = n.getUTCFullYear() + '-' + String(n.getUTCMonth() + 1).padStart(2, '0'); return renderLeave(); }
   const md_ = e.target.closest('[data-lvmode]'); if (md_ && !md_.disabled) { lvMode = md_.dataset.lvmode; return renderLeave(); }
-  const pk = e.target.closest('[data-lvpick]'); if (pk && !pk.disabled) { lvPick = pk.dataset.lvpick; lvR0 = ''; return renderLeave(); }
-  if (e.target.closest('#lvaddr') && !e.target.closest('#lvaddr').disabled) { const today = todayIST(), lo = dStr(dUTC(today) - 60 * 864e5), hi = dStr(dUTC(today) + 400 * 864e5); if (!lvRangeOk()) return renderLeave(); if (!lvAdd) lvSel = []; lvRange(lvFrom, lvTo).filter(x => x >= lo && x <= hi).forEach(x => { if (!lvSel.includes(x)) lvSel.push(x); }); lvMonth = lvFrom.slice(0, 7); lvR0 = ''; lvPreset(); return renderLeave(); }
   if (e.target.closest('#lvclear')) { lvSel = []; lvLast = ''; lvR0 = ''; return renderLeave(); }
   if (e.target.closest('#lvsave') && !e.target.closest('#lvsave').disabled) lvSave(false);
   if (e.target.closest('#lvremove') && !e.target.closest('#lvremove').disabled) lvSave(true);
@@ -3677,65 +3789,21 @@ const rail = (id, label, steps, cls) => `<div class="hxrail${cls ? ' ' + cls : '
 const hxClk = ms => { const d = new Date(ms + 5.5 * 3600e3), h = d.getUTCHours(); return (h % 12 || 12) + ':' + String(d.getUTCMinutes()).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); };
 const hxPos = ms => { const d = new Date(ms + 5.5 * 3600e3); return (d.getUTCHours() * 60 + d.getUTCMinutes()) / 1440 * 100; };
 const rcard = (id, h, d, vis, cap, ex, live) => `<div class="hxr" id="${id}"><div class="hxbh"><b>${h}</b>${infoBtn(d)}</div><div class="rv"${live ? '' : ' aria-hidden="true"'}>${vis}</div><p class="hxc">${cap}</p>${ex ? `<div class="rex"><span class="rexl">Example</span>${ex.map(x => `<span class="rexr">${x}</span>`).join('')}</div>` : ''}</div>`;
+function hxFlow(items) { return '<div class="flow hwflow">' + items.map((x, i) => (i ? `<span class="arr">${HXA}</span>` : '') + `<div class="chipc fnode"><div class="nh"><span class="fnn">${i + 1}</span><b>${x[0]}</b>${x[2] ? infoBtn(x[2]) : ''}</div><span class="s">${x[1]}</span></div>`).join('') + '</div>'; }
 function renderHow() {
-  const u = usage(), pu = Math.min(100, u.n / LIMIT * 100), stamp = META && META.refreshedAt ? tfmt(Date.parse(META.refreshedAt)) : '', now = Date.now();
-  const row = META && (RUNS || []).slice().reverse().find(x => x.at === META.refreshedAt), runId = row && proven(row) ? (ghRun(row) ? String(row.run) : 'Vercel pull ' + row.pull) : '';
-  const day = (RUNS || []).filter(x => x.trigger !== 'stood-down' && now - Date.parse(x.at) < DAY && now >= Date.parse(x.at));
-  const dots = day.map(x => `<i class="pd ${x.ok === false ? 'hxpf' : x.trigger === 'schedule' ? 'pdt' : 'pdb'}" style="left:${hxPos(Date.parse(x.at)).toFixed(2)}%" title="${esc(hxClk(Date.parse(x.at)))}"></i>`).join('');
-  const slot = (h, m, lab) => `<span class="slm" style="left:${((h * 60 + m) / 1440 * 100).toFixed(2)}%"><i></i><span>${lab}</span></span>`;
-  const retry = (h, m) => `<span class="rt" style="left:${((h * 60 + m) / 1440 * 100).toFixed(2)}%"></span>`;
-  const route = a => `<div class="route" aria-label="Path: ${a.join(', then ')}">${a.map((x, i) => (i ? HXA : '') + `<span class="hxrp">${x}</span>`).join('')}</div>`;
-  const trg = (ic, h, s, d, r) => { const m = /^([\s\S]*?)(\S+)$/.exec(h) || ['', '', h]; return `<div class="chipc trg"><div class="nh">${hwIc(ic)}<b class="nhl">${m[1]}<span class="nw">${m[2]}${infoBtn(d)}</span></b></div><span class="s">${s}</span>${route(r)}</div>`; };      /* D07: the (i) is glued to the last word of its label */
-  const vault = (ic, h, s, d, items) => `<div class="hxv"><div class="hxvh">${hwIc(ic)}<div><div class="stb"><b>${h}</b>${infoBtn(d)}</div><span class="s">${s}</span></div></div><ul>${items.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></div>`;
-  const chs = (a, c) => a.map(x => `<span class="hxch ${c}">${esc(x)}</span>`).join('');
-  const days = ['Plan', '8 h', '8 h', '8 h', 'Leave', '8 h', '8 h', '8 h', '8 h', '8 h'].map((x, i) => `<span class="dt ${i === 0 ? 'hxpl' : x === 'Leave' ? 'hxleave' : 'hxwk'}">${x}</span>`).join('');
-  const pace = Array.from({ length: 9 }, (_, i) => `<span class="pc${i < 4 ? ' hxon' : ''}"><i></i><em>${i + 1}</em></span>`).join('');
-  const team = TEAM_IN.map(n => `<span class="tm">${esc(n)}</span>`).join('');
-  $('#v-how').innerHTML = `<div class="hw">${pageTitle('How it works')}<p class="sub">First the rules behind the numbers, then where the data comes from and when it updates. ${matchMedia('(hover:hover)').matches ? 'Point at' : 'Tap'} any (i) for the detail.</p>
-    <section class="hxs" id="hwrules"><h3>The rules behind the numbers</h3><p class="hxc">The same (i) boxes as the pages. On Burndown they show your own numbers.</p>
-      <div class="hxrs">
-        ${rcard('hrclosed', 'Closed', 'closed', `<div class="lad"><div><span class="hxlvl">Epic</span><span class="lc">${chs(EPIC_CLOSED, 'hxok')}</span></div><div><span class="hxlvl">User story</span><span class="lc">${chs(STORY_CLOSED, 'hxok')}</span></div><div><span class="hxlvl">Sub-task</span><span class="lc">${chs(TASK_CLOSED, 'hxok')}</span></div><div><span class="hxlvl">Never</span><span class="lc">${chs(['Technical Review', 'In Documentation'], 'hxno')}</span></div></div>`, 'Each level has its own finish line.', null, true)}
-        ${rcard('hrcap', 'Capacity', 'capcol', `<div class="dts">${days}</div>`, 'Sprint Planning carries no capacity. Leave lowers it.', ['(9 days × 8 h) − (8 h leave) = 64 h'])}
-        ${rcard('hrrem', 'Remaining estimate, per task', 'remaining', `<div class="rbars"><div class="hxrb"><span>Task A</span><div class="rtk2"><i class="hxlg" style="width:33.33%"></i><i class="hxlf" style="width:66.67%"></i></div><em>4 h left</em></div><div class="hxrb"><span>Task B</span><div class="rtk2"><i class="hxlg" style="width:50%"></i><i class="hxov" style="width:33.33%"></i></div><em>0 h left</em></div><div class="kleg"><span><i class="hxlg"></i>Logged</span><span><i class="hxlf"></i>Left</span><span><i class="hxov"></i>Over estimate</span></div></div>`, 'Extra hours on one task never cut another task.', ['Task A: (6 h) − (2 h) = 4 h', 'Task B: (3 h) − (5 h) = −2 h, counted as 0 h', 'Remaining: (4 h) + (0 h) = 4 h'])}
-        ${rcard('hrpace', 'Pace target', 'expected', `<div class="pcs">${pace}</div><div class="kleg"><span><i class="pcon"></i>Capacity days passed</span></div>`, 'A prediction from the original estimate, not a count.', ['Daily target: (54 h) / (9 days) = 6 h', 'After 4 days: (6 h) × (4) = 24 h'])}
-        ${rcard('hrteam', 'India team only', 'team', `<div class="hxtms"><div class="tmin">${team}</div><div class="tmout"><span class="tm">U.S. team</span><span class="tm">Partners</span></div></div>`, 'A user story the team owns counts with all its sub-tasks.', null, true)}
-        ${rcard('hrlate', 'Time belongs to the ticket’s sprint', 'late', `<div class="spl"><div class="sp1"><span>Sprint 25</span><em class="hxtk">Ticket</em><em class="lgd">+6 h counted</em></div><span class="pa back">${HXA}</span><div class="sp2"><span>Sprint 26</span><em class="lgd">6 h logged on <span class="nw">17 Dec</span></em></div></div>`, 'Logged later, still counted in its ticket’s sprint.', ['6 h logged on Thu 17 Dec on a Sprint 25 ticket: counted in Sprint 25'])}
-        ${rcard('hrbk', 'Backlog', 'bkpull', `<div class="bkv"><div class="bks"><span>Sprint</span><i></i><i></i><i class="out"></i></div><span class="pa">${HXA}</span><div class="hxbkt"><span>Backlog</span><i class="in"></i></div></div>`, 'In no active or coming sprint, after leaving one unfinished.')}
-      
-        ${rcard('hrleft', 'Time left in the sprint', 'left', `<div class="hxtlb"><i class="hxps" style="width:55.56%"></i><i class="hxlt" style="width:44.44%"></i></div><div class="hxtlm"><span>0 h</span><span>72 h</span></div><div class="kleg"><span><i class="hxps"></i>Hours passed</span><span><i class="hxlt"></i>Time left</span></div>`, 'Compared with the remaining estimate for the verdict.', ['(72 h) − (40 h) = 32 h'])}
-        ${rcard('hrsucc', 'Sprint success', 'success', `<div class="sqs">${Array.from({ length: 20 }, (_, i) => `<i${i < 17 ? ' class="hxon"' : ''}></i>`).join('')}</div><div class="kleg"><span><i class="sqon"></i>Task closed</span></div>`, 'Closed tasks out of committed tasks.', ['(17 / 20) × 100 = 85%'])}
-</div></section>
-    <section class="hxs" id="hwflow"><div class="hxh"><h3>Where the data comes from</h3><button type="button" class="hxplay" data-hwplay data-hint="Plays the journey again">${hwIc('gha', 'hxsm')}Watch a pull</button></div>
-      <p class="hxc">About <span class="tnw">15 seconds</span> from Jira to your screen with the Refresh button (about 35 s when GitHub Actions runs it). No site build.</p>
-      <div class="flow hxflow hxmain play" role="list" aria-label="The journey of a pull">${stn(0, 'jira', 'Jira', 'Tickets and time logs', 'n1')}${lnk(0)}${stn(1, 'gha', 'Vercel pull', 'Refresh button: a Vercel function reads Jira', 'n2')}${lnk(1)}${stn(2, 'blob', 'Blob store', 'Private Vercel Blob', 'n3')}${lnk(2)}${stn(3, 'fn', 'api/data', 'Vercel function hands it over', 'n4')}${lnk(3)}${stn(4, 'page', 'Dashboard', 'Your browser', 'n5')}</div>
-      <p class="hxc hxbk">If the store does not answer, the page reads the copy of the data inside the site, so it never goes blank.</p>
-      <div class="hxin">
-        <div class="hxbox" id="hwkinds"><div class="hxbh"><b>Two kinds of pull</b></div>
-          <div class="kp"><div class="kpl"><span class="stb"><b>Refresh button, 6:50 PM</b>${infoBtn('dquick')}</span><span class="s">About <span class="tnw">24 s</span></span></div><div class="spr">${chs(['Closed', 'Closed', 'Closed'], 'kept')}${chs(['Changed', 'Active', 'Coming'], 'hxrd')}</div></div>
-          <div class="kp"><div class="kpl"><span class="stb"><b>10:50 AM</b>${infoBtn('dfull')}</span><span class="s">Every sprint</span></div><div class="spr">${chs(['Closed', 'Closed', 'Closed', 'Changed', 'Active', 'Coming', 'Board check', 'Technical documents'], 'hxrd')}</div></div>
-          <div class="kleg"><span><i class="hxrd"></i>Read again from Jira</span><span><i class="kept"></i>Kept from the last pull</span></div></div>
-      </div></section>
-    <section class="hxs" id="hwstart"><h3>When the data updates</h3>
-      <div class="sc3">${trg('clock', 'GitHub Actions schedule', 'Every day at <span class="tnw">10:50 AM and 6:50 PM IST</span>', 'c1', ['GitHub Actions'])}${trg('globe', 'cron-job.org timer', 'Every day at <span class="tnw">10:50 AM and 6:50 PM IST</span>', 'c3', ['Relay', 'GitHub Actions'])}${trg('tap', 'Refresh button', 'Anyone on the team, any time', 'c2', ['Relay', 'GitHub Actions'])}</div>
-      <div class="hxin">
-        <div class="hxbox" id="hwday"><div class="hxbh"><b>A day of pulls, India time</b></div>
-          <div class="hxdbar" role="img" aria-label="Scheduled pulls at 10:50 AM and 6:50 PM IST, ${day.length} pulls in the last 24 hours">${slot(10, 50, '10:50 AM')}${slot(18, 50, '6:50 PM')}${retry(11, 20)}${retry(11, 50)}${retry(19, 20)}${retry(19, 50)}${dots}<span class="hxhr hxa">12 AM</span><span class="hxhr" style="left:25%">6 AM</span><span class="hxhr" style="left:50%">12 PM</span><span class="hxhr" style="left:75%">6 PM</span><span class="hxhr hxz">12 AM</span></div>
-          <div class="kleg dleg"><span><i class="pd pdt"></i>Timer pull</span><span><i class="pd pdb"></i>Refresh button pull</span>${day.some(x => x.ok === false) ? '<span><i class="pd hxpf"></i>Failed</span>' : ''}<span><i class="rtk"></i>GitHub retry, skipped once the slot has pulled</span></div>
-          <p class="hxc"><b class="hxn">${day.length}</b> ${day.length === 1 ? 'pull' : 'pulls'} in the last 24 hours.</p></div>
-        <div class="hxbox" id="hwrelay"><div class="hxbh">${hwIc('shield', 'hxsm')}<b>The relay, api/refresh</b>${infoBtn('relay')}</div>
-          <ul class="hxchk"><li>${hwIc('ok', 'xs')}<span>A run is waiting? Your click joins it</span></li><li>${hwIc('ok', 'xs')}<span>A run is reading Jira? One more is queued</span></li></ul>
-          <div class="bmh"><span>Team pulls, last 24 hours</span><b>${u.n} of ${LIMIT}</b></div><div class="bm" role="img" aria-label="${u.n} of ${LIMIT} pulls used; the button stops at ${LIMIT - RESERVE}"><i style="width:${pu}%"></i><span class="m95" style="left:${LIMIT - RESERVE}%"></span></div><div class="bml"><span>Button stops at ${LIMIT - RESERVE}</span><span>5 kept for the timers</span></div></div>
-      </div></section>
-    <section class="hxs" id="hwproof"><div class="hxh"><h3>How the page proves a pull happened${infoBtn('proof')}</h3></div>
-      <div class="pf">
-        <div class="pfc"><span class="pfn">1</span><b>One stamp on every file</b><div class="pfv">${['map', 'burndown', 'meta'].map(f => `<span class="stp"><span>${f}</span><em>${stamp ? esc(stamp.replace(' IST', '')) : 'same time'}</em></span>`).join('')}</div></div>
-        <div class="pfc"><span class="pfn">2</span><b>Its row is in the Pull log</b><div class="pfv"><span class="stp run"><span>${/^Vercel pull /.test(runId) ? 'Vercel pull' : 'GitHub run'}</span><em>${runId ? esc(runId.replace(/^Vercel pull /, '')) : 'not recorded for this pull'}</em></span></div></div>
-        <div class="pfc"><span class="pfn">3</span><b>Started after your click</b><div class="pfv"><div class="hxtln"><span><i class="hxck"></i>Your click</span><span class="tla" aria-hidden="true">${HXA}</span><span><i class="hxp"></i>Pull starts</span></div></div></div>
-        <div class="pfc"><span class="pfn">4</span><b>Shown on your screen</b><div class="pfv"><span class="stp lr"><span><i></i>Last refreshed</span><em>${stamp ? esc(stamp.replace(' IST', '')) : 'same time'}</em></span></div></div>
-      </div><div class="pfok">${hwIc('ok', 'hxsm')}<span>Only then does the page say <b>Pulled from Jira</b>.</span></div></section>
-    <section class="hxs" id="hwkeep"><h3>Where things are kept</h3>
-      <div class="hxvs">${vault('blob', 'Vercel Blob store', 'Private, in Mumbai, 1 GB', 'kblob', [['Data', 'The last 3 pulls'], ['Leave', 'One file everyone reads'], ['Added retrospectives', 'PDFs up to 5 MB'], ['A log', 'Every add and delete, with a name']])}${vault('repo', 'GitHub repository', 'ckvcanary/sprint-dashboard', 'krepo', [['Every pull', 'As a commit, so it can be restored'], ['Leave history', 'One commit per save'], ['Generated retrospectives', 'In data/retrospectives'], ['Code and timers', 'The page and GitHub Actions']])}${vault('lock', 'Secret settings', 'Values never shown', 'ksec', [['Vercel settings', 'GitHub token, Blob token'], ['GitHub secrets', 'Atlassian API token, Blob token']])}</div>
-      </section>
+  const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
+  const SRC = [['Jira', 'Read-only: tickets and time logs', 'n1'], ['GitHub Actions timer', 'Every day, 10:50 AM and 6:50 PM IST', 'c1'], ['cron-job.org timer', 'Every day, 10:50 AM and 6:50 PM IST', 'c3'], ['Refresh button', 'Anyone on the team, any time', 'c2']];
+  const tick = '<svg class="hxt" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-7"/></svg>';
+  $('#v-how').innerHTML = `<div class="hw"><h2 class="pgtitle">How it works</h2><p class="sub">Jira to this dashboard, with no one needed.</p>
+    <div class="hxm" id="hxm"><div class="hxsrc">${SRC.map((x, i) => `<div class="chipc hxs" data-i="${i}"><div class="nh"><b>${x[0]}</b>${infoBtn(x[2])}${tick}</div><span class="s">${x[1]}</span></div>`).join('')}</div>
+      <div class="hxhub" id="hxhub"><div class="hxcore"><b>Pull</b><small>Vercel function</small></div></div>
+      <div class="hxout" id="hxout"><h3>Dashboard</h3><div class="hxstore"><b>Vercel Blob store</b><span>the latest data, private</span></div><div class="hxpages">${['Map', 'Scrum', 'Backlog', 'Capacity', 'Burndown', 'Time logging', 'Leave', 'Documents'].map(x => `<span>${x}</span>`).join('')}</div></div>
+      <svg class="hxlines" id="hxlines" aria-hidden="true"></svg><button type="button" class="hxpause" id="hxpause" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button></div>
+    <div class="feat glance"><div><b>Two timers</b>GitHub Actions and cron-job.org, every day at <span class="tnw">10:50 AM and 6:50 PM IST</span></div><div><b>Refresh button</b>Anyone, any time. About 15 seconds</div><div><b>Hosted on Vercel</b>No laptop needs to be on</div></div>
+    <section class="startsec" id="hwdata"><h3>Where the data comes from</h3>${hxFlow([['Jira', 'Tickets and time logs', 'n1'], ['Vercel function', 'Reads the Jira REST API', 'n2'], ['Vercel Blob store', 'Private store in Mumbai', 'n3'], ['Dashboard', 'Your browser', 'n5']])}</section>
+    <section class="startsec" id="hwfiles"><h3>Where retrospective files are kept</h3>${hxFlow([['Dashboard', 'A PDF is added or generated', ''], ['Vercel function', 'Checks the file and your name', ''], ['Vercel Blob store', 'Private store in Mumbai', ''], ['Dashboard', 'Everyone sees the same list', '']])}</section>
+    <section class="startsec" id="hwrules"><h3>Rules every page follows</h3><div class="sc rules">${chip('Closed', 'Epics at Done. User stories at Done or Deployed. Sub-tasks also at Fixed, Invalid or Deferred', 'closed')}${chip('Backlog', 'In no active or coming sprint, after leaving a sprint unfinished', 'bkdef')}${chip('Time logged', 'Counts for the sprint of its ticket, even when logged later', 'late')}${chip('Capacity', 'Working days × 8 h, minus leave. Sprint Planning carries none', 'capcol')}</div></section>
+    <section class="startsec" id="hwleave"><h3>How leave is saved</h3>${hxFlow([['Dashboard', 'You save your leave', ''], ['Vercel function', 'Checks the days and hours', ''], ['GitHub Actions', 'Writes the leave file', ''], ['Dashboard', 'Everyone sees the same leave', '']])}</section>
     <div class="acc"><details><summary>Accounts and renewal</summary><div><table class="hwt"><thead><tr><th>What</th><th>What it does</th><th>Account</th><th>${lab('Renew by', 'renew')}</th></tr></thead><tbody>
       <tr><td><b>GitHub Actions schedule</b></td><td data-l="What it does">Starts the pull on a timer</td><td data-l="Account">GitHub: ckvcanary</td><td data-l="Renew by">No expiry</td></tr>
       <tr><td><b>cron-job.org timer</b></td><td data-l="What it does">Starts the same pull from outside GitHub</td><td data-l="Account">cron-job.org: dashboard owner</td><td data-l="Renew by">No expiry</td></tr>
@@ -3758,7 +3826,23 @@ function renderHow() {
         <tr><td><b>GitHub Actions</b></td><td>No limit (public repository)</td></tr>
         <tr><td><b>GitHub API</b></td><td>5,000 requests an hour</td></tr></tbody></table></div></div></details>
       <details><summary>Links</summary><div class="lgrp">${LINKS.map(g => `<div><h4>${g[0]}</h4>${g[1].map(l => `<a target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a>`).join('')}</div>`).join('')}</div></details></div></div>`;
+  hxDraw(); requestAnimationFrame(hxDraw);
 }
+
+/* The motion graphic on How it works (25 Dec 2026): lines are drawn from the real card positions, a few dots travel along them. It pauses on request and never moves under Reduce Motion. */
+function hxDraw() {
+  const box = $('#hxm'), svg = $('#hxlines'); if (!box || !svg || box.offsetParent === null) return;
+  const br = box.getBoundingClientRect(), W = Math.round(br.width), H = Math.round(br.height), mid = e => { const r = e.getBoundingClientRect(); return [r.left - br.left, r.top - br.top, r.right - br.left, r.bottom - br.top]; };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  if (innerWidth <= 900) { svg.innerHTML = ''; return; }      // on a phone or a narrow tablet the three parts stack and the lines are left out
+  const hub = mid($('#hxhub .hxcore')), out = mid($('#hxout')), hx = (hub[0] + hub[2]) / 2, hy = (hub[1] + hub[3]) / 2, cols = ['var(--blue)', 'var(--green)', 'var(--green)', 'var(--amber)'];
+  let g = '', n = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches || $('#hxpause').getAttribute('aria-pressed') === 'true';
+  document.querySelectorAll('#hxm .hxs').forEach((c, i) => { const r = mid(c), x0 = r[2], y0 = (r[1] + r[3]) / 2, d = `M${x0} ${y0} C ${x0 + 60} ${y0}, ${hub[0] - 60} ${hy}, ${hub[0]} ${hy}`;
+    g += `<path d="${d}" class="hxl"/><path id="hxp${i}" d="${d}" fill="none" stroke="none"/><circle r="3.5" fill="${cols[i]}" class="hxd"><animateMotion dur="3.4s" begin="-${(i * .85).toFixed(2)}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"><mpath href="#hxp${i}"/></animateMotion></circle>`; n++; });
+  const d2 = `M${hub[2]} ${hy} L ${out[0]} ${hy}`; g += `<path d="${d2}" class="hxl"/><path id="hxp9" d="${d2}" fill="none" stroke="none"/>` + [0, 1].map(k => `<circle r="3.5" fill="var(--blue)" class="hxd"><animateMotion dur="2.2s" begin="-${(k * 1.1).toFixed(2)}s" repeatCount="indefinite"><mpath href="#hxp9"/></animateMotion></circle>`).join('');
+  svg.innerHTML = g; if (still) { try { svg.pauseAnimations(); } catch (e) {} svg.classList.add('still'); } else svg.classList.remove('still');
+}
+{ let hxT = 0; const again = () => { clearTimeout(hxT); hxT = setTimeout(hxDraw, 60); }; window.addEventListener('resize', again); document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#hxpause'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Play' : 'Pause'; const sv = $('#hxlines'); if (sv) { try { on ? sv.pauseAnimations() : sv.unpauseAnimations(); } catch (x) {} } }); }
 /* Watch a pull: plays the journey once more (the browser skips it when Reduce Motion is on) */
 $('#v-how').addEventListener('click', e => { if (!e.target.closest('[data-hwplay]')) return; const f = $('#v-how .hxflow.hxmain'); if (!f) return; f.classList.remove('play'); void f.offsetWidth; f.classList.add('play'); });
 
@@ -3905,7 +3989,6 @@ window.matchMedia('(max-width:720px)').addEventListener('change', () => { if (ME
 
 /* ---------- what each status word means (shown by the (i) next to the column or label) ---------- */
 const TASK_CLOSED = ['Done', 'Fixed', 'Deployed to Test', 'Deployed to UAT', 'Deployed to Prod', 'Invalid', 'Deferred'], STORY_CLOSED = ['Done', 'Deployed to Test', 'Deployed to UAT', 'Deployed to Prod'], EPIC_CLOSED = ['Done'];
-const OPEN_STATUSES = ['Backlog', 'Research', 'Spec_Completed', 'Accepted by Developer', 'Ready for Development', 'In Progress', 'Code_Review', 'In Testing', 'On-Hold', 'New', 'Triaged', 'Reopened', 'Verified', 'ACTIVE', 'Duplicate', "Won't Fix"];
 const TT = {   // every (i): one short line, then a formula and a worked example laid out as rows
   dgrid: { h: 'Time logged each day', mk: 'tag', p: 'Each cell is the hours a person logged that day, by log date, on the tickets of this sprint only.', rows: [['ok', 'On pace', 'At or above the daily pace target'], ['warn', 'Behind pace', 'Some time logged, under the daily pace target'], ['bad', 'Nothing logged', 'No time logged on a working day'], ['na', 'Grey', 'Sprint Planning, leave, or a day that has not come yet'], ['now', 'Outline', 'Today, still in progress']], math: [{ h: 'Example', rows: [['Original estimate', '54 h'], ['Capacity days', '9'], ['Daily pace target', '(54 h) / (9) = 6 h']] }] },
   flag: { h: 'Flag', mk: 'tag', p: 'The pace target is a prediction from the original estimates, not a count of missed work.', rows: [['nil', 'Not started', 'Work has not begun'], ['ok', 'On pace', 'Logged is at or above the pace target'], ['warn', 'Behind pace', 'Up to 8 h under the pace target'], ['bad', 'Well behind pace', 'More than 8 h under the pace target']] },
@@ -3918,24 +4001,25 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   ideal: { h: 'Ideal pace', p: 'Dashed line: every capacity day covers one equal chunk of the original estimate.', rows: [['blue', 'Formula', '(total) − ((total / capacity days) × days passed)'], ['warn', 'Leave', 'Days on leave carry no planned work']], math: [{ h: 'Example', rows: [['Original estimate', '10 h'], ['Capacity days', '5'], ['Chunk per day', '(10 h) / (5) = 2 h'], ['Left after day 3', '(10 h) − (2 h × 3) = 4 h']] }] },
   capcol: { h: 'Capacity (h)', p: 'Working hours the person has in the sprint, after leave.', rows: [['blue', 'Formula', '(capacity) − (leave)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Leave', '6 h'], ['Capacity', '(72 h) − (6 h) = 66 h']] }], note: 'Sprint Planning days are not capacity. They are pure planning time.' },
   bkrem: { h: 'Remaining hours', p: 'The work still to do on the open tasks of a story. A task with no original estimate adds 0 h and is marked No estimate.', rows: [['blue', 'Formula', '(original estimate) − (logged), per task, never below 0']], math: [{ h: 'Example', rows: [['Task A', '(6 h) − (2 h) = 4 h'], ['Task B', '(3 h) − (5 h) = −2 h, counted as 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
-  bkdef: { h: 'What counts as backlog', p: 'A user story that left a sprint unfinished and still has work open.', rows: [['', 'Where now: Backlog', 'In no active or coming sprint'], ['', 'Where now: Sprint N', 'Put back into that sprint'], ['', 'Not listed', 'Finished stories, and items that never sat in a sprint']], note: 'How each pull finds them is on How it works.' },
+  bkdef: { h: 'What counts as backlog', p: 'A user story that left a sprint unfinished and still has work open.', rows: [['', 'Where now: Backlog', 'In no active or coming sprint'], ['', 'Where now: Sprint N', 'Put back into that sprint'], ['', 'Not listed', 'Finished stories, and items that never sat in a sprint']], math: [{ h: 'How it is found', rows: [['User stories', 'From the Sprint changes in Jira\'s change log, read again at every pull'], ['Sub-tasks', 'A sub-task has no sprint of its own. When it is put under a story with no sprint, Jira records a parent change, and the task shows where it came from'], ['Never compared', 'Nothing is compared with an earlier pull: each pull reads the change log as it is now']] }] },
   bkpull: { h: 'How each pull finds backlog stories', p: 'From the Jira change log of every open ticket.', steps: { h: 'Steps', rows: [['Read', 'Every open ticket created since 24 Aug 2026 that is not an epic'], ['Trace', 'The change log lists every change of its Sprint field; the pull finds the last sprint it was taken out of'], ['Check', 'Taking a story out of a sprint that has not started is re-planning, not a move; a sprint added and taken away within 2 hours is a mistake put right'], ['Leave out', 'Stories that are Done or Deployed, and stories whose tasks are all closed'], ['Board check', 'Each scheduled pull also compares the board with the dashboard\'s own memory and flags any sprint change with no change log entry']] }, math: [{ h: 'Example', rows: [['PROD-3957', 'In Sprint 26 from 16 Dec, taken out on 18 Dec'], ['Listed', 'Under Moved out of Sprint 26']] }] },
   bkin: { h: 'Already in a sprint', p: 'Stories that left a sprint unfinished and have since been put into the current or a coming sprint. The rest are still in the backlog.', rows: [['blue', 'Formula', '(stories listed) − (stories with no sprint) = stories already in a sprint']], math: [{ h: 'Example', rows: [['Stories listed', '16'], ['Stories with no sprint', '13'], ['Already in a sprint', '(16) − (13) = 3']] }] },
   late: { h: 'Logged after the sprint ended', p: 'Time logged on a ticket of this sprint after its last working day. The day is the day the work was logged for.', rows: [['ok', 'Yes', 'Counted for this sprint: time belongs to the sprint its ticket is in, also after Jira closes the sprint'], ['nil', 'Not listed', 'Hours logged after the ticket moved to a later sprint count in that later sprint']] },
+  remcol: { h: 'Remaining estimate (h)', p: 'The work still to do: each task\'s original estimate minus the hours logged on it.', rows: [['blue', 'Formula', '(original estimate) − (logged), per task, never below 0']], math: [{ h: 'Example', rows: [['Task A', '(6 h) − (2 h) = 4 h'], ['Task B', '(3 h) − (5 h) = −2 h, counted as 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
   remaining: { h: 'Remaining estimate', p: 'Blue line: the work still left. Each past day shows the end of that day.', rows: [['', 'A past day', 'Work left at the end of that day, India time, counting every log dated up to that day'], ['', 'The last point', 'Now, as of the latest Jira pull'], ['', 'A late log', 'Logged later but dated earlier: it changes that earlier day'], ['blue', 'Formula', '(original estimate) − (logged), never below 0']], math: [{ h: 'Example', rows: [['Sub-task A', '(6 h) − (2 h) = 4 h'], ['Sub-task B', '(3 h) − (5 h) = −2 h, counted as 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
-  slot: { h: 'Pull status', mk: 'chip', rows: [['ok', 'Pulled', 'Ran, with the id of its GitHub run, or its Vercel pull id. The arrow beside a GitHub run opens it.'], ['bad', 'Failed', 'Could not read Jira'], ['warn', 'Missed', 'No pull within 3 hours'], ['up', 'Upcoming', 'Not yet'], ['nil', 'Not scheduled', 'Before 13 Nov'], ['unv', 'Unverified', 'A row with no GitHub run id, so it cannot be proven'], ['sd', 'Stood down', 'Only a GitHub retry ran; a pull had already worked']] },
-  pulled: { h: 'Pulled', p: 'The pull ran and names its GitHub run. The arrow beside it opens the run.' }, failed: { h: 'Failed', p: 'The pull ran but could not read Jira.' },
+  slot: { h: 'Pull status', mk: 'chip', rows: [['ok', 'Pulled', 'Ran, with the id of its GitHub run, or its Vercel pull id. The arrow beside a GitHub run opens it.'], ['bad', 'Failed', 'Could not read Jira'], ['warn', 'Missed', 'No pull within 3 hours'], ['up', 'Upcoming', 'Not yet'], ['nil', 'Not scheduled', 'Before 13 Nov'], ['unv', 'Unverified', 'A row with neither a GitHub run nor a Vercel pull id, so it cannot be proven'], ['sd', 'Stood down', 'Only a GitHub retry ran; a pull had already worked']] },
+  pulled: { h: 'Pulled', p: 'The pull ran and read Jira. A pull that ran on GitHub has an arrow that opens its run.' }, failed: { h: 'Failed', p: 'The pull ran but could not read Jira.' },
   missed: { h: 'Missed', p: 'No scheduled pull within 3 hours of the slot.' }, upcoming: { h: 'Upcoming', p: 'The slot has not come yet.' },
   latest: { h: 'Latest scheduled pull', p: 'The last scheduled pull that worked.' },
   next: { h: 'Next scheduled pull', p: 'The next timer slot, in India time.' },
   lvcounts: { h: 'Counts toward capacity', p: 'Sprint Planning is pure planning time, so it is never capacity.', rows: [['ok', 'Yes', 'Leave on a working day lowers capacity'], ['nil', 'No, Sprint Planning day', 'No capacity that day, so nothing is taken off'], ['nil', 'No, after the sprint', 'Dated after the last working day']] },
-  covdoc: { h: 'Document', p: 'Whether the user story or epic has a technical document.', rows: [['ok', 'Exists', 'An attachment, or a link in the description, a comment or a remote link'], ['blue', 'Via epic', 'The epic holds the document for its user stories'], ['nil', 'Not required', 'The description says none is needed and nothing was added later'], ['nil', 'Missing', 'Nothing attached or linked yet']] },
+  covdoc: { h: 'Document', p: 'Whether the user story or epic has a technical document, and where it was found.', rows: [['ok', 'Exists', 'A document file (pdf, pptx, docx, md) or a link to a document, on the ticket itself or on one of its sub-tasks'], ['info', 'Via epic', 'The epic holds the document for its user stories'], ['nil', 'Not required', 'The description says none is needed and nothing was added later'], ['bad', 'Missing', 'Nothing attached or linked yet']], math: [{ h: 'Where it was found', rows: [['Attachment', 'A document file on the ticket'], ['Description link', 'A link in the description'], ['Comment link', 'A link in a comment'], ['Remote link', 'A link added through Jira'], ['Sub-task PROD-xxxx', 'A file on one of its sub-tasks']] }], note: 'Screenshots, videos, spreadsheets, forms and folders never count as a technical document.' },
   covpts: { h: 'Check', p: 'Story points are sized from the hours of the tasks. A user story with no sub-tasks counts its own estimate as one task.', rows: [['ok', 'OK', 'Points match the hours'], ['nil', 'No estimate', 'No sub-task or own estimate, so points cannot be sized'], ['nil', 'No points', 'Hours exist but Jira has no story points'], ['nil', 'Differs from hours', 'Points in Jira are not the band of the hours'], ['blue', 'Up to 4 h', '1 point'], ['blue', 'Up to 8 h', '2 points'], ['blue', 'Up to 16 h', '3 points'], ['blue', 'Up to 40 h', '5 points'], ['blue', 'Up to 64 h', '8 points'], ['blue', 'Up to 100 h', '13 points']] },
   covtl: { h: 'Flag', p: 'How much of the original estimate has been logged.', rows: [['ok', 'Fully logged', 'Logged hours reach the estimate'], ['blue', 'Partly logged', 'Some time logged, less than the estimate'], ['nil', 'No time logged', 'Estimate exists and nothing is logged yet'], ['nil', 'No estimate', 'Nothing to compare with']] },
-  bchk: { h: 'Board check', p: 'The dashboard keeps its own memory of every ticket that entered or left a sprint, and compares it with Jira on every pull.', rows: [['nil', 'Silent move', 'Left or entered a sprint with no change log entry to explain it'], ['nil', 'Re-parented', 'Moved under another parent without a recorded change'], ['nil', 'New on the board, not remembered yet', 'In a sprint in Jira but never seen before'], ['nil', 'Deleted in Jira', 'Remembered here but no longer in Jira'], ['nil', 'Count mismatch', 'Stories or tasks in a sprint differ from the memory']] },
+  bchk: { h: 'Board check', p: 'What the latest pull read from Jira\'s change log for this list.', rows: [['', 'User stories', 'Stories that left a sprint unfinished and still have work open'], ['', 'Tasks moved in', 'Sub-tasks put under a backlog story, with the story they came from and the date']] },
   type: { h: 'Type', rows: [['blue', 'Epic', 'Holds user stories'], ['ok', 'User story', 'Holds sub-tasks'], ['nil', 'Sub-task', 'Sub-task, Story sub-task, Bug sub-task, New Feature sub-task']] },
   timeline: { h: 'Sprint timeline', p: 'From the first to the last working day of the sprint.', rows: [['blue', 'Starts', 'Day 1, Sprint Planning'], ['blue', 'Ends', 'Day 10, the last working day. The next working day belongs to the next sprint.']] },
-  day: { h: 'Sprint day', p: 'Working days since the sprint started. The first one is Sprint Planning (Sprint 24: the first two; Sprints 20 to 23: none).', rows: [['nil', 'Not started', 'Before day 1'], ['blue', 'Day N of 10', 'Counts every working day'], ['ok', 'Complete', 'After day 10']] },
+  day: { h: 'Sprint day', p: 'Working days since the sprint started. The first one is Sprint Planning (one day from Sprint 25; Sprint 24 had two; Sprints 20 to 23 none).', rows: [['nil', 'Not started', 'Before day 1'], ['blue', 'Day N of 10', 'Counts every working day'], ['ok', 'Complete', 'After day 10']] },
   success: { h: 'Sprint success', p: 'Share of committed tasks that are closed. Same numbers as the retrospective. While the sprint runs it is closed so far. Scrum counts only the tasks in the sprint now, so it can show fewer.', rows: [['blue', 'Formula', 'Success rate = C / T'], ['blue', 'C', 'Tasks closed, also work closed after the sprint ended'], ['blue', 'T', 'Tasks committed: every sub-task, and every user story with no sub-tasks, in the sprint at its end. A task that later moved out still counts']], sym: 1, groups: [['Epic is closed in', EPIC_CLOSED], ['User story is closed in', STORY_CLOSED], ['Sub-task is closed in', TASK_CLOSED]], math: [{ h: 'Example', rows: [['Tasks closed (C)', '85'], ['Tasks committed (T)', '85'], ['Success rate (C / T)', '(85 / 85) × 100 = 100%']] }] },  capday: { h: 'Capacity day', p: 'Working days that carry capacity. Sprint Planning days are not counted.', rows: [['blue', 'Formula', '(sprint day) − (planning days)']], math: [{ h: 'Example', rows: [['Sprint day', '6'], ['Planning days', '1'], ['Capacity day', '(6) − (1) = 5 of 9']] }] },
   renew: { h: 'Renew by', rows: [['ok', 'No expiry', 'Nothing to renew'], ['warn', 'A date', 'Renew before that day']] },
   closed: { h: 'Counted as closed', note: 'For user stories and sub-tasks, Done means the work does not involve any deployment. An epic is also closed at Done, but an epic can include deployments: they sit in its user stories. A ticket with the label \u201cdocumentation-task\u201d is documentation, reporting or audit work.', groups: [['Epic', EPIC_CLOSED], ['User story', STORY_CLOSED], ['Sub-task, Story sub-task, Bug sub-task, New Feature sub-task', TASK_CLOSED]] },
@@ -3945,7 +4029,7 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   kblob: { h: 'Vercel Blob store', p: 'A private store named retrospectives, in Mumbai, on the free plan.', rows: [['blue', 'Space', '1 GB'], ['blue', 'Writes', '2,000 a month: 2 per pull, 1 per leave save'], ['ok', 'Private', 'Files open only through the dashboard']] },
   krepo: { h: 'GitHub repository', p: 'ckvcanary/sprint-dashboard keeps the code, the timers and the history of every pull.', rows: [['blue', 'History', 'One commit per pull, so any pull can be restored'], ['warn', 'Public', 'Anyone with the link can read it']] },
   ksec: { h: 'Secret settings', p: 'Tokens live in Vercel settings and GitHub secrets. Only their names appear on this page.', rows: [['blue', 'Vercel settings', 'GitHub token that starts runs, Blob token'], ['blue', 'GitHub secrets', 'Jira address, email and Atlassian API token, Blob token'], ['ok', 'Never shown', 'The page and the repository hold no token values']] },
-  team: { h: 'India team only', p: 'Only work of Nikita, Nitin, Chetan, Sumit, Aditi, Rushikesh and Abhishek is shown and counted.', rows: [['ok', 'User story the team owns', 'Counts with all its sub-tasks, also those done by others'], ['nil', 'User story owned by someone else', 'Only the team\'s sub-tasks stay; the owner shows as Outside the India team'], ['nil', 'Unassigned work', 'Stays']] },
+  team: { h: 'India team only', p: 'Only work of Nikita, Nitin, Chetan, Sumit, Aditi, Rushikesh and Abhishek is shown and counted.', rows: [['ok', 'User story the team owns', 'Counts with all its sub-tasks, also those done by others'], ['nil', 'User story owned by someone else', 'Only the team\'s sub-tasks stay'], ['nil', 'Unassigned work', 'Stays']] },
   n1: { h: 'Jira', p: 'Where tickets and time logs live.', rows: [['ok', 'Read-only', 'The dashboard never writes to Jira']] },
   n2: { h: 'Vercel pull and GitHub Actions', p: 'Both read Jira with an Atlassian API token.', rows: [['ok', 'Refresh button', 'A Vercel function reads Jira in about 8 to 12 s'], ['blue', 'GitHub Actions', 'The scheduled pulls, the backup when the Vercel pull fails, and the history kept in the repository']] },
   n3: { h: 'Vercel Blob', p: 'Keeps the data of the latest pull in the private store named retrospectives. No site build is needed, so new data shows at once.', rows: [['ok', 'Writes', 'Two files per pull: the data and a small pointer to it']] },
@@ -3972,16 +4056,18 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   c3: { h: 'cron-job.org timer', rows: [['blue', 'When', 'Every day, 10:50 AM and 6:50 PM IST'], ['ok', 'Why', 'A second timer outside GitHub'], ['nil', 'Same pull', 'If one timer pulled, the other is skipped']] },
   c2: { h: 'Refresh button', rows: [['blue', 'Does', 'Starts a pull now'], ['ok', 'No waiting', 'Every click starts a new pull'], ['warn', 'Ignored while', 'Your own refresh is still running']] },
   budget: { h: 'Refresh button', p: 'Up to 100 pulls in 24 hours. A pull no longer rebuilds the site: it writes 2 files to the Blob store, which allows 2,000 writes a month.', rows: [['blue', 'Button stops at', '95, so timers always have 5'], ['blue', 'Formula', '(95) − (pulls in 24 hours)'], ['blue', 'Also stops at', '800 pulls in 30 days: 1,600 of the 2,000 writes a month']], math: [{ h: 'Example', rows: [['Pulls in 24 hours', '3'], ['Refreshes left', '(95) − (3) = 92']] }] },
-  cron: { h: 'Who runs the timers', p: 'Each pull writes the id of its GitHub run in the pull log, and a pulled slot links to that run.', rows: [['blue', 'GitHub account', 'ckvcanary'], ['ok', 'cron-job.org account', 'Dashboard owner'], ['ok', 'Owner email', 'chetan@canaryai.com'], ['warn', 'Claude', 'No Claude job runs the timers']] }
+  cron: { h: 'Who runs the timers', p: 'Each pull is written to the pull log. cron-job.org calls the refresh relay, which starts a GitHub run: the arrow opens that run. A Vercel pull has no GitHub run and no arrow.', rows: [['blue', 'GitHub account', 'ckvcanary'], ['ok', 'cron-job.org account', 'Dashboard owner'], ['ok', 'Owner email', 'chetan@canaryai.com'], ['warn', 'Claude', 'No Claude job runs the timers']] }
 };
 const ST_EPIC = ['Backlog', 'In Progress', 'In Testing', 'In Documentation', 'Done'];
 const ST_STORY = ['Backlog', 'Research', 'Spec_Completed', 'Accepted by Developer', 'Ready for Development', 'In Progress', 'Code_Review', 'In Testing', 'Technical Review', 'In Documentation', 'Deployed to Test', 'Deployed to UAT', 'Deployed to Prod', 'Done', 'On-Hold'];
 const ST_BUG = ['New', 'Triaged', 'ACTIVE', 'Reopened', 'Code_Review', 'Fixed', 'Verified', 'Deferred', 'Duplicate', "Won't Fix", 'Invalid', 'On-Hold', 'Done'];
 let jiraTab = 'open';
-const chips = a => `<span class="tchips">${a.map(x => `<span class="tchip">${esc(x)}</span>`).join('')}</span>`;
+const chips = a => !a.length ? '<span class="ttnone">None right now</span>' : `<span class="tchips">${a.map(x => `<span class="tchip">${esc(x)}</span>`).join('')}</span>`;
 function jiraPop() {
   const tabs = `<div class="jtabs" role="tablist"><button type="button" role="tab" data-jtab="open" aria-selected="${jiraTab === 'open'}">Counted as open</button><button type="button" role="tab" data-jtab="closed" aria-selected="${jiraTab === 'closed'}">Counted as closed</button></div>`;
-  const notIn = (all, closed) => all.filter(x => !closed.includes(x)), groups = jiraTab === 'open' ? [['Epic', notIn(ST_EPIC, EPIC_CLOSED)], ['User story', notIn(ST_STORY, STORY_CLOSED)], ['Sub-task, Story sub-task, New Feature sub-task', notIn(ST_STORY, TASK_CLOSED)], ['Bug sub-task', notIn(ST_BUG, TASK_CLOSED)]] : [['Epic', EPIC_CLOSED], ['User story', STORY_CLOSED], ['Sub-task, Story sub-task, Bug sub-task, New Feature sub-task', TASK_CLOSED]];
+  const inUse = (all, level) => { const seen = new Set(level.map(x => x.s)); return all.filter(x => seen.has(x)); },      /* 25 Dec 2026: the open list names only statuses a ticket of that level is in today, never a workflow status nobody uses */
+    notIn = (all, closed) => all.filter(x => !closed.includes(x)), tk = D.stories.flatMap(s => s.tasks.length ? s.tasks : []), bugT = tk.filter(t => t.ty === 'Bug sub-task'), subT = tk.filter(t => t.ty !== 'Bug sub-task').concat(D.stories.filter(s => !s.tasks.length)),
+    groups = jiraTab === 'open' ? [['Epic', notIn(inUse(ST_EPIC, D.epics), EPIC_CLOSED)], ['User story', notIn(inUse(ST_STORY, D.stories), STORY_CLOSED)], ['Sub-task, Story sub-task, New Feature sub-task', notIn(inUse(ST_STORY, subT), TASK_CLOSED)], ['Bug sub-task', notIn(inUse(ST_BUG, bugT), TASK_CLOSED)]] : [['Epic', EPIC_CLOSED], ['User story', STORY_CLOSED], ['Sub-task, Story sub-task, Bug sub-task, New Feature sub-task', TASK_CLOSED]];
   return `<div class="tt jp"><div class="tth">Jira status</div>${tabs}${groups.map(g => `<div class="ttg"><div class="ttgl">${esc(g[0])}</div>${chips(g[1])}</div>`).join('')}${jiraTab === 'closed' ? '<p class="ttnote">For user stories and sub-tasks, Done means the work does not involve any deployment. An epic is also closed at Done, but an epic can include deployments: they sit in its user stories. A ticket with the label “documentation-task” is documentation, reporting or audit work.</p>' : ''}</div>`;
 }
 // Colour appears in a legend only as the same tag or chip the page draws (Flag, Verdict, Pull status) or the same dot beside the time; every other row is a plain grey bullet. A marker appears only when the page really shows it: a coloured tag (Flag, Verdict), a chip with a dot (Pull status), or nothing.
@@ -4013,8 +4099,9 @@ function calcFor(key) {
     missing: () => one ? [['Pace target', h(Sm('exp'))], ['Logged', h(Sm('logged'))], ['Pace gap', Sm('exp') - Sm('logged') > .05 ? subTxt(Sm('exp'), Sm('logged')) : '0 h (logged is ahead)']]
       : rs.filter(r => r.miss > .05).map(r => [r.name, subTxt(r.exp, r.logged)]).concat([['Pace gap, everyone', `Each person's own gap added up = ${h(Sm('miss'))}`]]),      // one person ahead of pace does not cancel another person's gap, so the total matches the Everyone row
     expected: () => one ? [['Original estimate (E)', h(rs[0].E)], ['Capacity days (D)', (() => { const s = mdSub(CALC.wd, rs[0].leaveH / DH); return `${s.c} = ${s.a} − ${s.b}`; })()], ['Daily target (E / D)', h(rs[0].dailyT)], ['Days passed (d)', f1(rs[0].daysPassed)], ['Pace target (E / D) × d', h(rs[0].exp)]] : null,
-    over: () => [['Logged', h(Sm('logged'))], ['Counted against estimates', h(burned)], ['Over estimate', one && Math.abs(Sm('logged') - burned - Sm('over')) < .05 ? subTxt(Sm('logged'), burned) : h(Sm('over'))]],
-    remaining: () => [['Original estimate', h(Sm('E'))], ['Counted against estimates', h(burned)], ['Remaining', subTxt(Sm('E'), burned)]],
+    over: () => [['Logged', h(Sm('logged'))], ['Logged, up to each task\'s estimate', h(burned)], ['Over estimate', one && Math.abs(Sm('logged') - burned - Sm('over')) < .05 ? subTxt(Sm('logged'), burned) : h(Sm('over'))]],
+    remaining: () => [['Original estimate', h(Sm('E'))], ['Logged, up to each task\'s estimate', h(burned)], ['Remaining', subTxt(Sm('E'), burned)]],
+    remcol: () => [['Original estimate', h(Sm('E'))], ['Logged, up to each task\'s estimate', h(burned)], ['Remaining', subTxt(Sm('E'), burned)]],
     ideal: () => [['Original estimate', h(Sm('E'))], ['Pace target by now', h(Sm('exp'))], ['Ideal pace', subTxt(Sm('E'), Sm('exp'))]],
     verdict: () => { const sh = shortOf(rs); if (!one && sh.length) return sh.map(r => [r.name + ' short by', subTxt(r.remain, r.left)]).concat([['Short in total', h(sh.reduce((a, r) => a + r.gap, 0))]]);      // a team is short when any person is short
       const g = Sm('remain') - Sm('left'), op = one && rs[0].zeroOpen ? [['Tasks still open', `${rs[0].openN}, with 0 h left on their estimates`]] : []; return [['Remaining estimate', h(Sm('remain'))], ['Time left', h(Sm('left'))], g > .05 ? ['Short by', subTxt(Sm('remain'), Sm('left'))] : g > 0 ? ['Short by, counted as a fit', subTxt(Sm('remain'), Sm('left'))] : ['Room of', subTxt(Sm('left'), Sm('remain'))]].concat(op); },      // 0 h left but tasks open is not Completed
@@ -4024,14 +4111,14 @@ function calcFor(key) {
   const r = rows[key] && rows[key](); return r ? { who: ['success', 'capday'].includes(key) ? 'Everyone · ' + spName(selOne) : who, rows: r } : null;      // Sprint success and Capacity day are sprint-wide (the widgets above show the whole team), so they never carry the chosen person's name
 }
 function ttHtml(d, key) {   // the same card as the graph hover: a title, short lines, small-caps section titles, tables with the values on the right
-  const c = key && calcFor(key), m = c ? { live: true, who: c.who, rows: c.rows } : ((d.math || [])[0] ? { live: false, rows: d.math[0].rows } : null);
+  const c = key && calcFor(key), m = c ? { live: true, who: c.who, rows: c.rows } : ((d.math || [])[0] ? { live: false, h: d.math[0].h, rows: d.math[0].rows } : null);
   const formula = (d.rows || []).filter(r => r[1] === 'Formula'), list = (d.rows || []).filter(r => r[1] !== 'Formula');
   const head = `<div class="tph"><div class="tpd tth">${esc(d.h)}</div>${d.p ? `<div class="tpl ttp">${esc(d.p)}</div>` : ''}</div>`;
   const fsec = formula.length ? `<div class="tps"><div class="tpt">Formula</div>${formula.map(r => `<div class="tpf">${esc(r[2])}</div>`).join('')}</div>` : '';
   const lsec = list.length ? `<div class="tps"><div class="tpt">What each one means</div><table class="mt lg"><tbody>${list.map(r => d.sym ? `<tr class="ttr"><td class="tsy"><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>` : `<tr class="ttr"><td><span class="ttn">${mark(d.mk, r[0], r[1])}</span><small class="ttd">${esc(r[2])}</small></td></tr>`).join('')}</tbody></table></div>` : '';
   const ssec = d.steps ? `<div class="tps"><div class="tpt">${esc(d.steps.h)}</div><ol class="ttsteps">${d.steps.rows.map(r => `<li><b>${esc(r[0])}.</b> ${esc(r[1])}.</li>`).join('')}</ol></div>` : '';
   const gsec = (d.groups || []).map(g => `<div class="tps ttg"><div class="tpt ttgl">${esc(g[0])}</div>${chips(g[1])}</div>`).join('');
-  const msec = m ? `<div class="tps ttm"><div class="tpt tpsub"><span class="tmk${m.live ? ' live' : ''}">${m.live ? 'Calculation' : 'Example'}</span>${m.live ? `<span class="tpn">${esc(m.who)}</span>` : ''}</div><table class="mt ttmt"><tbody>${m.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>` : '';
+  const msec = m ? `<div class="tps ttm"><div class="tpt tpsub"><span class="tmk${m.live ? ' live' : ''}">${m.live ? 'Calculation' : esc(m.h || 'Example')}</span>${m.live ? `<span class="tpn">${esc(m.who)}</span>` : ''}</div><table class="mt ttmt"><tbody>${m.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>` : '';
   return `<div class="tt ttc">${head}${fsec}${lsec}${ssec}${gsec}${msec}${d.note ? `<div class="tf ttnote">${esc(d.note)}</div>` : ''}</div>`;
 }
 const lab = (text, key) => `${text}<button type="button" class="ibtn" data-tip="@${key}" aria-label="What do the values mean?">i</button>`;
@@ -4171,8 +4258,7 @@ function showMeta() {
   if (!META) { $('#rfval').textContent = 'Unknown'; return; }
   const t = Date.parse(META.refreshedAt), now = Date.now(), age = now - t, why = staleWhy(t, now), src = SRC_OF_META(META), warn = why || MISSING.length || MIXED;
   $('#rfval').textContent = tfmt(t); $('#rfval').title = ago(age) + (src ? ', from a ' + src : '') + (why ? '. ' + why : ''); $('#rfdot').className = 'dot' + (warn ? ' old' : '');
-  const ag = $('#rfage'); if (ag) { ag.textContent = ago(age); ag.title = why || ''; }
-  const pp = $('#rfpull'); if (pp) { const pr = pullProof(META), nx = nextSlotMs(now); pp.className = 'rfpull ' + (why ? 'warn' : pr.c); const shortP = matchMedia('(max-width:1120px)').matches; pp.textContent = (why ? (shortP ? 'Missed' : why) : shortP ? pr.s : pr.t) + (nx ? ' · next ' + tonly(nx) : ''); pp.title = pr.long; }
+  { const pr = pullProof(META), nx = nextSlotMs(now); $('#rfval').title = ago(age) + ' · ' + (why ? why : pr.long || pr.t) + (nx ? ' · next ' + tonly(nx) : '') + (src ? ', from a ' + src : ''); }      /* 25 Dec 2026 (Chetan): the card is the old simple one, the time of the last pull; how old it is, the proof and the next timer sit in its tooltip and in the Pull log */
   if ($('#asof')) $('#asof').textContent = tfmt(t);
 }
 const RF = Object.assign({ poll: 2000, max: 300000, expect: 35 }, window.RF_TEST || {});   // 24 Dec 2026: GitHub starts the run in about 10 to 20 s, the pull takes 6 to 9 s and the Blob upload 1 to 2 s; no site build any more. 35 s keeps a buffer so the countdown never restarts
@@ -4192,7 +4278,7 @@ const getMeta = async fresh => { try { return await apiJ('meta.json', fresh); } 
 const getLeaveJ = async fresh => { try { return await apiJ('leave.json', fresh); } catch (e) { return getJ('leave.json'); } };
 
 // ---------- Technical documents, Story points and Time logging (data/story_coverage.json, written by refresh.py)
-let COV = null; const covSt = { q: '', who: (() => { const w = whoSaved(); return TEAM_IN.includes(w) ? w : 'Everyone'; })(), lvl: 'All', st: 'All', f: { docs: 'All', pts: 'All', tlog: 'All' } };
+let COV = null; const covSt = { pop: false, form: 'All', q: '', who: (() => { const w = whoSaved(); return TEAM_IN.includes(w) ? w : 'Everyone'; })(), lvl: 'All', st: 'All', f: { docs: 'All', pts: 'All', tlog: 'All' } };
 const cvLvl = r => r.ty === 'Epic' ? 'e' : (r.ty === 'Story' || r.ty == null) ? 's' : 't';      /* epic pink, user story green, task blue */
 const CV_DOC = { exists: ['Exists', 'ok'], via_epic: ['Via epic', 'info'], not_required: ['Not required', 'nil'], missing: ['Missing', 'bad'] };
 const CV_PTS = { none: ['OK', 'ok'], no_estimate: ['No estimate', 'nil'], no_points: ['No points', 'warn'], points_differ: ['Differs from hours', 'warn'] };
@@ -4207,7 +4293,7 @@ const covChip = (t, c) => `<span class="cvc ${c}">${esc(t)}</span>`;
 function covRows(t) {
   const c0 = COV && COV.sprints && Object.hasOwn(COV.sprints, selOne) ? COV.sprints[selOne] : null; if (!c0 || typeof c0 !== 'object') return null;
   const st0 = Array.isArray(c0.stories) ? c0.stories.filter(x => x && typeof x === 'object' && inTeam(x.a)) : [];
-  const c = { stories: st0, epics: Array.isArray(c0.epics) ? c0.epics.filter(x => x && typeof x === 'object' && (inTeam(x.a) || st0.some(s => s.ep === x.k))) : [] };
+  const c = { stories: st0, epics: Array.isArray(c0.epics) ? c0.epics.filter(x => x && typeof x === 'object' && inTeam(x.a)) : [] };
   const q = covSt.q.toLowerCase().split(/\s+/).filter(Boolean), who = covSt.who, et = {}; c.epics.forEach(e => { et[e.k] = e.t; });
   const flt = r => (who === 'Everyone' || (r.a || 'Unassigned') === who) && (covSt.st === 'All' || r.s === covSt.st) && (covSt.lvl === 'All' || cvLvl(r) === covSt.lvl) && q.every(w => [r.k, r.t, r.a || 'Unassigned', r.s, r.ep || '', et[r.ep] || ''].join(' ').toLowerCase().includes(w));
   const st = t === 'pts' ? c.stories.filter(r => r.ty === 'Story' || r.ty == null) : c.stories;      // story points are checked on user stories only; a top-level Task or Bug has none
@@ -4234,40 +4320,72 @@ function covTable(t, title, list, stories, note) {
   const dot = { Epics: 'e', 'User stories': 's', Tasks: 't' }[title] || 's';
   return `<div class="cvsec"><h3><i class="cvdot ${dot}" aria-hidden="true"></i>${title}<span>${list.length}</span></h3>${list.length ? `<div class="cvwrap"><table class="fit cvt cv-${t}"><colgroup>${cols.map(([n, w]) => `<col style="width:${w}%">`).join('')}</colgroup><thead><tr>${th}</tr></thead><tbody>${list.map(r => covRow(t, r, stories)).join('')}</tbody></table></div>` : `<p class="cvnote">${note}</p>`}</div>`;
 }
+const CV_FORMS = [['All', 'All forms'], ['attachment', 'Attachment'], ['description', 'Description link'], ['comment', 'Comment link'], ['remote', 'Remote link'], ['sub-task', 'On a sub-task']];
+const covForm = (t, r) => t !== 'docs' || covSt.form === 'All' || (Array.isArray(r.doc_where) ? r.doc_where : []).some(w => String(w).toLowerCase().startsWith(covSt.form));      /* the form the document was found in (25 Dec 2026); a story that only has its epic's document has none */
 function covBody(t) {
   const R = covRows(t), cfg = CV_CFG[t], f = covSt.f[t];
-  const sf = R.stories.filter(r => cfg.match(r, f)), ef = R.epics.filter(r => cfg.match(r, f)), us = sf.filter(r => cvLvl(r) === 's'), tk2 = sf.filter(r => cvLvl(r) === 't'), L = covSt.lvl;
+  const sf = R.stories.filter(r => cfg.match(r, f) && covForm(t, r)), ef = R.epics.filter(r => cfg.match(r, f) && covForm(t, r)), us = sf.filter(r => cvLvl(r) === 's'), tk2 = sf.filter(r => cvLvl(r) === 't'), L = covSt.lvl;
   const n = ef.length + sf.length, tot = R.all.stories.filter(r => t !== 'pts' || cvLvl(r) === 's').length + R.all.epics.length;
-  return `<p class="cvcount" role="status" aria-live="polite">Showing ${n} of ${tot}</p>` + (L === 'All' || L === 'e' ? covTable(t, 'Epics', ef, R.all.stories, 'No epic matches these filters.') : '') + (L === 'All' || L === 's' ? covTable(t, 'User stories', us, R.all.stories, 'No user story matches these filters.') : '') + ((L === 'All' && tk2.length) || L === 't' ? covTable(t, 'Tasks', tk2, R.all.stories, 'No task outside a user story matches these filters.') : '');
+  return `<p class="cvcount" role="status" aria-live="polite">Showing ${n} of ${tot}</p>` + (n === 0 && tot > 0 ? '<p class="cvempty">No items match these filters. <button type="button" class="cvlink" data-cvclear>Clear all filters</button></p>' : '') + (L === 'All' || L === 'e' ? covTable(t, 'Epics', ef, R.all.stories, 'No epic matches these filters.') : '') + (L === 'All' || L === 's' ? covTable(t, 'User stories', us, R.all.stories, 'No user story matches these filters.') : '') + ((L === 'All' && tk2.length) || L === 't' ? covTable(t, 'Tasks', tk2, R.all.stories, 'No task outside a user story matches these filters.') : '');
 }
 function covTiles(t) {
-  const R = covRows(t), tile = (label, val, sub, fk) => `<button type="button" class="stat cvtile${fk && covSt.f[t] === fk ? ' on' : ''}"${fk ? ` data-covf="${fk}"` : ' tabindex="-1" style="cursor:default"'}><span class="fl">${label}</span><b>${val}</b><small>${sub}</small></button>`, P = R.pool, S2 = P.filter(r => r.ty !== 'Epic'), E2 = P.filter(r => r.ty === 'Epic');
-  if (t === 'docs') { const n = k => P.filter(r => r.doc === k).length; return `<div class="pplstats c4">${tile('Exists', n('exists'), 'attached or linked', 'exists')}${tile('Via epic', n('via_epic'), 'the epic holds it', 'via_epic')}${tile('Not required', n('not_required'), 'nothing needed', 'not_required')}${tile('Missing', n('missing'), 'nothing attached or linked', 'missing')}</div>`; }
-  if (t === 'pts') { const sj = S2.reduce((a, r) => a + (+r.points || 0), 0), sh = S2.reduce((a, r) => a + (+r.points_from_hours || 0), 0), bad = S2.filter(r => r.gap !== 'none').length; return `<div class="pplstats c4">${tile('User stories', S2.length, 'in this sprint')}${tile('Points in Jira', sj, 'added up')}${tile('Points from hours', sh, 'added up')}${tile('Need attention', bad, 'no estimate, no points or different', 'attn')}</div>`; }
+  const R = covRows(t), tile = (label, val, sub, fk) => `<button type="button" class="stat cvtile${fk && covSt.f[t] === fk ? ' on' : ''}"${fk ? ` data-covf="${fk}"` : ' tabindex="-1" style="cursor:default"'}><span class="fl">${label}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ''}</button>`, P = R.pool, S2 = P.filter(r => r.ty !== 'Epic'), E2 = P.filter(r => r.ty === 'Epic');
+  if (t === 'docs') { const n = k => P.filter(r => r.doc === k).length; return `<div class="pplstats c4">${tile('Exists', n('exists'), '', 'exists')}${tile('Via epic', n('via_epic'), '', 'via_epic')}${tile('Not required', n('not_required'), '', 'not_required')}${tile('Missing', n('missing'), '', 'missing')}</div>`; }
+  if (t === 'pts') { const sj = S2.reduce((a, r) => a + (+r.points || 0), 0), sh = S2.reduce((a, r) => a + (+r.points_from_hours || 0), 0), bad = S2.filter(r => r.gap !== 'none').length; return `<div class="pplstats c4">${tile('User stories', S2.length, '')}${tile('Points in Jira', sj, '')}${tile('Points from hours', sh, '')}${tile('Need attention', bad, 'no estimate, no points or different', 'attn')}</div>`; }
   const est = S2.reduce((a, r) => a + (r.has_estimate ? cvN(r.est) : 0), 0), lg = S2.reduce((a, r) => a + cvN(r.logged), 0), sz = S2.filter(r => cvTl(r)[2] === 'none').length, ez = E2.filter(r => cvTl(r)[2] === 'none').length;
   return `<div class="pplstats c4">${tile('Original estimate', f1(est) + ' h', 'user stories')}${tile('Logged', f1(lg) + ' h', est > 0 ? Math.round(lg / est * 100) + '% of the estimate' : '')}${tile('Stories with no time logged', sz, 'Have an estimate, no hours logged', 'none')}${tile('Epics with no time logged', ez, 'Have an estimate, no hours logged', 'enone')}</div>`;
 }
+/* ---------- one Filter button for Technical documents, Story points and Time logging (25 Dec 2026, Chetan; plan attacked by a review agent) ---------- */
+const covActive = t => [['who', 'Person', covSt.who !== 'Everyone' ? covSt.who : ''], ['lvl', 'Level', covSt.lvl !== 'All' ? ({ e: 'Epics', s: 'User stories', t: 'Tasks' }[covSt.lvl] || covSt.lvl) : ''], ['st', 'Status', covSt.st !== 'All' ? covSt.st : ''],
+  ['f', { docs: 'Document', pts: 'Check', tlog: 'Logged' }[t], covSt.f[t] !== 'All' ? ((CV_CFG[t].filters.find(x => x[0] === covSt.f[t]) || [])[1] || covSt.f[t]) : '']].concat(t === 'docs' ? [['form', 'Form', covSt.form !== 'All' ? ((CV_FORMS.find(x => x[0] === covSt.form) || [])[1] || covSt.form) : '']] : []).filter(x => x[2]);
+const covChips = t => covActive(t).map(([k, l, v]) => `<button type="button" class="cvchip" data-cvx="${k}" aria-label="Remove the ${esc(l)} filter: ${esc(v)}"><span>${esc(l)}: <b>${esc(v)}</b></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>`).join('');
+function covFilterBlock(t, owners, sts, R, opt, cfg) {
+  const n = covActive(t).length, open = !!covSt.pop, lbl = { docs: 'Document', pts: 'Check', tlog: 'Logged' }[t];
+  const fld = (l, id, inner) => `<label class="field"><span class="fl">${l}</span><select id="${id}" class="ctl" aria-label="${l}">${inner}</select></label>`;
+  return `<div class="cvfw"><button type="button" id="cvfb" class="ctl cvfbtn" aria-haspopup="dialog" aria-expanded="${open}" aria-controls="cvpop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filter</span><span class="cvfn"${n ? '' : ' hidden'}>${n}</span></button>
+    <div id="cvpop" class="cvpop" role="dialog" aria-label="Filters"${open ? '' : ' hidden'}>
+      ${fld('Person', 'cvwho', `<option value="Everyone">Everyone</option>${owners.map(x => `<option value="${esc(x)}"${x === covSt.who ? ' selected' : ''}>${esc(x)}</option>`).join('')}`)}
+      ${fld('Level', 'cvlvl', opt([['All', 'All levels'], ['e', 'Epics'], ['s', 'User stories']].concat(R.all.stories.some(r => cvLvl(r) === 't') ? [['t', 'Tasks']] : []), covSt.lvl))}
+      ${fld('Status', 'cvst', opt([['All', 'Any status']].concat(sts.map(x => [x, x])), covSt.st))}
+      ${fld(lbl, 'cvf', opt(cfg.filters, covSt.f[t]))}
+      ${t === 'docs' ? fld('Form', 'cvform', opt(CV_FORMS, covSt.form)) : ''}
+      <div class="cvpf"><button type="button" class="cvlink" data-cvclear>Clear all</button><button type="button" class="btn" id="cvdone">Done</button></div></div></div>`;
+}
+function covPatch(t) {      /* a change inside the Filter popover redraws only the list, the tiles, the chips and the badge: the popover and the focus stay where they are */
+  const R = covRows(t); if (!R) return; $('#covbody').innerHTML = covBody(t); $('#covtiles').innerHTML = covTiles(t); $('#cvchips').innerHTML = covChips(t);
+  const n = covActive(t).length, b = $('#cvfn') || document.querySelector('#cvfb .cvfn'); if (b) { b.textContent = n; b.hidden = !n; }
+  if (innerWidth <= 720) phoneCompact();
+}
+function covSetPop(open, focusBtn) { covSt.pop = !!open; const p = $('#cvpop'), b = $('#cvfb'); if (p) p.hidden = !open; if (b) { b.setAttribute('aria-expanded', String(!!open)); if (!open && focusBtn) b.focus(); } if (open && p) { const c = p.querySelector('select'); if (c && !matchMedia('(pointer:coarse)').matches) c.focus(); } }
+function covSync() { const set = (id, v) => { const n = document.getElementById(id); if (n) n.value = v; }; set('cvwho', covSt.who); set('cvlvl', covSt.lvl); set('cvst', covSt.st); set('cvform', covSt.form); const f = document.getElementById('cvf'); if (f) f.value = covSt.f[tab] || 'All'; }
+document.addEventListener('click', e => { if (covSt.pop && !(e.target.closest && e.target.closest('.cvfw, .cvchips'))) covSetPop(false, false); }, true);      /* a click anywhere else closes the Filter and still does what it was meant to do */
+function covClear(t) { covSt.who = 'Everyone'; whoSave('Everyone'); covSt.lvl = 'All'; covSt.st = 'All'; covSt.f[t] = 'All'; covSt.form = 'All'; }
 function renderCov(t) {
   ['docs', 'pts', 'tlog'].forEach(x => { if (x !== t) $('#v-' + x).innerHTML = ''; });      // one coverage page in the document at a time, so its ids are unique
   const box = $('#v-' + t), cfg = CV_CFG[t];
+  if (covSt.lastT !== t) { covSt.pop = false; covSt.lastT = t; }      // the Filter closes when the page changes
   const head = `<div class="cvhead"><h2 class="pgtitle">${cfg.title}</h2></div><p class="cvsub">${cfg.sub}</p>`;
   if (!COV) { box.innerHTML = head + '<div class="empty">This page is not in the data yet. Press Refresh to read it from Jira.</div>'; return; }
   const R = covRows(t); if (!R) { box.innerHTML = head + `<div class="empty">No user stories are recorded for ${esc(spName(selOne))}.</div>`; return; }
   const owners = [...new Set(R.all.stories.concat(R.all.epics).map(r => r.a || 'Unassigned'))].filter(a => isMember(a) || a === 'Unassigned').sort();      /* India team only in the picker */ if (covSt.who !== 'Everyone' && !owners.includes(covSt.who)) covSt.who = 'Everyone';
   const opt = (arr, cur) => arr.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(l)}</option>`).join('');
-  const sts = [...new Set(R.all.stories.concat(R.all.epics).map(r => r.s).filter(Boolean))].sort(); if (covSt.st !== 'All' && !sts.includes(covSt.st)) covSt.st = 'All';
-  box.innerHTML = head + `<div id="covtiles">${covTiles(t)}</div><div class="cvbar"><label class="field cvqf"><span class="fl">Search</span><span class="cvq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="cvq" class="ctl" placeholder="Ticket, title, owner or epic" aria-label="Search" value="${esc(covSt.q)}" autocomplete="off"></span></label><label class="field"><span class="fl">Person</span><select id="cvwho" class="ctl" aria-label="Person"><option value="Everyone">Everyone</option>${owners.map(n => `<option value="${esc(n)}"${n === covSt.who ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label><label class="field"><span class="fl">Level</span><select id="cvlvl" class="ctl" aria-label="Level">${opt([['All', 'All levels'], ['e', 'Epics'], ['s', 'User stories']].concat(R.all.stories.some(r => cvLvl(r) === 't') ? [['t', 'Tasks']] : []), covSt.lvl)}</select></label><label class="field"><span class="fl">Status</span><select id="cvst" class="ctl" aria-label="Status">${opt([['All', 'Any status']].concat(sts.map(s => [s, s])), covSt.st)}</select></label><label class="field"><span class="fl">${{ docs: 'Document', pts: 'Check', tlog: 'Logged' }[t]}</span><select id="cvf" class="ctl" aria-label="${{ docs: 'Document', pts: 'Check', tlog: 'Logged' }[t]}">${opt(cfg.filters, covSt.f[t])}</select></label></div>${t === 'tlog' ? `<div class="tlgrid">${dayGridFor(selOne, 'dgrid2')}</div>` : ''}<div id="covbody">${covBody(t)}</div>`;
+  const sts = [...new Set(R.all.stories.concat(R.all.epics).map(r => r.s).filter(Boolean))].sort(); if (covSt.st !== 'All' && !sts.includes(covSt.st)) covSt.st = 'All'; if (covSt.lvl === 't' && !R.all.stories.some(r => cvLvl(r) === 't')) covSt.lvl = 'All';
+  box.innerHTML = head + `<div id="covtiles">${covTiles(t)}</div><div class="cvbar"><label class="field cvqf"><span class="fl">Search</span><span class="cvq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="cvq" class="ctl" placeholder="Ticket, title, owner or epic" aria-label="Search" value="${esc(covSt.q)}" autocomplete="off"></span></label>${covFilterBlock(t, owners, sts, R, opt, cfg)}</div><div id="cvchips" class="cvchips">${covChips(t)}</div>${t === 'tlog' ? `<div class="tlgrid">${dayGridFor(selOne, 'dgrid2')}</div>` : ''}<div id="covbody">${covBody(t)}</div>`;
   if (innerWidth <= 720) phoneCompact();
 }
 ['docs', 'pts', 'tlog'].forEach(t => {
   const box = $('#v-' + t);
   box.addEventListener('input', e => { if (e.target.id === 'cvq') { covSt.q = e.target.value; $('#covbody').innerHTML = covBody(t); $('#covtiles').innerHTML = covTiles(t); } });
-  box.addEventListener('change', e => { const id = e.target.id; if (id === 'cvwho') { covSt.who = e.target.value; whoSave(covSt.who); } else if (id === 'cvf') covSt.f[t] = e.target.value; else if (id === 'cvlvl') covSt.lvl = e.target.value; else if (id === 'cvst') covSt.st = e.target.value; else return; renderCov(t); const n = document.getElementById(id); if (n) n.focus(); });
+  box.addEventListener('change', e => { const id = e.target.id; if (id === 'cvwho') { covSt.who = e.target.value; whoSave(covSt.who); } else if (id === 'cvf') covSt.f[t] = e.target.value; else if (id === 'cvlvl') covSt.lvl = e.target.value; else if (id === 'cvst') covSt.st = e.target.value; else if (id === 'cvform') covSt.form = e.target.value; else return; covPatch(t); });
   box.addEventListener('click', e => {
+    if (e.target.closest('#cvfb')) { covSetPop(!covSt.pop, false); return; }
+    if (e.target.closest('#cvdone')) { covSetPop(false, true); return; }
+    if (e.target.closest('[data-cvclear]')) { covClear(t); covSync(); covPatch(t); return; }
+    const cx = e.target.closest('[data-cvx]'); if (cx) { const k = cx.dataset.cvx; if (k === 'who') { covSt.who = 'Everyone'; whoSave('Everyone'); } else if (k === 'lvl') covSt.lvl = 'All'; else if (k === 'st') covSt.st = 'All'; else if (k === 'f') covSt.f[t] = 'All'; else if (k === 'form') covSt.form = 'All'; covSync(); covPatch(t); return; }
     const f = e.target.closest('[data-covf]'); if (f) { const v = f.dataset.covf; covSt.f[t] = covSt.f[t] === v ? 'All' : v; renderCov(t); return; }
     const r = e.target.closest('[data-covi]'); if (r) openItem(r.dataset.open, r.dataset.covi);
   });
-  box.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('tr[data-covi]'); if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openItem(r.dataset.open, r.dataset.covi); } });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && covSt.pop && e.target.closest && e.target.closest('.cvfw')) { e.stopPropagation(); covSetPop(false, true); return; } const r = e.target.closest && e.target.closest('tr[data-covi]'); if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openItem(r.dataset.open, r.dataset.covi); } });
 });
 let LOADFAIL = false, LOADED = false, MISSING = [], MIXED = '';      /* MISSING: data files that did not load (F05); MIXED: the files come from different pulls (F03) */
 const getOpt = async (f, fallback) => { try { return await getJ(f); } catch (e) { return fallback; } };

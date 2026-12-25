@@ -46,12 +46,12 @@ def test_edgar_is_never_named_or_a_person_but_his_work_on_india_stories_counts(c
     pg = edgar_page(ctx_factory, mock); open_people(pg)
     assert pg.locator("#pplwho option").all_inner_texts() == ["Everyone", "Aditi", "Nikita", "Sumit"], "names only, no counts, no Edgar"
     for v in ("tree", "epic", "story", "task"):
-        pg.click(f'[data-pv="{v}"]'); assert "Edgar" not in pg.locator("#v-people").inner_text() and "PROD-9190" not in pg.locator("#v-people").inner_text(), v
+        pg.click(f'[data-pv="{v}"]'); assert "PROD-9190" not in pg.locator("#v-people").inner_text() and "Outside the India team" not in pg.locator("#v-people").inner_text(), v      # 25 Dec 2026: his own story leaves; no label replaces a name
     # Story owner decides (Chetan, 24 Dec 2026; before: Edgar's work was left out everywhere): his sub-task PROD-9122 under Sumit's story counts and is listed,
     # shown as 'Outside the India team', never by name; his own story with no sub-tasks (PROD-9190) leaves, and he is never a person in the picker
     pg.click('[data-pv="tree"]'); assert texts(pg, ".ptr .k, .ps.solo > summary .kk") == ["PROD-9121", "PROD-9122", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"], "his sub-task of an India story counts; his own story is left out"
     assert "2 of 2 tasks" in pg.locator(".ps > summary .pm >> nth=0").inner_text(), "the story counts every sub-task, his too"
-    assert "Outside the India team" in pg.locator("#v-people").inner_text()
+    assert "Edgar" in pg.locator("#v-people").inner_text() and "Outside the India team" not in pg.locator("#v-people").inner_text()      # 25 Dec 2026 (Chetan): the sub-task owner of an India story is shown by name
     assert texts(pg, ".pplstats .stat b")[:3] == ["1 of 2", "1 of 3", "3 of 6"]
 
 
@@ -153,9 +153,9 @@ def test_one_person_sees_only_their_own_tasks_in_every_view(page):
 
 def test_a_story_without_tasks_counts_as_one_task_of_its_owner(page):
     open_people(page, who="Aditi", view="tree")
-    # D19 (25 Dec 2026): a story with no sub-tasks is one row, the story itself, tagged "No sub-tasks"; it still counts as one task of its owner
+    # D19 (25 Dec 2026): a story with no sub-tasks is one row, the story itself, no tag; it still counts as one task of its owner
     assert texts(page, ".ptr .k, .ps.solo > summary .kk") == ["PROD-9122", "PROD-9103"] and "Stories without an epic" in page.locator(".pe > summary .tt").all_inner_texts()
-    solo = page.locator("details.ps.solo", has=page.locator("summary .kk", has_text="PROD-9103")); assert solo.locator("summary .pst.ok").count() == 1 and solo.locator(".nosub").count() == 1
+    solo = page.locator("details.ps.solo", has=page.locator("summary .kk", has_text="PROD-9103")); assert solo.locator("summary .pst.ok").count() == 1 and solo.locator(".nosub").count() == 0
     assert page.locator('.ptr[data-pkey="PROD-9122"] .pst.ok').count() == 1
 
 
@@ -214,18 +214,21 @@ def test_calendar_needs_a_name_and_blocks_weekends(ctx_factory, mock):
 
 def test_clicking_a_day_only_selects_it_and_never_talks_about_unsaved_changes(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock); d = day(pg, "2026-11-17")
-    assert pg.locator("#lvsave").is_disabled() and "Click a day to select it" in pg.locator("#lvsum").inner_text()
-    d.click(); assert sel(pg, "2026-11-17") and not on(pg, "2026-11-17") and "1 day selected" in pg.locator("#lvsum").inner_text() and pg.locator("#lvsave").is_enabled()
-    d.click(); assert not sel(pg, "2026-11-17") and pg.locator("#lvsave").is_disabled(), "clicking again simply unselects"
+    assert pg.locator("#lvsave").is_disabled() and "Click the first day" in pg.locator("#lvsum").inner_text()
+    d.click(); assert sel(pg, "2026-11-17") and not on(pg, "2026-11-17") and "First day: Tue 17 Nov" in pg.locator("#lvsum").inner_text() and pg.locator("#lvsave").is_enabled()
+    d.click(); assert not sel(pg, "2026-11-17") and pg.locator("#lvsave").is_disabled(), "clicking the first day again starts over"
     day(pg, "2026-11-18").click(); day(pg, "2026-11-19").click(); assert "2 days selected" in pg.locator("#lvsum").inner_text()
     pg.click("#lvclear"); assert pg.locator("#lvcal .lvd.sel").count() == 0 and "unsaved" not in pg.locator("#v-leave").inner_text().lower()
     assert [x.strip() for x in pg.locator("#lvedit .lvleg span").all_inner_texts()] == ["On leave", "Selected", "Weekend", "Today"]
 
 
-def test_shift_click_selects_a_range_of_working_days(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock); day(pg, "2026-11-16").click(); day(pg, "2026-11-20").click(modifiers=["Shift"])
-    assert [d for d in ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"] if sel(pg, d)] == ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"]
-    day(pg, "2026-11-23").click(); day(pg, "2026-11-30").click(modifiers=["Shift"]); assert pg.locator("#lvsum").inner_text().startswith("11 days selected"), "5 days of the first week plus the 6 working days from 23 to 30 Nov"
+def test_two_clicks_select_a_range_and_cmd_click_adds_single_days(ctx_factory, mock):
+    """25 Dec 2026 (Chetan): click the first day, then the last day. No mode switch, no From and To fields."""
+    pg = leave_page(ctx_factory, mock); day(pg, "2026-11-16").click(); assert "Click the last day" in pg.locator("#lvsum").inner_text(); day(pg, "2026-11-20").click()
+    assert [d for d in ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"] if sel(pg, d)] == ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"] and pg.locator("#lvsum").inner_text().startswith("5 days selected")
+    day(pg, "2026-11-23").click(modifiers=["Control"]); day(pg, "2026-11-30").click(modifiers=["Shift"]); assert pg.locator("#lvsum").inner_text().startswith("11 days selected"), "5 days of the first week plus the 6 working days from 23 to 30 Nov"
+    day(pg, "2026-11-17").click(); assert pg.locator("#lvsum").inner_text().startswith("First day: Tue 17 Nov") and pg.locator("#lvcal .lvd.sel").count() == 1, "a plain click after a finished range starts a new selection"
+    assert pg.locator("#lvpick, [data-lvpick], #lvfrom, #lvto, #lvaddr").count() == 0, "no mode switch and no From and To fields"
 
 
 def test_selecting_a_saved_day_shows_its_length_and_allows_removal(ctx_factory, mock):

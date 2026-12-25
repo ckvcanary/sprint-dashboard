@@ -118,53 +118,33 @@ def test_r25n1_landscape_header_is_one_row(browser, mock, w, h):
     finally: c.close()
 
 
-# R25-N3, D10, C2: Overall shows each person's work left, time left and verdict near the top, and who is behind pace and why
-def test_r25n3_overall_by_person_list(page):
-    open_bd(page, "overall"); page.wait_for_selector("#bdpeople")
-    assert rect(page, "#bdpeople")["t"] < rect(page, "#daywidgets")["t"]
-    names = page.evaluate("CALC.rs.map(r => r.name)"); rows = page.locator("#bdplist .bdpr")
-    assert rows.count() == len(names)
-    for i, n in enumerate(names):
-        t = rows.nth(i).inner_text(); r = page.evaluate(f"(() => {{ const r = CALC.rs[{i}]; return [f1(r.remain), f1(r.left), r.vd]; }})()")
-        assert n in t and r[0] + " h" in t and r[1] + " h" in t and r[2] in t, (t, r)
-    rows.nth(1).click(); assert page.evaluate("[bdView, bdWho]") == ["person", names[1]]
+# 25 Dec 2026 (Chetan): Burndown Overall is back to the earlier layout: the four widgets first, no Whole team card and no By person list
+def test_r25n3_overall_is_back_to_the_earlier_layout(page):
+    open_bd(page, "overall"); page.wait_for_selector("#daywidgets")
+    assert page.locator("#bdpeople").count() == 0 and page.locator("#bdhero").count() == 0
+    assert rect(page, "#daywidgets")["t"] < rect(page, "#capov")["t"]
 
 
-def test_c2_behind_pace_lists_the_reason(page):
-    open_bd(page, "overall")
-    page.evaluate("(() => { const p = BD.S24.people.Nikita; p.logs = {}; p.burn = {}; renderBd(); })()")
-    b = page.locator("#bdbehind"); assert "Behind pace" in b.inner_text()
-    row = b.locator(".bdbr", has_text="Nikita"); assert row.count() == 1
-    r = page.evaluate("CALC.rs.find(x => x.name === 'Nikita')"); assert r["cl"] in ("warn", "bad")
-    assert ("pace target by now is " + page.evaluate(f"f1({r['exp']})") + " h") in row.inner_text()
-    row.click(); assert page.evaluate("[bdView, bdWho]") == ["person", "Nikita"]
+def test_c2_behind_pace_list_is_gone_from_overall(page):
+    open_bd(page, "overall"); assert page.locator("#bdbehind").count() == 0      # 25 Dec 2026: Overall is back to the earlier layout; pace flags stay in the Per person tables
 
 
-def test_c2_everyone_on_pace_says_so(page):
-    open_bd(page, "overall")
-    if page.evaluate("CALC.rs.every(r => r.cl === 'ok')"): assert "Everyone is on pace" in page.inner_text("#bdbehind")
-    else: assert "Behind pace" in page.inner_text("#bdbehind")
-
-
-# T2: the last two finished sprints' success next to the current one
-def test_t2_last_two_sprints_success(page):
+# T2 (25 Dec 2026): the success card is one plain line; the "Earlier:" line is gone
+def test_t2_success_card_is_one_plain_line(page):
     page.evaluate("BD.S22.success = { committed: 10, closed: 9, soFar: false }; BD.S23.success = { committed: 20, closed: 15, soFar: false };")
-    open_bd(page, "overall"); t = page.inner_text("#prevsucc")
-    assert "Sprint 23" in t and "75%" in t and "Sprint 22" in t and "90%" in t and t.index("Sprint 23") < t.index("Sprint 22"), t
+    open_bd(page, "overall"); assert page.locator("#prevsucc").count() == 0
     assert "3 closed / 6 committed" in page.inner_text("#wsuccess")
-
-
-def test_t2_no_earlier_sprint_no_line(page):
-    page.evaluate("Object.keys(BD).forEach(k => { if (k !== 'S24') BD[k].success = undefined; })"); open_bd(page, "overall")
-    assert page.locator("#prevsucc").count() == 0
+    h = page.evaluate("[...document.querySelectorAll('#wsuccess em')].map(e => [e.scrollWidth <= e.clientWidth + 1, e.getBoundingClientRect().height])")
+    assert h and all(ok for ok, _ in h) and all(x < 24 for _, x in h), h      # one line, never wrapped
 
 
 # T3: the Last refreshed card proves the pull and names the next scheduled pull; a tap opens the Pull log
 def test_t3_refresh_card_proof_and_next_slot(page):
-    t = page.inner_text("#rfpull"); assert "next 6:50 PM" in t, t      # the fixture clock is 4:40 PM IST
+    title = lambda: page.get_attribute("#rfval", "title")      # 25 Dec 2026: the card is the simple old one; the proof and the next timer are in its tooltip
+    assert "next 6:50 PM" in title(), title()      # the fixture clock is 4:40 PM IST
     page.evaluate("RUNS.push({ at: META.refreshedAt, trigger: 'schedule', ok: true, run: '51457293262', src: 'github-schedule' }); showMeta();")
-    assert page.inner_text("#rfpull").startswith("Verified pull") and "ok" in page.get_attribute("#rfpull", "class")
-    page.evaluate("RUNS = RUNS.filter(r => r.at !== META.refreshedAt); showMeta();"); assert "warn" in page.get_attribute("#rfpull", "class")
+    assert "Verified" in title() or "verified" in title().lower() or "run" in title().lower(), title()
+    page.evaluate("RUNS = RUNS.filter(r => r.at !== META.refreshedAt); showMeta();"); assert page.locator("#rfage, #rfpull").count() == 0
     page.click("#rfval"); assert page.evaluate("tab") == "log"
 
 
@@ -204,14 +184,6 @@ def test_d14_now_label_next_to_dot(browser, real, w):
             gap = max(0, l["l"] - d["r"], d["l"] - l["r"]) + max(0, l["t"] - d["b"], d["t"] - l["b"])
             assert gap <= 30, (who, d, l)
     finally: c.close()
-
-
-# D22: a range in another month switches the calendar to the From month
-def test_d22_range_in_another_month_shows_the_from_month(page):
-    page.evaluate("lvMe = 'Nikita'; tab = 'leave'; show();"); page.wait_for_selector("#lvedit")
-    nxt = page.evaluate("(() => { const d = new Date(dUTC(todayIST())); d.setUTCMonth(d.getUTCMonth() + 2, 1); while ([0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); })()")
-    page.click('[data-lvpick="range"]'); page.fill("#lvfrom", nxt); page.dispatch_event("#lvfrom", "change"); page.fill("#lvto", nxt); page.dispatch_event("#lvto", "change"); page.click("#lvaddr")
-    assert page.evaluate("lvMonth") == nxt[:7] and page.evaluate("lvSel") == [nxt]
 
 
 # D32: a tooltip never covers its own (i)
@@ -289,16 +261,13 @@ def test_new02_task_counts_say_what_they_count(page):
     assert "tasks now in Sprint 24" in page.inner_text("#v-people .pplstats")
     page.evaluate("BD.S24.success = { committed: 99, closed: 3, soFar: true }; renderPeople();")
     assert any(r[0] == "Burndown counts" and "3 of 99 tasks committed at the sprint end" in r[1] for r in page.evaluate("SCR.scTask")), page.evaluate("SCR.scTask")
-    page.evaluate("goTab('bd'); bdView = 'overall'; renderBd();"); page.wait_for_selector("#wsuccess"); assert "3 closed / 99 committed at sprint end" in page.inner_text("#wsuccess")
+    page.evaluate("goTab('bd'); bdView = 'overall'; renderBd();"); page.wait_for_selector("#wsuccess"); assert "3 closed / 99 committed so far" in page.inner_text("#wsuccess")
     assert "Scrum counts only the tasks in the sprint now" in page.evaluate("TT.success.p")
 
 
 # NEW-03: the "check this log" flag has a visible mark, a legend and works by tap
-def test_new03_check_flag_visible_and_tappable(ctx_factory, mock):
+def test_new03_a_long_day_is_no_longer_flagged(ctx_factory, mock):
+    """25 Dec 2026 (Chetan): the "N h logged in one day, check this log" flag is removed. A 13 h day shows its hours like any other."""
     pg = phone(ctx_factory, mock, hash_="#/bd")
     pg.evaluate("(() => { const s = BD.S24, wd = workDays(s.win); s.people.Nikita.logs[wd[0]] = 13; selOne = 'S24'; bdView = 'person'; bdWho = 'Team'; renderBd(); })()")
-    c = pg.locator("#dgrid .dgc.chk").first; assert c.count() == 1
-    assert pg.evaluate("getComputedStyle(document.querySelector('#dgrid .dgc.chk'), '::after').content") == '"!"'
-    assert "Check this log" in pg.inner_text("#dgridchk")
-    c.scroll_into_view_if_needed(); pg.wait_for_timeout(250); b = c.bounding_box(); pg.touchscreen.tap(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2); pg.wait_for_selector(".dgtip:not([hidden])", timeout=3000)
-    assert pg.locator(".dgtip").is_visible() and "13 h logged in one day" in pg.inner_text(".dgtip")
+    assert pg.locator("#dgrid .dgc.chk").count() == 0 and "in one day" not in pg.inner_text("#dgrid") and "Check this log" not in pg.inner_text("#v-bd")

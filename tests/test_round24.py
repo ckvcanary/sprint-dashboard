@@ -127,18 +127,17 @@ def test_coverage_pages_have_labelled_filters_that_work(page, t):
 # ---------- 8. leave ranges
 def test_leave_range_mode_selects_every_working_day_between_two_clicks(page):
     go(page, "leave", "lvMe = 'Chetan'; lvMonth = todayIST().slice(0, 7); lvSel = []; renderLeave();")
-    page.click('[data-lvpick="range"]'); days = page.evaluate("[...document.querySelectorAll('#lvcal .lvd[data-d]:not([disabled])')].map(b => b.dataset.d)")
+    days = page.evaluate("[...document.querySelectorAll('#lvcal .lvd[data-d]:not([disabled])')].map(b => b.dataset.d)")
     a, b = days[0], days[min(6, len(days) - 1)]
-    page.click(f'#lvcal [data-d="{a}"]'); assert "Now click the last day" in page.inner_text("#lvsum")
+    page.click(f'#lvcal [data-d="{a}"]'); assert "Click the last day" in page.inner_text("#lvsum")
     page.click(f'#lvcal [data-d="{b}"]'); sel = page.evaluate("lvSel.slice().sort()")
     want = page.evaluate(f"lvRange('{a}', '{b}')"); assert sel == want and all(page.evaluate(f"new Date('{d}T00:00Z').getUTCDay()") not in (0, 6) for d in sel)
 
 
-def test_leave_from_to_inputs_select_the_range(page):
-    go(page, "leave", "lvMe = 'Chetan'; lvSel = []; lvPick = 'range'; renderLeave();")      # From and To show in Date range mode only (PH-13)
-    t = page.evaluate("todayIST()"); d1 = page.evaluate(f"dStr(dUTC('{t}') + 7 * 864e5)"); d2 = page.evaluate(f"dStr(dUTC('{t}') + 13 * 864e5)")
-    page.fill("#lvfrom", d1); page.dispatch_event("#lvfrom", "change"); page.fill("#lvto", d2); page.dispatch_event("#lvto", "change")
-    page.click("#lvaddr"); assert page.evaluate("lvSel.slice().sort()") == page.evaluate(f"lvRange('{d1}', '{d2}')")
+def test_leave_has_no_from_to_fields_and_one_toolbar_of_equal_controls(page):
+    go(page, "leave", "lvMe = 'Chetan'; lvSel = []; renderLeave();")
+    assert page.locator("#lvfrom, #lvto, #lvaddr, [data-lvpick]").count() == 0
+    h = page.evaluate("[...document.querySelectorAll('#lvedit .lvbar .btn, #lvedit .lvbar .seg')].map(e => Math.round(e.getBoundingClientRect().height))"); assert h and max(h) - min(h) <= 1, h
 
 
 # ---------- 9. Pull log run link
@@ -228,7 +227,7 @@ def test_a_back_dated_log_changes_that_earlier_day(page):
 
 def test_hover_card_says_when_the_point_is(page):
     open_bd(page); t = hover_slot(page, 1)
-    tl = t.lower(); assert "at the end of" in tl or "now, as of the" in tl or "has not happened yet" in tl, t
+    tl = t.lower(); assert "after every log dated up to" in tl or "now, as of the" in tl or "has not happened yet" in tl, t
     assert "end of that day" in page.evaluate("TT.remaining.p")
 
 

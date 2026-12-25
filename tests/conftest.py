@@ -58,6 +58,12 @@ def ctx_factory(browser, mock):
                 return fn(sel, *a, **k)
             return go
         pg.click, pg.tap = via_more(_click), via_more(_tap)
+        _sel = pg.select_option      # the Filter popover (Technical documents, Story points, Time logging) holds these selects: open it first, as a person does (25 Dec 2026)
+        def sel_in_filter(selector, *a, **k):
+            if isinstance(selector, str) and selector in ("#cvwho", "#cvf", "#cvlvl", "#cvst", "#cvform") and pg.evaluate("(() => { const p = document.getElementById('cvpop'); return !!p && p.hidden; })()"):
+                pg.evaluate("document.getElementById('cvfb').click()")
+            return _sel(selector, *a, **k)
+        pg.select_option = sel_in_filter
         made.append(c); return pg
     mock.reset()
     yield make

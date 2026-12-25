@@ -26,9 +26,9 @@ def test_band_labels_slim_and_same_style(ctx_factory, mock, w, h):
     assert ok, "a band caption spills outside its band"
 
 
-def test_pinned_day_is_light_blue_and_labelled(page):
-    open_bd(page); click_slot(page, 4); page.wait_for_selector("#dayd:not([hidden])")
-    assert page.get_attribute("#guide", "fill") == "var(--blue)" and page.locator("#guidelbl").get_attribute("visibility") == "visible"
+def test_pinned_day_is_light_green_and_labelled(page):
+    open_bd(page); click_slot(page, 4); page.wait_for_selector("#dayd:not([hidden])")      # 25 Dec 2026 (Chetan): the clicked day keeps a light green shade; a hover is blue
+    assert page.get_attribute("#guidepin", "fill") == "var(--green)" and page.get_attribute("#guidepin", "visibility") == "visible" and page.locator("#guidelbl").get_attribute("visibility") == "visible"
     assert "CURRENTLY" in page.locator("#guidelbl").text_content().upper() and "OPEN" in page.locator("#guidelbl").text_content().upper()
     import re
     bg = page.evaluate("() => getComputedStyle(document.querySelector('#dayd')).backgroundColor")
@@ -41,7 +41,8 @@ def test_status_box_open_and_closed_tabs(page):
     open_bd(page)
     html = page.evaluate("() => jiraPop()")
     assert "Counted as open" in html and "Counted as closed" in html and ">Statuses<" not in html
-    assert html.count("Technical Review") >= 1 and "In Documentation" in html      # both are open statuses for sub-tasks
+    used = page.evaluate("() => [...new Set(D.stories.flatMap(s => s.tasks.concat([s])).map(x => x.s))]")      # 25 Dec 2026: the open list names only statuses in use today; Technical Review and In Documentation are open when a ticket is in them
+    for st in ("Technical Review", "In Documentation"): assert (st in html) == (st in used), st
     page.evaluate("() => { jiraTab = 'closed'; }"); closed = page.evaluate("() => jiraPop()")
     assert "Deployed to Prod" in closed and "In Documentation" not in closed.split("ttnote")[0].split("Sub-task")[-1]
     page.evaluate("() => { jiraTab = 'open'; }")
@@ -135,3 +136,12 @@ def test_open_label_never_overlaps_caption_or_line(page, slot):
     r = page.evaluate("""() => { const l = document.querySelector('#guidelbl').getBoundingClientRect(); const out = [];
       document.querySelectorAll('#cw svg g.bnd text').forEach(t => { const b = t.getBoundingClientRect(); if (!(b.right < l.left || b.left > l.right || b.bottom < l.top || b.top > l.bottom)) out.push(t.textContent); }); return out; }""")
     assert not r, r      # the label does not sit on a band caption
+
+
+def test_the_clicked_day_keeps_its_shade_while_another_day_is_hovered(page):
+    open_bd(page); click_slot(page, 4); page.wait_for_selector("#dayd:not([hidden])")
+    pin = page.evaluate("[document.getElementById('guidepin').getAttribute('x'), document.getElementById('guidepin').getAttribute('width')]")
+    box = page.locator("#cw svg").bounding_box(); page.mouse.move(box["x"] + box["width"] * .2, box["y"] + box["height"] * .4); page.wait_for_timeout(250)
+    now = page.evaluate("[document.getElementById('guidepin').getAttribute('x'), document.getElementById('guidepin').getAttribute('width'), document.getElementById('guidepin').getAttribute('visibility'), document.getElementById('guide').getAttribute('fill'), document.getElementById('guide').getAttribute('x')]")
+    assert now[:2] == pin and now[2] == "visible" and now[3] == "var(--blue)" and now[4] != pin[0], (pin, now)
+    page.click("[data-dayclose]"); assert page.get_attribute("#guidepin", "visibility") == "hidden"

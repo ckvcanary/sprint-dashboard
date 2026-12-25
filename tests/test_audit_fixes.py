@@ -459,8 +459,8 @@ def test_sc12_estimate_tile_has_a_calculation_and_a_person_outside_capacity_has_
     page.evaluate("() => { D.stories.find(x => x.key === 'PROD-9101').tasks.push({ key: 'PROD-9190', t: 'Outside help', a: 'Robert', h: 8, s: 'In Progress', ty: 'Sub-task' }); ingest(); }")
     _scrum(page, "Everyone", "task"); card = " ".join(page.locator("#v-people .pplstats .stat").last.inner_text().split())
     assert "+ 8 h not counted in team capacity" in card, card
-    assert "Robert" not in page.evaluate("[...document.querySelectorAll('#pplwho option')].map(o => o.value)") and "Robert" not in page.inner_text("#v-people")
-    assert "Outside the India team" in page.inner_text("#v-people")
+    assert "Robert" not in page.evaluate("[...document.querySelectorAll('#pplwho option')].map(o => o.value)")      # never a person in the picker
+    assert "Outside the India team" not in page.inner_text("#v-people")      # 25 Dec 2026 (Chetan): the label is gone; a sub-task of an India story shows its owner's name like any other
     # an India member who is not on the sprint's capacity list (Chetan in Sprint 24) still gets no bar and no capacity
     page.evaluate("() => { D.stories.find(x => x.key === 'PROD-9101').tasks.push({ key: 'PROD-9191', t: 'Review the flow', a: 'Chetan', h: 4, s: 'In Progress', ty: 'Sub-task' }); ingest(); }")
     _scrum(page, "Chetan", "task"); card = " ".join(page.locator("#v-people .pplstats .stat").last.inner_text().split())

@@ -13,7 +13,7 @@
 const blob = require("@vercel/blob");
 const ORIGINS = ["https://ckvcanary.github.io", "https://sprint-dashboard-umber.vercel.app"];
 const FILES = ["map.json", "burndown.json", "meta.json", "runs.json", "leave.json", "backlog.json", "backlog_notes.json", "board_memory.json", "story_coverage.json", "tech_docs.json", "bundle"];
-const POINTER = "data/pointer.json", LEAVE = "data/leave.json", BUNDLE_RE = /^data\/bundle\/[A-Za-z0-9_-]{6,80}\.json$/;
+const POINTER = "data/pointer.json", LEAVE = "data/leave.json", NOTES = "data/backlog_notes.json", BUNDLE_RE = /^data\/bundle\/[A-Za-z0-9_-]{6,80}\.json$/;
 const MAX_BYTES = 4000000, TIMEOUT_MS = 8000;      // a Vercel function answers at most 4.5 MB; a slow store is given up after 8 s (the page then reads the site's copy)
 const sameSite = req => { const sf = req.headers["sec-fetch-site"]; return sf === "same-origin" || sf === "same-site"; };
 const query = req => { try { return Object.fromEntries(new URL(req.url || "/", "http://x").searchParams); } catch (e) { return {}; } };
@@ -55,6 +55,7 @@ module.exports = async (req, res) => {
   if (typeof f !== "string" || !FILES.includes(f)) return res.status(400).json({ state: "refused", detail: "Unknown file" });
   res.setHeader("X-Data-Source", "blob");
   try {
+    if (f === "backlog_notes.json") { const nt = await readJson(NOTES, !fresh); if (nt) return send(res, 200, nt); }      // a saved reason is read from its own file; with none saved, the copy inside the latest pull answers below
     if (f === "leave.json") { const lv = await readJson(LEAVE, !fresh); return lv ? send(res, 200, lv) : res.status(404).json({ state: "missing" }); }
     if (f === "bundle" && q.b != null) {      // an exact bundle: no pointer read, and cached at the edge for good
       if (!BUNDLE_RE.test(String(q.b))) return res.status(400).json({ state: "refused", detail: "Bad bundle" });

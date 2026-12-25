@@ -81,15 +81,18 @@ def test_closed_lists_in_the_page_are_the_ones_the_data_script_uses(page):
     assert "Technical Review" not in R.TASK_DONE and "In Documentation" not in R.TASK_DONE and "Done" in R.STORY_DONE and "Technical Review" not in R.STORY_DONE      # Technical Review and In Documentation never close anything; a story closes at Done or Deployed
 
 
-def test_open_and_closed_lists_never_share_or_lose_a_status(page):
+def test_open_and_closed_lists_never_share_a_status_and_name_only_statuses_in_use(page):
+    """25 Dec 2026 (Chetan): the open list names only statuses a ticket of that level is in today, never a workflow status nobody uses."""
     L = lists(page); o = dict(L["open"]); c = dict(L["closed"])
-    for typ, full, closed in (("Epic", L["ST_EPIC"], L["EPIC_CLOSED"]), ("User story", L["ST_STORY"], L["STORY_CLOSED"])):
-        assert not set(o[typ]) & set(c[typ]), typ
-        assert set(o[typ]) | (set(c[typ]) & set(full)) == set(full), (typ, o[typ], c[typ], full)      # every status of the workflow is either open or closed
-    sub = [k for k in o if k.startswith("Sub-task")][0]; bug = o["Bug sub-task"]; task_closed = c[[k for k in c if k.startswith("Sub-task")][0]]
-    assert not set(o[sub]) & set(task_closed) and not set(bug) & set(task_closed)
-    assert set(o[sub]) | (set(task_closed) & set(L["ST_STORY"])) == set(L["ST_STORY"]) and set(bug) | (set(task_closed) & set(L["ST_BUG"])) == set(L["ST_BUG"])
-    assert "Technical Review" in o[sub] and "In Documentation" in o[sub] and "Technical Review" not in task_closed      # open in the list: Technical Review never closes
+    used = page.evaluate("() => { const f = a => [...new Set(a.map(x => x.s).filter(Boolean))], tk = D.stories.flatMap(s => s.tasks), bug = tk.filter(t => t.ty === 'Bug sub-task'), sub = tk.filter(t => t.ty !== 'Bug sub-task').concat(D.stories.filter(s => !s.tasks.length)); return { Epic: f(D.epics), 'User story': f(D.stories), sub: f(sub), bug: f(bug) }; }")
+    for typ, closed in (("Epic", L["EPIC_CLOSED"]), ("User story", L["STORY_CLOSED"])):
+        assert not set(o.get(typ, [])) & set(c[typ]), typ
+        assert set(o.get(typ, [])) <= set(used[typ]), (typ, o.get(typ), used[typ])
+    sub = [k for k in o if k.startswith("Sub-task")]; task_closed = c[[k for k in c if k.startswith("Sub-task")][0]]
+    if sub: assert not set(o[sub[0]]) & set(task_closed) and set(o[sub[0]]) <= set(used["sub"]), (o[sub[0]], used["sub"])
+    if "Bug sub-task" in o: assert not set(o["Bug sub-task"]) & set(task_closed) and set(o["Bug sub-task"]) <= set(used["bug"])
+    flat = set(x for v in o.values() for x in v)
+    assert not flat & {"Spec_Completed", "Ready for Development", "New", "Triaged", "Reopened", "Verified", "ACTIVE", "Duplicate", "Won't Fix"} or flat <= set(sum(used.values(), []))
 
 
 def test_every_status_in_the_data_is_one_the_info_boxes_know(page):

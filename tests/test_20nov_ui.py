@@ -143,7 +143,9 @@ def test_now_label_finds_a_free_spot_in_awkward_places(page):
       return { out, box }; }""")
     for o in r["out"]:
         l, t, rr, b = o["rect"]; assert l >= 60 - 2 and rr <= 1000 - 16 + 8 and t >= 16 and b <= 16 + 238, o      # inside the plot, never on the axis text below it
-    low = r["out"][0]; assert low["rect"][3] <= 16 + 238 - 1 and low["h"] == 0, low      # the case from the screenshot: a dot low on the right edge
+    low = r["out"][0]; l, t, rr, b = low["rect"]; dx, dy = low["at"]
+    gap = max(0, l - (dx + 5), (dx - 5) - rr) + max(0, t - (dy + 5), (dy - 5) - b)
+    assert low["rect"][3] <= 16 + 238 - 1 and (low["h"] == 0 and gap <= 28 or gap <= 28), low      # the case from the screenshot: a dot low on the right edge; since 25 Dec the label stays within 30 px of the dot (its halo keeps it readable over a line)
 
 
 @pytest.mark.parametrize("w,h", [(1440, 900), (1024, 768), (390, 844)])
