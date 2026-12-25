@@ -21,8 +21,15 @@ def test_the_page_never_uses_an_invented_name(page):
 
 def test_accounts_and_renewal_use_real_terms_and_say_who_owns_what(page):
     open_how(page); page.click("summary:has-text('Accounts and renewal')"); t = page.locator(".hw").inner_text()
-    for w in ["GitHub Actions schedule", "cron-job.org timer", "cron-job.org: dashboard owner", "Atlassian API token", "GitHub token, Refresh button", "GitHub token, publishing", "12 Nov 2027", "ckvcanary", "chetan-3565", "No expiry", "Lets the Vercel refresh relay start a GitHub Actions run", "Lets the pull read Jira tickets and time logs", "Lets the dashboard owner publish changes to the GitHub repository"]: assert w in t, w
-    assert "Jira API token" not in t and "WHAT IT DOES" in t.upper()
+    for w in ["GitHub Actions schedule", "cron-job.org timer", "cron-job.org: dashboard owner", "JIRA_TOKEN, Vercel setting", "JIRA_TOKEN, GitHub secret", "GH_TOKEN", "GROQ_API_KEY", "CF_ACCOUNT_ID and CF_API_TOKEN", "BLOB_READ_WRITE_TOKEN", "KV_REST_API_TOKEN", "GEMINI_API_KEY", "ckvcanary", "chetan-3565", "No expiry", "Not recorded", "24 Dec 2027", "12 Nov 2027"]: assert w in t, w
+    assert "WHAT IT DOES" in t.upper() and "STORED IN" in t.upper() and "Next renewal:" in t, "26 Dec 2026: every account and secret setting by name, never a value"
+
+
+def test_the_accounts_list_never_holds_a_secret_value_and_marks_dates_that_are_soon(page):
+    open_how(page); import re
+    src = page.evaluate("JSON.stringify(ACCOUNTS)"); assert not re.search(r"(gsk_|ghp_|github_pat_|AKIA|eyJ|sk-[A-Za-z0-9]{10})", src), "names only"
+    page.evaluate("ACCOUNTS[0][1][0][4] = dStr(dUTC(todayIST()) + 10 * 864e5); renderHow();"); page.click("summary:has-text('Accounts and renewal')")
+    assert "Due in 10 days" in page.inner_text(".acct") and page.locator(".accsoon.hot").count() == 1
 
 
 def test_info_boxes_use_the_hover_card_colours_and_stand_apart_from_the_page(ctx_factory, mock):

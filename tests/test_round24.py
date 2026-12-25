@@ -161,9 +161,8 @@ def test_backlog_shows_seven_columns_and_details_on_expand(page):
 # ---------- 11. How it works shows each fact once
 def test_how_it_works_has_no_repeated_flows(page):
     go(page, "how")
-    assert page.locator("#hwfiles, #hwadd, #hwgen, #hwleave, #hwblob, .hxfb").count() == 0
-    order = page.evaluate("[...document.querySelectorAll('#v-how .hxs')].map(s => s.id)"); assert order[0] == "hwrules", order
-    txt = page.inner_text("#v-how"); assert txt.count("Private, in Mumbai") == 1
+    assert page.locator("#hwadd, #hwgen, #hwblob, .hxfb").count() == 0
+    for i in ("hwdata", "hwfiles", "hwrules", "hwleave"): assert page.locator("#" + i).count() == 1, i      # each short flow appears once (26 Dec 2026: the simple page again)
 
 
 # ---------- 12. retrospective progress

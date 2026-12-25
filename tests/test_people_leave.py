@@ -256,25 +256,25 @@ def test_no_blue_anywhere_on_the_calendar_and_selection_is_a_dark_outline_over_a
     blue = pg.evaluate("(() => { const e = document.createElement('i'); e.style.color = 'var(--blue)'; document.body.appendChild(e); const v = getComputedStyle(e).color; e.remove(); return v; })()")
     ink = pg.evaluate("(() => { const e = document.createElement('i'); e.style.color = 'var(--ink)'; document.body.appendChild(e); const v = getComputedStyle(e).color; e.remove(); return v; })()")
     amber = pg.evaluate("(() => { const e = document.createElement('i'); e.style.color = 'var(--amber)'; document.body.appendChild(e); const v = getComputedStyle(e).color; e.remove(); return v; })()")
-    st = pg.evaluate("[...document.querySelectorAll('#lvcal .lvd[data-d]')].map(e => { const c = getComputedStyle(e); return [e.dataset.d, c.borderTopColor, c.outlineColor, c.outlineStyle, c.boxShadow, c.color]; })")
-    assert all(blue not in (x[1], x[2], x[4], x[5]) and "rgb(25, 103, 210)" not in x[4] for x in st), "no blue border, outline, shadow or text on any day"
+    st = pg.evaluate("[...document.querySelectorAll('#lvcal .lvd[data-d]')].map(e => { const c = getComputedStyle(e); return [e.dataset.d, c.borderTopColor, c.outlineColor, c.outlineStyle, c.boxShadow, c.color, e.classList.contains('today')]; })")
+    assert all(blue not in (x[1], x[2], x[4], x[5]) and "rgb(25, 103, 210)" not in x[4] for x in st if not x[6]), "no blue border, outline, shadow or text on any day except today's ring (26 Dec 2026)"
     saved_sel = next(x for x in st if x[0] == "2026-11-13"); plain_sel = next(x for x in st if x[0] == "2026-11-17")
     assert saved_sel[1] == amber and saved_sel[2] == ink and saved_sel[3] == "solid", "saved and selected: amber border with a dark outline"
     assert plain_sel[2] == ink and plain_sel[1] != amber
-    today = pg.evaluate("[...document.querySelectorAll('#lvcal .lvd.today')].map(e => getComputedStyle(e).boxShadow)"); assert all(t == "none" for t in today)
+    today = pg.evaluate("[...document.querySelectorAll('#lvcal .lvd.today')].map(e => getComputedStyle(e).boxShadow)"); assert all(t != "none" for t in today), "today is a ring (26 Dec 2026), never a fill"
 
 
-def test_today_has_a_bluish_background_and_the_legend_says_so(ctx_factory, mock):
+def test_today_is_a_ring_and_a_dot_and_the_legend_says_so(ctx_factory, mock):
+    """26 Dec 2026 (Chetan): today is never a fill. A ring and a dot mark it; the cell keeps whatever leave or plain fill it has."""
     for scheme in ("light", "dark"):
         pg = leave_page(ctx_factory, mock, saved={}, who="Sumit"); pg.emulate_media(color_scheme=scheme); t = day(pg, "2026-11-13"); plain = day(pg, "2026-11-12")
         css = lambda loc, prop: loc.evaluate(f"e => getComputedStyle(e).{prop}")
-        rgb = lambda c: [int(x) for x in re.findall(r"\d+", c)[:3]]
-        bg = rgb(css(t, "backgroundColor")); assert bg != rgb(css(plain, "backgroundColor")) and bg[2] > bg[0] + 20, (scheme, bg, "blue is the strongest channel")
-        assert t.evaluate("e => getComputedStyle(e.querySelector('.n'), '::after').content") in ("none", "normal"), "no dot"
-        assert int(css(t.locator(".n"), "fontWeight")) >= 700 and css(t, "boxShadow") == "none"
+        assert css(t, "backgroundColor") == css(plain, "backgroundColor"), (scheme, "no fill of its own")
+        assert css(t, "boxShadow") != "none" and t.evaluate("e => getComputedStyle(e.querySelector('.n'), '::after').content") not in ("none", "normal"), "a ring and a dot"
+        assert int(css(t.locator(".n"), "fontWeight")) >= 700
         assert [x.strip() for x in pg.locator("#lvedit .lvleg span").all_inner_texts()] == ["On leave", "Selected", "Weekend", "Today"] and "Part days" not in pg.locator("#lvedit").inner_text()
-        sw = pg.locator("#lvedit .lvleg i.td"); assert rgb(css(sw, "backgroundColor")) == bg, "the legend swatch is the same blue"
-    t.click(); assert sel(pg, "2026-11-13"), "a selected today keeps its blue and gets the outline"
+        sw = pg.locator("#lvedit .lvleg i.td"); assert css(sw, "boxShadow") != "none", "the legend swatch is the ring"
+    t.click(); assert sel(pg, "2026-11-13"), "a selected today keeps its ring and gets the outline"
 
 
 def test_weekends_have_their_own_contrasting_tint_that_is_not_grey_orange_or_blue(ctx_factory, mock):

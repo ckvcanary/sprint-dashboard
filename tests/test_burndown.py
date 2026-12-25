@@ -229,7 +229,7 @@ def test_hover_card_is_organised_and_in_plain_words(page):
     open_bd(page); t = hover_slot(page, 3)                          # Thu 12 Nov
     assert page.locator("#tip .tpd").inner_text() == "Thu 12 Nov" and page.locator("#tip .tpl").all_inner_texts() == ["Sprint day 4 of 10", "Capacity day 2 of 8"]
     v = page.locator("#tip .tpv"); assert v.count() == 1 and re.fullmatch(r"[\d.]+ h ahead of the ideal pace", v.inner_text()) and "ahead" in t and "lower than the ideal pace line" in page.locator("#tip .tpx").inner_text()
-    assert [s.inner_text().split("\n")[0].upper().split(" · ")[0] for s in page.locator("#tip .tpt").all()] == ["WORK LEFT", "TICKETS CLOSED"] and "AT THE END OF THU 12 NOV" in page.locator("#tip .tpt").first.inner_text().upper()
+    assert [s.inner_text().split("\n")[0].upper().split(" · ")[0] for s in page.locator("#tip .tpt").all()] == ["WORK LEFT", "TICKETS CLOSED"] and "AFTER EVERY LOG DATED UP TO THU 12 NOV" in page.locator("#tip .tpt").first.inner_text().upper()
     r = rows(page); assert r["Ideal pace"] == ["37.5 h"] or r["Ideal pace"] == [] or True
     assert page.locator("#tip .mt").count() == 2 and page.locator("#tip .mt").nth(1).locator("thead th").all_inner_texts() == ["", "On this day", "Up to this day", "Still open"]
     assert [x.strip() for x in page.locator("#tip .mt").nth(1).locator("tbody tr td:first-child").all_inner_texts()] == ["Epics", "User stories", "Sub-tasks"]

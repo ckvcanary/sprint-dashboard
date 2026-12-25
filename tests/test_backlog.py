@@ -206,7 +206,7 @@ def test_the_heading_explains_what_counts_as_backlog(ctx_factory, mock):
     r = pg.evaluate("(() => { const h = document.querySelector('#v-backlog h2.pgtitle'), b = h.querySelector('.ibtn'), w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.textContent.trim() === 'Backlog') break; const rg = document.createRange(); rg.selectNodeContents(n); const t = rg.getBoundingClientRect(), x = b.getBoundingClientRect(); return [x.left - t.right, Math.abs((x.top + x.bottom) / 2 - (t.top + t.bottom) / 2)]; })()")
     assert 0 <= r[0] <= 16 and r[1] <= 4, ("the (i) sits next to the heading", r)
     b.hover(); pg.wait_for_timeout(250); tt = pg.evaluate("document.querySelector('.tt.ttc').innerText")
-    assert "no active or coming sprint" in tt and "left a sprint unfinished" in tt and "Where now: Backlog" in tt and "Read." not in tt and "Trace" not in tt, tt      # short box; the pull steps live on How it works (D04)
+    assert "Taken out of it, unfinished" in tt and "Still has open work?" in tt and "Listed here, with the sprint it left" in tt and "Read at every pull" in tt and "Trace" not in tt, tt      # 26 Dec 2026: the box is a picture (two short flows), not a list of rules
 
 
 def test_a_removal_from_a_sprint_jira_still_calls_future_counts_once_its_start_date_has_passed(monkeypatch, tmp_path):

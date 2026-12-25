@@ -1110,17 +1110,17 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .lvd .o{position:absolute;right:6px;top:6px;font:600 10px var(--sans);color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 6px;line-height:15px}
 .lvd:hover:not(:disabled){background:var(--soft)}
 .lvd:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.lvd:disabled{background:var(--soft);color:var(--faint);cursor:default;border-style:dashed}.lvd.we:disabled{background:var(--wkBg);color:var(--wkInk);border-color:var(--wkLine)}.lvd.today:disabled{background:var(--todayBg);color:var(--ink)}
+.lvd:disabled{background:var(--soft);color:var(--faint);cursor:default;border-style:dashed}.lvd.we:disabled{background:var(--wkBg);color:var(--wkInk);border-color:var(--wkLine)}.lvd.today:disabled{color:var(--ink)}
 .lvd.pad{visibility:hidden}
 @media (max-width:720px){.lvd .o{top:auto;bottom:4px;right:4px;padding:0;min-width:14px;height:14px;line-height:12px;text-align:center;font-size:9px}.lvd .h{font-size:10px}.lvd{padding:4px 5px}}
 
 .lvd.we{background:var(--wkBg);border-color:var(--wkLine);color:var(--wkInk)}
-.lvd.today{background:var(--todayBg);border-color:var(--todayLine)}.lvd.today .n{font-weight:700}.lvd.today:hover:not(:disabled){background:var(--todayBg2)}
+.lvd.today{box-shadow:inset 0 0 0 2px var(--blue)}.lvd.today .n{font-weight:700}.lvd.today .n::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--blue);vertical-align:middle}      /* 26 Dec 2026 (Chetan): today is a ring and a dot, never a fill, so it can never hide leave */
 .lvd.sel{outline:2px solid var(--ink);outline-offset:-2px}
 
 .lvd.on,.lvd.oth{background:var(--orBg);border-color:var(--amber);color:var(--orInk)}.lvd.on .o,.lvd.oth .o{background:var(--amber);border-color:var(--amber);color:var(--bg)}
 .lvleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:12px 0 0}.lvleg span{display:inline-flex;align-items:center;gap:6px}.lvleg i{width:12px;height:12px;border-radius:4px;border:1px solid var(--lineStrong)}
-.lvleg i.on{background:var(--orBg);border-color:var(--amber)}.lvleg i.td,.lvleg i.tdy{background:var(--todayBg);border-color:var(--todayLine)}.lvleg i.wk,.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine)}.lvleg i.sel{border:2px solid var(--ink)}
+.lvleg i.on{background:var(--orBg);border-color:var(--amber)}.lvleg i.td,.lvleg i.tdy{background:transparent;border-color:transparent;box-shadow:inset 0 0 0 2px var(--blue)}.lvleg i.wk,.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine)}.lvleg i.sel{border:2px solid var(--ink)}
 .lvdet{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.lvsum{font:500 14px var(--sans);margin:0 0 12px}.lvctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.lvctl .seg{margin:0}.lvhrs{display:block}.lvhrs input{min-width:0;width:120px}
 .lvwarn{color:var(--red);font-size:13px}.lvconf{color:var(--muted);font-size:13px}
 #lvedit .ctl:focus,#lvedit .ctl:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -1137,7 +1137,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .tmd.we{background:var(--wkBg);color:var(--wkInk)}.tmd.tdy{background:var(--todayBg);color:var(--ink);box-shadow:inset 0 -2px 0 var(--blue)}
 
 .tmc{height:34px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
-.tmc.we{background:var(--wkBg);border-color:var(--wkLine)}.tmc.tdy{background:var(--todayBg);border-color:var(--todayLine)}
+.tmc.we{background:var(--wkBg);border-color:var(--wkLine)}.tmc.tdy{box-shadow:inset 0 0 0 2px var(--blue)}
 .tmc.on{background:var(--amber);border-color:var(--amber)}
 .tmc.part{background:repeating-linear-gradient(135deg,var(--amberBg) 0 4px,color-mix(in srgb,var(--amber) 55%,var(--amberBg)) 4px 8px);border-color:var(--amber)}
 .lvleg i.part{background:repeating-linear-gradient(135deg,var(--amberBg) 0 3px,color-mix(in srgb,var(--amber) 55%,var(--amberBg)) 3px 6px);border-color:var(--amber)}.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine);border-style:solid}
@@ -1992,7 +1992,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 /* ===== Retrospectives (25 Dec 2026): equal-height controls, a quiet tag, a calm progress bar ===== */
 .rtup .ctl,.rtup .rtdrop,.rtup .btn{height:40px;min-height:40px;box-sizing:border-box}.rtup .rtdrop{padding:0 14px}
 @media (max-width:720px){.rtup .ctl,.rtup .rtdrop,.rtup .btn{height:44px;min-height:44px}}
-.rttag{margin-left:10px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font:600 10.5px var(--sans);letter-spacing:.07em;text-transform:uppercase;vertical-align:middle}
+.rttag{margin-left:10px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;vertical-align:middle}
 .rttag.up{background:var(--soft);color:var(--muted)}
 .rtgbar{height:6px;background:var(--track)}.rtgbar i{background:var(--blue);transition:width .6s ease}.rtgbar i::after{display:none}
 .rtgmeta{font-variant-numeric:tabular-nums}
@@ -2025,6 +2025,25 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .bkedr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}.bkedr .btn,.bkedr .ctl{height:40px;min-height:40px;box-sizing:border-box}.bkedr .bkedw{min-width:170px}.bkedr .bkcnt{margin-left:auto;color:var(--muted);font-size:12px;align-self:center;font-variant-numeric:tabular-nums}
 .bkednote{min-height:18px;color:var(--red);font-size:13px}
 @media (max-width:720px){.bkedr .btn,.bkedr .ctl{height:44px;min-height:44px}.bkedr .bkedw{flex:1 1 100%}}
+
+.chipg .runl{position:relative}.chipg .runl::after{content:"";position:absolute;left:0;right:0;top:-11px;bottom:-11px}      /* an invisible 44 px touch area, like the other compact controls */
+
+:root{--logged:#7c5cd6}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--logged:#b4a0f5}}:root[data-theme="dark"]{--logged:#b4a0f5}:root[data-theme="light"]{--logged:#7c5cd6}      /* time logged: violet, 3:1 or better against both surfaces; green stays Capacity */
+
+/* ===== Backlog flowchart (26 Dec 2026): soft cards, thin arrows, level colours only ===== */
+.bkfl{display:grid;gap:12px}.bklane{display:grid;gap:6px;justify-items:stretch;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.bkln{font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.bknd{display:block;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:500 13px/1.35 var(--sans)}
+.bknd.s{background:var(--story);border-color:var(--storyLine);color:var(--storyInk)}.bknd.t{background:var(--task);border-color:var(--taskLine);color:var(--taskInk)}.bknd.q{background:var(--bg);border-style:dashed;font-weight:600}.bknd.mute{color:var(--muted)}.bknd.ok{font-weight:600}
+.bkar{display:grid;place-items:center;height:16px;color:var(--muted)}.bkar svg{width:12px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bkbr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bkbr>div{display:grid;gap:4px;justify-items:stretch}.bkyn{justify-self:center;font:700 11px var(--sans);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-top:-2px}
+.bkchips{display:flex;flex-wrap:wrap;gap:6px}.bkchips span{padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font:500 12px var(--sans)}
+.bkf{width:min(400px,100%)}@media (max-width:420px){.bkbr{grid-template-columns:1fr}}
+#hwbacklog .bkfl{max-width:520px}
+
+.acct .accg th{background:var(--soft);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px}
+.accsoon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--amberBg);color:var(--amber);font:600 11px var(--sans)}.accsoon.hot{background:var(--redBg);color:var(--red)}
+.accnext{margin:0 0 10px;color:var(--muted);font-size:13px}
 </style>
 
 <script>
@@ -2544,19 +2563,18 @@ function renderCap() {
   if (!hasDates(selOne)) { $('#v-cap').innerHTML = pageTitle('Capacity') + noDatesMsg(selOne, 'capacity'); return; }
   const by = {}, cnt = {}, noE = {}, nst = {}; D.stories.filter(s => s.sprint === selOne).forEach(s => (s.tasks.length ? s.tasks : [{ a: s.a, h: s.own, st: 1 }]).forEach(t => { by[t.a] = (by[t.a] || 0) + (t.h || 0); cnt[t.a] = (cnt[t.a] || 0) + 1; if (!(t.h > 0)) noE[t.a] = (noE[t.a] || 0) + 1; if (t.st) nst[t.a] = (nst[t.a] || 0) + 1; }));
   const names = capPeople(selOne, by);
-  const rows = names.map(n => { const lv = leaveInSprint(n, selOne); return { n, h: by[n] || 0, lv, cap: Math.max(0, CAP - lv) }; });
+  const lgOf = n => { const p = ((BD[selOne] || {}).people || {})[n]; return p && p.logs ? Object.values(p.logs).reduce((a, h) => a + (+h || 0), 0) : 0; };      /* 26 Dec 2026: time logged so far, the sum Burndown shows as Logged */
+  const rows = names.map(n => { const lv = leaveInSprint(n, selOne); return { n, h: by[n] || 0, lv, cap: Math.max(0, CAP - lv), lg: lgOf(n) }; });
   if (!rows.length) { $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="empty">No estimated team work recorded for ${esc(spName(selOne))}.</div>`; return; }
   const lost = Object.entries(by).filter(([n, h]) => !names.includes(n) && h > .05).map(([n, h]) => ({ n: n === 'null' || n === 'undefined' || n === '' ? 'no assignee' : n, h }));      // estimated work that belongs to nobody in the table
   MATH.cap = { sp: selOne, rows, cnt, noE, nst, wdn: BD[selOne] && BD[selOne].win ? workDays(BD[selOne].win).length : 0 };      // the numbers the math panels explain
-  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
-  const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(30, gw * .3);
+  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => Math.max(r.h, r.lg))) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
+  const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(W < 560 ? 22 : 26, gw * .22);
   let g = ''; for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${Math.round(v)}</text>`;
   g += `<text x="2" y="${Tp - 10}" text-anchor="start" font-size="11" font-weight="600" letter-spacing=".06em" fill="var(--muted)">HOURS</text>`;      // the unit of the axis, a title at the left edge
-  rows.forEach((r, i) => { const cx = L + gw * i + gw / 2;
-    g += `<rect x="${cx - bw - 2}" y="${y(r.cap)}" width="${bw}" height="${y(0) - y(r.cap)}" rx="4" fill="var(--green)"/><text x="${cx - bw / 2 - 2}" y="${y(r.cap) - 6}" text-anchor="middle" font-size="${W < 560 ? 11 : 12}" font-weight="600" fill="var(--ink)">${f1(r.cap)}</text>
-      <rect x="${cx + 2}" y="${y(r.h)}" width="${bw}" height="${Math.max(0, y(0) - y(r.h))}" rx="4" fill="var(--blue)"/>
-      <text x="${cx + 2 + bw / 2}" y="${y(r.h) - 6}" text-anchor="middle" font-size="${W < 560 ? 11 : 12}" font-weight="600" fill="var(--ink)">${f1(r.h)}</text>
-      ${W < 560 ? `<text transform="translate(${cx + 6} ${Tp + ph + 16}) rotate(-35)" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${esc(r.n)}</text>` : `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(r.n)}</text>`}`; });
+  rows.forEach((r, i) => { const cx = L + gw * i + gw / 2, fs = W < 560 ? 11 : 12, bar = (x, v, fill) => `<rect x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(0, y(0) - y(v))}" rx="4" fill="${fill}"/><text x="${x + bw / 2}" y="${y(v) - 6}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--ink)">${f1(v)}</text>`;
+    g += bar(cx - 1.5 * bw - 3, r.cap, 'var(--green)') + bar(cx - .5 * bw, r.h, 'var(--blue)') + bar(cx + .5 * bw + 3, r.lg, 'var(--logged)')
+      + (W < 560 ? `<text transform="translate(${cx + 6} ${Tp + ph + 16}) rotate(-35)" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${esc(r.n)}</text>` : `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(r.n)}</text>`); });
   const tot = rows.reduce((a, r) => a + r.h, 0), tc = rows.reduce((a, r) => a + r.cap, 0), tl = rows.reduce((a, r) => a + r.lv, 0);
   const addH = vals => { if (vals.length < 2) return f1(vals[0] || 0) + ' h'; const m = mdSum(vals); return m.p.map(x => `(${x} h)`).join(' + ') + ' = ' + m.t + ' h'; }, ou = mdSub(tot, tc), lvR = rows.filter(r => r.lv > .05);
   CAPX = { who: 'Team · ' + spName(selOne),      // the numbers behind the four column (i) boxes: the same sums as the table and the math panels
@@ -2565,8 +2583,8 @@ function renderCap() {
     cxCP: [['Capacity per person', CAP + ' h'], ['Sprint Planning days', 'Not capacity, pure planning time']].concat(lvR.map(r => [r.n, subTxt(CAP, r.lv)]), [['Team', addH(rows.map(r => r.cap))]]),
     cxOU: [['Team original estimate', f1(tot) + ' h'], ['Team capacity', f1(tc) + ' h'], ['Estimate against capacity', Math.abs(tot - tc) < .05 ? '0 h, at capacity' : `(${ou.a} h) − (${ou.b} h) = ${tot - tc > 0 ? '+' : ''}${ou.c} h`]] };
   $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="capgrid"><div class="panel capl">
-    <div class="key keytop"><span><i style="background:var(--green)"></i>Capacity after leave (${/^S\d+$/.test(selOne) && +selOne.slice(1) >= 25 ? (CAP / DH) + ' capacity days × 8 h = ' + CAP + ' h per person' : CAP + ' h per person, fixed for Sprint 24 and earlier'}; Sprint Planning is not capacity)</span><span><i style="background:var(--blue)"></i>Original estimate</span></div>
-    <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;margin-left:auto;margin-right:auto" role="img" aria-label="Capacity and original estimate per person, in hours">${g}</svg></div>
+    <div class="key keytop"><span><i style="background:var(--green)"></i>Capacity after leave (${/^S\d+$/.test(selOne) && +selOne.slice(1) >= 25 ? (CAP / DH) + ' capacity days × 8 h = ' + CAP + ' h per person' : CAP + ' h per person, fixed for Sprint 24 and earlier'}; Sprint Planning is not capacity)</span><span><i style="background:var(--blue)"></i>Original estimate</span><span><i style="background:var(--logged)"></i>Time logged so far</span></div>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;margin-left:auto;margin-right:auto" role="img" aria-label="Capacity, original estimate and time logged so far per person, in hours">${g}</svg></div>
     <div class="panel capr"><span class="mhint mh2">Open a row to see the math</span><div><table class="fit capx"><thead><tr><th>Name</th><th>${lab('Original estimate (h)', 'cxOE')}</th><th>${lab('Leave (h)', 'cxLV')}</th><th>${lab('Capacity (h)', 'cxCP')}</th><th>${lab('Estimate against capacity (h)', 'cxOU')}</th></tr></thead><tbody>
     ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : f1(r.lv)}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)"><b>${sg(r.h - r.cap)}</b> <span class="cst${r.h - r.cap > .05 ? ' ov' : ''}">${cst(r.h - r.cap)}</span></td>${mrowClose('cap', r.n, 5)}`).join('')}
     ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : f1(tl)}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)"><b>${sg(tot - tc)}</b> <span class="cst${tot - tc > .05 ? ' ov' : ''}">${cst(tot - tc)}</span></td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
@@ -3784,6 +3802,21 @@ const rail = (id, label, steps, cls) => `<div class="hxrail${cls ? ' ' + cls : '
 const hxClk = ms => { const d = new Date(ms + 5.5 * 3600e3), h = d.getUTCHours(); return (h % 12 || 12) + ':' + String(d.getUTCMinutes()).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); };
 const hxPos = ms => { const d = new Date(ms + 5.5 * 3600e3); return (d.getUTCHours() * 60 + d.getUTCMinutes()) / 1440 * 100; };
 const rcard = (id, h, d, vis, cap, ex, live) => `<div class="hxr" id="${id}"><div class="hxbh"><b>${h}</b>${infoBtn(d)}</div><div class="rv"${live ? '' : ' aria-hidden="true"'}>${vis}</div><p class="hxc">${cap}</p>${ex ? `<div class="rex"><span class="rexl">Example</span>${ex.map(x => `<span class="rexr">${x}</span>`).join('')}</div>` : ''}</div>`;
+/* Every account and secret setting of the dashboard, by NAME only (never a value), from one list (26 Dec 2026, Chetan). A date is shown only when it is known; otherwise "Not recorded". */
+const ACCOUNTS = [
+  ['GitHub', [['GitHub Actions schedule', 'Starts the pull on a timer', 'Repository workflow', 'GitHub: ckvcanary', 'No expiry'], ['GH_TOKEN', 'Lets the relays start GitHub runs: Refresh, Leave, reasons, retrospectives', 'Vercel setting', 'GitHub: ckvcanary', 'No expiry set'], ['GitHub token, publishing', 'Lets the dashboard owner publish changes to the GitHub repository', 'The owner\'s computer', 'GitHub: ckvcanary', 'No expiry set'], ['Generated retrospectives', 'Keeps the PDFs built by the dashboard', 'Repository folder data/retrospectives', 'GitHub: ckvcanary', 'No expiry']]],
+  ['Atlassian (Jira)', [['JIRA_TOKEN, Vercel setting', 'Lets the Refresh button read Jira tickets and time logs. Token sprint-dashboard-vercel, read-only', 'Vercel setting', 'Atlassian: dashboard owner', '2027-12-24'], ['JIRA_TOKEN, GitHub secret', 'Lets the scheduled pulls read Jira. Token jira-agent-sync, read-only', 'GitHub secret', 'Atlassian: dashboard owner', '2027-11-12'], ['JIRA_BASE and JIRA_EMAIL', 'The Jira address and the account the tokens belong to', 'Vercel setting and GitHub secret', 'Atlassian: dashboard owner', 'No expiry']]],
+  ['Vercel', [['Hosting', 'Vercel serves this page', 'Project sprint-dashboard', 'Vercel: chetan-3565 (free plan)', 'No expiry'], ['Vercel Blob store', 'Keeps the data of the latest pull, the leave file, the reasons file and the retrospective PDFs', 'BLOB_STORE_ID and BLOB_WEBHOOK_PUBLIC_KEY, Vercel settings', 'Vercel: chetan-3565 (free plan, 1 GB)', 'No expiry'], ['BLOB_READ_WRITE_TOKEN', 'Lets GitHub Actions put the data in the store and the Vercel functions read it and save PDFs', 'GitHub secret and Vercel setting', 'GitHub: ckvcanary and Vercel: chetan-3565', 'No expiry']]],
+  ['cron-job.org', [['cron-job.org timer', 'Starts the same pull from outside GitHub', 'Job settings at cron-job.org', 'cron-job.org: dashboard owner', 'No expiry']]],
+  ['Upstash (for JB)', [['KV_URL, KV_REST_API_URL, KV_REST_API_TOKEN, KV_REST_API_READ_ONLY_TOKEN, REDIS_URL', 'The store JB will use for its limits and question log. The dashboard does not use it yet', 'Vercel settings', 'Upstash: chat-store (free plan)', 'Not recorded']]],
+  ['Groq (for JB)', [['GROQ_API_KEY', 'JB\'s first model. Free plan: 100 requests a day', 'Vercel setting', 'Groq: dashboard owner', 'Not recorded']]],
+  ['Cloudflare (for JB)', [['CF_ACCOUNT_ID and CF_API_TOKEN', 'JB\'s backup model (Workers AI)', 'Vercel settings', 'Cloudflare: dashboard owner', 'Not recorded']]],
+  ['Google AI Studio (for JB, planned)', [['GEMINI_API_KEY', 'JB\'s second model. Not added yet', 'Vercel setting, to be added', 'Google: dashboard owner', 'Not added yet']]],
+];
+const accDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null, accDays = v => Math.ceil((dUTC(v) - dUTC(todayIST())) / 864e5);
+function accRenew(v) { const d = accDate(v); if (!d) return esc(v); const n = accDays(d), soon = n <= 60; return `<b>${esc(fmtD(d) + ' ' + d.slice(0, 4))}</b>${soon ? ` <span class="accsoon${n <= 14 ? ' hot' : ''}">${n < 0 ? 'Overdue' : 'Due in ' + n + (n === 1 ? ' day' : ' days')}</span>` : ''}`; }
+function accRows() { return ACCOUNTS.map(([g, items]) => `<tr class="accg"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` + items.map(r => `<tr><td><b>${esc(r[0])}</b></td><td data-l="What it does">${esc(r[1])}</td><td data-l="Stored in">${esc(r[2])}</td><td data-l="Account">${esc(r[3])}</td><td data-l="Renew by">${accRenew(r[4])}</td></tr>`).join('')).join(''); }
+function accNext() { const L = ACCOUNTS.flatMap(([, it]) => it).filter(r => accDate(r[4])).sort((a, b) => a[4] < b[4] ? -1 : 1), x = L[0]; return x ? `<p class="accnext">Next renewal: <b>${esc(x[0])}</b> on <b>${esc(fmtD(x[4]) + ' ' + x[4].slice(0, 4))}</b> (${accDays(x[4])} days). Dates not recorded yet are marked Not recorded.</p>` : ''; }
 function hxFlow(items) { return '<div class="flow hwflow">' + items.map((x, i) => (i ? `<span class="arr">${HXA}</span>` : '') + `<div class="chipc fnode"><div class="nh"><span class="fnn">${i + 1}</span><b>${x[0]}</b>${x[2] ? infoBtn(x[2]) : ''}</div><span class="s">${x[1]}</span></div>`).join('') + '</div>'; }
 function renderHow() {
   const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
@@ -3797,18 +3830,10 @@ function renderHow() {
     <div class="feat glance"><div><b>Two timers</b>GitHub Actions and cron-job.org, every day at <span class="tnw">10:50 AM and 6:50 PM IST</span></div><div><b>Refresh button</b>Anyone, any time. About 15 seconds</div><div><b>Hosted on Vercel</b>No laptop needs to be on</div></div>
     <section class="startsec" id="hwdata"><h3>Where the data comes from</h3>${hxFlow([['Jira', 'Tickets and time logs', 'n1'], ['Vercel function', 'Reads the Jira REST API', 'n2'], ['Vercel Blob store', 'Private store in Mumbai', 'n3'], ['Dashboard', 'Your browser', 'n5']])}</section>
     <section class="startsec" id="hwfiles"><h3>Where retrospective files are kept</h3>${hxFlow([['Dashboard', 'A PDF is added or generated', ''], ['Vercel function', 'Checks the file and your name', ''], ['Vercel Blob store', 'Private store in Mumbai', ''], ['Dashboard', 'Everyone sees the same list', '']])}</section>
+    <section class="startsec" id="hwbacklog"><h3>How the Backlog is found</h3>${bkFlowBody()}</section>
     <section class="startsec" id="hwrules"><h3>Rules every page follows</h3><div class="sc rules">${chip('Closed', 'Epics at Done. User stories at Done or Deployed. Sub-tasks also at Fixed, Invalid or Deferred', 'closed')}${chip('Backlog', 'In no active or coming sprint, after leaving a sprint unfinished', 'bkdef')}${chip('Time logged', 'Counts for the sprint of its ticket, even when logged later', 'late')}${chip('Capacity', 'Working days × 8 h, minus leave. Sprint Planning carries none', 'capcol')}</div></section>
     <section class="startsec" id="hwleave"><h3>How leave is saved</h3>${hxFlow([['Dashboard', 'You save your leave', ''], ['Vercel function', 'Checks the days and hours', ''], ['GitHub Actions', 'Writes the leave file', ''], ['Dashboard', 'Everyone sees the same leave', '']])}</section>
-    <div class="acc"><details><summary>Accounts and renewal</summary><div><table class="hwt"><thead><tr><th>What</th><th>What it does</th><th>Account</th><th>${lab('Renew by', 'renew')}</th></tr></thead><tbody>
-      <tr><td><b>GitHub Actions schedule</b></td><td data-l="What it does">Starts the pull on a timer</td><td data-l="Account">GitHub: ckvcanary</td><td data-l="Renew by">No expiry</td></tr>
-      <tr><td><b>cron-job.org timer</b></td><td data-l="What it does">Starts the same pull from outside GitHub</td><td data-l="Account">cron-job.org: dashboard owner</td><td data-l="Renew by">No expiry</td></tr>
-      <tr><td><b>Atlassian API token</b> (read-only)</td><td data-l="What it does">Lets the pull read Jira tickets and time logs</td><td data-l="Account">Atlassian: dashboard owner</td><td data-l="Renew by"><b>12 Nov 2027</b></td></tr>
-      <tr><td><b>GitHub token, Refresh button</b></td><td data-l="What it does">Lets the Vercel refresh relay start a GitHub Actions run</td><td data-l="Account">GitHub: ckvcanary</td><td data-l="Renew by">No expiry</td></tr>
-      <tr><td><b>GitHub token, publishing</b></td><td data-l="What it does">Lets the dashboard owner publish changes to the GitHub repository</td><td data-l="Account">GitHub: ckvcanary</td><td data-l="Renew by">No expiry</td></tr>
-      <tr><td><b>Vercel Blob store</b> (retrospectives)</td><td data-l="What it does">Keeps the dashboard data, the leave file and the retrospective PDFs</td><td data-l="Account">Vercel: chetan-3565 (free plan, 1 GB)</td><td data-l="Renew by">No expiry</td></tr>
-      <tr><td><b>Blob token</b></td><td data-l="What it does">Lets GitHub Actions put the data in the store (GitHub secret) and the Vercel functions read it and save PDFs (Vercel setting)</td><td data-l="Account">GitHub: ckvcanary and Vercel: chetan-3565</td><td data-l="Renew by">No expiry</td></tr>
-      <tr><td><b>Generated retrospectives</b></td><td data-l="What it does">Keeps the PDFs built by the dashboard</td><td data-l="Account">GitHub: ckvcanary (data/retrospectives)</td><td data-l="Renew by">No expiry</td></tr>
-      <tr><td><b>Hosting</b></td><td data-l="What it does">Vercel serves this page</td><td data-l="Account">Vercel: chetan-3565 (free plan)</td><td data-l="Renew by">No expiry</td></tr></tbody></table></div></details>
+    <div class="acc"><details><summary>Accounts and renewal</summary><div>${accNext()}<table class="hwt acct"><thead><tr><th>What</th><th>What it does</th><th>Stored in</th><th>Account</th><th>${lab('Renew by', 'renew')}</th></tr></thead><tbody>${accRows()}</tbody></table></div></details>
       <details><summary>Refresh limits</summary><div class="lim"><div class="capb" style="padding:12px 0 4px"><div class="capt"><b>Team refreshes, last 24 hours</b><span>${u.n} of ${LIMIT}</span></div><div class="meter2" role="img" aria-label="${u.n} of ${LIMIT} refreshes used"><i class="u" style="width:${pu}%"></i><i class="l" style="width:${100 - pu}%"></i></div></div>
         <div class="scroll"><table><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody>
         <tr><td><b>Refresh button</b>${tip('budget')}</td><td>Stops at ${LIMIT - RESERVE} of ${LIMIT} pulls a day</td></tr>
@@ -4121,7 +4146,18 @@ const tip = key => `<button type="button" class="ibtn" data-tip="@${key}" aria-l
 
 /* ---------- tooltips: hover or focus an (i) button; tap on touch screens ---------- */
 const gtip = document.createElement('div'); gtip.id = 'gtip'; gtip.className = 'gtip'; gtip.setAttribute('role', 'tooltip'); gtip.hidden = true; document.body.appendChild(gtip);
-const tipOf = b => { const k = b.dataset.tip; if (k === '@refresh') return refreshTip(); if (k === '@jira') return jiraPop(); return k[0] === '@' ? ttHtml(TT[k.slice(1)], k.slice(1)) : `<p class="ttp" style="margin:0">${esc(k)}</p>`; };
+/* The Backlog as a picture (Chetan, 26 Dec 2026): a short flow for a user story and one for a sub-task, instead of reading a list of rules. Same body in the (i) and on How it works. */
+const BKA = '<span class="bkar" aria-hidden="true"><svg viewBox="0 0 12 16"><path d="M6 1v11M2 9l4 5 4-5"/></svg></span>';
+function bkFlowBody() {
+  const nd = (t, c) => `<span class="bknd${c ? ' ' + c : ''}">${t}</span>`;
+  return `<div class="bkfl" role="img" aria-label="How a story or a sub-task reaches the Backlog">
+    <div class="bklane"><div class="bkln">A user story</div>${nd('In a sprint', 's')}${BKA}${nd('Taken out of it, unfinished')}${BKA}${nd('Still has open work?', 'q')}
+      <div class="bkbr"><div>${BKA}<span class="bkyn">Yes</span>${nd('Listed here, with the sprint it left', 's ok')}</div><div>${BKA}<span class="bkyn">No</span>${nd('Not listed', 'mute')}</div></div></div>
+    <div class="bklane"><div class="bkln">A sub-task</div>${nd('Has no sprint of its own', 't')}${BKA}${nd('Moved under a story that has no sprint')}${BKA}${nd('That story is listed. Each task shows where it came from and when', 's ok')}</div>
+    <div class="bkchips"><span>Read at every pull</span><span>Never compared with an earlier pull</span><span>Put back into a sprint: shown as Already in a sprint</span></div></div>`;
+}
+const bkFlowHtml = () => `<div class="tt ttc bkf"><div class="tph"><div class="tpd tth">How the Backlog is found</div><div class="tpl ttp">Jira's own change log, read again at every pull.</div></div>${bkFlowBody()}</div>`;
+const tipOf = b => { const k = b.dataset.tip; if (k === '@refresh') return refreshTip(); if (k === '@jira') return jiraPop(); if (k === '@bkdef') return bkFlowHtml(); return k[0] === '@' ? ttHtml(TT[k.slice(1)], k.slice(1)) : `<p class="ttp" style="margin:0">${esc(k)}</p>`; };
 const gtipA = document.createElement('div'); gtipA.id = 'gtipA'; gtipA.className = 'gtipa'; gtipA.hidden = true; gtipA.setAttribute('aria-hidden', 'true'); document.body.appendChild(gtipA);
 // Phone: a popover that opens beside the tapped (i) with an arrow pointing at it and a small gap. It opens below the button, or above when there is no room.
 function placePop(b) {
@@ -4133,8 +4169,8 @@ function placePop(b) {
   const cx = r.left + r.width / 2, left = Math.min(Math.max(EDGE, cx - w / 2), vw - w - EDGE);
   const below = r.bottom + GAP + AR / 2, roomBelow = floor - below, roomAbove = r.top - GAP - AR / 2 - 8;
   let up = false, top;
-  if (h <= roomBelow || roomBelow >= roomAbove) { top = below; gtip.style.maxHeight = Math.max(120, roomBelow) + 'px'; }
-  else { up = true; const mh = Math.max(120, roomAbove); gtip.style.maxHeight = mh + 'px'; top = r.top - GAP - AR / 2 - Math.min(gtip.offsetHeight, mh); }      /* the real height after every max-height rule (a stylesheet cap can win over the inline one), so the arrow lands on the edge */
+  if (h <= roomBelow || roomBelow >= roomAbove) { top = below; gtip.style.setProperty('max-height', Math.max(120, roomBelow) + 'px', 'important'); }      /* 26 Dec 2026: an inline !important beats the stylesheet's own cap, so the popover really keeps to the room that is left and scrolls inside it */
+  else { up = true; const mh = Math.max(120, roomAbove); gtip.style.setProperty('max-height', mh + 'px', 'important'); top = r.top - GAP - AR / 2 - gtip.offsetHeight; }      /* the real height after every max-height rule (a stylesheet cap can win over the inline one), so the arrow lands on the edge */
   gtip.style.left = left + 'px'; gtip.style.top = top + 'px';
   const ax = Math.min(Math.max(cx, left + 18), left + w - 18), hh = gtip.offsetHeight;
   gtipA.className = 'gtipa ' + (up ? 'up' : 'down'); gtipA.style.left = (ax - AR / 2) + 'px'; gtipA.style.top = (up ? top + hh - AR / 2 : top - AR / 2) + 'px';

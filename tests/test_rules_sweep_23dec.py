@@ -75,9 +75,8 @@ def test_r1_late_logs_box_says_they_count(page):
 
 
 def test_r2_r3_how_page_shows_generated_retrospectives_and_limits(page):
-    page.click('[data-tab="how"]'); page.wait_for_selector("#hwkeep")
-    f = page.locator("#hwkeep").inner_text()
-    for w in ("Generated retrospectives", "In data/retrospectives", "Added retrospectives"): assert w in f, w      # 24 Dec 2026: the generate rail was cut, the fact lives here once
+    page.click('[data-tab="how"]'); page.wait_for_selector("#hwfiles")      # 26 Dec 2026: the simple page again; the retrospective path is one short flow
+    f = page.locator("#hwfiles").inner_text(); assert "A PDF is added or generated" in f and "Vercel Blob store" in f
     page.click("summary:has-text('Accounts and renewal')"); assert "Generated retrospectives" in page.locator(".hw").inner_text()
     page.click("summary:has-text('Refresh limits')"); x = page.locator(".hw").inner_text()
     for w in ("5 MB each, 60 adds and deletes a day", "10 a day, 20 deletes a day", "40 a day per person", "Only code changes and generated retrospectives, 100 a day", "2 per pull, 1 per leave save"): assert w in x, w
