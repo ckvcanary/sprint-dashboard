@@ -14,12 +14,12 @@ def overall(pg):
 @pytest.mark.parametrize("width,scheme", [(1440, "light"), (1440, "dark"), (390, "light")])
 def test_funnel_numbers_widths_and_hover(ctx_factory, mock, width, scheme):
     pg = open_all(ctx_factory, mock, width, scheme); overall(pg)
-    items = json.loads(pg.get_attribute("#sfun", "data-items")); assert items[0]["t"] == "Tasks committed" and len(items) == 4
+    items = json.loads(pg.get_attribute("#sfun", "data-items")); assert items[0]["t"] == "Committed" and len(items) == 3
     c, st, cl = (int(items[i]["v"]) for i in range(3)); assert c >= st >= cl >= 0
-    assert items[3]["t"] == "Tasks still open" and items[3]["v"] == c - cl, "the last disc is what stayed open: committed minus delivered"
+    assert (c - cl == 0) == ("none left open" in items[2]["s"]) and (f"{c - cl} still open" in items[2]["s"] or c == cl), items[2]
     w = pg.evaluate("[...document.querySelectorAll('#sfun .fdisc .ft')].reverse().map(e => e.getBoundingClientRect().width)")
-    assert w[0] >= w[1] >= w[2] >= w[3] - 0.5, w
-    for i in range(4):
+    assert w[0] >= w[1] >= w[2], w
+    for i in range(3):
         pg.locator(f"#sfun .fd{i}").hover(); pg.wait_for_timeout(120)
         assert items[i]["t"] in pg.inner_text("#sfun .fninfo") and str(items[i]["v"]) in pg.inner_text("#sfun .fninfo")
     box = pg.locator("#sfun").bounding_box(); info = pg.locator("#sfun .fninfo").bounding_box(); svg = pg.locator("#sfun .fnsvg").bounding_box()
