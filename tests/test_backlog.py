@@ -76,7 +76,7 @@ def test_info_buttons_explain_and_sit_next_to_their_label(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock)
     r = pg.evaluate("""() => [...document.querySelectorAll('#v-backlog .ibtn')].map(b => { const p = b.parentElement, rg = document.createRange(); rg.selectNodeContents(p); const tb = rg.getBoundingClientRect(), bb = b.getBoundingClientRect(), pr = p.getBoundingClientRect();
       return [b.dataset.tip, Math.round(bb.width), Math.round(bb.left - Math.min(tb.right, bb.left)), Math.round(Math.abs((bb.top + bb.bottom) / 2 - (pr.top + pr.bottom) / 2))]; })""")
-    assert {x[0] for x in r} == {"@bkrem", "@bkin", "@bkdef", "@bchk"} and all(x[1] == 16 for x in r), r
+    assert {x[0] for x in r} == {"@bkrem", "@bkin", "@bkdef"} and all(x[1] == 16 for x in r), r
     th = pg.evaluate("""() => { const b = document.querySelector('.bkt2 th .ibtn'), th = b.closest('th'), rg = document.createRange(); rg.selectNodeContents(th); const t = [...th.childNodes].find(n => n.nodeType === 3); const r2 = document.createRange(); r2.selectNodeContents(t); const tb = r2.getBoundingClientRect(), bb = b.getBoundingClientRect(), hb = th.getBoundingClientRect();
       return [bb.left - tb.right, Math.abs((bb.top + bb.bottom) / 2 - (hb.top + hb.bottom) / 2), Math.abs((tb.top + tb.bottom) / 2 - (hb.top + hb.bottom) / 2)]; }""")
     assert 0 <= th[0] <= 12 and th[1] <= 3 and th[2] <= 3, ("the (i) is not next to its header text or not on its line", th)
@@ -206,7 +206,7 @@ def test_the_heading_explains_what_counts_as_backlog(ctx_factory, mock):
     r = pg.evaluate("(() => { const h = document.querySelector('#v-backlog h2.pgtitle'), b = h.querySelector('.ibtn'), w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.textContent.trim() === 'Backlog') break; const rg = document.createRange(); rg.selectNodeContents(n); const t = rg.getBoundingClientRect(), x = b.getBoundingClientRect(); return [x.left - t.right, Math.abs((x.top + x.bottom) / 2 - (t.top + t.bottom) / 2)]; })()")
     assert 0 <= r[0] <= 16 and r[1] <= 4, ("the (i) sits next to the heading", r)
     b.hover(); pg.wait_for_timeout(250); tt = pg.evaluate("document.querySelector('.tt.ttc').innerText")
-    assert "Taken out of it, unfinished" in tt and "Still has open work?" in tt and "Listed here, with the sprint it left" in tt and "Read at every pull" in tt and "Trace" not in tt, tt      # 26 Dec 2026: the box is a picture (two short flows), not a list of rules
+    assert "taken out of a sprint" in tt and "Finished work is never listed" in tt and "Trace" not in tt, tt      # 26 Dec 2026: three plain sentences, nothing more
 
 
 def test_a_removal_from_a_sprint_jira_still_calls_future_counts_once_its_start_date_has_passed(monkeypatch, tmp_path):

@@ -32,7 +32,7 @@ def test_board_check_survives_a_sprint_that_is_not_text(page):
     try: go_backlog(page, bm)
     except Exception as e: page.errors.append(str(e))
     assert not page.errors, page.errors
-    assert "Board check" in visible(page, "#v-backlog")
+    assert "left a sprint unfinished" in visible(page, "#v-backlog")
 
 
 def test_board_check_with_an_unreadable_compared_at_prints_no_nan(page):
@@ -132,7 +132,7 @@ def test_coverage_tiles_follow_the_search(page):
     stories = [st("PROD-1", doc="missing", t="Alpha login"), st("PROD-2", doc="missing", t="Beta export")]
     cov_page(page, stories, [ep("PROD-9001")], "docs")
     page.fill("#cvq", "alpha")
-    n = int(tile_vals(page)["Missing"]); page.click('#covtiles [data-covf="missing"]')
+    n = int(tile_vals(page)["No document"]); page.click('#covtiles [data-covf="missing"]')
     listed = table_rows(page, "Epics") + table_rows(page, "User stories")
     assert n == len(listed), f"Missing tile {n}, list {listed}"
 

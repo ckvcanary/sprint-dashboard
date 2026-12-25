@@ -29,7 +29,7 @@ def test_the_popover_stays_open_and_keeps_focus_across_changes(cov):
 def test_badge_counts_only_non_default_filters_and_chips_name_them(cov):
     go(cov, "docs"); assert badge(cov) == 0 and chips(cov) == []
     cov.click("#cvfb"); cov.select_option("#cvwho", "Aditi"); cov.select_option("#cvf", "missing"); assert badge(cov) == 2
-    assert any(c.startswith("Person: Aditi") for c in chips(cov)) and any(c.startswith("Document: Without a document") for c in chips(cov)), chips(cov)
+    assert any(c.startswith("Person: Aditi") for c in chips(cov)) and any(c.startswith("Document: No document") for c in chips(cov)), chips(cov)
     cov.click('#cvchips [data-cvx="who"]'); assert badge(cov) == 1 and cov.evaluate("document.getElementById('cvwho').value") == "Everyone"
     cov.click("#cvpop [data-cvclear]"); assert badge(cov) == 0 and chips(cov) == [] and len(rows(cov, "User stories")) == 4
 

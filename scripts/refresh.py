@@ -912,39 +912,76 @@ def began(start, when):
 KEY_IN = re.compile(r"[A-Z][A-Z0-9]+-\d+")
 
 
-def task_moves(keys):
-    """{task key: (previous parent key, IST date, new parent key, exact time)} for the LAST re-parenting of each task, read from its own change log.
-    A sub-task has no sprint of its own: moving it to the backlog means putting it under another story, and Jira writes that as a parent change (IssueParentAssociation, older sites: Parent)."""
+def _before(a, b):
+    """True when Jira timestamp a is strictly earlier than b."""
+    try:
+        f = lambda v: dt.datetime.fromisoformat(re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", v.replace("Z", "+00:00")))
+        return f(a) < f(b)
+    except Exception:
+        return False
+
+
+def task_chains(keys, issues=None):
+    """{task key: (issue, [(previous parent or None, IST date, new parent, exact time), ...])}: EVERY re-parenting of each task, oldest first, read from its own change log.
+    A sub-task has no sprint of its own: moving it to the backlog means putting it under another story, and Jira writes that as a parent change (IssueParentAssociation, older sites: Parent).
+    A top-level story or task turned into a sub-task (bulk move) has no previous parent (or an epic): the sprint it sat in is read from its own change log."""
     out = {}
     keys = sorted(set(keys))
-    for i in range(0, len(keys), 50):
-        for y in search("key in (%s)" % ",".join(keys[i:i + 50]), ["summary", "parent"], "changelog"):
-            mv = None
-            for h in sorted((y.get("changelog") or {}).get("histories", []), key=lambda h: h["created"]):
-                for it in h.get("items", []):
-                    if it.get("field") not in ("IssueParentAssociation", "Parent"): continue
-                    pick = lambda a, b: next((m.group(0) for m in (KEY_IN.fullmatch(str(it.get(c) or "")) for c in (a, b)) if m), None)
-                    fr, to = pick("fromString", "from"), pick("toString", "to")
-                    if fr and to and fr != to: mv = (fr, ist_date(h["created"]), to, h["created"])
-            if mv: out[y["key"]] = mv
+    got = list(issues or [])
+    have = {y["key"] for y in got}
+    todo = [k for k in keys if k not in have]
+    for i in range(0, len(todo), 50):
+        got += search("key in (%s)" % ",".join(todo[i:i + 50]), ["summary", "parent", "customfield_10020"], "changelog")
+    for y in got:
+        mv = []
+        for h in sorted((y.get("changelog") or {}).get("histories", []), key=lambda h: h["created"]):
+            for it in h.get("items", []):
+                if it.get("field") not in ("IssueParentAssociation", "Parent"): continue
+                pick = lambda a, b: next((m.group(0) for m in (KEY_IN.fullmatch(str(it.get(c) or "")) for c in (a, b)) if m), None)
+                fr, to = pick("fromString", "from"), pick("toString", "to")
+                if to and fr != to: mv.append((fr, ist_date(h["created"]), to, h["created"]))
+        if mv: out[y["key"]] = (y, mv)
     return out
 
 
-def sprint_of_parent(key, cache, starts, moved_at, ignore=()):
-    """The newest sprint number (Sprint 20 or later) the story was in AT THE TIME of the move: a sprint counts only if it had started by then, and the stray Sprint 25 of the 11 Dec clean-up never counts.
-    From its field and its change log; None when it never sat in one."""
-    if key not in cache:
-        ns = set()
-        try:
-            for x in search("key in (%s)" % key, ["summary", "customfield_10020"], "changelog"):
-                ns = {sprint_no(sp.get("name")) for sp in (x["fields"].get("customfield_10020") or [])}
-                for h in (x.get("changelog") or {}).get("histories", []):
-                    for it in h.get("items", []):
-                        if it.get("field") == "Sprint": ns |= {sprint_no(n) for n in ((it.get("fromString") or "") + "," + (it.get("toString") or "")).split(",")}
-        except Exception: ns = set()
-        cache[key] = {n for n in ns if n is not None and n >= BACKLOG_FROM and not (n == 25 and key in ignore)}
-    ok = [n for n in cache[key] if began(starts.get(n), moved_at)]
+def task_moves(keys):
+    """{task key: (previous parent key, IST date, new parent key, exact time)} for the LAST re-parenting of each task."""
+    return {k: v[1][-1] for k, v in task_chains(keys).items() if v[1][-1][0]}
+
+
+def sprints_at(x, when, starts, key_ignore=False, field_too=True):
+    """Newest sprint number (Sprint 20 or later) issue x was in just BEFORE `when`: the Sprint changes of its change log replayed up to that moment, plus (for a story) the sprints on its field that no change-log entry mentions (a completed sprint stays on the ticket).
+    A sprint counts only if it had started by then; the stray Sprint 25 of the 11 Dec clean-up never counts."""
+    s, said = set(), set()
+    for h in sorted((x.get("changelog") or {}).get("histories", []), key=lambda h: h["created"]):
+        for it in h.get("items", []):
+            if it.get("field") != "Sprint": continue
+            b = {sprint_no(n) for n in (it.get("fromString") or "").split(",")} - {None}
+            a = {sprint_no(n) for n in (it.get("toString") or "").split(",")} - {None}
+            said |= a | b
+            if _before(h["created"], when): s = (s - b) | a
+    if field_too: s |= {sprint_no(sp.get("name")) for sp in (x["fields"].get("customfield_10020") or [])} - {None} - said
+    ok = [n for n in s if n >= BACKLOG_FROM and not (n == 25 and key_ignore) and began(starts.get(n), when)]
     return max(ok) if ok else None
+
+
+def sprint_of_parent(key, cache, starts, moved_at, ignore=()):
+    """The newest sprint number (Sprint 20 or later) the story was in AT THE TIME of the move (change log replayed to that moment); None when it was in none."""
+    if key not in cache:
+        try: cache[key] = (search("key in (%s)" % key, ["summary", "customfield_10020"], "changelog") or [None])[0]
+        except Exception: cache[key] = None
+    x = cache[key]
+    return sprints_at(x, moved_at, starts, key in ignore) if x else None
+
+
+def task_origin(chain, par_cache, starts, ignore):
+    """(sprint number, IST date of the move that took the task out of it) for a task now sitting in the last parent of its chain. Walk the moves newest first: a move counts when the OLD parent was in a started sprint at that moment
+    (or the task itself was, when it was a story or task turned into a sub-task); a parent that sat in no sprint is only a stop on the way (A to B to C: the sprint is A's)."""
+    x, moves = chain
+    for fr, on, to, at in reversed(moves):
+        ns = [n for n in (sprint_of_parent(fr, par_cache, starts, at, ignore) if fr else None, sprints_at(x, at, starts, field_too=False)) if n is not None]
+        if ns: return max(ns), on
+    return None
 
 
 def build_backlog(write=True):
@@ -968,6 +1005,19 @@ def build_backlog(write=True):
     # only statuses that finish every ticket type are left out here; finished(x) decides the rest per type (Jira files In Documentation under Done, yet it is open work)
     jql = 'project = PROD AND issuetype in standardIssueTypes() AND issuetype != Epic AND status not in (Done, "DEPLOYED TO TEST", "Deployed to UAT", "Deployed to Prod") AND created >= 2026-08-24'
     top = [x for x in search(jql, BL_FIELDS, "changelog") if not x["fields"]["issuetype"].get("subtask")]
+    # 26 Dec 2026: a story made BEFORE the window, or one that never sat in a sprint, can still receive an unfinished task moved out of a sprint story. Every open sub-task changed since Sprint 20 began is read with its change log;
+    # its parent changes are kept (chains, so A to B to C is followed) and every story a task now sits in is added to the stories to check.
+    chains, seen = {}, set()
+    try:
+        dj = ('project = PROD AND issuetype in subTaskIssueTypes() AND updated >= -21d AND status not in (Done, "DEPLOYED TO TEST", "Deployed to UAT", "Deployed to Prod", Fixed, Invalid, Deferred)')
+        found = [y for y in search(dj, ["summary", "parent", "customfield_10020", "status", "issuetype"], "changelog") if y["fields"].get("issuetype", {}).get("subtask")]
+        chains = task_chains([], found); seen.update(y["key"] for y in found)
+        have = {x["key"] for x in top}
+        extra = sorted({v[1][-1][2] for v in chains.values()} - have)
+        for i in range(0, len(extra), 60):
+            top += [x for x in search("key in (%s)" % ",".join(extra[i:i + 60]), BL_FIELDS, "changelog") if not x["fields"]["issuetype"].get("subtask") and x["fields"]["issuetype"]["name"] != "Epic"]
+    except Exception as e:
+        print("backlog: sub-task discovery skipped:", e)
     keys = [x["key"] for x in top]
     subs = []
     for i in range(0, len(keys), 60):
@@ -1006,12 +1056,16 @@ def build_backlog(write=True):
             m = re.search(r"--\s*Sprint\s+(\d+)\s+Backlog\s*$", f["summary"])
             if m and int(m.group(1)) >= BACKLOG_FROM: last = (int(m.group(1)), ist_date(f["created"]))
         kids0 = by_par.get(k, [])
-        if not last and kids0 and not finished(x) and k not in exclude:      # 25 Dec 2026: a story made in the backlog and filled by moving sub-tasks out of a sprint story has no sprint history of its own: its tasks' parent changes say where they came from
-            mvs = task_moves([y["key"] for y in kids0 if not finished(y)])
-            for tk_, (fr_, on_, to_, at_) in sorted(mvs.items(), key=lambda v: v[1][3]):
-                if to_ != k: continue
-                n_ = sprint_of_parent(fr_, par_cache, starts, at_, ignore)
-                if n_ is not None: last = (n_, on_)
+        if not cur and kids0 and not finished(x) and k not in exclude:      # 26 Dec 2026: tasks moved INTO a story that is in no sprint (made in the backlog, old, or one that left a sprint earlier): their chain of parent changes says which sprint they left
+            cand = None
+            todo = [y["key"] for y in kids0 if not finished(y) and y["key"] not in chains and y["key"] not in seen]
+            if todo: chains.update(task_chains(todo)); seen.update(todo)
+            for y in kids0:
+                ch = chains.get(y["key"])
+                if finished(y) or not ch or ch[1][-1][2] != k: continue
+                o = task_origin(ch, par_cache, starts, ignore)
+                if o and (cand is None or (o[1], o[0]) > (cand[1], cand[0])): cand = (o[0], o[1])
+            if cand and (not last or cand[1] > last[1] or (cand[1] == last[1] and cand[0] > last[0])): last = cand
         if not last: continue
         left_no, left_on = last
         if left_no in cur and len(cur) == 1: continue      # back in the sprint it left: not a backlog item
@@ -1028,10 +1082,12 @@ def build_backlog(write=True):
         par = (f.get("parent") or {}).get("key"); sp = f.get("customfield_10044")
         items.append({"k": k, "t": clean(f["summary"]), "ty": f["issuetype"]["name"], "ep": par, "epT": epic_t.get(par, ""), "a": first(f.get("assignee")), "sp": int(sp) if sp else None,
                       "s": f["status"]["name"], "cr": ist_date(f["created"]), "lab": f.get("labels") or [], "left": left_no, "leftOn": left_on, "now": sorted(cur), "tasks": tasks, "nt": len(tasks), "eo": oe, "lg": lg, "rem": rem})
-    mv = task_moves([t["k"] for i in items for t in i["tasks"]]) if items else {}
+    need = [t["k"] for i in items for t in i["tasks"] if t["k"] not in chains and t["k"] not in seen]
+    if need: chains.update(task_chains(need))
     for i in items:
         for t in i["tasks"]:
-            if t["k"] in mv: t["mv"] = {"from": mv[t["k"]][0], "on": mv[t["k"]][1]}      # where the task came from and when it was put here
+            ch = chains.get(t["k"])
+            if ch and ch[1][-1][0]: t["mv"] = {"from": ch[1][-1][0], "on": ch[1][-1][1]}      # where the task came from and when it was put here
     items.sort(key=lambda i: (-i["left"], i["k"]))
     out = {"asOf": STAMP, "from": BACKLOG_FROM, "sprints": {str(n): st for n, st in sorted(names.items())}, "items": items}
     if not write: return out
