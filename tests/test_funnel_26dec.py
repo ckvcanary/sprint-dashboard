@@ -16,7 +16,7 @@ def test_funnel_numbers_widths_and_hover(ctx_factory, mock, width, scheme):
     pg = open_all(ctx_factory, mock, width, scheme); overall(pg)
     items = json.loads(pg.get_attribute("#sfun", "data-items")); assert items[0]["t"] == "Tasks committed" and len(items) == 4
     c, st, cl = (int(items[i]["v"]) for i in range(3)); assert c >= st >= cl >= 0
-    assert items[3]["v"] == f"{cl} of {c}", "the last disc says delivered of committed, the same two numbers"
+    assert items[3]["t"] == "Tasks still open" and items[3]["v"] == c - cl, "the last disc is what stayed open: committed minus delivered"
     w = pg.evaluate("[...document.querySelectorAll('#sfun .fdisc .ft')].reverse().map(e => e.getBoundingClientRect().width)")
     assert w[0] >= w[1] >= w[2] >= w[3] - 0.5, w
     for i in range(4):

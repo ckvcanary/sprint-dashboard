@@ -2869,7 +2869,7 @@ function funnelData(sp) {
 function funnelPanel(sp) {
   const f = funnelData(sp); if (!f.c) return '';
   const pc = (a, b) => b ? (a === b ? '100%' : a === 0 ? '0%' : a / b * 100 < 1 ? '<1%' : Math.round(a / b * 100) + '%') : '–';
-  const items = [{ t: 'Tasks committed', v: f.c, s: 'Every task in the sprint at its end' }, { t: 'Tasks started', v: f.stt, s: pc(f.stt, f.c) + ' of committed tasks are in progress or delivered' }, { t: f.soFar ? 'Tasks delivered so far' : 'Tasks delivered', v: f.cl, s: pc(f.cl, f.c) + ' of committed tasks' }, { t: f.soFar ? 'Delivery rate so far' : 'Delivery rate', v: f.cl + ' of ' + f.c, s: f.soFar ? 'Committed tasks delivered, so far' : 'Committed tasks delivered, against the 100% bar' }];
+  const items = [{ t: 'Tasks committed', v: f.c, s: 'Every task in the sprint at its end' }, { t: 'Tasks started', v: f.stt, s: pc(f.stt, f.c) + ' of committed tasks are in progress or delivered' }, { t: f.soFar ? 'Tasks delivered so far' : 'Tasks delivered', v: f.cl, s: pc(f.cl, f.c) + ' of committed tasks' }, { t: 'Tasks still open', v: f.c - f.cl, s: f.c - f.cl ? (f.soFar ? 'Not delivered yet: ' : 'Not delivered, moving to the backlog: ') + pc(f.c - f.cl, f.c) + ' of committed tasks' : 'Nothing left open, every committed task is delivered' }];
   const rows = [f.c, f.stt, f.cl]; const mx = Math.max(f.c, 1), mn = Math.min(...rows.filter(v => v > 0).concat([mx])) / mx, k = mn < .002 ? .3 : mn < .03 ? .5 : 1;
   const rx = rows.map(v => v === 0 ? 40 : Math.max(44, 168 * Math.pow(v / mx, k))); rx.push(Math.max(32, Math.min(rx[2] * .72, rx[2] - 6)));
   const DH = 46, STEP = 74, TOP0 = 58, CX = 190;
