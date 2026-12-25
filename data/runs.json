@@ -2505,5 +2505,45 @@
    "inputsMs": 119
   },
   "bw": 2
+ },
+ {
+  "at": "2026-12-25T08:24:01Z",
+  "trigger": "manual",
+  "ok": true,
+  "issues": 400,
+  "sprint": "Sprint 26",
+  "by": "Refresh button",
+  "ev": "vercel",
+  "src": "button-vercel",
+  "pull": "vp1225082401814deb96",
+  "req": "bom1::q6699-1798187040942-672107f94b58|bom1:bom1::dz8dj-1798187041013-d42a3caa8b91",
+  "mode": "incremental",
+  "kept": 10,
+  "secs": 8,
+  "stages": {
+   "lockMs": 379,
+   "inputsMs": 283
+  },
+  "bw": 2
+ },
+ {
+  "at": "2026-12-25T08:24:27Z",
+  "trigger": "manual",
+  "ok": true,
+  "issues": 400,
+  "sprint": "Sprint 26",
+  "by": "Refresh button",
+  "ev": "vercel",
+  "src": "button-vercel",
+  "pull": "vp12250824264f31acd2",
+  "req": "bom1::q6699-1798187066254-e22311d00352|bom1:bom1::9rjs7-1798187066350-4e1da565796a",
+  "mode": "incremental",
+  "kept": 10,
+  "secs": 8,
+  "stages": {
+   "lockMs": 379,
+   "inputsMs": 350
+  },
+  "bw": 2
  }
 ]
