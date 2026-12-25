@@ -189,7 +189,7 @@ def bkphone(ctx_factory, mock):
 
 
 def test_on_a_phone_the_search_comes_first_and_is_easy_to_use(bkphone):
-    q = bkphone.locator("#bkq"); box = q.bounding_box(); first_select = bkphone.locator("#bksp").bounding_box()
+    q = bkphone.locator("#bkq"); box = q.bounding_box(); first_select = bkphone.locator("#v-backlog [data-bkf]").bounding_box()      # the filters sit behind one Filters button under the search (PH-06)
     assert box["height"] >= 44 and box["width"] >= 300, box        # nearly the full width, a 44 px target
     assert box["y"] < first_select["y"], "the search sits above the filters on a phone"
     assert q.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 16, "16 px or more, so a phone does not zoom the page when the box is touched"

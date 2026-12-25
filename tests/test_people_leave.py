@@ -28,7 +28,7 @@ def open_people(page, who=None, view=None):
 def test_person_is_a_drop_down_not_a_row_of_names(page):
     open_people(page)
     assert page.locator("#pplwho option").all_inner_texts() == ["Everyone", "Aditi", "Nikita", "Sumit"] and page.locator("#v-people button[data-pw]").count() == 0
-    assert texts(page, ".pplbar2 .seg button") == ["Epics", "User stories", "Tasks", "All levels"] and page.locator("h2.pgtitle").inner_text() == "Scrum" and page.locator("#fsprint").is_visible()
+    assert texts(page, ".pplbar2 .seg button") == ["Epics", "User stories", "Tasks", "All levels"] and page.locator("#v-people h2.pgtitle").inner_text() == "Scrum" and page.locator("#fsprint").is_visible()
 
 
 def edgar_page(ctx_factory, mock):
@@ -49,7 +49,7 @@ def test_edgar_is_never_named_or_a_person_but_his_work_on_india_stories_counts(c
         pg.click(f'[data-pv="{v}"]'); assert "Edgar" not in pg.locator("#v-people").inner_text() and "PROD-9190" not in pg.locator("#v-people").inner_text(), v
     # Story owner decides (Chetan, 24 Dec 2026; before: Edgar's work was left out everywhere): his sub-task PROD-9122 under Sumit's story counts and is listed,
     # shown as 'Outside the India team', never by name; his own story with no sub-tasks (PROD-9190) leaves, and he is never a person in the picker
-    pg.click('[data-pv="tree"]'); assert texts(pg, ".ptr .k") == ["PROD-9121", "PROD-9122", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"], "his sub-task of an India story counts; his own story is left out"
+    pg.click('[data-pv="tree"]'); assert texts(pg, ".ptr .k, .ps.solo > summary .kk") == ["PROD-9121", "PROD-9122", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"], "his sub-task of an India story counts; his own story is left out"
     assert "2 of 2 tasks" in pg.locator(".ps > summary .pm >> nth=0").inner_text(), "the story counts every sub-task, his too"
     assert "Outside the India team" in pg.locator("#v-people").inner_text()
     assert texts(pg, ".pplstats .stat b")[:3] == ["1 of 2", "1 of 3", "3 of 6"]
@@ -60,7 +60,7 @@ def test_all_levels_shows_every_epic_story_and_task(page):
     nokey = lambda xs: [re.sub(r"^PROD-\d+", "", x) for x in xs]
     assert nokey(texts(page, ".pe > summary .tt")) == ["Shared Microservices", "Zippy ATS Registration", "Stories without an epic"] and texts(page, ".pe > summary .tt")[0].startswith("PROD-")
     assert nokey(texts(page, ".ps > summary .tt")) == ["Login Microservice, Build and Deliver", "Free Plan, Usage Limits and Upgrade Flow", "Tracker story without points"] and all(x.startswith("PROD-") for x in texts(page, ".ps > summary .tt"))
-    assert texts(page, ".ptr .k") == ["PROD-9121", "PROD-9122", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"]
+    assert texts(page, ".ptr .k, .ps.solo > summary .kk") == ["PROD-9121", "PROD-9122", "PROD-9111", "PROD-9112", "PROD-9113", "PROD-9103"]      # D19: the story with no sub-tasks is its own single row
     assert texts(page, ".pplstats .stat b")[:3] == ["1 of 2", "1 of 3", "3 of 6"]
 
 
@@ -76,16 +76,16 @@ def test_all_levels_has_one_filter_only_and_every_level_open(page):
     open_people(page, view="tree")
     assert page.locator("[data-depth]").count() == 0 and "Epics only" not in page.locator("#v-people").inner_text() and "Everything" not in page.locator("#v-people").inner_text()
     assert texts(page, ".pplbar2 .seg button") == ["Epics", "User stories", "Tasks", "All levels"]
-    assert page.evaluate("[...document.querySelectorAll('.pe, .ps')].every(d => d.open)") and page.locator(".ptr:visible").count() == 6
-    page.click(".ps > summary >> nth=0"); assert page.locator(".ptr:visible").count() == 6 - 2, "a story can still be folded by clicking it"
+    assert page.evaluate("[...document.querySelectorAll('.pe, .ps')].every(d => d.open)") and page.locator(".ptr:visible").count() == 5      # D19 (25 Dec 2026): the story with no sub-tasks has no extra task row
+    page.click(".ps > summary >> nth=0"); assert page.locator(".ptr:visible").count() == 5 - 2, "a story can still be folded by clicking it"
 
 
 def test_open_all_and_close_all_work_on_every_epic_and_user_story(page):
     open_people(page, view="tree"); st = lambda sel: page.evaluate(f"[...document.querySelectorAll('{sel}')].map(d => d.open)")
-    assert texts(page, ".pfold button") == ["Open all dropdowns", "Close all dropdowns"] and all(st(".pe")) and all(st(".ps"))
+    assert texts(page, ".pfold button") == ["Expand all", "Collapse all"] and all(st(".pe")) and all(st(".ps"))
     page.click('[data-fold="close"]'); assert not any(st(".pe")) and not any(st(".ps")) and page.locator(".pe > summary:visible").count() == 3 and page.locator(".ps:visible, .ptr:visible").count() == 0, "only the epics are left"
     page.click(".pe > summary >> nth=0"); assert page.locator(".ps > summary:visible").count() == 1 and page.locator(".ptr:visible").count() == 0, "an epic opened by hand shows its closed user stories"
-    page.click('[data-fold="open"]'); assert all(st(".pe")) and all(st(".ps")) and page.locator(".ptr:visible").count() == 6
+    page.click('[data-fold="open"]'); assert all(st(".pe")) and all(st(".ps")) and page.locator(".ptr:visible").count() == 5
     page.click('[data-fold="close"]'); page.select_option("#pplwho", "Nikita"); assert not any(st(".pe")), "the choice is kept when the person changes"
     page.click('[data-fold="open"]'); assert page.locator(".ptr:visible").count() == 3
 
@@ -153,8 +153,10 @@ def test_one_person_sees_only_their_own_tasks_in_every_view(page):
 
 def test_a_story_without_tasks_counts_as_one_task_of_its_owner(page):
     open_people(page, who="Aditi", view="tree")
-    assert texts(page, ".ptr .k") == ["PROD-9122", "PROD-9103"] and "Stories without an epic" in page.locator(".pe > summary .tt").all_inner_texts()
-    assert page.locator('.ptr[data-pkey="PROD-9103"] .pst.ok').count() == 1 and page.locator('.ptr[data-pkey="PROD-9122"] .pst.ok').count() == 1
+    # D19 (25 Dec 2026): a story with no sub-tasks is one row, the story itself, tagged "No sub-tasks"; it still counts as one task of its owner
+    assert texts(page, ".ptr .k, .ps.solo > summary .kk") == ["PROD-9122", "PROD-9103"] and "Stories without an epic" in page.locator(".pe > summary .tt").all_inner_texts()
+    solo = page.locator("details.ps.solo", has=page.locator("summary .kk", has_text="PROD-9103")); assert solo.locator("summary .pst.ok").count() == 1 and solo.locator(".nosub").count() == 1
+    assert page.locator('.ptr[data-pkey="PROD-9122"] .pst.ok').count() == 1
 
 
 def test_status_colours_follow_the_closed_rule(page):

@@ -4,7 +4,7 @@ Run: python3 scripts/refresh.py            (stdlib only)"""
 import base64, collections, concurrent.futures, copy, datetime as dt, gzip, hashlib, http.client, json, os, pathlib, re, socket, sys, threading, time, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+DATA = pathlib.Path(os.environ["DASH_DATA_DIR"]) if os.environ.get("DASH_DATA_DIR") else ROOT / "data"      # the Vercel pull (scripts/vercel_pull.py, 25 Dec 2026) runs this file on a read-only disk and points it at a folder under /tmp; GitHub Actions and a laptop keep data/
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import tech_docs as TD      # noqa: E402  (safe link labels: no share keys in the public data files)
 SPRINT_IDS = {"S16": 1059, "S17": 1060, "S18": 1093, "S19": 1126, "S20": 1159, "S21": 1160, "S22": 1193, "S23": 1194, "S24": 1195}
@@ -442,7 +442,8 @@ def board_sprints(sprints, names, vals=None):
 
 
 TEAM = {"Nikita", "Nitin", "Chetan", "Sumit", "Aditi", "Rushikesh", "Abhishek"}      # the India team (Chetan, 24 Dec 2026): hours logged by anyone else never count
-CACHE = ROOT / ".cache" / "jira_raw.json.gz"      # the previous pull's Jira reads, sprint by sprint (kept by GitHub Actions' cache between runs, never committed, never published)
+CACHE = pathlib.Path(os.environ["DASH_CACHE_FILE"]) if os.environ.get("DASH_CACHE_FILE") else ROOT / ".cache" / "jira_raw.json.gz"      # (the Vercel pull keeps it in the private Blob store and passes a /tmp path)
+# the previous pull's Jira reads, sprint by sprint (kept by GitHub Actions' cache between runs, never committed, never published)
 CACHE_V = 3
 REUSE = {"reused": [], "read": [], "why": "full"}      # what this pull did, for the log and for runs.json
 
@@ -744,7 +745,7 @@ def main():
         # ---------- burndown
         if sk in WIN:
             st, en = WIN[sk]; ss = wins[sk][0]
-            ppl = collections.defaultdict(lambda: {"E": 0.0, "logs": collections.defaultdict(float), "burn": collections.defaultdict(float), "moved": collections.defaultdict(float), "over": 0.0})
+            ppl = collections.defaultdict(lambda: {"E": 0.0, "logs": collections.defaultdict(float), "burn": collections.defaultdict(float), "moved": collections.defaultdict(float), "free": collections.defaultdict(float), "over": 0.0})
             tl = []; late_list = []
             audit = {"noEstimate": [], "unassigned": [], "overrun": [], "afterWindow": 0.0}
             sl = [{"k": k, "a": first(x["fields"].get("assignee")), "d": done_date(x)} for k, x in sorted(iss.items()) if sk in SHOW_BD and is_story_like(x)]
@@ -763,7 +764,7 @@ def main():
                 if not f.get("assignee"):
                     audit["unassigned"].append({"k": k, "e": round(e_, 2), **({"l": round(sum(h for _, h, _ in inwin), 2)} if inwin else {})})      # no owner, so no estimate line: listed under Data checks
                     for d, h, who in inwin:                      # the time still counts as Logged for the person who logged it, as no one owns the ticket (PROD-3655: 8 h by Nikita, 24 Dec 2026); India team only
-                        if who in TEAM: ppl[who]["logs"][d] += h
+                        if who in TEAM: ppl[who]["logs"][d] += h; ppl[who]["free"][d] += h      # kept apart too ("free": on a ticket nobody owns), so the person's row still adds up: logged = burn + over + moved + free
                     continue
                 if not raw: audit["noEstimate"].append(k)
                 who = first(f["assignee"]); left_ = e_; lg = 0.0
@@ -783,7 +784,7 @@ def main():
             sd = spdates.get(sid, (ss, en))
             bd[sk] = {"name": names.get(sk, {}).get("name", sk.replace("S", "Sprint ")), "win": [st, en], "start": sd[0], "end": sd[1], "tasks": sorted(tl, key=lambda r: r["k"]), "stories": sl, "epics": sorted(el_, key=lambda r: r["k"]),
                       "audit": {**audit, "afterWindow": round(audit["afterWindow"], 2)}, "lateLogs": sorted(late_list, key=lambda x: (x["d"], x["a"], x["k"])),
-                      "people": {p: {"E": round(v["E"], 2), "logs": {d: round(h, 2) for d, h in sorted(v["logs"].items())}, "burn": {d: round(h, 2) for d, h in sorted(v["burn"].items())}, "over": round(v["over"], 2), **({"moved": {d: round(h, 2) for d, h in sorted(v["moved"].items())}} if v["moved"] else {})} for p, v in ppl.items() if v["E"] > 0 or v["logs"]}}
+                      "people": {p: {"E": round(v["E"], 2), "logs": {d: round(h, 2) for d, h in sorted(v["logs"].items())}, "burn": {d: round(h, 2) for d, h in sorted(v["burn"].items())}, "over": round(v["over"], 2), **({"moved": {d: round(h, 2) for d, h in sorted(v["moved"].items())}} if v["moved"] else {}), **({"free": {d: round(h, 2) for d, h in sorted(v["free"].items())}} if v["free"] else {})} for p, v in ppl.items() if v["E"] > 0 or v["logs"]}}
             if sk not in ("S24", "S25") and sid not in ACTIVE: bd[sk]["note"] = "This sprint has ended. It shows only the work Jira still lists in it. Tasks moved out when it closed are not included."
         else:
             bd[sk] = {"name": names.get(sk, {}).get("name", sk.replace("S", "Sprint ")), "win": None, "people": {}}
@@ -1340,8 +1341,8 @@ def scheduled_pull_done_recently(now=None):
 
 
 def is_scheduled():
-    """A pull is a scheduled pull when GitHub's own schedule started it, or when the cron-job.org timer did (the relay passes source=cron-job.org only inside a slot window)."""
-    return ENV.get("GITHUB_EVENT_NAME") == "schedule" or (ENV.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and ENV.get("PULL_SOURCE") == "cron-job.org")
+    """A pull is a scheduled pull when GitHub's own schedule started it, or when the cron-job.org timer did (the relay passes source=cron-job.org, or catch-up for the safety-net call, only inside a slot window)."""
+    return ENV.get("GITHUB_EVENT_NAME") == "schedule" or (ENV.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and ENV.get("PULL_SOURCE") in ("cron-job.org", "catch-up"))      # catch-up: the relay's safety net 15 minutes after a slot (24 Dec 2026)
 
 
 LATEST_LOG = [None]
@@ -1351,6 +1352,8 @@ T0 = time.time()
 def run_ref():
     """The GitHub run behind this pull, written into its runs.json row so the Pull log and tests/audit_pulls.py can prove the pull really ran (24 Dec 2026):
     run id, attempt, event (schedule or workflow_dispatch) and the dispatch source (cron-job.org, button; github-schedule for GitHub's own timer). A local run has no run id."""
+    if ENV.get("VERCEL_PULL_ID"):      # a Refresh click pulled inside a Vercel function (25 Dec 2026): its proof is the pull id (also in the bundle name) and the Vercel request id, never a GitHub run id
+        return {"ev": "vercel", "src": "button-vercel", "pull": ENV["VERCEL_PULL_ID"], "req": (ENV.get("VERCEL_REQ_ID") or "")[:120]}
     ev = ENV.get("GITHUB_EVENT_NAME") or ""
     src = "github-schedule" if ev == "schedule" else (ENV.get("PULL_SOURCE") or ("button" if ev == "workflow_dispatch" else "local"))
     out = {"ev": ev or "local", "src": src}
@@ -1372,16 +1375,44 @@ def record(ok, issues, err=""):
     now = dt.datetime.now(dt.timezone.utc)
     ist = (now + dt.timedelta(hours=5, minutes=30)).date().isoformat()
     trig = "schedule" if is_scheduled() else "manual"
-    by = "Scheduler" if trig == "schedule" else (ENV.get("GITHUB_ACTOR") or "Local run")
+    by = "Scheduler" if trig == "schedule" else (ENV.get("PULL_BY") or ENV.get("GITHUB_ACTOR") or "Local run")
     rec = {"at": STAMP if ok else now.strftime("%Y-%m-%dT%H:%M:%SZ"), "trigger": trig, "ok": ok, "issues": issues, "sprint": sprint_label(ist), "by": by, **run_ref(),
            "mode": "incremental" if REUSE["reused"] else "full", "kept": len(REUSE["reused"]), "secs": round(time.time() - T0)}
     if err: rec["error"] = err[:200]
+    if ENV.get("VERCEL_PULL_ID"):      # the Vercel pull's own stage times (lock wait, store reads) and the Blob writes it costs (the monthly budget counts them)
+        try:
+            ex = json.loads(ENV.get("PULL_ROW") or "{}")
+            if isinstance(ex.get("stages"), dict): rec["stages"] = {str(k)[:20]: v for k, v in list(ex["stages"].items())[:12] if isinstance(v, (int, float))}
+            if isinstance(ex.get("bw"), int): rec["bw"] = ex["bw"]
+        except ValueError: pass
     p = DATA / "runs.json"
     runs = json.loads(p.read_text()) if p.exists() else []
     runs.append(rec)
+    if ENV.get("GITHUB_RUN_ID"):      # older rows get the id of the GitHub run that wrote them, so the Pull log shows them as Pulled (once; never fails the pull)
+        try:
+            import backfill_runs as BF
+            runs, bst = BF.backfill_from_github(runs, ENV.get("GH_API_TOKEN"))
+            if bst.get("proven") or bst.get("none"): print("run ids backfilled:", json.dumps(bst))
+        except Exception as ex: print("run id backfill skipped:", ex)
     dump(p, runs[-2000:])
     if ok:
         (DATA / "meta.json").write_text(json.dumps({"refreshedAt": rec["at"], "trigger": trig, "issues": issues, "sprint": rec["sprint"], "sprintIssues": CUR.get(rec["sprint"].replace("Sprint ", "S")), "by": by, "latestLogAt": LATEST_LOG[0], "mode": rec["mode"]}))
+
+
+def add_success(data=None):
+    """Sprint success per sprint, worked out once by the retrospective's model (scripts/retro_pdf.py success_of) and written into burndown.json,
+    so the Burndown widget, the retrospective PDF and this file always agree (24 Dec 2026, F01). Runs after every other data file is written."""
+    import importlib.util
+    root = pathlib.Path(data) if data else DATA
+    spec = importlib.util.spec_from_file_location("retro_pdf", pathlib.Path(__file__).resolve().parent / "retro_pdf.py"); rp = importlib.util.module_from_spec(spec); spec.loader.exec_module(rp)
+    succ = rp.success_all(root)
+    path = root / "burndown.json"; bd = json.loads(path.read_text())
+    for sp, v in bd.items():
+        if isinstance(v, dict):
+            if sp in succ: v["success"] = succ[sp]
+            else: v.pop("success", None)
+    dump(path, bd)
+    return {k: f"{v['closed']}/{v['committed']}" for k, v in succ.items()}
 
 
 def run_pull():
@@ -1412,6 +1443,8 @@ def run_pull():
     else: docs = saved_docs()
     try: print('story coverage:', build_story_coverage(docs=docs), 'stories')
     except Exception as ex: print('story coverage skipped:', ex)
+    try: print('sprint success:', add_success())
+    except Exception as ex: print('sprint success skipped:', ex)      # never stops the main pull; the page then says the number is not worked out yet
     LATEST_LOG[0] = newest; record(True, n)
     print("refreshed, issues pulled:", n)
 

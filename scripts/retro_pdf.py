@@ -399,6 +399,27 @@ def model(D, sprint):
     return M
 
 
+def success_of(D, sprint):
+    """Sprint success, worked out ONCE (24 Dec 2026, F01): the retrospective's model is the reference, and refresh.py writes this into burndown.json for the dashboard.
+    committed = membership at the sprint end (planned tasks count even after they moved out), closed = closed by the latest Jira pull (late delivery counts),
+    India team with the story-owner rule (load_data). A running sprint is marked soFar: its rate is a count so far, never a final result. None when it cannot be worked out."""
+    try: M = model(D, sprint)
+    except (SystemExit, KeyError, TypeError, ValueError): return None
+    nt, nc = int(M["committed"]), int(M["closed"])
+    return {"committed": nt, "closed": nc, "late": len(M.get("late_tasks") or []), "rate": round(nc / nt * 100, 1) if nt else None, "soFar": bool(M["so_far"]), "basis": M.get("basis") or "now"}
+
+
+def success_all(root=None):
+    """{sprint id: success_of(...)} for every sprint in burndown.json that has dates (refresh.py writes it after every pull)."""
+    D = load_data(root)
+    out = {}
+    for sp, v in (D["bd"] or {}).items():
+        if not (isinstance(v, dict) and re.fullmatch(r"S\d{1,3}", sp) and (v.get("win") or (v.get("start") and v.get("end")))): continue
+        s = success_of(D, sp)
+        if s is not None: out[sp] = s
+    return out
+
+
 def label_keys(text, M):
     """Every PROD key in running text is written with its label: PROD-3981 (Care Advantage). 'Care Advantage (PROD-3981)' is turned round; a bare key gets its title from the data."""
     text = clean(text)

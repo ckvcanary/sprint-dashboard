@@ -2,6 +2,9 @@
 //   GET /api/data?f=meta.json            the latest pull stamp (small; the page checks it every 3 s while its own refresh runs)
 //   GET /api/data?f=bundle               every data file of the latest pull in one answer (the page reads this once per new pull)
 //   GET /api/data?f=<name>.json          one data file of the latest pull (only the names below)
+//   GET /api/data?f=bundle&b=<bundle>    one exact bundle (the _bundle that meta.json names). A bundle never changes once written, so this answer is cached by
+//                                        Vercel's CDN for a year: after the first reader, everyone else gets it from the edge without running this function (24 Dec 2026).
+//                                        The same data is public in the GitHub repository (data/*.json), so a cached copy exposes nothing new.
 //   add &fresh=1 to read straight from the store (no cached copy): used only while a refresh the page started is running
 // GitHub Actions writes the files to the private Vercel Blob store "retrospectives" (prefix data/) right after each pull:
 //   data/bundle/<id>.json  one bundle per pull (never changed afterwards), data/pointer.json  which bundle is the latest, with its meta.json, data/leave.json  leave (written by the leave job)
@@ -53,6 +56,13 @@ module.exports = async (req, res) => {
   res.setHeader("X-Data-Source", "blob");
   try {
     if (f === "leave.json") { const lv = await readJson(LEAVE, !fresh); return lv ? send(res, 200, lv) : res.status(404).json({ state: "missing" }); }
+    if (f === "bundle" && q.b != null) {      // an exact bundle: no pointer read, and cached at the edge for good
+      if (!BUNDLE_RE.test(String(q.b))) return res.status(400).json({ state: "refused", detail: "Bad bundle" });
+      const b = await bundleOf(q.b);
+      if (!b) return res.status(404).json({ state: "missing" });
+      res.setHeader("Cache-Control", "public, max-age=31536000, immutable"); res.setHeader("CDN-Cache-Control", "public, s-maxage=31536000, immutable");
+      return send(res, 200, { bundle: q.b, files: b.files });
+    }
     const ptr = await readJson(POINTER, !fresh);
     if (!ptr || !ptr.meta || !ptr.bundle) return res.status(404).json({ state: "missing" });
     if (f === "meta.json") return send(res, 200, Object.assign({}, ptr.meta, { _bundle: ptr.bundle, _runsAt: ptr.runsAt || null, _src: "blob" }));

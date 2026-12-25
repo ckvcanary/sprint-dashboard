@@ -15,7 +15,7 @@ def rows(pg, sel): return pg.evaluate("s => [...document.querySelectorAll(s + ' 
 def test_leave_tab_sits_after_burndown_and_the_page_has_no_sprint_in_it(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock)
     assert [t.strip() for t in pg.locator("#tabs .tab:not(#tabmore)").all_inner_texts()] == ["Map", "Scrum", "Backlog", "Capacity", "Burndown", "Time logging", "Leave", "Technical documents", "Story points", "Retrospectives", "Pull log", "How it works"]
-    assert pg.locator("h2.pgtitle").inner_text() == "Leave" and not pg.locator("#fsprint").is_visible(), "leave is for the calendar, so there is no sprint choice"
+    assert pg.locator("#v-leave h2.pgtitle").inner_text() == "Leave" and not pg.locator("#fsprint").is_visible(), "leave is for the calendar, so there is no sprint choice"
     assert pg.locator("#lvedit").count() == 1 and pg.locator("#lvlist").count() == 1 and pg.locator("#lvcap, #lvtable").count() == 0
 
 

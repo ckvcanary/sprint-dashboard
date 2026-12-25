@@ -54,4 +54,18 @@ def build(dest):
     for n, o in (("map", m), ("burndown", bd), ("meta", meta), ("runs", runs), ("leave", {}), ("story_coverage", {"asOf": ASOF, "bands": [], "sprints": {}}), ("board_memory", {"asOf": ASOF, "meta": {"rows": 0, "compared_at": "2026-11-13T10:00"}, "counts": {}, "discrepancies": [], "rows": []}), ("backlog", {"asOf": ASOF, "from": 20, "sprints": {"22": "closed", "23": "closed", "24": "closed"}, "items": [{"k": "PROD-9501", "t": "Fixture story that left Sprint 23", "ty": "Story", "ep": "PROD-9001", "epT": "Fixture epic", "a": "Nikita", "sp": 3, "s": "Backlog", "cr": "2026-10-20", "lab": [], "left": 23, "leftOn": "2026-11-06", "now": [], "tasks": [{"k": "PROD-9502", "t": "Fixture task", "a": "Nikita", "s": "Backlog", "h": 8, "l": 2, "r": 6}], "nt": 1, "eo": 8, "lg": 2, "rem": 6}]}), ("backlog_notes", {})):
         (d / f"{n}.json").write_text(json.dumps(o))
     (d / "retrospectives").mkdir(exist_ok=True); (d / "retrospectives" / "index.json").write_text(json.dumps({"files": []}))      # the generated-retrospectives list, empty
+    add_success(d)
     return d
+
+
+def add_success(d):
+    """Sprint success as every pull writes it (scripts/refresh.py add_success, worked out by scripts/retro_pdf.py success_of), so the page shows the same numbers as the retrospective."""
+    import importlib.util, sys as _s
+    root = pathlib.Path(__file__).resolve().parent.parent / "scripts"
+    if str(root) not in _s.path: _s.path.insert(0, str(root))
+    spec = importlib.util.spec_from_file_location("retro_pdf_fx", root / "retro_pdf.py"); rp = importlib.util.module_from_spec(spec); spec.loader.exec_module(rp)
+    d = pathlib.Path(d); succ = rp.success_all(d); bd = json.loads((d / "burndown.json").read_text())
+    for k, v in bd.items():
+        if isinstance(v, dict) and k in succ: v["success"] = succ[k]
+    (d / "burndown.json").write_text(json.dumps(bd))
+    return succ

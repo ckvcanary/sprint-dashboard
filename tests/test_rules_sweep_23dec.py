@@ -60,7 +60,7 @@ def test_r7_reason_for_a_story_closed_after_the_end():
 # ---------- R8: backlog reasons say moved and write the key first
 def test_r8_backlog_notes_wording():
     t = (ROOT / "data" / "backlog_notes.json").read_text(); json.loads(t)
-    assert "carried over" not in t.lower() and "Care Advantage (PROD-3981)" not in t and t.count("PROD-3981 (Care Advantage)") == 4
+    assert "carried over" not in t.lower() and "Care Advantage" not in t and t.count("PROD-3981 (CADC)") == 4      # the client is CADC, never Care Advantage (24 Dec 2026, D27)
 
 
 # ---------- R13: no ellipsis anywhere in the page source
@@ -75,10 +75,9 @@ def test_r1_late_logs_box_says_they_count(page):
 
 
 def test_r2_r3_how_page_shows_generated_retrospectives_and_limits(page):
-    page.click('[data-tab="how"]'); page.wait_for_selector("#hwfiles")
-    f = page.locator("#hwfiles").inner_text()
-    for w in ("Generate is pressed", "GitHub Actions", "Saves it in data/retrospectives"): assert w in f, w
-    t = tips(page); assert "Anyone with the link to the site can open them" in t["g4"] and "10 PDFs and 20 deletes a day" in t["g2"] and "An added file opens only through the dashboard" in t["r3"]
+    page.click('[data-tab="how"]'); page.wait_for_selector("#hwkeep")
+    f = page.locator("#hwkeep").inner_text()
+    for w in ("Generated retrospectives", "In data/retrospectives", "Added retrospectives"): assert w in f, w      # 24 Dec 2026: the generate rail was cut, the fact lives here once
     page.click("summary:has-text('Accounts and renewal')"); assert "Generated retrospectives" in page.locator(".hw").inner_text()
     page.click("summary:has-text('Refresh limits')"); x = page.locator(".hw").inner_text()
     for w in ("5 MB each, 60 adds and deletes a day", "10 a day, 20 deletes a day", "40 a day per person", "Only code changes and generated retrospectives, 100 a day", "2 per pull, 1 per leave save"): assert w in x, w
@@ -86,7 +85,7 @@ def test_r2_r3_how_page_shows_generated_retrospectives_and_limits(page):
 
 def test_r4_budget_box_and_guide_name_the_shared_budget(page):
     t = tips(page)["budget"]; assert "Up to 100 pulls in 24 hours" in t and "2,000 writes a month" in t and "same budget" not in t      # 24 Dec 2026: pulls no longer publish the site
-    g = page.evaluate("GUIDE.find(s => s.sel === '#rfbtn').x"); assert "Up to 95 a day." in g and "20 to 30 seconds" in g and len(g) <= 140
+    g = page.evaluate("GUIDE.find(s => s.sel === '#rfbtn').x"); assert "Up to 95 a day." in g and "about 15 seconds" in g and len(g) <= 140
 
 
 def test_r5_capacity_legend_and_boxes_say_planning_is_not_capacity(page):

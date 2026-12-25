@@ -1,5 +1,6 @@
-"""Scans every page in the light theme for text that fails WCAG contrast (4.5:1, 3:1 for large text), compositing the real background behind each piece of text.
-Usage: python3 tests/contrast_scan.py [url]   (exit code 1 when anything fails)"""
+"""Scans every page in the light and the dark theme for text that fails WCAG contrast (4.5:1, 3:1 for large text), compositing the real background behind each piece of text,
+and for form controls and status chips whose border or fill does not stand out 3:1 from what is behind them (WCAG 1.4.11, UI components).
+Usage: python3 tests/contrast_scan.py [url] [light|dark|both]   (exit code 1 when anything fails)"""
 import sys, collections
 from playwright.sync_api import sync_playwright
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8797/index.html"
@@ -20,7 +21,28 @@ JS = """() => {
   });
   return out;
 }"""
-TABS = ["map", "people", "backlog", "retro", "cap", "bd", "leave", "log", "how"]
+
+UI_JS = """() => {
+  const parse = c => { const m = c.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const p = m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const over = (f, b) => ({ r: f.r * f.a + b.r * (1 - f.a), g: f.g * f.a + b.g * (1 - f.a), b: f.b * f.a + b.b * (1 - f.a), a: 1 });
+  const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const bgOf = el => { let stack = [], e = el; while (e && e.nodeType === 1) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c.a > 0) stack.push(c); if (c && c.a >= 1) break; e = e.parentElement; } let base = { r: 255, g: 255, b: 255, a: 1 }; for (let i = stack.length - 1; i >= 0; i--) base = over(stack[i], base); return base; };
+  const out = [];
+  document.querySelectorAll('section:not([hidden]) select.ctl, section:not([hidden]) input.ctl, #bar select.ctl, #bar .ctl').forEach(el => {
+    const r = el.getBoundingClientRect(); if (r.width < 2 || el.disabled) return; const cs = getComputedStyle(el), behind = bgOf(el.parentElement), bc = parse(cs.borderTopColor), own = bgOf(el);
+    if (!bc) return; const edge = Math.max(ratio(over(bc, behind), behind), ratio(own, behind));
+    if (edge < 3) out.push({ sel: el.tagName.toLowerCase() + '#' + el.id, ratio: Math.round(edge * 100) / 100 });
+  });
+  return out;
+}"""
+
+TABS = ["map", "people", "backlog", "retro", "cap", "bd", "leave", "log", "how", "docs", "pts", "tlog"]
+
+
+def scan_ui(pg, tab):
+    """form controls whose outline does not stand out 3:1 from the card behind them"""
+    pg.evaluate(f"() => {{ tab = '{tab}'; show(); }}"); pg.wait_for_timeout(250); return pg.evaluate(UI_JS)
 
 
 def scan_page(pg, tab):
@@ -32,14 +54,18 @@ def scan_page(pg, tab):
 
 
 if __name__ == "__main__":
-    bad = 0
+    bad = 0; mode = sys.argv[2] if len(sys.argv) > 2 else "both"
     with sync_playwright() as p:
-        b = p.chromium.launch(); c = b.new_context(viewport={"width": 1440, "height": 1000}, color_scheme="light"); c.add_init_script("localStorage.setItem('sd_auth','fa9304349b9d');localStorage.setItem('sd_theme','light')")
-        pg = c.new_page(); pg.goto(URL); pg.wait_for_function("D.stories.length>0")
-        for tab in TABS:
-            res = scan_page(pg, tab); grp = collections.Counter((r["sel"], r["fg"], r["bg"], r["ratio"]) for r in res)
-            print(f"== {tab}: {len(res)} failing texts")
-            for (sel, fg, bg, ratio), n in grp.most_common(8): print(f"   {n:>3}  {ratio}  {sel}  {fg} on {bg}")
-            bad += len(res)
+        b = p.chromium.launch()
+        for theme in (["light", "dark"] if mode == "both" else [mode]):
+            c = b.new_context(viewport={"width": 1440, "height": 1000}, color_scheme=theme); c.add_init_script(f"localStorage.setItem('sd_auth','fa9304349b9d');localStorage.setItem('sd_theme','{theme}')")
+            pg = c.new_page(); pg.goto(URL); pg.wait_for_function("D.stories.length>0"); n_text = n_ui = 0
+            for tab in TABS:
+                res = scan_page(pg, tab); ui = scan_ui(pg, tab); grp = collections.Counter((r["sel"], r["fg"], r["bg"], r["ratio"]) for r in res)
+                print(f"== {theme} {tab}: {len(res)} failing texts, {len(ui)} weak control outlines")
+                for (sel, fg, bg, ratio), n in grp.most_common(8): print(f"   {n:>3}  {ratio}  {sel}  {fg} on {bg}")
+                for u in ui[:4]: print("   ui", u)
+                bad += len(res) + len(ui); n_text += len(res); n_ui += len(ui)
+            print(f"TOTAL {theme}: {n_text} text failures, {n_ui} control outline failures"); c.close()
         b.close()
     sys.exit(1 if bad else 0)

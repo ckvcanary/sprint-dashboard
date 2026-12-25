@@ -4,7 +4,7 @@ import datetime as dt, json
 import mathmodel as mm
 
 SET_BD = """sc => {
-  BD[sc.id] = { name: sc.name, win: sc.win, start: sc.start, end: sc.end, tasks: sc.tasks || [], stories: [], epics: [], people: sc.people, asOf: sc.asofIso, lateLogs: [] };
+  BD[sc.id] = { name: sc.name, win: sc.win, start: sc.start, end: sc.end, tasks: sc.tasks || [], stories: [], epics: [], people: sc.people, asOf: sc.asofIso, lateLogs: [], success: sc.success };      // Sprint success as a pull writes it (refresh.py add_success, 24 Dec 2026): the page shows it, never works it out
   META.refreshedAt = sc.asofIso;
   setLeave(sc.leave || {});
   selOne = sc.id; bdWho = 'Team'; bdView = 'person'; tab = 'bd';
@@ -65,7 +65,8 @@ SPRINTS["S23"].update(win=["2026-10-26", "2026-11-06"], wd=mm.weekdays("2026-10-
 
 def bd_scenario(sid, people, leave, at_ist, tasks=None, open_panels=True):
     sp = SPRINTS[sid]
-    return dict(id=sid, name=sp["name"], start=sp["start"], end=sp["end"], win=sp["win"], people=people, leave=leave, asofIso=ist_to_iso(at_ist), tasks=tasks or [], open=open_panels)
+    nC, nT = mm.success(tasks or [], at_ist[:10], sp["end"])      # the count a pull writes into burndown.json (the retrospective's rule: late delivery counts)
+    return dict(id=sid, name=sp["name"], start=sp["start"], end=sp["end"], win=sp["win"], people=people, leave=leave, asofIso=ist_to_iso(at_ist), tasks=tasks or [], open=open_panels, success=dict(committed=nT, closed=nC, late=0, soFar=False))
 
 
 def load_bd(pg, sc):

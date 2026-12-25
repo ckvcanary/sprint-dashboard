@@ -178,7 +178,7 @@ def test_leave_that_does_not_count_is_listed_with_its_reason(bd):
     cap_page(bd, leave, ["Nikita"]); b = {x["p"]: x for x in bd.evaluate(md.READ_PANELS)[0]["blocks"]}
     assert b["leave"]["value"] == "8 h" and b["capacity"]["value"] == "64 h", "only Tue 22 Dec counts: 72 − 8"
     skipped = [c[1] for c in b["leave"]["chips"] if c[0] == "skip"]
-    assert skipped == ["Wed 16 Dec · 8 h of leave, not taken off: Sprint Planning day, no capacity", "Wed 30 Dec · 8 h of leave, not taken off: after the last working day, Tue 29 Dec"], skipped
+    assert skipped == ["Wed 16 Dec, 8 h leave: Sprint Planning day, which carries no capacity, so capacity is not reduced", "Wed 30 Dec, 8 h leave: falls after the sprint ends (Tue 29 Dec), so capacity is not reduced"], skipped
 
 
 def test_the_team_row_adds_up_every_persons_numbers(bd):
@@ -285,7 +285,7 @@ def test_leave_larger_than_the_fixed_capacity_never_gives_a_negative_capacity(ct
 # ---------------------------------------------------------------- the grouped list of leave days
 def grouped(pg, leave, who="Team"):
     md.load_bd(pg, md.bd_scenario("S26", PEOPLE | {"Rushikesh": {"E": 8.0, "logs": {}, "burn": {}}, "Aditi": {"E": 8.0, "logs": {}, "burn": {}}}, leave, AT, open_panels=False))
-    return pg.evaluate(md.READ_TABLE, "#leavep table.lvg:not(#leavecap)"), pg.evaluate("() => [...document.querySelectorAll('#leavep table.lvg:not(#leavecap) thead th')].map(t => t.innerText)")
+    return pg.evaluate(md.READ_TABLE, "#leavep table.lvg:not(#leavecap)"), pg.evaluate("() => [...document.querySelector('#leavep table.lvg:not(#leavecap)').querySelectorAll('thead th')].map(t => t.innerText)")      # F11 (25 Dec 2026): leave after the sprint has its own table with the same columns under a plain heading
 
 
 def test_days_on_leave_are_grouped_into_one_row_per_period(ctx_factory, mock):
@@ -323,7 +323,7 @@ def test_the_sprint_success_box_is_laid_out_in_sections(bd):
         groups: [...d.querySelectorAll('.ttg')].map(g => [g.querySelector('.tpt').innerText.trim(), [...g.querySelectorAll('.tchip')].map(c => c.innerText.trim())]), note: q('.ttnote'), tables: d.querySelectorAll('table').length }; }""")
     assert parts["title"] == ["Sprint success"] and parts["sections"][:2] == ["Formula", "What each one means"]
     assert parts["formula"] == ["Success rate = C / T"] and parts["sym"] == ["C", "T"], "only the two letters sit in the symbol column"
-    assert parts["means"] == ["Tasks closed", "Tasks committed: sub-tasks, and user stories that have no sub-tasks"]
+    assert parts["means"] == ["Tasks closed, also work closed after the sprint ended", "Tasks committed: every sub-task, and every user story with no sub-tasks, in the sprint at its end. A task that later moved out still counts"]      # the retrospective's rule (F01, 24 Dec 2026)
     assert [g[0] for g in parts["groups"]] == ["Epic is closed in", "User story is closed in", "Sub-task is closed in"]
     expect = bd.evaluate("() => [EPIC_CLOSED, STORY_CLOSED, TASK_CLOSED]")
     for (label, chips), want in zip(parts["groups"], expect): assert chips == want, (label, chips)

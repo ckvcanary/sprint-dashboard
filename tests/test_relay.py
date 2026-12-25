@@ -188,7 +188,7 @@ def test_warm_call_wakes_the_relay_checks_github_and_starts_nothing(page):
 def test_catchup_pulls_only_when_the_slot_was_missed(page):
     done = [{"at": "2026-11-17T05:26:10Z", "trigger": "schedule", "ok": True}]            # a scheduled pull at 10:56 AM IST
     r = mode_call(page, "catchup", "2026-11-17T11:05:00+05:30", done); assert r["out"]["body"]["state"] == "already pulled" and r["dispatch"] == []
-    r = mode_call(page, "catchup", "2026-11-17T11:05:00+05:30", []); assert r["out"]["body"]["state"] == "started" and r["dispatch"] == [{"ref": "main", "inputs": {"source": "cron-job.org"}}]
+    r = mode_call(page, "catchup", "2026-11-17T11:05:00+05:30", []); assert r["out"]["body"]["state"] == "started" and r["dispatch"] == [{"ref": "main", "inputs": {"source": "catch-up"}}], "the safety net names itself (24 Dec 2026)"
     old = [{"at": "2026-11-16T13:26:10Z", "trigger": "schedule", "ok": True}]; r = mode_call(page, "catchup", "2026-11-17T11:05:00+05:30", old); assert r["out"]["body"]["state"] == "started", "yesterday's pull does not count"
     manual = [{"at": "2026-11-17T05:26:10Z", "trigger": "manual", "ok": True}]; r = mode_call(page, "catchup", "2026-11-17T11:05:00+05:30", manual); assert r["out"]["body"]["state"] == "started", "a manual refresh does not fill a scheduled slot"
     failed = [{"at": "2026-11-17T05:26:10Z", "trigger": "schedule", "ok": False}]; r = mode_call(page, "catchup", "2026-11-17T18:35:00+05:30", failed); assert r["out"]["body"]["state"] == "started"

@@ -9,6 +9,7 @@ import fixture, mockserver
 PASSWORD = os.environ.get("DASH_PASSWORD")      # the team password is never stored in the repository; set it when running the tests
 if not PASSWORD: raise pytest.UsageError("Set DASH_PASSWORD to the team password before running the tests")
 SESSION = "fa9304349b9d"      # what the page keeps in the browser after sign-in (the first 12 characters of the password hash)
+LAND_MAP = "try { if (!location.hash && !window.__LAND_DEFAULT) history.replaceState(null, '', location.pathname + location.search + '#/map'); } catch (e) {}"
 NOW = dt.datetime(2026, 11, 13, 11, 10, tzinfo=dt.timezone.utc)   # 4:40 PM IST, six minutes after the pull in the fixture
 
 
@@ -39,7 +40,7 @@ def ctx_factory(browser, mock):
     made = []
     def make(width=1440, height=900, scheme="light", signed_in=True, rf=None, now=NOW, tz=None, touch=False):
         c = browser.new_context(viewport={"width": width, "height": height}, color_scheme=scheme, **({"timezone_id": tz} if tz else {}), **({"has_touch": True, "is_mobile": True} if touch else {}))
-        init = ""
+        init = LAND_MAP      # the page opens on Burndown since 24 Dec 2026 (PH-15); the older tests start on the Map, so they open #map unless a test names a page itself
         if signed_in: init += "localStorage.setItem('sd_auth', 'fa9304349b9d');"
         if rf: init += "window.RF_TEST = " + rf + ";"
         if init: c.add_init_script(init)

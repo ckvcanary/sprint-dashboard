@@ -133,7 +133,7 @@ def test_a_file_opens_inside_the_dashboard_and_can_still_be_downloaded(ctx_facto
 
 
 def test_not_switched_on_and_error_states(ctx_factory, mock):
-    svc = Service(); svc.status = 404; pg, svc = open_retro(ctx_factory, mock, svc); assert "not switched on yet" in pg.locator("#rtlist").inner_text()
+    svc = Service(); svc.status = 404; pg, svc = open_retro(ctx_factory, mock, svc); assert "cannot be listed on this copy of the site" in pg.locator("#rtlist").inner_text()      # F17: never says the whole feature is off above a working generator
 
 
 def test_your_name_is_remembered_in_this_browser(ctx_factory, mock):

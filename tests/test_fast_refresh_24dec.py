@@ -241,12 +241,12 @@ def test_board_check_and_technical_documents_run_on_scheduled_pulls_only(env, mo
 
 def test_workflow_uploads_to_blob_before_the_commit_and_keeps_pages_out_of_the_queue():
     wf = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
-    assert wf.index("node scripts/blob_upload.js pull") < wf.index('git commit -q -m "Data refresh')
+    assert wf.index("node scripts/blob_upload.js pull") < wf.index('git commit -q -m "$MSG"') and 'MSG="Data refresh' in wf      # 25 Dec 2026: the message is built once and reused by the conflict-safe save loop
     assert "fetch-depth: 1" in wf and "git pull --rebase" in wf and "setup-python" not in wf.split("steps:")[1].split("pages:")[0].replace("No setup-python", "")
     assert "actions/cache/restore@v4" in wf and "jira-raw-" in wf and "@vercel/blob@2.9.0" in wf
     assert re.search(r"refresh:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    concurrency:", wf) and "\npages:" not in wf.split("jobs:")[0] and "needs: refresh" in wf
     assert ".deploy-marker" in wf, "a failed Blob upload makes Vercel build the site the old way"
-    assert [l.strip() for l in wf.splitlines() if "secrets.BLOB" in l] == ["BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}"] and "echo $BLOB" not in wf
+    assert {l.strip() for l in wf.splitlines() if "secrets.BLOB" in l} == {"BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}"} and "echo $BLOB" not in wf      # 25 Dec 2026: two steps use it (the pull-log merge reads, the upload writes)
 
 
 IGNORE = json.loads((ROOT / "vercel.json").read_text())["ignoreCommand"]
@@ -278,7 +278,7 @@ def test_csp_allows_the_page_to_read_api_data():
     v = json.loads((ROOT / "vercel.json").read_text()); csp = v["headers"][0]["headers"][0]["value"]
     assert "connect-src 'self'" in csp, "/api/data is on the page's own address"
     ign = (ROOT / ".vercelignore").read_text().split()
-    assert "scripts" in ign and "api" not in ign, "the data function is deployed; the uploader script is not"
+    assert "scripts/*" in ign and "!scripts/blob_upload.js" not in ign and "api" not in ign, "the data function is deployed; the uploader script is not (25 Dec 2026: only the Python files of the Vercel pull are)"
 
 
 # ------------------------------------------------------------------ api/data.js and scripts/blob_upload.js against a pretend Blob store (run in the browser, like the other relay tests)
@@ -456,7 +456,7 @@ def test_page_reads_the_store_through_api_data(ctx_factory, mock):
     files = site_files(mock); st = {"hits": [], "bundle": {"id": "data/bundle/a.json", "files": restamp(files, "2026-11-13T11:00:00Z")}}
     pg = open_blob_page(ctx_factory, mock, st)
     assert pg.evaluate("DATA_FROM") == "blob" and pg.evaluate("META.refreshedAt") == "2026-11-13T11:00:00Z" and pg.evaluate("META._bundle") == "data/bundle/a.json"
-    assert [h[0] for h in st["hits"]][:1] == ["bundle"], "one answer with every file"
+    assert [h[0] for h in st["hits"]][:2] == ["meta.json", "bundle"] and st["hits"][1][1] is False, "the small meta first, then the exact bundle it names, read without fresh (immutable, edge-cached)"
 
 
 def test_page_falls_back_to_the_site_copy_when_the_store_fails(ctx_factory, mock):
@@ -504,7 +504,7 @@ def test_the_page_polls_the_store_only_while_its_own_refresh_runs(ctx_factory, m
     pg = open_blob_page(ctx_factory, mock, st); n0 = len(st["hits"]); pg.wait_for_timeout(2500)
     assert len(st["hits"]) == n0, "no polling without a refresh (a teammate's refresh is checked once a minute)"
     src = (ROOT / "template.html").read_text()
-    assert "const RF = Object.assign({ poll: 3000," in src and "setInterval(checkNewer, 60000)" in src
+    assert "const RF = Object.assign({ poll: 2000," in src and "setInterval(checkNewer, 60000)" in src
 
 
 def test_page_and_audits_name_the_real_parts():

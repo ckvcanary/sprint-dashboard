@@ -20,6 +20,7 @@ def test_bd01_each_person_row_adds_up_logged_equals_burned_plus_over():
     for sk in SHOWN:
         for p, v in BDJ[sk]["people"].items():
             moved = sum((v.get("moved") or {}).values())      # hours on tickets that moved on to a later sprint count as logged only (21 Dec 2026 rule)
+            moved += sum((v.get("free") or {}).values())      # hours on tickets nobody owns count as logged for the person who logged them (24 Dec 2026 rule)
             assert abs(sum(v["logs"].values()) - sum(v["burn"].values()) - v["over"] - moved) < .05, (sk, p)
 
 
@@ -60,10 +61,10 @@ def test_bd11_late_logs_are_the_ones_after_the_last_working_day():
 
 def test_bd02_sprint_success_counts_work_closed_after_the_sprint_end(page):
     _bd(page)
-    s = {"end": "2026-11-23", "tasks": [{"d": "2026-11-05"}, {"d": "2026-11-20"}, {"d": "2026-12-11"}, {"d": None}]}
-    # Late delivery counts (Chetan, 24 Dec 2026; replaces "closures count only up to the Jira end"): work closed after the sprint ended is delivered for that sprint
-    assert page.evaluate("s => closedTasks(s, '2026-12-20')", s) == 3      # closed after the end counts too
-    assert page.evaluate("s => closedTasks(s, '2026-11-15')", s) == 3      # a running sprint: every closed task
+    # Late delivery counts (Chetan, 24 Dec 2026). Since the matrix round (F01) the page shows the count worked out once by the retrospective's model (burndown.json success), never its own
+    s = {"success": {"committed": 4, "closed": 3, "late": 1, "soFar": False}}
+    assert page.evaluate("s => succOf(s)", s) == {"nT": 4, "nC": 3, "late": 1, "soFar": False}
+    assert page.evaluate("s => succOf(s)", {"tasks": [{"d": "2026-11-05"}]}) is None      # no count from the file: never worked out on the page
 
 
 def test_bd03_strip_numbers_days_by_sprint_day_like_the_chart_axis(page):
@@ -537,7 +538,7 @@ def test_mc01_every_map_line_starts_at_its_epic_and_no_story_is_joined_to_a_stor
 
 def test_mc02_the_phone_map_shows_the_empty_message_too(page):
     _map(page, ["S24"]); assert page.evaluate("document.querySelector('#mm').innerText").strip()
-    _map(page, []); assert page.evaluate("document.querySelector('#mm').innerText.trim()") == "Select at least one sprint."
+    _map(page, []); assert page.evaluate("document.querySelector('#mm').innerText.trim()") and "at least one sprint" not in page.evaluate("document.querySelector('#mm').innerText")      # an empty choice falls back to the running sprint (Chetan, 24 Dec 2026: never 'Select at least one sprint')
     _map(page, ["S20"]); assert page.evaluate("document.querySelector('#mm').innerText.trim()") == "No user stories in the selected sprints."
 
 
@@ -552,8 +553,8 @@ def test_mc04_capacity_and_burndown_agree_per_person():
 def test_mc05_capacity_rows_show_the_worked_capacity_and_leave(page):
     """Each Capacity row opens a live calculation: working days x hours, the leave that counts, the leave that does not (planning day, after the sprint)."""
     page.evaluate("() => { LEAVE.S24 = [{ name: 'Nikita', date: '2026-11-09', hours: 8 }, { name: 'Nikita', date: '2026-11-12', hours: 8 }]; show(); }"); _cap(page)
-    page.click(".capx tbody tr.mrow >> nth=0"); t = page.evaluate("document.querySelector('#v-cap tr.mathrow').textContent")
-    assert "Working days × hours a day, minus leave" in t and "(8 h a day)" in t and "of leave" in t and "not taken off" in t and "Sprint Planning day, no capacity" in t, t
+    page.click(".capx tbody tr.mrow:has-text('Nikita')"); t = page.evaluate("document.querySelector('#v-cap tr.mathrow').textContent")      # rows are alphabetical since 24 Dec 2026 (D18)
+    assert "Working days × hours a day, minus leave" in t and "(8 h a day)" in t and "h leave" in t and "so capacity is not reduced" in t and "Sprint Planning day, which carries no capacity" in t, t
     assert "Open a row to see the math" in page.inner_text("#v-cap")
 
 
@@ -726,10 +727,10 @@ def test_ph12_phone_form_controls_are_16_px_so_iphone_does_not_zoom(ctx_factory,
 def test_ph13_phone_toast_stops_at_two_lines_and_closes_with_a_44_px_button(ctx_factory, mock):
     pg = _ph(ctx_factory, mock, 320, 568)
     pg.evaluate("notify({ kind: 'success', title: 'Data updated', text: 'Time logged: Rushikesh +5.5 h, Sumit +2 h, Aditi +3 h and Nikita +1 h across several sprints', meta: '1,041 tickets read' })"); pg.wait_for_selector(".tst.on")
-    r = pg.evaluate("""() => { const t = document.querySelector('.tst').getBoundingClientRect(), p = document.querySelector('.tst p'), c = document.querySelector('.tst .cl2').getBoundingClientRect(), g = document.querySelector('#guidebtn').getBoundingClientRect();
-      return { h: t.height, bottom: t.bottom, guideTop: g.top, lines: Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)), cw: c.width, ch: c.height, small: !!document.querySelector('.tst small') }; }""")
+    r = pg.evaluate("""() => { const t = document.querySelector('.tst').getBoundingClientRect(), p = document.querySelector('.tst p'), c = document.querySelector('.tst .cl2').getBoundingClientRect(), g = document.querySelector('#guidebtn').getBoundingClientRect(), b = document.querySelector('#rfbtn').getBoundingClientRect(), hit = q => t.left < q.right && q.left < t.right && t.top < q.bottom && q.top < t.bottom;
+      return { h: t.height, bottom: t.bottom, covers: hit(g) || hit(b), lines: Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)), cw: c.width, ch: c.height, small: !!document.querySelector('.tst small') }; }""")
     assert r["h"] <= 78 and r["lines"] <= 2 and r["cw"] >= 44 and r["ch"] >= 44 and not r["small"], r
-    assert r["bottom"] <= r["guideTop"], "the message stays above the Refresh and Guide buttons"
+    assert not r["covers"] and r["bottom"] <= 568, "the message covers neither the Refresh nor the Guide button (25 Dec 2026: it sits under the slim phone header)"
 
 
 def test_ph14_a_focused_field_scrolls_clear_of_the_bottom_bar(ctx_factory, mock):
@@ -758,11 +759,11 @@ def test_ph15_dark_theme_step_badges_and_the_next_pull_card_have_contrast(ctx_fa
 
 
 def test_ph16_phone_guide_highlight_is_never_half_hidden_behind_the_card(ctx_factory, mock):
-    pg = _ph(ctx_factory, mock, 320, 568); pg.evaluate("startGuide()"); bad = []
+    pg = _ph(ctx_factory, mock, 320, 568); pg.evaluate("startGuide(); guideStart(GSEC.map(x => x[0]), true)"); bad = []      # 24 Dec 2026: the guide starts on a menu; Tour everything walks every step
     for i in range(pg.evaluate("GUIDE.length")):
         pg.evaluate(f"guideGo({i})"); pg.wait_for_timeout(120)
-        r = pg.evaluate("""() => { const h = document.querySelector('#gdh').getBoundingClientRect(), p = document.querySelector('#gdp').getBoundingClientRect(); return [h.bottom, p.top, p.height, /mid/.test(document.querySelector('#gdp').className)]; }""")
-        if not r[3] and r[0] > r[1] + 1: bad.append((i + 1, r))
+        r = pg.evaluate("""() => { const h = document.querySelector('#gdh').getBoundingClientRect(), p = document.querySelector('#gdp').getBoundingClientRect(); return [h.bottom, p.top, p.height, /mid/.test(document.querySelector('#gdp').className), h.top, p.bottom]; }""")
+        if not r[3] and r[0] > r[1] + 1 and r[4] < r[5] - 1: bad.append((i + 1, r))      # 25 Dec 2026: the card may sit above a target in the bottom bar; the rule stays that the two never overlap
         assert r[2] <= 568 * .45, (i + 1, r)      # the card takes at most 45% of a 568 px screen (it was 44 to 56%)
     assert not bad, bad
 
@@ -863,7 +864,7 @@ def test_pl1_a_late_run_fills_its_own_days_slot_and_weekends_are_counted(page):
     r = page.evaluate("""() => { const keep = RUNS; RUNS = [{ trigger: 'schedule', ok: true, at: '2026-11-18T11:28:00Z', issues: 5, run: '20000000001' }, { trigger: 'schedule', ok: true, at: '2026-11-18T22:00:00Z', issues: 5, run: '20000000002' }, { trigger: 'schedule', ok: false, at: '2026-11-21T05:20:00Z', issues: 0, run: '20000000003' }];      // 24 Dec 2026: Pulled needs the run id
       const m = pullModel(); RUNS = keep; return [m.st['2026-11-18|0'], m.st['2026-11-18|1'], m.extra.length].map(x => x && (x.t || x)); }""")
     assert r[0] == "Pulled late" or r[1] == "Pulled late", r
-    assert r[2] == 0, r      # no run is left without a slot
+    assert r[2] == 1, r      # D25 (24 Dec 2026): a run before both slots of its day (3:30 AM) is listed apart, never put under 6:50 PM
 
 
 def test_rf1_limit_toasts_keep_the_length_they_were_written_with(page):
@@ -906,12 +907,13 @@ def test_ld1_refresh_rereads_the_data_files_when_they_failed_to_load(ctx_factory
 
 
 def test_gd1_steps_with_no_target_on_the_screen_are_skipped(ctx_factory, mock):
-    pg = _ph(ctx_factory, mock, 390, 800); pg.evaluate("startGuide()"); seen = []
+    pg = _ph(ctx_factory, mock, 390, 800); pg.evaluate("startGuide(); guideStart(GSEC.map(x => x[0]), true)"); seen = []
     for _ in range(40):
         if not pg.evaluate("!!GD"): break
+        if pg.evaluate("GD.menu"): break      # the tour ended and the menu came back
         pg.wait_for_function("!GD || !!document.querySelector('[data-gd=next]')"); pg.wait_for_timeout(120)
         if not pg.evaluate("!!GD"): break
-        seen.append(pg.evaluate("GD.i")); pg.evaluate("document.querySelector('[data-gd=next]').click()")
+        seen.append(pg.evaluate("GD.list[GD.i]")); pg.evaluate("document.querySelector('[data-gd=next]').click()")
     titles = [pg.evaluate("GUIDE[%d].t" % i) for i in seen if i is not None]
     assert "Team calendar" not in titles and "Team calendar full screen" not in titles, titles
 
@@ -954,7 +956,7 @@ def test_cx_capacity_headers_have_i_buttons_with_live_calculations(page):
     tot = page.evaluate("MATH.cap.rows.reduce((a, r) => a + r.h, 0)")
     assert abs(float(team.split("=")[-1].replace("h", "")) - round(tot, 1)) < .06, (team, tot)
     page.locator(".capx thead th:nth-child(5) .ibtn").hover(); page.wait_for_selector("#gtip:not([hidden])"); x = page.inner_text("#gtip")
-    assert "Over (+) / under" in x and "calculation" in x.lower() and "Team original estimate" in x, x
+    assert "Estimate against capacity" in x and "calculation" in x.lower() and "Team original estimate" in x, x
 
 
 def test_dk1b_dark_leave_calendar_day_numbers_have_contrast(ctx_factory, mock):
@@ -1002,7 +1004,7 @@ def test_sec5_security_headers_and_vercelignore_are_set_and_keep_the_site_workin
     assert hd["X-Content-Type-Options"] == "nosniff" and hd["Referrer-Policy"] == "strict-origin-when-cross-origin" and "camera=()" in hd["Permissions-Policy"]
     assert all(not h["source"].startswith("/api") for h in vj["headers"]), "the PDF viewer iframe is /api/retro and sets its own frame-ancestors"
     ign = (ROOT / ".vercelignore").read_text().split()
-    assert {"tests", "scripts", ".github"} <= set(ign) and not {"api", "data", "index.html", "assets"} & set(ign)
+    assert {"tests", ".github"} <= set(ign) and ("scripts" in ign or "scripts/*" in ign) and not {"api", "data", "index.html", "assets"} & set(ign)      # 25 Dec 2026: scripts/* with the Vercel pull's Python files let back in (never served: vercel.json redirects /scripts/*)
     tpl = (ROOT / "template.html").read_text()
     assert not re.search(r"""(?:fetch\(|src=|href=)['"`]?(?:/?)(?:tests|scripts|relay|work-mc)/""", tpl), "the page loads nothing from an ignored folder"
 

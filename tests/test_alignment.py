@@ -95,7 +95,7 @@ def test_how_it_works_cards_are_equal_and_spaced(ctx_factory, mock, width):
     else:
         assert len({round(b["x"]) for b in boxes}) == 1 and len({round(b["width"]) for b in boxes}) == 1, boxes
     for i in range(3):
-        c = cards.nth(i); t = c.locator("b").first.bounding_box(); ib = c.locator(".ibtn").bounding_box(); assert abs((t["y"] + t["height"] / 2) - (ib["y"] + ib["height"] / 2)) <= 3
+        c = cards.nth(i); t = c.locator("b .nw").first.bounding_box(); ib = c.locator(".ibtn").bounding_box(); assert abs((t["y"] + t["height"] / 2) - (ib["y"] + ib["height"] / 2)) <= 3      # the (i) sits on the line of the label's last word (D07)
 
 
 def test_tooltips_never_cover_their_button(ctx_factory, mock):

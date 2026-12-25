@@ -32,13 +32,15 @@ def test_relay_allows_the_vercel_and_github_pages_origins():
 
 def test_workflow_runs_every_day_retries_each_slot_and_is_serialised():
     y = (ROOT / ".github" / "workflows" / "refresh.yml").read_text(); crons = re.findall(r'- cron: "([^"]+)"', y)
-    assert crons == ["20 5 * * *", "50 5 * * *", "20 6 * * *", "20 13 * * *", "50 13 * * *", "20 14 * * *"], crons    # 10:50 AM and 6:50 PM IST (the same time as cron-job.org) plus two retries each, Monday to Friday
+    assert crons == ["50 5 * * *", "50 13 * * *"], crons    # 24 Dec 2026: GitHub's schedule is the backup only, one run per slot at 11:20 AM and 7:20 PM IST, after the cron-job.org pull (10:50) and catch-up (11:05)
     assert "group: refresh" in y and "cancel-in-progress: false" in y and "timeout-minutes" in y and "workflow_dispatch" in y
 
 
 def test_saving_the_data_retries_and_fails_loudly_instead_of_hiding_a_failed_push():
     y = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
-    assert "git push" in y and "|| true" not in y and "for i in 1 2 3" in y and "exit 1" in y
+    # 25 Dec 2026: the conflict-safe save loop may undo a failed rebase with "git rebase --abort ... || true" (tests/test_save_conflict_25dec.py); nothing else may hide a failure
+    hidden = [l for l in y.splitlines() if "|| true" in l and "git rebase --abort" not in l]
+    assert "git push" in y and not hidden and "for i in 1 2 3" in y and "exit 1" in y, hidden
 
 
 def test_scheduled_runs_are_labelled_and_secrets_come_from_github_secrets():
@@ -64,7 +66,7 @@ def test_closed_statuses_follow_the_agreed_lists():
 
 
 def test_page_size_is_reasonable():
-    assert (ROOT / "index.html").stat().st_size < 600_000      # raised 23 Dec 2026 for Technical documents, Story points and Time logging pages
+    assert (ROOT / "index.html").stat().st_size < 660_000      # raised 25 Dec 2026 (was 600 KB from 23 Dec): the 24 Dec rounds and the matrix fixes added Backlog phone filters, the Burndown hero, history navigation, data warnings, Vercel pull proof and their CSS (about 630 KB); trimming would remove features
 
 
 def test_the_relay_runs_on_vercel_with_nothing_to_install():
@@ -74,7 +76,7 @@ def test_the_relay_runs_on_vercel_with_nothing_to_install():
     if pj.exists(): assert json.loads(pj.read_text()).get("type") != "module", "the relay uses module.exports"
     vj = ROOT / "vercel.json"
     if vj.exists(): json.loads(vj.read_text())
-    assert len(js) < 10_000
+    assert len(js) < 13_000      # 25 Dec 2026: was 10,000; the Vercel pull client (call /api/pull, fall back to GitHub) adds about 2.5 KB, still no package
 
 
 def test_the_page_loads_nothing_over_plain_http_and_has_no_stray_references():
@@ -92,9 +94,9 @@ def test_the_refresh_script_refuses_to_overwrite_good_data_with_too_little():
 def test_the_two_timers_agree_with_each_other_and_with_the_workflow():
     """the relay sends the input the workflow declares, both timers run at 10:50 AM and 6:50 PM IST, and the page shows the same slots"""
     y = (ROOT / ".github" / "workflows" / "refresh.yml").read_text(); j = (ROOT / "api" / "refresh.js").read_text(); h = (ROOT / "template.html").read_text(); r = (ROOT / "scripts" / "refresh.py").read_text()
-    assert re.search(r"inputs:\s*\n\s+source:", y) and "PULL_SOURCE: ${{ inputs.source }}" in y and 'inputs: { source: "cron-job.org" }' in j and 'PULL_SOURCE") == "cron-job.org"' in r
+    assert re.search(r"inputs:\s*\n\s+source:", y) and "PULL_SOURCE: ${{ inputs.source }}" in y and 'inputs: { source: source || "cron-job.org" }' in j and 'PULL_SOURCE") in ("cron-job.org", "catch-up")' in r
     assert "SLOTS = [[10, 50], [18, 50]]" in j and "SLOTS = [[10, 50], [18, 50]]" in h and "10:45" not in h and "6:45 PM" not in h
-    assert '- cron: "20 5 * * *"' in y and '- cron: "20 13 * * *"' in y        # 05:20 and 13:20 UTC are 10:50 AM and 6:50 PM IST
+    assert '- cron: "50 5 * * *"' in y and '- cron: "50 13 * * *"' in y        # 05:50 and 13:50 UTC are 11:20 AM and 7:20 PM IST: the GitHub backup after the cron-job.org pull and catch-up
     assert "scheduled_pull_done_recently" in r and "ENV.get(\"GITHUB_EVENT_NAME\") == \"schedule\" and scheduled_pull_done_recently()" in r
 
 

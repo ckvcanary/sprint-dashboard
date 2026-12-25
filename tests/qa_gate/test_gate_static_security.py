@@ -85,8 +85,10 @@ def test_a_read_only_relay_never_writes_or_starts_work_and_checks_its_caller(js)
 
 
 def test_the_deployment_leaves_tests_scripts_and_workflows_out():
-    ign = (ROOT / ".vercelignore").read_text().split()
-    for p in ("tests", "scripts", ".github"): assert p in ign, p
+    ign = [l.strip() for l in (ROOT / ".vercelignore").read_text().splitlines() if l.strip() and not l.startswith("#")]
+    for p in ("tests", ".github"): assert p in ign, p
+    assert "scripts" in ign or "scripts/*" in ign, ign      # 25 Dec 2026: scripts/* stays out, except the Python files the Vercel pull runs
+    assert {l[1:] for l in ign if l.startswith("!")} <= {"scripts/refresh.py", "scripts/tech_docs.py", "scripts/retro_pdf.py", "scripts/vercel_pull.py"}, ign
 
 
 def test_env_files_are_never_committed():

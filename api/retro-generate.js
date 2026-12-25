@@ -19,13 +19,50 @@ function check(body) {
   const n = +body.sprint.slice(1); if (n < 16 || n > 200) return "Choose a sprint";
   return null;
 }
+// Status of one request (24 Dec 2026): GET /api/retro-generate?id=<request id> follows the GitHub run the POST started, so the page can show real progress
+// and a real failure instead of waiting six minutes. The id is the random request id the POST returned; the workflow puts it in its run name as [id].
+//   waiting   GitHub has not listed the run yet (normal for the first few seconds)
+//   queued    the run waits for a runner, or behind another retrospective run
+//   running   with phase: start (runner setup), printer (Chromium), build (PDF built and saved to GitHub)
+//   saved     the run finished and the PDF is in GitHub; the site still has to publish it (about 30 to 60 s), so the page keeps checking the list
+//   nochange  the run finished but nothing changed (the same file was already there)
+//   failed    the run failed (step names the step that failed); cancelled: GitHub cancelled it (a newer request replaced it in the queue)
+const ID_RE = /^[a-z0-9]{10,24}$/;
+const PHASES = [[/install chromium/i, "printer"], [/build the pdf/i, "build"]];
+const phaseOf = steps => { const cur = (steps || []).find(x => x.status === "in_progress") || (steps || []).filter(x => x.status === "completed").pop(); if (!cur) return "start"; for (const [re, p] of PHASES) if (re.test(cur.name)) return p; return /post |complete job/i.test(cur.name) ? "build" : "start"; };
+async function statusOf(id) {
+  const cr = await gh("/actions/workflows/" + WORKFLOW + "/runs?per_page=30&event=workflow_dispatch");
+  if (!cr.ok) return [502, { state: "error", detail: "Could not read the runs" }];
+  const run = ((await cr.json()).workflow_runs || []).find(r => String(r.display_title || "").includes("[" + id + "]"));
+  if (!run) return [200, { state: "waiting" }];
+  const base = { run: run.id, created: run.created_at, started: run.run_started_at || null, updated: run.updated_at };
+  if (run.status !== "completed") {
+    if (run.status !== "in_progress") return [200, Object.assign(base, { state: "queued" })];
+    let phase = "start"; try { const jr = await gh("/actions/runs/" + run.id + "/jobs"); if (jr.ok) { const job = ((await jr.json()).jobs || [])[0]; phase = phaseOf(job && job.steps); } } catch (e) {}
+    return [200, Object.assign(base, { state: "running", phase })];
+  }
+  if (run.conclusion === "success") return [200, Object.assign(base, { state: "saved" })];
+  if (run.conclusion === "cancelled") return [200, Object.assign(base, { state: "cancelled" })];
+  let step = ""; try { const jr = await gh("/actions/runs/" + run.id + "/jobs"); if (jr.ok) { const job = ((await jr.json()).jobs || [])[0]; const f = ((job && job.steps) || []).find(x => x.conclusion === "failure"); step = f ? f.name : ""; } } catch (e) {}
+  return [200, Object.assign(base, { state: "failed", step })];
+}
+const newId = () => { let s = ""; while (s.length < 16) s += Math.random().toString(36).slice(2); return s.slice(0, 16); };
+
 module.exports = async (req, res) => {
   const o = req.headers.origin, ok = ORIGINS.includes(o);
   res.setHeader("Access-Control-Allow-Origin", ok ? o : ORIGINS[0]);
   res.setHeader("Vary", "Origin");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method === "GET") {
+    const sf = req.headers["sec-fetch-site"];
+    if (!(ok || sf === "same-origin" || sf === "same-site")) return res.status(403).json({ state: "denied" });
+    res.setHeader("Cache-Control", "no-store");
+    let id = ""; try { id = new URL(req.url || "/", "http://x").searchParams.get("id") || ""; } catch (e) {}
+    if (!ID_RE.test(id)) return res.status(400).json({ state: "refused", detail: "Bad id" });
+    try { const [code, out] = await statusOf(id); return res.status(code).json(out); } catch (e) { return res.status(502).json({ state: "error", detail: "Could not reach GitHub" }); }
+  }
   if (req.method !== "POST" || !ok) return res.status(403).json({ state: "denied" });
   const bad = check(req.body);
   if (bad) return res.status(400).json({ state: "refused", detail: bad });
@@ -42,11 +79,12 @@ module.exports = async (req, res) => {
       if (wf === WORKFLOW) { dels = runs.filter(r => /delete/i.test(r.display_title || r.name || "")).length; gens = Math.max(j.total_count || 0, runs.length) - dels; }
     }
     if ((!deleting && gens >= LIMIT) || (deleting && dels >= DEL_LIMIT) || n >= SHARED_LIMIT) return res.status(429).json({ state: "limit", used: deleting ? dels : gens, limit: deleting ? DEL_LIMIT : LIMIT });
-    const inputs = deleting ? { by: body.by, delete: body.delete } : { by: body.by, sprint: body.sprint };
+    const id = newId(), inputs = deleting ? { by: body.by, delete: body.delete, nonce: id } : { by: body.by, sprint: body.sprint, nonce: id };
     const r = await gh("/actions/workflows/" + WORKFLOW + "/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs }) });
-    return r.ok ? res.status(200).json({ state: "queued", at: Date.now() }) : res.status(502).json({ state: "error", detail: "GitHub answered " + r.status });
+    return r.ok ? res.status(200).json({ state: "queued", at: Date.now(), id }) : res.status(502).json({ state: "error", detail: "GitHub answered " + r.status });
   } catch (e) {
     return res.status(502).json({ state: "error", detail: "Could not reach GitHub" });
   }
 };
 module.exports.check = check;
+module.exports.phaseOf = phaseOf;

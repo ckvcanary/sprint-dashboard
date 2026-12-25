@@ -48,8 +48,9 @@ def test_toast_on_a_phone_sits_at_the_very_top_and_covers_no_refresh_button(ctx_
     pg = ctx_factory(width=390, height=844); pg.goto(mock.url + "/index.html"); pg.wait_for_function("() => document.querySelectorAll('#mlist .item, #mlist button, #map .card').length > 0")
     pg.evaluate("notify({kind: 'info', title: 'Pulled from Jira', text: 'No tickets updated', meta: '1,041 tickets read'})"); t = pg.locator(".tst.info"); t.wait_for(); pg.wait_for_timeout(300)
     b = t.bounding_box()
-    assert b["x"] >= 0 and b["x"] + b["width"] <= 391 and b["y"] <= 16, b      # the very top of the screen
-    hit = pg.evaluate("""b => [...document.querySelectorAll('#rfbtn, #guidebtn, .rfcard .ibtn')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top < 90 && !(r.right < b.x || r.left > b.x + b.width || r.bottom < b.y || r.top > b.y + b.height); }).map(e => e.id || e.className)""", b)
+    hdr = pg.evaluate("() => Math.max(...[...document.querySelectorAll('#rfbtn, #guidebtn, .rfcard')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0).map(r => r.bottom))")
+    assert b["x"] >= 0 and b["x"] + b["width"] <= 391 and hdr - 1 <= b["y"] <= hdr + 24, (b, hdr)      # 25 Dec 2026: just below the slim phone header (was "the very top" before the header became one slim bar), never over its buttons
+    hit = pg.evaluate("""b => [...document.querySelectorAll('#rfbtn, #guidebtn, .rfcard .ibtn')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top < 200 && !(r.right < b.x || r.left > b.x + b.width || r.bottom < b.y || r.top > b.y + b.height); }).map(e => e.id || e.className)""", b)
     assert not hit, hit      # the toast never covers the Refresh button, the Guide button or the (i) next to Last refreshed
 
 

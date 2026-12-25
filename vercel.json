@@ -1,5 +1,8 @@
 {
   "ignoreCommand": "B=${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}; git cat-file -e \"$B^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$B\" HEAD -- . ':(exclude)data' && git diff --quiet \"$B\" HEAD -- data/retrospectives",
+  "regions": [
+    "bom1"
+  ],
   "headers": [
     {
       "source": "/((?!api/|data/).*)",
@@ -34,6 +37,23 @@
           "value": "nosniff"
         }
       ]
+    }
+  ],
+  "functions": {
+    "api/pull.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{tests/**,chatbot/**,work-mc/**,relay/**,assets/**,data/retrospectives/**,node_modules/**,index.html,template.html,artifact.html,PLAN-19nov.md}",
+      "includeFiles": "{scripts/refresh.py,scripts/tech_docs.py,scripts/retro_pdf.py,scripts/vercel_pull.py,data/*.json}"
+    },
+    "api/refresh.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/scripts/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

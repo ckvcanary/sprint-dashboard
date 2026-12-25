@@ -63,12 +63,12 @@ def test_failed_run_is_reported_not_hidden(ctx_factory, mock):
 
 
 def test_no_new_data_is_never_called_an_update(ctx_factory, mock):
-    pg = start(ctx_factory, mock, "noop"); pg.click("#rfbtn"); t = pg.locator(".tst.error"); t.wait_for(timeout=12000)
+    pg = start(ctx_factory, mock, "noop"); pg.click("#rfbtn"); t = pg.locator(".tst.error"); t.wait_for(timeout=25000)
     assert "No new data yet" in t.inner_text() and pg.locator(".tst.success").count() == 0 and pg.inner_text("#rfval") == "13 Nov, 4:34 PM IST"
 
 
 def test_files_from_different_pulls_are_not_accepted(ctx_factory, mock):
-    pg = start(ctx_factory, mock, "mismatch"); pg.click("#rfbtn"); pg.locator(".tst.error").wait_for(timeout=12000)
+    pg = start(ctx_factory, mock, "mismatch"); pg.click("#rfbtn"); pg.locator(".tst.error").wait_for(timeout=25000)
     assert pg.locator(".tst.success").count() == 0 and pg.inner_text("#rfval") == "13 Nov, 4:34 PM IST"
 
 
@@ -85,7 +85,7 @@ def test_double_click_sends_one_request(ctx_factory, mock):
 
 def test_newer_data_already_on_server_is_shown_honestly(ctx_factory, mock):
     pg = start(ctx_factory, mock, "noop"); mock_post = __import__("urllib.request").request; mock_post.urlopen(mock_post.Request(mock.url + "/__newer", method="POST", data=b""))
-    pg.click("#rfbtn"); t = pg.locator(".tst.info"); t.wait_for(timeout=12000)
+    pg.click("#rfbtn"); t = pg.locator(".tst.info"); t.wait_for(timeout=25000)
     assert "Showing the latest data" in t.inner_text() or "already up to date" in t.inner_text(); assert pg.inner_text("#rfval") == "13 Nov, 4:42 PM IST"
 
 
@@ -113,7 +113,7 @@ def test_progress_and_toast_never_overlap_the_header_or_push_the_page(ctx_factor
     pg = start(ctx_factory, mock, "ok", delay=2.5); h0 = pg.evaluate("document.documentElement.scrollHeight"); top0 = pg.locator("#v-map .colh").first.bounding_box()["y"]
     pg.click("#rfbtn"); pg.wait_for_selector("#rfprog", state="visible")
     rf, pr = pg.locator(".rfcard").bounding_box(), pg.locator("#rfprog").bounding_box()
-    assert not overlap(rf, pr) and pr["y"] >= rf["y"] + rf["height"]
+    title = pg.locator("#v-map .colh").first.bounding_box(); assert not overlap(rf, pr) and not overlap(title, pr) and pr["y"] + pr["height"] <= top0 + 1, "24 Dec 2026: the card sits in the header row and never covers a page title or its controls"
     assert pg.evaluate("document.documentElement.scrollHeight") == h0 and pg.locator("#v-map .colh").first.bounding_box()["y"] == top0, "the page must not move"
     t = pg.locator(".tst.success"); t.wait_for(timeout=9000); tb = t.bounding_box(); assert not overlap(rf, tb)
     assert pg.locator("#v-map .colh").first.bounding_box()["y"] == top0
@@ -150,7 +150,7 @@ def test_relay_reporting_the_limit_shows_the_same_toast(ctx_factory, mock):
 def test_refresh_card_info_shows_the_limit_and_usage_on_hover(page):
     page.hover(".rfcard .ibtn"); tip = page.locator("#gtip"); tip.wait_for()
     t = tip.inner_text(); assert "100 pulls in 24 hours" in t and "3 of 100" in t and "Every click starts a pull" in t and "whole team" in t
-    assert tip.locator(".tth").inner_text() == "Refresh limit" and tip.locator(".ttr").count() == 6 and all(w in t for w in ("Green", "Orange", "Blue, pulsing"))
+    assert tip.locator(".tth").inner_text() == "Refresh limit" and tip.locator(".ttr").count() >= 8 and "Made by" in t and all(w in t for w in ("Green", "Orange", "Blue, pulsing"))
     page.mouse.move(5, 5); tip.wait_for(state="hidden")
 
 

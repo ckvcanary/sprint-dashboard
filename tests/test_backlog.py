@@ -25,7 +25,9 @@ def open_backlog(ctx_factory, mock, width=1440, data=DATA):
     pg, M, info = load(ctx_factory, mock, "baseline", width=width)
     pg.route("**/data/backlog.json*", lambda r: r.fulfill(body=json.dumps(data), content_type="application/json"))
     pg.route("**/data/backlog_notes.json*", lambda r: r.fulfill(body=json.dumps(NOTES), content_type="application/json"))
-    pg.reload(); pg.wait_for_selector('[data-tab="backlog"]'); pg.evaluate("tab = 'backlog'; show()"); pg.wait_for_selector("#bksp"); return pg
+    pg.reload(); pg.wait_for_selector('[data-tab="backlog"]'); pg.evaluate("tab = 'backlog'; show()"); pg.wait_for_selector("#bksp", state="attached")
+    if pg.locator("#v-backlog [data-bkf]").count(): pg.click("#v-backlog [data-bkf]"); pg.wait_for_selector("#bksp")      # on a phone the filters sit behind the Filters button (PH-06, 24 Dec 2026)
+    return pg
 
 
 def test_groups_newest_sprint_first_and_everything_is_listed(ctx_factory, mock):
@@ -170,11 +172,11 @@ def test_table_header_and_cells_line_up(ctx_factory, mock, w):
     r = pg.evaluate("""() => { const t = document.querySelector('.bkt2'), out = {hd: [], left: []};
       const th = [...t.querySelectorAll('thead th')], row = t.querySelector('tbody tr[data-bkr]'), task = t.querySelector('tr.bkx');
       th.forEach((h, i) => { const hb = h.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(h); const tb = r.getBoundingClientRect(); out.hd.push([Math.abs((tb.top + tb.bottom) / 2 - (hb.top + hb.bottom) / 2), hb.height]);
-        [row, task].forEach(tr => { const c = tr.cells[i]; if (!c || c.classList.contains('bke') || !c.innerText.trim()) return; const rr = document.createRange(); rr.selectNodeContents(c); out.left.push([i, Math.abs(rr.getBoundingClientRect().left - tb.left)]); }); });
+        [row, task].forEach(tr => { const c = tr.cells[i]; if (!c || c.classList.contains('bke') || !c.innerText.trim()) return; const rr = document.createRange(); rr.selectNodeContents(c); const right = getComputedStyle(h).textAlign === 'right' || getComputedStyle(h).textAlign === 'end'; const tn = [...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()), tr2 = document.createRange(); if (tn) tr2.selectNodeContents(tn); const lr = tn ? tr2.getBoundingClientRect().right : tb.right; out.left.push([i, right ? Math.abs(rr.getBoundingClientRect().right - lr) : Math.abs(rr.getBoundingClientRect().left - tb.left)]); }); });      // number columns are right-aligned: compare their right edges
       return out; }""")
     assert all(d <= 3 for d, h in r["hd"]), ("header text is not vertically centred", r["hd"])
     assert max(h for d, h in r["hd"]) <= 56 and len({round(h) for d, h in r["hd"]}) == 1, ("headers differ in height", r["hd"])
-    assert all(d <= 12 for i, d in r["left"] if i not in (2,)), ("a cell does not start under its header", r["left"])      # the story column holds longer text but still starts under its header
+    assert all(d <= 12 for i, d in r["left"] if i not in (2,)), ("a cell does not start under its header", [x for x in r["left"] if x[1] > 12])      # the story column holds longer text but still starts under its header
 
 
 @pytest.mark.parametrize("w", [1100, 1024, 768, 390, 360, 320])
@@ -200,11 +202,11 @@ def test_stat_cards_add_up_with_the_data(ctx_factory, mock):
 
 def test_the_heading_explains_what_counts_as_backlog(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock)
-    b = pg.locator("h2.pgtitle .ibtn"); assert b.count() == 1 and b.get_attribute("data-tip") == "@bkdef"
-    r = pg.evaluate("(() => { const h = document.querySelector('h2.pgtitle'), b = h.querySelector('.ibtn'), w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.textContent.trim() === 'Backlog') break; const rg = document.createRange(); rg.selectNodeContents(n); const t = rg.getBoundingClientRect(), x = b.getBoundingClientRect(); return [x.left - t.right, Math.abs((x.top + x.bottom) / 2 - (t.top + t.bottom) / 2)]; })()")
+    b = pg.locator("#v-backlog h2.pgtitle .ibtn"); assert b.count() == 1 and b.get_attribute("data-tip") == "@bkdef"
+    r = pg.evaluate("(() => { const h = document.querySelector('#v-backlog h2.pgtitle'), b = h.querySelector('.ibtn'), w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.textContent.trim() === 'Backlog') break; const rg = document.createRange(); rg.selectNodeContents(n); const t = rg.getBoundingClientRect(), x = b.getBoundingClientRect(); return [x.left - t.right, Math.abs((x.top + x.bottom) / 2 - (t.top + t.bottom) / 2)]; })()")
     assert 0 <= r[0] <= 16 and r[1] <= 4, ("the (i) sits next to the heading", r)
     b.hover(); pg.wait_for_timeout(250); tt = pg.evaluate("document.querySelector('.tt.ttc').innerText")
-    assert "no active or coming sprint" in tt and "Listed here" in tt and "Where now: Backlog" in tt, tt
+    assert "no active or coming sprint" in tt and "left a sprint unfinished" in tt and "Where now: Backlog" in tt and "Read." not in tt and "Trace" not in tt, tt      # short box; the pull steps live on How it works (D04)
 
 
 def test_a_removal_from_a_sprint_jira_still_calls_future_counts_once_its_start_date_has_passed(monkeypatch, tmp_path):

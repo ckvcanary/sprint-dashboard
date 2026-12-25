@@ -15,6 +15,7 @@ def test_story_without_points_shows_no_estimate_pill(page):
 
 
 def test_epic_card_sums_points_and_uses_correct_plural(page):
+    page.evaluate("selMap = ['S22', 'S23', 'S24']; renderMap();")      # the Map opens on the running sprint since 24 Dec 2026 (PH-15)
     e = page.locator('#map .card.epic[data-e="PROD-9001"]').inner_text()   # S22 to S24 selected: 8 + 3
     assert "11 pts total" in e and " h" not in e
     assert page.locator('#map .card.epic[data-e="PROD-9001"] .pill.n').get_attribute("title") == "Total story points of its user stories in the sprints selected on the Map"

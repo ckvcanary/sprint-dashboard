@@ -48,7 +48,7 @@ def test_flow_pm_on_a_phone_checks_a_person_opens_the_math_switches_sprint_and_g
     # 4. Retrospectives (under More), generate Sprint 24 so far
     pg.tap('[data-tab="retro"]'); pg.wait_for_selector("#rtgen")
     pg.evaluate("BK = { items: [], sprints: { '21': 'closed', '22': 'closed', '23': 'closed', '24': 'active' } }; rtGSp = ''; renderRetro()")
-    pg.select_option("#rtgby", "Chetan"); pg.select_option("#rtgsp", "S24"); pg.locator("#rtgengo").tap()
+    pg.select_option("#rtby", "Chetan"); pg.select_option("#rtgsp", "S24"); pg.locator("#rtgengo").tap()
     assert rl.posts == [{"by": "Chetan", "sprint": "S24"}]
     pg.wait_for_selector("#rtt-S24", timeout=10000)
     assert "Retrospective ready" in pg.locator("#toasts").inner_text()

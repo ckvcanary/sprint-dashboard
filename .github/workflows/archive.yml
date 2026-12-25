@@ -1,0 +1,67 @@
+name: Archive a Vercel pull
+
+# 25 Dec 2026. A Refresh click pulls Jira inside a Vercel function (api/pull.py) and writes the new data only to the private Blob store, so the page has it in about
+# 8 to 12 s. This job, started by api/refresh.js after such a pull (never in the click's path), copies the newest data from the store into data/ on main, so the
+# repository keeps the history it always had and the scheduled GitHub pulls start from the latest pull log. A data-only commit never rebuilds the Vercel site.
+# Many clicks in a row collapse: GitHub keeps one waiting run per group, and every run copies whatever is newest in the store.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Restore the Blob library
+        id: nodecache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: blob-lib-${{ hashFiles('package.json') }}
+      - name: Install the Blob library
+        if: steps.nodecache.outputs.cache-hit != 'true'
+        run: npm install --no-save --no-audit --no-fund --omit=dev @vercel/blob@2.9.0
+      - name: Read the newest pull from the store
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: node scripts/blob_upload.js fetch "$RUNNER_TEMP/latest"
+      - name: Save it to the repository
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          L="$RUNNER_TEMP/latest"
+          [ -f "$L/meta.json" ] || { echo "the store holds no pull"; exit 0; }
+          apply() {
+            # the bot's own files, only when the store's pull is newer than the repository's; hand-written files (notes, leave, plans, retrospectives) are never touched
+            if python3 -c "import json,sys; a=json.load(open('$L/meta.json'))['refreshedAt']; b=json.load(open('data/meta.json')).get('refreshedAt',''); sys.exit(0 if a > b else 1)"; then
+              for f in map.json burndown.json meta.json backlog.json board_memory.json story_coverage.json tech_docs.json; do [ -f "$L/$f" ] && cp "$L/$f" "data/$f"; done
+            fi
+            [ -f "$L/runs.json" ] && python3 scripts/merge_runs.py data/runs.json "$L/runs.json"      # pull log: every row from both sides, once each
+            git add data
+          }
+          apply
+          git diff --cached --quiet && { echo "nothing new to archive"; exit 0; }
+          MSG="Data refresh $(date -u +%Y-%m-%dT%H:%MZ) (Vercel pull)"
+          git commit -q -m "$MSG"
+          for i in 1 2 3; do
+            if git pull --rebase -q origin main; then git push -q origin HEAD:main && exit 0; fi
+            echo "archive attempt $i: main moved on; rebuilding the commit on the newest main"
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            apply
+            git diff --cached --quiet && exit 0
+            git commit -q -m "$MSG"
+            sleep $((i * 3))
+          done
+          echo "Could not save the archive after 3 attempts"; exit 1

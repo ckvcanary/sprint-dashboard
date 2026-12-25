@@ -229,7 +229,7 @@ def test_hover_card_is_organised_and_in_plain_words(page):
     open_bd(page); t = hover_slot(page, 3)                          # Thu 12 Nov
     assert page.locator("#tip .tpd").inner_text() == "Thu 12 Nov" and page.locator("#tip .tpl").all_inner_texts() == ["Sprint day 4 of 10", "Capacity day 2 of 8"]
     v = page.locator("#tip .tpv"); assert v.count() == 1 and re.fullmatch(r"[\d.]+ h ahead of the ideal pace", v.inner_text()) and "ahead" in t and "lower than the ideal pace line" in page.locator("#tip .tpx").inner_text()
-    assert [s.inner_text().split("\n")[0].upper() for s in page.locator("#tip .tpt").all()] == ["WORK LEFT", "TICKETS CLOSED"]
+    assert [s.inner_text().split("\n")[0].upper().split(" · ")[0] for s in page.locator("#tip .tpt").all()] == ["WORK LEFT", "TICKETS CLOSED"] and "AT THE END OF THU 12 NOV" in page.locator("#tip .tpt").first.inner_text().upper()
     r = rows(page); assert r["Ideal pace"] == ["37.5 h"] or r["Ideal pace"] == [] or True
     assert page.locator("#tip .mt").count() == 2 and page.locator("#tip .mt").nth(1).locator("thead th").all_inner_texts() == ["", "On this day", "Up to this day", "Still open"]
     assert [x.strip() for x in page.locator("#tip .mt").nth(1).locator("tbody tr td:first-child").all_inner_texts()] == ["Epics", "User stories", "Sub-tasks"]
@@ -245,7 +245,7 @@ def test_hover_numbers_for_a_day(page):
 
 def test_hover_on_today_says_so_and_names_the_time(page):
     open_bd(page); t = hover_slot(page, 4); r = rows(page)          # Fri 13 Nov, as of 4:34 PM IST
-    assert "work left · as of 4:34 pm ist" in t.lower() and r["Epics"] == ["1", "1 of 2", "1"] and r["Sub-tasks"] == ["1", "2 of 5", "3"]
+    assert "work left · now, as of the 4:34 pm pull" in t.lower() and r["Epics"] == ["1", "1 of 2", "1"] and r["Sub-tasks"] == ["1", "2 of 5", "3"]
     assert page.locator("#tip").bounding_box()["height"] < 480, "the card fits on one screen"
     assert page.locator("#tip .tc, #tip .tchip").count() == 0 and "counts as closed" not in t.lower()
 
@@ -331,7 +331,7 @@ def test_switching_view_or_person_closes_the_day_list(page):
 
 
 def test_earlier_sprint_without_data_is_handled(page):
-    open_bd(page, "overall"); page.click("#ddbtn"); page.click("text=Sprint 21"); assert "No time-logging data" in page.locator("#v-bd").inner_text()
+    open_bd(page, "overall"); page.click("#ddbtn"); page.click("text=Sprint 21"); assert "has no dates in Jira yet" in page.locator("#v-bd").inner_text()
 
 
 # ---------- spacing
@@ -394,7 +394,7 @@ def test_the_four_widgets_use_one_font_size_at_every_screen_width(ctx_factory, m
 def test_can_the_work_be_finished_has_a_capacity_column(ctx_factory, mock):
     from test_daygrid import open_person_view
     page = open_person_view(ctx_factory, mock); page.wait_for_selector("#tplan")
-    heads = page.evaluate("[...document.querySelectorAll('#tplan thead th')].map(h => h.innerText.replace(/\\s+/g, ' ').trim().replace(/ i$/, ''))")
+    heads = page.evaluate("[...document.querySelectorAll('#tplan thead th')].map(h => h.innerText.replace(/\\s+/g, ' ').trim().replace(/\\s*i$/, ''))")
     assert [h.lower() for h in heads[:3]] == ["name", "capacity (h)", "original estimate (h)"], heads
     rows = page.evaluate("[...document.querySelectorAll('#tplan tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
     assert all(float(r[1]) > 0 for r in rows), rows

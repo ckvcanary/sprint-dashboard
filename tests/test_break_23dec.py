@@ -188,7 +188,7 @@ def load_with(ctx_factory, mock, files, tz=None):
     for name, body in files.items():
         pg.route(f"**/data/{name}*", (lambda b: lambda r: r.fulfill(status=200, body=b if isinstance(b, str) else json.dumps(b), content_type="application/json"))(body))
     pg.route("**/api/**", lambda r: r.abort())
-    pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card, .empty, #loadfail", state="attached")
+    pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card, #v-map .empty, #loaderr:not([hidden])", state="attached")      # 24 Dec 2026: before the data arrives the page shows a loading card, not an empty Map
     probs = []
     for sp in pg.evaluate("SP.map(s => s.id)"):
         for t in TABS:

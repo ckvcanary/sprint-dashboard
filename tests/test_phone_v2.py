@@ -25,7 +25,7 @@ def test_the_more_sheet_opens_navigates_and_closes(ctx_factory, mock):
     pg = ctx_factory(width=390, height=844, touch=True); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#tabmore", state="attached"); pg.wait_for_timeout(400)
     assert not pg.evaluate("document.getElementById('moresheet').classList.contains('on')")
     pg.tap("#tabmore"); pg.wait_for_timeout(300); assert pg.evaluate("document.getElementById('moresheet').classList.contains('on')") and pg.locator("#tabmore").get_attribute("aria-expanded") == "true"
-    items = pg.locator("#moresheet button").all_inner_texts(); assert [i.strip() for i in items] == ["Map", "Capacity", "Technical documents", "Story points", "Time logging", "Retrospectives", "Pull log", "How it works", "Light or dark theme", "Guide"], items
+    items = pg.locator("#moresheet button").all_inner_texts(); assert [i.strip() for i in items] == ["Map", "Capacity", "Technical documents", "Story points", "Time logging", "Retrospectives", "Pull log", "How it works", "Light or dark theme", "Sign out", "Guide"], items
     sheet = pg.locator("#moresheet").bounding_box(); bar = pg.locator("#tabs").bounding_box(); assert sheet["y"] + sheet["height"] <= bar["y"] + 2 and sheet["x"] >= 0 and sheet["x"] + sheet["width"] <= 390, (sheet, bar)
     assert all(b.bounding_box()["height"] >= 44 for b in pg.locator("#moresheet button").all())
     pg.tap('#moresheet [data-mt="cap"]'); pg.wait_for_timeout(300)

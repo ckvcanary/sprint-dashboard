@@ -259,12 +259,15 @@ def test_the_capacity_page_equals_the_dashboards_burndown_hours():
         for name, v in D["bd"][sp]["people"].items():
             assert abs(P[name]["logged"] - sum(v["logs"].values())) < 1e-9 and P[name]["est"] == v["E"], (sp, name)
     D = real(); M = RP.model(D, "S25"); P = {p["name"]: p for p in M["people"]}
-    assert P["Sumit"]["logged"] == 40 and P["Sumit"]["est"] == 40 and not P["Sumit"].get("cut"), "time belongs to the ticket's sprint also after a closed sprint's end (23 Dec 2026): 6 h + 28 h on Sat 12 Dec + 6 h on 17 Dec = 40 h"
+    mv = sum((D["bd"]["S25"]["people"]["Sumit"].get("moved") or {}).values())      # plus any hours on tickets that later moved on (21 Dec 2026 rule; 0.5 h on 1 Dec by 24 Dec)
+    assert abs(P["Sumit"]["logged"] - (40 + mv)) < 1e-9 and P["Sumit"]["est"] == 40 and not P["Sumit"].get("cut"), "time belongs to the ticket's sprint also after a closed sprint's end (23 Dec 2026): 6 h + 28 h on Sat 12 Dec + 6 h on 17 Dec = 40 h"
     h = RP.build_html(M)[0]; t = text_of(h); assert "not counted" not in t, "nothing logged is left out any more (23 Dec 2026)"
     cap = h[h.index("CAPACITY AND TIME LOGGED"):h.index("EPICS AND USER STORIES")]
     assert f'<b>{RP.f1(sum(p["logged"] for p in M["people"]))}</b>' in cap and "<b>40</b><small>hour" not in cap
     M24 = RP.model(real(), "S24"); P24 = {p["name"]: p for p in M24["people"]}
-    assert P24["Aditi"]["logged"] == 69.5 and P24["Sumit"]["logged"] == 39, "moved hours are counted once, as on the Burndown page"
+    B24 = real()["bd"]["S24"]["people"]      # values follow the latest pull (24 Dec 2026: no hard-coded hours); moved hours are inside logs exactly once
+    for nm in ("Aditi", "Sumit"):
+        v = B24[nm]; assert abs(P24[nm]["logged"] - sum(v["logs"].values())) < 1e-9 and sum((v.get("moved") or {}).values()) <= sum(v["logs"].values()) + 1e-9, ("moved hours are counted once, as on the Burndown page", nm)
 
 
 def test_the_pdf_prints_with_the_expected_pages_and_no_layout_problems(tmp_path):
@@ -326,8 +329,9 @@ def relay(page, body, runs=None, origin=ORIG):
 
 
 def test_relay_checks_start_the_workflow_and_limit(page):
-    ok = relay(page, {"by": "Chetan", "sprint": "S25"}); assert ok["code"] == 200 and ok["posts"] == [{"ref": "main", "inputs": {"by": "Chetan", "sprint": "S25"}}]
-    assert relay(page, {"by": "Chetan", "delete": "Sprint25_Retrospective_20261223.pdf"})["posts"][0]["inputs"] == {"by": "Chetan", "delete": "Sprint25_Retrospective_20261223.pdf"}
+    ok = relay(page, {"by": "Chetan", "sprint": "S25"}); assert ok["code"] == 200 and len(ok["posts"]) == 1 and ok["posts"][0]["ref"] == "main"
+    inp = dict(ok["posts"][0]["inputs"]); assert re.fullmatch(r"[a-z0-9]{16}", inp.pop("nonce")) and inp == {"by": "Chetan", "sprint": "S25"}, "a request id (nonce) goes with every run so the page can follow it (24 Dec 2026)"
+    inp = dict(relay(page, {"by": "Chetan", "delete": "Sprint25_Retrospective_20261223.pdf"})["posts"][0]["inputs"]); inp.pop("nonce"); assert inp == {"by": "Chetan", "delete": "Sprint25_Retrospective_20261223.pdf"}
     for bad in ({"by": "Nobody", "sprint": "S25"}, {"by": "Chetan", "sprint": "S5"}, {"by": "Chetan", "sprint": "S25;x"}, {"by": "Chetan", "sprint": 25}, {"by": "Chetan", "delete": "../../x.pdf"}, {"by": "Chetan"}, "nonsense", None):
         r = relay(page, bad); assert r["code"] == 400 and r["posts"] == [], bad
     assert relay(page, {"by": "Chetan", "sprint": "S25"}, origin="https://evil.example")["code"] == 403
@@ -391,7 +395,7 @@ def test_the_panel_offers_closed_sprints_and_the_running_one_so_far(ctx_factory,
 
 def test_generating_shows_progress_then_the_file_with_view_download_delete(ctx_factory, mock):
     pg, rl = open_gen(ctx_factory, mock, Relay(pdf_after=2))
-    pg.select_option("#rtgby", "Chetan"); assert pg.locator("#rtgengo").is_enabled(); pg.select_option("#rtgsp", "S24")
+    pg.select_option("#rtby", "Chetan"); assert pg.locator("#rtgengo").is_enabled(); pg.select_option("#rtgsp", "S24")
     pg.click("#rtgengo")
     assert rl.posts == [{"by": "Chetan", "sprint": "S24"}]
     pg.wait_for_selector("#rtgengo[aria-busy=true]"); assert pg.locator("#rtgengo").is_disabled() and "About 1 minute" in pg.locator("#rtgmsg").inner_text()
@@ -415,7 +419,7 @@ def test_one_list_shows_generated_and_uploaded_files_with_a_tag_each(ctx_factory
 
 
 def test_a_refused_generation_says_why_and_frees_the_button(ctx_factory, mock):
-    pg, rl = open_gen(ctx_factory, mock, Relay(status=429)); pg.select_option("#rtgby", "Chetan"); pg.click("#rtgengo")
+    pg, rl = open_gen(ctx_factory, mock, Relay(status=429)); pg.select_option("#rtby", "Chetan"); pg.click("#rtgengo")
     pg.wait_for_function("document.querySelector('#rtgmsg').textContent.includes('limit of 10')"); assert pg.locator("#rtgengo").is_enabled()
     rl.status = 404; pg.click("#rtgengo"); pg.wait_for_function("document.querySelector('#rtgmsg').textContent.includes('not switched on')")
 
@@ -601,7 +605,7 @@ def test_pdf_text_carries_the_same_numbers_as_the_html():
     os.environ["RETRO_CHANNEL"] = "chrome"; D = real(); M = RP.model(D, "S25"); h, total = RP.build_html(M)
     out = pathlib.Path(tempfile.mkdtemp()) / "s25.pdf"; assert prender(h, out) == []
     txt = " ".join(re.sub(r"\s+", " ", p.get_text()) for p in fitz.open(str(out)))
-    for needle in ("11 of 12 user stories delivered, 66 of 69 tasks closed", "66 of 69 committed tasks closed", "FAILURE", "96%", "198.5", "190.5", "360", "Tasks committed in Sprint 25 69", "Tasks closed 66", "Tasks not closed 3", "(66 / 69)",
+    for needle in ("11 of 12 user stories delivered, 66 of 69 tasks closed", "66 of 69 committed tasks closed", "FAILURE", "96%", RP.f1(sum(p["logged"] for p in M["people"])), RP.f1(sum(p["est"] for p in M["people"])), "360", "Tasks committed in Sprint 25 69", "Tasks closed 66", "Tasks not closed 3", "(66 / 69)",
                    "Tasks closed after the sprint ended 22 of 66", "22 tasks and 5 user stories closed after 12 Dec 2026", "Source: Jira (PROD), " + RP.dlong(M["pull"].date())):
         assert needle in txt, needle
     tsec = h[h.index("MOVING TO THE BACKLOG"):]

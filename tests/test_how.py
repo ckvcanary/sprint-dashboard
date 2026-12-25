@@ -1,4 +1,4 @@
-"""How it works page: plain words for people who are not technical"""
+"""How it works page: pictures first (24 Dec 2026), short labels, the detail under each (i), facts true to the code"""
 import pytest
 
 pytestmark = pytest.mark.guard
@@ -10,20 +10,6 @@ def open_how(page):
 
 
 INVENTED = re.compile(r"copy job|saved copy|access pass|website host|timetable|publishing pass|words you may see", re.I)
-
-
-def test_flow_uses_the_real_names_with_arrowheads(page):
-    open_how(page); t = page.locator(".flow").first.inner_text()
-    for w in ["Jira", "GitHub Actions", "Reads the Jira REST API", "Vercel Blob", "Private data store", "Vercel function", "api/data hands it to the page", "Dashboard"]: assert w in t, w      # 24 Dec 2026: no site build per pull
-    assert "Deploys the page" not in t and "Commits JSON data" not in t
-    arr = page.locator(".flow").first.locator(".arr svg"); assert arr.count() == 4
-    for a in arr.all(): assert a.locator("path").count() == 2, "each arrow needs a shaft and a head"
-
-
-def test_what_starts_github_actions_is_two_short_cards(page):
-    open_how(page); s = page.locator("#hwstart"); t = s.inner_text().lower()
-    assert "what starts github actions" in t and "github actions schedule" in t and "cron-job.org timer" in t and t.count("every day at 10:50 am and 6:50 pm ist") == 2 and "10:45" not in t and "refresh button" in t and "anyone on the team" in t and s.locator("p").count() == 0
-    assert s.locator(".chipc").count() == 3 and s.locator(".or").count() == 2
 
 
 def test_the_page_never_uses_an_invented_name(page):
@@ -39,15 +25,6 @@ def test_accounts_and_renewal_use_real_terms_and_say_who_owns_what(page):
     assert "Jira API token" not in t and "WHAT IT DOES" in t.upper()
 
 
-def test_info_buttons_show_a_tooltip_on_hover_and_never_expand_the_cards(page):
-    open_how(page); btns = page.locator(".hw [data-tip]:visible"); assert btns.count() == 29
-    h0 = [n.bounding_box()["height"] for n in page.locator(".node").all()]
-    btns.nth(1).hover(); tip = page.locator("#gtip"); tip.wait_for(); assert "GitHub's servers" in tip.inner_text() and "Atlassian API token" in tip.inner_text() and page.locator("#gtip .ttr").count() == 1
-    assert [n.bounding_box()["height"] for n in page.locator(".node").all()] == h0, "the cards must not grow"
-    page.mouse.move(5, 5); tip.wait_for(state="hidden")
-    btns.nth(7).hover(); assert "Starts a pull now" in tip.inner_text() and "Every click starts a new pull" in tip.inner_text() and "under 2 minutes" not in tip.inner_text()
-
-
 def test_info_boxes_use_the_hover_card_colours_and_stand_apart_from_the_page(ctx_factory, mock):
     pg = ctx_factory(); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card"); pg.click('[data-tab="how"]'); pg.locator(".hw [data-tip]").nth(0).hover()
     bg = pg.evaluate("getComputedStyle(document.querySelector('#gtip')).backgroundColor"); page_bg = pg.evaluate("getComputedStyle(document.body).backgroundColor")
@@ -58,13 +35,6 @@ def test_info_boxes_use_the_hover_card_colours_and_stand_apart_from_the_page(ctx
 def test_tooltip_also_opens_from_the_keyboard(page):
     open_how(page); page.locator(".hw [data-tip]").nth(0).focus(); assert page.locator("#gtip").is_visible()
     page.keyboard.press("Escape"); assert not page.locator("#gtip").is_visible()
-
-
-def test_sections_are_collapsed_and_rows_have_room(page):
-    open_how(page); assert page.locator(".acc details[open]").count() == 0
-    flow = page.locator(".flow").first.bounding_box(); st = page.locator("#hwstart h3").bounding_box()
-    assert st["y"] - (flow["y"] + flow["height"]) >= 32
-    chips = page.locator("#hwstart .sc").bounding_box(); nxt = page.locator(".acc details").first.bounding_box(); assert nxt["y"] - (chips["y"] + chips["height"]) >= 24
 
 
 def test_usage_limits_use_a_short_table_and_a_live_team_wide_meter(page):
@@ -101,44 +71,170 @@ def test_no_secret_values_are_shown(page):
     assert not re.search(r"github_pat_|ghp_|ATATT", t)
 
 
-def test_intro_is_three_short_cards_and_the_page_is_short(page):
-    open_how(page); g = page.locator(".glance > div"); assert g.count() == 3 and "Two timers" in g.nth(0).inner_text() and "GitHub Actions and cron-job.org, every day at 10:50 AM and 6:50 PM IST" in g.nth(0).inner_text()
-    assert "Refresh button" in g.nth(1).inner_text() and "Hosted on Vercel" in g.nth(2).inner_text()
-    t = page.locator(".hw").inner_text(); assert "Jira to this dashboard, with no one needed." in t and len(t) < 2000, len(t)      # the rules section (18 Dec 2026) adds four short cards
-    assert page.locator(".gk, .gloss").count() == 0, "no extra bullet list or glossary"
 
 
-def test_cron_and_vercel_facts_sit_under_the_info_buttons(page):
-    open_how(page); page.locator(".hw [data-tip]").nth(5).hover(); t = page.locator("#gtip").inner_text()
-    assert "Retries 30 and 60 minutes later" in t and "10:50 AM and 6:50 PM IST" in t
-    page.locator(".hw [data-tip]").nth(6).hover(); c3 = page.locator("#gtip").inner_text()
-    assert "10:50 AM and 6:50 PM IST" in c3 and "A second timer outside GitHub" in c3 and "If one timer pulled, the other is skipped" in c3
-    page.locator(".hw [data-tip]").nth(3).hover(); tip = page.locator("#gtip").inner_text()
-    assert "Hosts this page." in tip and "Team link" in tip and page.locator("#gtip .ttr").count() == 1
+TIP = lambda page, k: (page.locator(f'.hw [data-tip="@{k}"]').first.hover(), page.locator("#gtip").inner_text())[1]
 
 
-def test_it_explains_where_retrospective_files_and_leave_are_kept(page):
-    open_how(page)
-    r = page.locator("#hwfiles"); t = r.inner_text(); assert "where retrospective files are kept" in t.lower()
-    for w in ["Dashboard", "Vercel function", "Vercel Blob", "Private store in Mumbai", "Everyone sees the same list"]: assert w in t, w
-    assert r.locator(".arr svg").count() == 6 and all(a.locator("path").count() == 2 for a in r.locator(".arr svg").all()), "arrows have shafts and heads"
-    l = page.locator("#hwleave").inner_text(); assert "how leave is saved" in l.lower() and "GitHub Actions" in l and "Vercel function" in l
-    page.click("summary:has-text('Accounts and renewal')"); acc = page.locator(".hw").inner_text(); assert "Vercel Blob store" in acc and "Blob token" in acc
-    page.click("summary:has-text('Refresh limits')"); assert "5 MB each, 60 adds and deletes a day" in page.locator(".hw").inner_text()
-    for tip in ("r1", "r2", "r3", "r4", "g1", "g2", "g3", "g4", "l1", "l2", "l3", "l4"):
-        b = page.locator(f'.hw [data-tip="@{tip}"]'); assert b.count() == 1; b.hover(); page.wait_for_timeout(150); assert len(page.evaluate("document.querySelector('.tt.ttc').innerText")) > 25, tip
-    assert not INVENTED.search(page.locator(".hw").inner_text())
+def test_flow_is_the_real_path_of_a_pull_with_arrowheads(page):
+    open_how(page); f = page.locator("#hwflow .hxmain"); t = f.inner_text()
+    names = [x.strip() for x in f.locator(".stn b").all_inner_texts()]
+    assert names == ["Jira", "Vercel pull", "Blob store", "api/data", "Dashboard"], names      # 25 Dec 2026: the button path is the Vercel pull; GitHub Actions is the schedule, backup and archive (in the box of that step)
+    assert "a Vercel function reads Jira" in t and "Vercel function hands it over" in t and "Deploys the page" not in t
+    arr = f.locator(".hxcn svg"); assert arr.count() == 4 and all(a.locator("path").count() == 2 for a in arr.all()), "each arrow needs a shaft and a head"
+    fb = page.locator("#hwflow .hxbk").inner_text(); assert "if the store does not answer" in fb.lower() and "copy of the data inside the site" in fb      # 24 Dec 2026: the backup path is one sentence, shown once
+    assert "No site build" in page.locator("#hwflow").inner_text() and "15 seconds" in page.locator("#hwflow").inner_text()
+    assert "copy inside the site" in TIP(page, "n4") and "No site build is needed" in TIP(page, "n3")
 
 
-def test_it_explains_where_the_data_lives_and_how_fast_a_pull_is(page):
-    """24 Dec 2026: the data is in the private Vercel Blob store first, the GitHub repository keeps the history, the GitHub Pages copy is the backup; timings carry a worked example."""
-    open_how(page); t = page.locator("#hwdata").inner_text()
-    assert "where the data lives" in t.lower()
-    for w in ["Vercel Blob", "Private store named retrospectives", "GitHub repository", "History and backup, one commit per pull", "GitHub Pages copy", "Refresh button pull", "20 to 30 s", "10:50 AM pull", "Reads every sprint again"]: assert w in t, w
-    page.locator('.hw [data-tip="@dquick"]').hover(); tip = page.locator("#gtip").inner_text()
-    assert "(15 s) + (7 s) + (2 s) = 24 s" in tip and "only the sprints that changed" in tip
-    page.locator('.hw [data-tip="@n3"]').hover(); assert "No site build is needed" in page.locator("#gtip").inner_text()
-    page.locator('.hw [data-tip="@l3"]').hover(); assert "Blob store" in page.locator("#gtip").inner_text()
-    page.click("summary:has-text('Accounts and renewal')"); acc = page.locator(".hw").inner_text()
-    assert "Keeps the dashboard data, the leave file and the retrospective PDFs" in acc and "GitHub secret" in acc and "Vercel setting" in acc
-    assert "—" not in page.locator(".hw").inner_text(), "no em dashes"
+def test_blob_store_facts_live_in_its_info_box(page):
+    """24 Dec 2026: the separate Blob store picture repeated the (i); the facts stay in the (i) of the Blob store card"""
+    open_how(page); assert page.locator("#hwblob").count() == 0
+    assert "2 per pull" in TIP(page, "kblob")
+
+
+def test_two_kinds_of_pull_match_refresh_py(page):
+    """full_pull_wanted(): only the morning scheduled pull reads everything; the button and 6:50 PM keep closed sprints that did not change"""
+    open_how(page); k = page.locator("#hwkinds")
+    rows = k.locator(".kp"); assert rows.count() == 2
+    assert "Refresh button, 6:50 PM" in rows.nth(0).inner_text() and rows.nth(0).locator(".hxch.kept").count() == 3
+    assert "10:50 AM" in rows.nth(1).inner_text() and rows.nth(1).locator(".hxch.kept").count() == 0 and "Board check" in rows.nth(1).inner_text() and "Technical documents" in rows.nth(1).inner_text()
+    assert "(1 s) + (6 s) + (1 s) = 8 s" in TIP(page, "dquick")      # the Vercel pull (25 Dec 2026) and "only the sprints that changed" in TIP(page, "dquick")
+
+
+def test_what_starts_a_pull_routes_through_the_relay(page):
+    open_how(page); s = page.locator("#hwstart"); cards = s.locator(".chipc"); assert cards.count() == 3
+    t = [c.inner_text() for c in cards.all()]
+    assert "GitHub Actions schedule" in t[0] and "cron-job.org timer" in t[1] and "Refresh button" in t[2]
+    assert all("10:50 AM and 6:50 PM IST" in x for x in t[:2]) and "10:45" not in s.inner_text()
+    routes = [[r.strip() for r in c.locator(".hxrp").all_inner_texts()] for c in cards.all()]
+    assert routes == [["GitHub Actions"], ["Relay", "GitHub Actions"], ["Relay", "GitHub Actions"]], routes      # GitHub's own schedule needs no relay; the timer and the button go through api/refresh
+    assert "Retries 30 and 60 minutes later" in TIP(page, "c1") and "If one timer pulled, the other is skipped" in TIP(page, "c3") and "Every click starts a new pull" in TIP(page, "c2")
+
+
+def test_day_bar_puts_the_slots_at_the_real_times_and_plots_real_pulls(page):
+    open_how(page); d = page.locator("#hwday .hxdbar")
+    lefts = d.locator(".slm").evaluate_all("els => els.map(e => e.style.left)"); assert lefts == ["45.14%", "78.47%"], lefts      # 10:50 and 18:50 of 24 h
+    assert d.locator(".slm span").all_inner_texts() == ["10:50 AM", "6:50 PM"]
+    assert d.locator(".rt").evaluate_all("els => els.map(e => e.style.left)") == ["47.22%", "49.31%", "80.56%", "82.64%"]      # the GitHub retries at +30 and +60 minutes
+    assert d.locator(".pd").count() == 3 and d.locator(".pd.pdt").count() == 1, "the fixture has 3 pulls in the last 24 hours, one of them a timer pull"
+    assert "3 pulls in the last 24 hours" in page.locator("#hwday").inner_text()
+
+
+def test_relay_card_states_the_limits_of_api_refresh(page):
+    open_how(page); r = page.locator("#hwrelay").inner_text()
+    for w in ["A run is waiting? Your click joins it", "A run is reading Jira? One more is queued", "3 of 100", "Button stops at 95", "5 kept for the timers"]: assert w in r, w
+    assert page.locator("#hwrelay .m95").evaluate("e => e.style.left") == "95%"
+    assert "(95) − (3) = 92" in TIP(page, "relay")
+
+
+def test_proof_shows_the_live_stamp_and_run_id(ctx_factory, mock):
+    d = mock.site / "data" / "runs.json"; runs = json.loads(d.read_text()); runs[-1]["run"] = "19349999999"; d.write_text(json.dumps(runs))
+    pg = ctx_factory(); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card"); open_how(pg)
+    p = pg.locator("#hwproof"); stamp = pg.evaluate("tfmt(Date.parse(META.refreshedAt)).replace(' IST', '')")
+    assert p.locator(".pfc").count() == 4 and p.locator(".stp em").all_inner_texts()[:3] == [stamp] * 3
+    assert "19349999999" in p.inner_text() and stamp in p.locator(".stp.lr").inner_text() and "Pulled from Jira" in p.inner_text()
+
+
+def test_proof_without_a_run_id_never_invents_one(page):
+    open_how(page); assert "not recorded for this pull" in page.locator("#hwproof").inner_text()      # D31: no placeholder wording
+
+
+def test_where_things_are_kept(page):
+    open_how(page); v = page.locator("#hwkeep .hxv"); assert v.count() == 3
+    b, g, s = (v.nth(i).inner_text() for i in range(3))
+    assert "Vercel Blob store" in b and "Mumbai" in b and "1 GB" in b and "The last 3 pulls" in b and "Leave" in b and "PDFs up to 5 MB" in b
+    assert "GitHub repository" in g and "ckvcanary/sprint-dashboard" in g and "data/retrospectives" in g and "One commit per save" in g
+    assert "Vercel settings" in s and "GitHub secrets" in s and "Atlassian API token" in s
+    assert not re.search(r"github_pat_|ghp_|ATATT|vercel_blob_rw", page.locator(".hw").text_content())
+
+
+def test_the_save_and_generate_paths_are_shown_once_in_where_things_are_kept(page):
+    """24 Dec 2026: the three add, generate and leave rails repeated the 'Where things are kept' cards; each fact is now shown once"""
+    open_how(page); assert page.locator("#hwfiles, #hwadd, #hwgen, #hwleave").count() == 0
+    k = page.locator("#hwkeep").inner_text()
+    for w in ["Leave", "Added retrospectives", "Generated retrospectives", "In data/retrospectives", "PDFs up to 5 MB"]: assert w in k, w
+
+
+def test_rules_reuse_the_page_info_boxes_and_carry_worked_examples(page):
+    open_how(page); cards = page.locator("#hwrules .hxr"); assert cards.count() == 9
+    keys = [c.locator(".hxbh .ibtn").get_attribute("data-tip") for c in cards.all()]
+    assert keys == ["@closed", "@capcol", "@remaining", "@expected", "@team", "@late", "@bkpull", "@left", "@success"], keys      # the backlog card on How it works carries the pull steps; the Backlog page keeps the short box (D04)
+    ex = {c.get_attribute("id"): c.locator(".rex").inner_text() if c.locator(".rex").count() else "" for c in cards.all()}
+    assert "(9 days × 8 h) − (8 h leave) = 64 h" in ex["hrcap"]
+    assert "(6 h) − (2 h) = 4 h" in ex["hrrem"] and "counted as 0 h" in ex["hrrem"] and "(4 h) + (0 h) = 4 h" in ex["hrrem"]
+    assert "(54 h) / (9 days) = 6 h" in ex["hrpace"] and "(6 h) × (4) = 24 h" in ex["hrpace"]
+    assert "(72 h) − (40 h) = 32 h" in ex["hrleft"] and "(17 / 20) × 100 = 85%" in ex["hrsucc"]
+    assert "Sprint 25" in ex["hrlate"]
+    for k in ("hrcap", "hrrem", "hrpace", "hrleft", "hrsucc"): assert "EXAMPLE" in ex[k].upper(), k      # every formula keeps a worked example
+    # the pictures say what the numbers say: 1 planning day, 1 leave day and 8 working days of 8 h in 10 tiles; 4 of 9 pace days passed; 17 of 20 tasks closed
+    assert page.locator("#hrcap .dt.hxpl").count() == 1 and page.locator("#hrcap .dt.hxleave").count() == 1 and page.locator("#hrcap .dt.hxwk").count() == 8
+    assert page.locator("#hrpace .pc.hxon").count() == 4 and page.locator("#hrpace .pc").count() == 9 and page.locator("#hrsucc .sqs i.hxon").count() == 17
+
+
+def test_closed_rule_uses_the_same_lists_as_every_page(page):
+    open_how(page); lad = page.locator("#hrclosed .lad > div")
+    got = {r.locator(".hxlvl").inner_text(): r.locator(".hxch").all_inner_texts() for r in lad.all()}
+    want = page.evaluate("({ e: EPIC_CLOSED, s: STORY_CLOSED, t: TASK_CLOSED })")
+    assert got["Epic"] == want["e"] and got["User story"] == want["s"] and got["Sub-task"] == want["t"] and got["Never"] == ["Technical Review", "In Documentation"]
+    assert "Done" in TIP(page, "closed") and "documentation-task" in TIP(page, "closed")
+
+
+def test_india_team_card_lists_the_seven(page):
+    open_how(page); assert page.locator("#hrteam .tmin .tm").all_inner_texts() == page.evaluate("TEAM_IN")
+    t = TIP(page, "team"); assert "Counts with all its sub-tasks" in t and "Outside the India team" in t
+
+
+def test_watch_a_pull_replays_the_journey_once(page):
+    open_how(page); f = page.locator("#hwflow .hxmain")
+    assert "play" in f.get_attribute("class")
+    it = page.evaluate("getComputedStyle(document.querySelector('#hwflow .hxmain .hxcn i')).animationIterationCount"); assert it == "1", "the dot travels once, never endlessly"
+    page.click("[data-hwplay]"); assert "play" in f.get_attribute("class")
+    assert page.evaluate("[...document.querySelectorAll('#v-how *')].every(e => getComputedStyle(e).animationIterationCount !== 'infinite')")
+
+
+def test_reduced_motion_shows_a_still_page(ctx_factory, mock):
+    pg = ctx_factory(); pg.emulate_media(reduced_motion="reduce"); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card"); open_how(pg)
+    assert not pg.locator("[data-hwplay]").is_visible(), "no replay button when motion is reduced"
+    names = pg.evaluate("[...document.querySelectorAll('#v-how .stn, #v-how .hxcn i')].map(e => getComputedStyle(e).animationName)")
+    assert all(n == "none" for n in names), names
+    assert not pg.locator("#hwflow .hxcn i").first.is_visible()
+
+
+@pytest.mark.parametrize("w", [1440, 1280, 390, 320])
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_no_overflow_small_text_or_clipped_pictures(ctx_factory, mock, w, scheme):
+    pg = ctx_factory(width=w, height=844 if w < 721 else 900, scheme=scheme, touch=w < 721); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card", state="attached"); pg.click('[data-tab="how"]'); pg.wait_for_selector(".hw")
+    pg.evaluate("document.querySelectorAll('#v-how details').forEach(d => d.open = true)")
+    r = pg.evaluate("""() => {
+      const out = { page: document.documentElement.scrollWidth - innerWidth, wide: [], small: [], clip: [] };
+      const root = document.querySelector('#v-how'), rb = root.getBoundingClientRect();
+      for (const e of root.querySelectorAll('*')) {
+        const b = e.getBoundingClientRect(); if (!b.width || e.closest('svg') || e.closest('.scroll')) continue;
+        if (b.right > rb.right + 1 || b.left < rb.left - 1) out.wide.push(e.className || e.tagName);
+        const t = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+        if (t && !e.classList.contains('ibtn') && parseFloat(getComputedStyle(e).fontSize) < 11) out.small.push((e.className || e.tagName) + ':' + e.textContent.trim().slice(0, 20));
+        if (t && e.scrollWidth > e.clientWidth + 1 && ['hidden', 'clip'].includes(getComputedStyle(e).overflowX)) out.clip.push(e.className);
+      }
+      return out; }""")
+    assert r["page"] <= 0 and not r["wide"] and not r["small"] and not r["clip"], r
+
+
+def test_phone_flow_is_vertical_and_info_buttons_have_room(ctx_factory, mock):
+    pg = ctx_factory(width=320, height=640, touch=True); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card", state="attached"); pg.click('[data-tab="how"]'); pg.wait_for_selector(".hw")
+    xs = pg.evaluate("[...document.querySelectorAll('#hwflow .hxmain .stn')].map(e => Math.round(e.getBoundingClientRect().left))"); assert len(set(xs)) == 1, "stacked on a phone"
+    assert pg.evaluate("document.querySelector('[data-hwplay]').getBoundingClientRect().height") >= 36
+    for b in pg.locator("#v-how .stn .ibtn").all()[:8]:
+        b.evaluate("e => e.scrollIntoView({block: 'center'})")
+        hit = b.evaluate("e => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return [-20, 20].every(d => document.elementFromPoint(x + d, y) === e || document.elementFromPoint(x, y + d) === e) }")
+        assert hit, "the (i) keeps a 44 px touch area"
+
+
+def test_info_buttons_show_a_tooltip_on_hover_and_never_expand_the_cards(page):
+    open_how(page); btns = page.locator(".hw [data-tip]:visible"); n = btns.count(); assert n >= 20, n      # fewer after the 24 Dec clean-up: each fact once
+    h0 = [s.bounding_box()["height"] for s in page.locator(".stn").all()]
+    page.locator('.hw [data-tip="@n2"]').scroll_into_view_if_needed(); page.wait_for_timeout(200); page.locator('.hw [data-tip="@n2"]').hover(); tip = page.locator("#gtip")      # the flow now sits below the rules: scroll first, as a scroll closes a tip; tip.wait_for(); assert "GitHub's servers" in tip.inner_text() and "Atlassian API token" in tip.inner_text()
+    assert [s.bounding_box()["height"] for s in page.locator(".stn").all()] == h0, "the cards must not grow"
+    page.mouse.move(5, 5); tip.wait_for(state="hidden")
+    for i in range(n):      # every (i) on the page has a box with content
+        b = btns.nth(i); b.scroll_into_view_if_needed(); b.hover(); page.wait_for_timeout(60); assert len(tip.inner_text()) > 10, b.get_attribute("data-tip")

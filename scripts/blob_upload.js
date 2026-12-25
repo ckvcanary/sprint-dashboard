@@ -24,8 +24,15 @@ async function uploadPull({ dir, blob, runId, now, rand }) {
   if (!meta || typeof meta.refreshedAt !== "string") throw new Error("meta.json is missing or has no refreshedAt");
   const runs = Array.isArray(files["runs.json"]) ? files["runs.json"] : [];
   const id = "data/bundle/" + String(meta.refreshedAt).replace(/[^0-9TZ]/g, "") + "-" + String(runId || "local").replace(/[^A-Za-z0-9]/g, "").slice(0, 20) + "-" + (rand || crypto.randomBytes(4).toString("hex")) + ".json";
-  await blob.put(id, JSON.stringify({ files }), { access: "private", addRandomSuffix: false, allowOverwrite: false, contentType: "application/json", cacheControlMaxAge: 31536000 });      // a bundle is never changed, so it may stay cached
-  const prev = await readJson(blob, POINTER);
+  // the bundle upload and the read of the old pointer run side by side (24 Dec 2026: about 0.5 to 1 s saved); the pointer is still written only after the bundle is in the store
+  const [, prev] = await Promise.all([
+    blob.put(id, JSON.stringify({ files }), { access: "private", addRandomSuffix: false, allowOverwrite: false, contentType: "application/json", cacheControlMaxAge: 31536000 }),      // a bundle is never changed, so it may stay cached
+    readJson(blob, POINTER),
+  ]);
+  if (prev && prev.meta && typeof prev.meta.refreshedAt === "string" && prev.meta.refreshedAt > meta.refreshedAt) {      // the pointer only moves forward (25 Dec 2026): a Vercel pull that started later already published, so this older pull stays out
+    try { await blob.del([id]); } catch (e) {}
+    return { bundle: null, superseded: prev.meta.refreshedAt, files: Object.keys(files).length };
+  }
   const keep = [id].concat(((prev && prev.keep) || []).filter(k => k !== id)).slice(0, KEEP);
   const ptr = { v: 1, bundle: id, meta, runsAt: runs.length ? runs[runs.length - 1].at : null, keep, at: new Date(now || Date.now()).toISOString() };
   await blob.put(POINTER, JSON.stringify(ptr), { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 60 });      // written last: a reader sees the new pull only once every file of it is there
@@ -40,14 +47,27 @@ async function uploadLeave({ dir, blob }) {
   return { leave: true };
 }
 
-module.exports = { uploadPull, uploadLeave, BUNDLED };
+// node scripts/blob_upload.js fetch <dir>   writes the latest pull's files from the store into <dir> (25 Dec 2026): the archive job copies a Vercel pull into the repository with it,
+// and the GitHub pull merges the store's pull log into data/runs.json before it starts, so a row written by a Vercel pull is never lost. Reads only, no write.
+async function fetchLatest({ dir, blob }) {
+  const ptr = await readJson(blob, POINTER);
+  if (!ptr || !ptr.bundle) return { fetched: 0 };
+  const b = await readJson(blob, ptr.bundle);
+  if (!b || !b.files) return { fetched: 0 };
+  fs.mkdirSync(dir, { recursive: true });
+  let n = 0;
+  for (const name of BUNDLED) if (Object.prototype.hasOwnProperty.call(b.files, name)) { fs.writeFileSync(path.join(dir, name), JSON.stringify(b.files[name])); n++; }
+  return { fetched: n, bundle: ptr.bundle, refreshedAt: ptr.meta && ptr.meta.refreshedAt, src: ptr.src || "github" };
+}
+
+module.exports = { uploadPull, uploadLeave, fetchLatest, BUNDLED };
 
 if (require.main === module) {
   (async () => {
     if (!process.env.BLOB_READ_WRITE_TOKEN) { console.log("BLOB_READ_WRITE_TOKEN is not set: nothing uploaded"); process.exit(3); }
     const blob = require("@vercel/blob"), dir = path.join(__dirname, "..", "data"), mode = process.argv[2];
     const t0 = Date.now();
-    const out = mode === "leave" ? await uploadLeave({ dir, blob }) : await uploadPull({ dir, blob, runId: process.env.GITHUB_RUN_ID });
+    const out = mode === "leave" ? await uploadLeave({ dir, blob }) : mode === "fetch" ? await fetchLatest({ dir: process.argv[3] || path.join(dir, "..", ".blob-latest"), blob }) : await uploadPull({ dir, blob, runId: process.env.GITHUB_RUN_ID });
     console.log("uploaded to Blob in", Date.now() - t0, "ms:", JSON.stringify(out));
   })().catch(e => { console.log("Blob upload failed:", e && e.message); process.exit(1); });
 }

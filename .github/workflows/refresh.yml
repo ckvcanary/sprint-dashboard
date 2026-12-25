@@ -1,13 +1,12 @@
 name: Refresh Jira data
 
 on:
-  schedule:                  # GitHub does not promise the exact minute, and sometimes drops a run, so each slot is tried three times;
-    - cron: "20 5 * * *"   #   10:50 AM IST, every day (same time as the cron-job.org timer)
-    - cron: "50 5 * * *"   #   retry at 11:20 AM IST (skipped when the 10:50 pull already worked)
-    - cron: "20 6 * * *"   #   retry at 11:50 AM IST
-    - cron: "20 13 * * *"  #   6:50 PM IST, every day
-    - cron: "50 13 * * *"  #   retry at 7:20 PM IST
-    - cron: "20 14 * * *"  #   retry at 7:50 PM IST
+  # BACKUP only (24 Dec 2026). The primary timer is cron-job.org (10:50 AM and 6:50 PM IST through api/refresh.js), with its catch-up call at 11:05 AM and 7:05 PM.
+  # GitHub started these runs 3 to 15 hours late every day from 10 to 23 Dec 2026, so the two old retries per slot added runs (and Pull log rows) but never a timely pull.
+  # One run per slot is kept, after both cron-job.org calls: it stands down when the slot already has a pull, and pulls (late) only when cron-job.org failed.
+  schedule:
+    - cron: "50 5 * * *"   #   11:20 AM IST, every day
+    - cron: "50 13 * * *"  #   7:20 PM IST, every day
   workflow_dispatch:         # manual refresh, started from the dashboard or the Actions tab, or by the cron-job.org timer
     inputs:
       source:
@@ -19,6 +18,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read              # scripts/backfill_runs.py reads this workflow's run history to add run ids to old Pull log rows
 
 jobs:
   refresh:
@@ -32,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main              # the newest main, not the commit that queued this run: a run that waited behind another pull must start from that pull's data and pull log (25 Dec 2026: a queued run read an older runs.json and its save hit a conflict)
           fetch-depth: 1         # only the latest commit; the save step fetches and rebases before it pushes
       # No setup-python: the pull uses only the Python standard library, and the runner's own python3 (3.12) saves the 3 to 5 s the setup step takes. Nothing is installed with pip.
       - name: Restore the previous pull's Jira reads
@@ -46,6 +47,16 @@ jobs:
         with:
           path: node_modules
           key: blob-lib-${{ hashFiles('package.json') }}
+      - name: Install the Blob library
+        if: steps.nodecache.outputs.cache-hit != 'true'
+        run: npm install --no-save --no-audit --no-fund --omit=dev @vercel/blob@2.9.0
+      # 25 Dec 2026: Refresh clicks now pull inside a Vercel function and write only to the Blob store (archive.yml copies them into the repository later).
+      # Their pull-log rows are merged in first, so this pull's runs.json (and the bundle it uploads) never drops a row written by a Vercel pull.
+      - name: Merge the pull log from the Blob store
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: |
+          if node scripts/blob_upload.js fetch "$RUNNER_TEMP/blob-latest" && [ -f "$RUNNER_TEMP/blob-latest/runs.json" ]; then python3 scripts/merge_runs.py data/runs.json "$RUNNER_TEMP/blob-latest/runs.json" && echo "pull log merged with the store's copy"; else echo "::warning::The store's pull log could not be read; this pull keeps the repository's copy."; fi
       - name: Pull from Jira
         id: pull
         env:
@@ -57,22 +68,9 @@ jobs:
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
           PULL_SOURCE: ${{ inputs.source }}
+          GH_API_TOKEN: ${{ github.token }}
         run: python3 scripts/refresh.py
-      - name: Keep this pull's Jira reads for the next pull
-        if: steps.pull.outcome == 'success' && hashFiles('.cache/jira_raw.json.gz') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: .cache
-          key: jira-raw-${{ github.run_id }}
-      - name: Install the Blob library
-        if: always() && steps.nodecache.outputs.cache-hit != 'true'
-        run: npm install --no-save --no-audit --no-fund --omit=dev @vercel/blob@2.9.0
-      - name: Save the Blob library
-        if: always() && steps.nodecache.outputs.cache-hit != 'true' && hashFiles('node_modules/@vercel/blob/package.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: node_modules
-          key: blob-lib-${{ hashFiles('package.json') }}
+      # The upload runs straight after the pull (24 Dec 2026): the page sees the new data about 1 to 2 s sooner; the cache saves below no longer sit in front of it.
       - name: Put the data in the Blob store (the page reads it from there at once, no site build)
         id: blob
         if: always()
@@ -81,6 +79,18 @@ jobs:
         run: |
           if [ -f .cache/stood-down ]; then echo "stood down: nothing new to upload (the row reaches the store with the next pull)"; echo "ok=skip" >> "$GITHUB_OUTPUT"; exit 0; fi
           if node scripts/blob_upload.js pull; then echo "ok=yes" >> "$GITHUB_OUTPUT"; else echo "ok=no" >> "$GITHUB_OUTPUT"; echo "::warning::The Blob upload failed. This commit will rebuild the Vercel site so the page still gets the new data from the site's own copy."; fi
+      - name: Keep this pull's Jira reads for the next pull
+        if: steps.pull.outcome == 'success' && hashFiles('.cache/jira_raw.json.gz') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: jira-raw-${{ github.run_id }}
+      - name: Save the Blob library
+        if: always() && steps.nodecache.outputs.cache-hit != 'true' && hashFiles('node_modules/@vercel/blob/package.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: node_modules
+          key: blob-lib-${{ hashFiles('package.json') }}
       - name: Save data and the pull log
         id: save
         if: always()
@@ -90,10 +100,21 @@ jobs:
           git add data
           if [ "${{ steps.blob.outputs.ok }}" = "no" ]; then date -u +%Y-%m-%dT%H:%M:%SZ > .deploy-marker; git add .deploy-marker; fi      # a file outside data/ makes Vercel build the site, the old way, when the Blob store could not take the data
           git diff --cached --quiet && { echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; }
-          git commit -q -m "Data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          MSG="Data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -q -m "$MSG"
+          MINE="$RUNNER_TEMP/mine"; rm -rf "$MINE"; mkdir -p "$MINE"; cp data/*.json "$MINE/"      # this pull's files, kept aside in case main moved on meanwhile
           for i in 1 2 3; do
-            git pull --rebase -q origin main && git push -q origin HEAD:main && { echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; }
-            echo "push attempt $i failed, retrying"; sleep 5
+            if git pull --rebase -q origin main; then git push -q origin HEAD:main && { echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; }; fi
+            echo "save attempt $i: main moved on or the push was refused; rebuilding the commit on the newest main"
+            git rebase --abort 2>/dev/null || true      # a conflicted rebase must be undone, or every later attempt fails at once (25 Dec 2026)
+            git fetch -q origin main && git reset -q --hard origin/main
+            # the bot's own files: this pull is the newest read of Jira, so its copies win; hand-written and other jobs' files (leave, notes, plans, retrospectives) keep main's version
+            for f in "$MINE"/*.json; do case "$(basename "$f")" in runs.json|leave.json|backlog_notes.json|backlog_ignore.json|retro_planned.json) ;; *) cp "$f" data/ ;; esac; done
+            python3 scripts/merge_runs.py data/runs.json "$MINE/runs.json"      # pull log: every row from both sides, once each, in time order
+            git add data
+            git diff --cached --quiet && { echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; }
+            git commit -q -m "$MSG"
+            sleep $((i * 3))
           done
           echo "Could not save the data to GitHub after 3 attempts"; exit 1
 

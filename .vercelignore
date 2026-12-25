@@ -1,5 +1,10 @@
 tests
-scripts
+# scripts/ stays out of the site, except the four Python files the Vercel pull (api/pull.py) runs; vercel.json redirects /scripts/* so none is served as a page
+scripts/*
+!scripts/refresh.py
+!scripts/tech_docs.py
+!scripts/retro_pdf.py
+!scripts/vercel_pull.py
 .github
 work-mc
 relay
@@ -8,3 +13,4 @@ README.md
 artifact.html
 .deploy-marker
 .cache
+chatbot

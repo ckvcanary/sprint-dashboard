@@ -80,7 +80,7 @@ def test_tap_a_day_shows_the_verdict_and_the_ticket_counts(ctx_factory, mock):
     vb = pg.evaluate("document.querySelector('#cw svg').viewBox.baseVal.width"); L, pw, slots = 44, vb - 44 - 12, 11; x = b["x"] + (L + (3 + .5) / slots * pw) / vb * b["width"]
     pg.touchscreen.tap(x, b["y"] + b["height"] * .4); pg.wait_for_selector("#dayd:not([hidden])")
     t = pg.locator("#dayd").inner_text()
-    assert "Thu 12 Nov" in t and ("ahead of the ideal pace" in t or "behind the ideal pace" in t or "On ideal pace" in t) and "Sub-tasks" in t and "closed up to this day" in t.lower(), t
+    assert "Thu 12 Nov" in t and ("ahead of the ideal pace" in t or "behind the ideal pace" in t or "On ideal pace" in t) and "Sub-tasks" in t and "up to this day" in t.lower(), t      # 24 Dec 2026 (PH-20): the tickets table shows once, inside the summary card
 
 
 def test_tap_targets_are_big_enough(ctx_factory, mock):

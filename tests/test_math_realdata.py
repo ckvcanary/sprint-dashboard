@@ -25,7 +25,7 @@ def real_scenario(sid):
     leave = [x for k, v in raw.items() if isinstance(v, list) for x in v]
     people = {n: p for n, p in people.items() if n in mm.INDIA}      # people rows list the India team only (Chetan, 24 Dec 2026)
     tasks = mm.india_tasks(bd.get("tasks") or [], real("map").get("stories") or [])      # the story owner decides which sub-tasks count (24 Dec 2026)
-    return dict(seed=0, sid=sid, sp=sp, names=list(people), at=as_of_ist(), people=people, tasks=tasks, leave_raw=leave, leave_page=raw)
+    return dict(seed=0, sid=sid, sp=sp, names=list(people), at=as_of_ist(), people=people, tasks=tasks, leave_raw=leave, leave_page=raw, real=True)      # real data: Sprint success is checked against the PDF model in test_matrix_24dec.py, not the burndown task list
 
 
 def sprints():

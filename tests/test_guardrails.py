@@ -38,7 +38,8 @@ def test_corrupt_data_never_leaves_a_blank_page(ctx_factory, mock, body):
 def test_missing_run_history_or_burndown_data_leaves_the_other_pages_working(ctx_factory, mock):
     pg = load(ctx_factory, mock, {"**/data/runs.json*": lambda r: r.fulfill(status=404), "**/data/burndown.json*": lambda r: r.fulfill(status=404)}); pg.wait_for_selector("#map .card")
     assert not pg.locator("#loaderr").is_visible()
-    pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capgrid"); pg.click('[data-tab="bd"]'); assert "No time-logging data" in pg.locator("#v-bd").inner_text()
+    assert "burndown.json" in pg.inner_text("#datawarn")      # F05 (24 Dec 2026): the missing file is named, and Capacity and Burndown say so instead of inventing hours
+    pg.click('[data-tab="cap"]'); pg.wait_for_selector("#v-cap #nodates"); pg.click('[data-tab="bd"]'); assert "did not load" in pg.locator("#v-bd").inner_text()
     pg.click('[data-tab="log"]'); pg.wait_for_selector(".sched3"); assert not clean(pg.errors), clean(pg.errors)
 
 

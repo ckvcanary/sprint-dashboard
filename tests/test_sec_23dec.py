@@ -116,7 +116,7 @@ def test_the_retrospective_html_carries_a_strict_policy_and_the_layout_check_sti
 def test_retro_workflow_queues_runs_and_pins_playwright():
     wf = (ROOT / ".github" / "workflows" / "retro.yml").read_text()
     assert re.search(r"^concurrency:\n  group: retro\n  cancel-in-progress: false", wf, re.M), "a burst of requests waits in one queue"
-    assert re.search(r'pip install "playwright==\d+\.\d+\.\d+"', wf), "playwright is pinned"
+    assert re.search(r'pip install (-q )?"playwright==\d+\.\d+\.\d+"', wf), "playwright is pinned"
     # 24 Dec 2026: pulls and leave saves no longer publish the site (their data goes to the Blob store), so each relay counts only its own runs; retrospectives still publish and keep their own limits
     for rel in ("refresh.js", "leave.js"):
         assert '"retro.yml"' not in (ROOT / "api" / rel).read_text(), f"{rel} no longer shares a deployment budget"

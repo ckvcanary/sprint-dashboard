@@ -2,7 +2,8 @@ name: Retrospective PDF
 
 # Started by the retrospective relay (api/retro-generate.js) when someone presses "Generate retrospective PDF" on the dashboard (or deletes a generated file).
 # Builds the PDF from this repository's data/*.json (no Jira call), saves it under data/retrospectives/ and updates data/retrospectives/index.json.
-run-name: Retrospective ${{ inputs.delete != '' && 'delete' || 'generate' }} ${{ inputs.sprint }}${{ inputs.delete }}
+# The run name carries the request id the relay sends (inputs.nonce), so the relay's status check (GET /api/retro-generate?id=...) finds exactly this run.
+run-name: Retrospective ${{ inputs.delete != '' && 'delete' || 'generate' }} ${{ inputs.sprint }}${{ inputs.delete }}${{ inputs.nonce != '' && format(' [{0}]', inputs.nonce) || '' }}
 
 on:
   workflow_dispatch:
@@ -18,6 +19,10 @@ on:
         description: "File name to delete, such as Sprint25_Retrospective_20261223.pdf (empty when generating)"
         required: false
         default: ""
+      nonce:
+        description: "Request id from the relay (shown in the run name so the page can follow this run)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -30,7 +35,9 @@ concurrency:
 
 jobs:
   retro:
-    runs-on: ubuntu-latest
+    # Pinned to Ubuntu 24.04 (24 Dec 2026): ubuntu-latest became Ubuntu 26.04, where Playwright 1.60 cannot install Chromium
+    # ("Playwright does not support chromium on ubuntu26.04-x64"), so every Generate failed in about 5 seconds.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +47,14 @@ jobs:
       - name: Install Chromium for printing
         if: ${{ inputs.delete == '' }}
         run: |
-          pip install "playwright==1.60.0"
-          playwright install --with-deps chromium
+          pip install -q "playwright==1.60.0"
+          # The runner image already has Google Chrome: printing with it skips the browser download and the apt packages (about 60 s).
+          # Only when it is missing (or will not start) is Playwright's own Chromium installed.
+          if command -v google-chrome >/dev/null 2>&1 && python3 -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch(channel='chrome').close(); p.stop()"; then
+            echo "RETRO_CHANNEL=chrome" >> "$GITHUB_ENV"; google-chrome --version
+          else
+            playwright install --with-deps chromium
+          fi
       - name: Build the PDF and save it
         env:
           SPRINT: ${{ inputs.sprint }}
