@@ -2049,6 +2049,17 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .acct{table-layout:fixed;width:100%}.hwt.acct thead th{white-space:normal!important;padding-left:8px;padding-right:8px}.acct th,.acct td{overflow-wrap:anywhere;word-break:break-word}.acct .accg th{background:var(--soft);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px}
 .accsoon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--amberBg);color:var(--amber);font:600 11px var(--sans)}.accsoon.hot{background:var(--redBg);color:var(--red)}
 .accnext{margin:0 0 10px;color:var(--muted);font-size:13px}
+
+.funnelp .fnh{color:var(--muted);font-size:12.5px}.fnwrap{position:relative;max-width:900px;margin:0 auto;padding:4px 8px 22px}.fnsvg{display:block;width:100%;height:auto;overflow:visible}
+.fdisc{cursor:pointer;outline:none;--fc:color-mix(in srgb,var(--blue) 30%,var(--card,#fff));filter:drop-shadow(0 5px 6px rgba(2,8,23,.14));transition:transform .25s ease,opacity .25s ease}
+.fdisc.fd1{--fc:color-mix(in srgb,var(--blue) 46%,var(--card,#fff))}.fdisc.fd2{--fc:color-mix(in srgb,var(--blue) 64%,var(--card,#fff))}.fdisc.fd3{--fc:color-mix(in srgb,var(--green) 60%,var(--card,#fff))}
+.fdisc .fs{fill:var(--fc)}.fdisc .ft{fill:color-mix(in srgb,var(--fc) 70%,#fff);stroke:rgba(255,255,255,.55);stroke-width:1}
+.fdisc.on{transform:translateY(-4px);--fc:color-mix(in srgb,var(--blue) 82%,#fff)}.fdisc.fd3.on{--fc:var(--green)}.fnsvg.has-on .fdisc:not(.on){opacity:.65}.fdisc:focus-visible .ft{stroke:var(--ink);stroke-width:3}
+.fbr{opacity:0;pointer-events:none}.fbr.show{opacity:1}.fbr path{fill:none;stroke:var(--muted);stroke-width:4;stroke-linejoin:miter}.fbr circle{fill:var(--card,#fff);stroke:var(--muted);stroke-width:4}
+.fbr.show path{stroke-dasharray:1;animation:fbd .45s ease-out both}@keyframes fbd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.fninfo{position:absolute;left:62.5%;top:calc(18% - 16px);right:8px;min-height:84px}.fit{font-size:19px;font-weight:700;color:var(--ink);line-height:1.25}.fiv{margin-top:6px;font-size:32px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}.fis{margin-top:4px;color:var(--muted);font-size:13px}
+@media (max-width:640px){.fnwrap{padding:4px 0 16px}.fnsvg{max-width:380px;margin:0 auto}.fninfo{position:static;text-align:center;padding:8px 14px 0;min-height:84px}.fbr{display:none}}
+@media (prefers-reduced-motion:reduce){.fdisc{transition:none}.fbr.show path{animation:none}}
 </style>
 
 <script>
@@ -2850,6 +2861,43 @@ function openVerdict(r, s, ad) { r.openN = openTasksOf(s, ad, r.name); r.zeroOpe
    The page only shows it: committed = tasks in the sprint at its end (planned tasks count after they moved out), closed = closed by the latest pull (late delivery counts), India team with the story-owner rule.
    A running sprint shows "Closed so far", never a final rate (F09). Data from an older pull without it says so instead of guessing. */
 const succOf = s => { const x = s && s.success; return x && typeof x === 'object' && Number.isFinite(+x.committed) && Number.isFinite(+x.closed) ? { nT: +x.committed, nC: +x.closed, late: +x.late || 0, soFar: !!x.soFar } : null; };
+
+/* ---------- Sprint funnel on Burndown Overall (26 Dec 2026, Chetan): Committed tasks, Started, Closed, then User stories delivered. Same numbers as Sprint success and Scrum; a disc is as wide as its count. ---------- */
+function funnelData(sp) {
+  const sts = D.stories.filter(s => s.sprint === sp), tasks = [];
+  sts.forEach(s => (s.tasks.length ? s.tasks : [{ s: s.s, st: 1 }]).forEach(i => tasks.push(i.st ? { s: s.s, own: 1 } : i)));
+  const closed = tasks.filter(i => (i.own ? STORY_CLOSED : TASK_CLOSED).includes(i.s)).length, started = tasks.filter(i => WORKING.includes(i.s)).length + closed;
+  const sc = succOf(BD[sp]), committed = sc ? sc.nT : tasks.length, done = sc ? sc.nC : closed;
+  const c = Math.max(committed, 0), cl = Math.min(done, c), stt = Math.min(Math.max(started, cl), c);
+  return { c, stt, cl, stories: sts.length, sd: sts.filter(s => STORY_CLOSED.includes(s.s)).length, soFar: !!(sc && sc.soFar) };
+}
+function funnelPanel(sp) {
+  const f = funnelData(sp); if (!f.c) return '';
+  const pc = (a, b) => b ? (a === b ? '100%' : a === 0 ? '0%' : a / b * 100 < 1 ? '<1%' : Math.round(a / b * 100) + '%') : '–';
+  const items = [{ t: 'Tasks committed', v: f.c, s: 'Every task in the sprint at its end' }, { t: 'Tasks started', v: f.stt, s: pc(f.stt, f.c) + ' of committed tasks are in progress or delivered' }, { t: f.soFar ? 'Tasks delivered so far' : 'Tasks delivered', v: f.cl, s: pc(f.cl, f.c) + ' of committed tasks' }, { t: f.soFar ? 'Delivery rate so far' : 'Delivery rate', v: f.cl + ' of ' + f.c, s: f.soFar ? 'Committed tasks delivered, so far' : 'Committed tasks delivered, against the 100% bar' }];
+  const rows = [f.c, f.stt, f.cl]; const mx = Math.max(f.c, 1), mn = Math.min(...rows.filter(v => v > 0).concat([mx])) / mx, k = mn < .002 ? .3 : mn < .03 ? .5 : 1;
+  const rx = rows.map(v => v === 0 ? 40 : Math.max(44, 168 * Math.pow(v / mx, k))); rx.push(Math.max(32, Math.min(rx[2] * .72, rx[2] - 6)));
+  const DH = 46, STEP = 74, TOP0 = 58, CX = 190;
+  const discs = [3, 2, 1, 0].map(i => { const r = rx[i], ry = Math.max(7, r * .22), y = TOP0 + i * STEP;
+    return `<g class="fdisc fd${i}" tabindex="0" role="button" data-fi="${i}" data-sx="${CX + r}" data-sy="${y + DH / 2 - 4}" aria-label="${esc(items[i].t)}: ${esc(String(items[i].v))}"><path class="fs" d="M${CX - r} ${y} L${CX - r} ${y + DH} A${r} ${ry} 0 0 0 ${CX + r} ${y + DH} L${CX + r} ${y} Z"/><path class="fsh" d="M${CX - r} ${y} L${CX - r} ${y + DH} A${r} ${ry} 0 0 0 ${CX + r} ${y + DH} L${CX + r} ${y} Z" fill="url(#fshade)"/><ellipse class="ft" cx="${CX}" cy="${y}" rx="${r}" ry="${ry}"/></g>`; }).join('');
+  const data = esc(JSON.stringify(items));
+  return `<div class="panel funnelp" id="sfun" data-items="${data}"><div class="cardhead"><h3>From committed to delivered</h3><span class="fnh">Hover or tap a disc for the numbers</span></div>
+    <div class="fnwrap"><svg class="fnsvg" viewBox="0 0 800 356" role="group" aria-label="Sprint funnel"><defs><linearGradient id="fshade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".32"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>${discs}<g class="fbr"><path pathLength="1" d=""/><circle r="8"/></g></svg><div class="fninfo" aria-live="polite"></div></div></div>`;
+}
+function funnelShow(i) {
+  const p = document.getElementById('sfun'); if (!p) return; const items = JSON.parse(p.dataset.items), svg = p.querySelector('svg'), info = p.querySelector('.fninfo');
+  svg.querySelectorAll('.fdisc').forEach(g => g.classList.toggle('on', +g.dataset.fi === i)); svg.classList.toggle('has-on', i >= 0);
+  const br = svg.querySelector('.fbr'); br.classList.remove('show');
+  if (i < 0) { info.innerHTML = ''; return; }
+  const g = svg.querySelector(`.fdisc[data-fi="${i}"]`), sx = +g.dataset.sx, sy = +g.dataset.sy, it = items[i];
+  br.querySelector('path').setAttribute('d', `M${sx} ${sy} H440 V64 H470`); br.querySelector('circle').setAttribute('cx', 478); br.querySelector('circle').setAttribute('cy', 64);
+  void br.getBoundingClientRect(); br.classList.add('show');
+  info.innerHTML = `<div class="fit">${esc(it.t)}</div><div class="fiv">${esc(String(it.v))}</div><div class="fis">${esc(it.s)}</div>`;
+}
+document.addEventListener('pointerover', e => { const g = e.target.closest && e.target.closest('#sfun .fdisc'); if (g && e.pointerType !== 'touch') funnelShow(+g.dataset.fi); });
+document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('#sfun .fdisc'); if (g) { e.stopPropagation(); funnelShow(+g.dataset.fi); } else if (e.target.closest && e.target.closest('#sfun .fnsvg')) funnelShow(-1); });
+document.addEventListener('focusin', e => { const g = e.target.closest && e.target.closest('#sfun .fdisc'); if (g) funnelShow(+g.dataset.fi); });
+document.addEventListener('pointerout', e => { const s = e.target.closest && e.target.closest('#sfun .fnsvg'); if (s && e.pointerType !== 'touch' && !(e.relatedTarget && s.contains(e.relatedTarget))) funnelShow(-1); });
 function dayWidgets(sd, wd, plan, ad, s) {
   const sc = succOf(s), nT = sc ? sc.nT : 0, nC = sc ? sc.nC : 0, rate = nT ? nC / nT : 0, pct = nT ? Math.round(rate * 1000) / 10 : 0;
   const sdn = sd.filter(d => d <= ad).length, cdn = wd.filter(d => d <= ad).length, over = ad > sd[sd.length - 1], nm = wd.length, d1 = sd[Math.max(0, Math.min(sd.length, sdn) - 1)];
@@ -2964,7 +3012,7 @@ function renderBd() {
     const tiles = [['Capacity per person', CAP + ' h', wd.length * DH === CAP ? `${wd.length} days × ${DH} h` : 'Fixed for Sprint 24 and earlier'], ['Working time', '11:00 – 19:00', 'IST, every working day'], ['Capacity days', String(wd.length), plan ? `Days ${plan + 1} to ${plan + wd.length}` : `Days 1 to ${wd.length}`], ['Sprint Planning', plan ? plan + (plan > 1 ? ' days' : ' day') : 'None', plan ? `${plan > 1 ? 'Days 1 to ' + plan : 'Day 1'}, no capacity` : 'Capacity from day 1']]
       .map(([k, v, sub]) => `<div class="sfc"><span class="fl">${k}</span><b>${v}</b><small>${sub}</small></div>`).join('');
     body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtD(first))} to ${esc(fmtD(last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="sfacts">${tiles}</div></div>
-      <div class="panel" id="capov">${capBars('Whole team', rs.length + ' people', aggOf(rs), wd.length)}</div>
+      <div class="panel" id="capov">${capBars('Whole team', rs.length + ' people', aggOf(rs), wd.length)}</div>${funnelPanel(selOne)}
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Hours by person</h3></div>${isNarrow() ? groupBarsM(rs) : groupBars(rs)}</div>${leavePanel(rs)}`;
   } else {

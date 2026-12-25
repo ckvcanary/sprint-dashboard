@@ -14,7 +14,7 @@ def overall(pg):
 @pytest.mark.parametrize("width,scheme", [(1440, "light"), (1440, "dark"), (390, "light")])
 def test_funnel_numbers_widths_and_hover(ctx_factory, mock, width, scheme):
     pg = open_all(ctx_factory, mock, width, scheme); overall(pg)
-    items = json.loads(pg.get_attribute("#sfun", "data-items")); assert items[0]["t"] == "Committed tasks" and len(items) == 4
+    items = json.loads(pg.get_attribute("#sfun", "data-items")); assert items[0]["t"] == "Tasks committed" and len(items) == 4
     c, st, cl = (int(items[i]["v"]) for i in range(3)); assert c >= st >= cl >= 0
     assert items[3]["v"] == f"{cl} of {c}", "the last disc says delivered of committed, the same two numbers"
     w = pg.evaluate("[...document.querySelectorAll('#sfun .fdisc .ft')].reverse().map(e => e.getBoundingClientRect().width)")
