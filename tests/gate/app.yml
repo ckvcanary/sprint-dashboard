@@ -19,4 +19,4 @@ pages:
   pull_log: {tab: log}
   how:      {tab: how}
 rules:   # every audit in audits.py applies to every page; phone_only audits run at widths <= 720
-  all_pages: [role_height, repeated_label, clipped_by_ancestor, tap_target_44, text_11px_phone, no_horizontal_scroll, one_colour_per_level, info_statuses_exist, one_loading_sign, hover_only_interactive, popover_size_and_place]
+  all_pages: [role_height, repeated_label, clipped_by_ancestor, tap_target_44, text_11px_phone, no_horizontal_scroll, one_colour_per_level, info_statuses_exist, one_loading_sign, hover_only_interactive, popover_size_and_place, copy_plural, copy_leak_tokens, copy_repeated_in_group, copy_term_variants, copy_date_format, copy_units, copy_case, copy_em_dash, copy_dangling_key, copy_empty_label, copy_stops]

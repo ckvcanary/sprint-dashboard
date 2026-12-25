@@ -2,7 +2,7 @@
 baseline diff and ledger, obligations, bug-class registry. Each check also has a SEEDED DEFECT that must turn it red."""
 import json, pathlib, sys
 import pytest
-import cover, boundary, impact, risk, catalogue_lint as cl, baseline as bl, obligations as ob, classes as cs, audits as A
+import cover, boundary, impact, risk, catalogue_lint as cl, baseline as bl, obligations as ob, classes as cs, audits as A, copyrules as cr
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import mathmodel as mm
 
@@ -157,3 +157,60 @@ def test_class_registry_points_at_real_audits_and_suggests_classes():
 
 def test_every_audit_belongs_to_a_registered_class():
     cl = {c.get("audit") for c in cs.registry()}; assert {a["id"] for a in A.AUDITS} <= cl, {a["id"] for a in A.AUDITS} - cl
+
+
+# ---------------------------------------------------------------- copy rules (pure Python): each has a good text, a seeded defect and a vacuity check
+def _T(*a, kind="text", cell=False, sec="v-x"): return [{"t": x, "kind": kind, "cell": cell, "sec": sec} for x in a]
+
+
+@pytest.mark.parametrize("rule,good,bad", [
+    ("plural", ["1 task", "3 tasks", "1 of 3 tasks", "1 pt", "8 pts", "0 tasks", "1 person"], ["1 tasks", "1 of 1 tasks", "1 user stories", "0 task", "5 story", "1 people", "1 pts"]),
+    ("leak_tokens", ["8 h logged", "No tasks"], ["undefined h", "NaN%", "[object Object]", "${x}", "null tasks"]),
+    ("date_format", ["13 Nov, 4:34 PM IST", "9 – 20 Nov", "Thu 17 Dec"], ["2026-11-13", "9 Nov to 20 Nov", "6:49 pm IST", "13/11/2026", "13th Nov", "November 13"]),
+    ("units", ["8 h", "12.5 hours", "40 h of 64 h"], ["8h", "5 hrs", "5 hr"]),
+    ("em_dash", ["Sprint 24 – 10 days", "plain text here"], ["Sprint 24 \u2014 10 days", "a -- b"]),
+])
+def test_copy_rule_passes_correct_text_and_fails_its_seeded_defect(rule, good, bad):
+    f = getattr(cr, rule); n, b = f(_T(*good)); assert n >= 1 and not b, (rule, b)
+    for x in bad: n2, b2 = f(_T(x)); assert b2, (rule, "missed", x)
+
+
+def test_copy_rule_empty_input_examines_nothing():
+    for r in ("plural", "leak_tokens", "date_format", "units", "em_dash", "case", "dangling_key", "empty_label", "stops", "term_variants", "repeated_in_group"): assert getattr(cr, r)([])[0] == 0, r
+
+
+def test_copy_repeated_in_group_catches_the_backlog_example():
+    head = _T("Moved out of Sprint 22", kind="head")
+    rows = _T(*["Not finished in Sprint 22; taken out on %d Nov." % i for i in range(1, 5)]); n, bad = cr.repeated_in_group(head + rows); assert n == 1 and bad and "Sprint 22" in bad[0]
+    ok = _T(*["Moved out on %d Nov." % i for i in range(1, 5)]); assert cr.repeated_in_group(head + ok) == (1, [])
+    few = _T("Not finished in Sprint 22; taken out on 1 Nov."); assert cr.repeated_in_group(head + few)[1] == []                  # below the threshold: a one-off mention is allowed
+    cells = _T(*["Sprint 22 is where it left"] * 5, cell=True); assert cr.repeated_in_group(head + cells)[1] == []                # table cells are data, not copy
+
+
+def test_copy_term_variants_use_the_vocabulary_file_and_phone_rule():
+    assert cr.term_variants(_T("Moved out on 6 Nov"))[1] == [] and cr.term_variants(_T("Taken out on 6 Nov"))[1]
+    assert cr.term_variants(_T("Click a row to see it"), phone=False)[1] == [] and cr.term_variants(_T("Click a row to see it"), phone=True)[1]
+    assert cr.term_variants(_T("Click or tap a row"), phone=True)[1] == []
+    assert cr.term_variants(_T("1,066 issues read from Jira"))[1] and cr.term_variants(_T("Outside the India team"))[1] and cr.term_variants(_T("Add another establishment"))[1]
+    assert cr.term_variants(_T("x"), terms=[{"prefer": "a", "banned": ["x"]}])[1] and all(t.get("prefer") and t.get("banned") for t in cr.vocab())
+
+
+def test_copy_case_flags_title_case_headings_only():
+    assert cr.case(_T("Time logged each day", "Pull log", "Moved out of Sprint 22", kind="head"))[1] == []
+    assert cr.case(_T("Time Logged Each Day", kind="head"))[1] and cr.case(_T("Save Your Leave Now", kind="ctl"))[1]
+    assert cr.case(_T("Time Logged Each Day", kind="text"))[0] == 0                                                             # body text is not examined
+
+
+def test_copy_dangling_key_allows_bare_keys_in_cells_and_flags_running_text():
+    assert cr.dangling_key(_T("Reason is in PROD-3981 (Care Advantage) today"))[1] == [] and cr.dangling_key(_T("Reason is in PROD-3981 today"))[1]
+    assert cr.dangling_key(_T("PROD-3981 only"))[1] == [] and cr.dangling_key(_T("PROD-4112 · Sprint 26 · Nikita · 1 pt")) == (0, [])     # a key alone or at the start of a meta line is not a sentence
+
+
+def test_copy_empty_label_and_stops():
+    probe = lambda empty: [{"t": "", "kind": "ctl-probe", "empty": empty, "desc": "BUTTON.x"}]
+    assert cr.empty_label(probe(False)) == (1, []) and cr.empty_label(probe(True))[1]
+    assert cr.stops(_T("Work has not begun yet.", kind="tip")) == (1, []) and cr.stops(_T("Work has not begun yet", kind="tip"))[1] and cr.stops(_T("(a) − (b) = c", kind="tip"))[1] == []
+
+
+def test_every_copy_audit_is_registered_with_a_class_and_a_seeded_defect():
+    ids = {a["id"] for a in A.AUDITS if a["id"].startswith("copy_")}; assert len(ids) >= 11 and ids <= set(A.SYNTH) and ids <= {c.get("audit") for c in cs.registry()}

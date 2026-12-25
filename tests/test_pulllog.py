@@ -11,7 +11,7 @@ def open_log(page):
 
 def test_schedule_and_next_pull_are_clear(page):
     open_log(page); t = page.locator("#v-log").inner_text()
-    assert "timers" in t.lower() and "Every day, twice a day" in t and "10:50 AM and 6:50 PM IST" in t and "10:45" not in t and "6:45" not in t
+    assert "timers" in t.lower() and "Twice a day, every day" in t and "10:50 AM and 6:50 PM IST" in t and "10:45" not in t and "6:45" not in t
     tl = t.lower(); assert "next scheduled pull" in tl and "13 Nov, 6:50 PM IST" in t and "in 2 h 10 min" in t
     assert "latest scheduled pull" in tl and "13 Nov, 10:46 AM IST" in t and "not yet run" not in t.lower()
 

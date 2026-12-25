@@ -155,7 +155,7 @@ def test_f05_missing_burndown_is_named(ctx_factory, mock):
 # F04 and D27: every backlog row says why it is here
 def test_f04_every_backlog_row_has_a_reason(page):
     page.click('[data-tab="backlog"]'); page.wait_for_selector("#v-backlog .bkrow")
-    t = page.inner_text("#v-backlog .bkt2"); assert "Not finished in Sprint 23" in t and "Reason not recorded" in t
+    t = page.inner_text("#v-backlog .bkt2"); assert "Moved out on" in t and "Not finished in Sprint" not in t and "Reason not recorded" in t      # the group heading names the sprint; the row says only the date
     assert "Care Advantage" not in (ROOT / "data" / "backlog_notes.json").read_text()
     assert not page.locator("#datawarn").is_visible()      # no empty warning strip when the data is fine
 

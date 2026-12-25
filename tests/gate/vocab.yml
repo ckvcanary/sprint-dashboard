@@ -1,0 +1,13 @@
+# The copy vocabulary of the dashboard (owner: Chetan). One preferred word per idea; the variants are banned everywhere a person can read them.
+# Used by audit copy_term_variants (copyrules.py). Add a row whenever the same thing was named two ways in two places.
+# banned: regular expressions (case-sensitive unless it starts with (?i)). phone_only: true = checked at phone width only.
+terms:
+  - {prefer: "Moved out of",      banned: ['\bTaken out\b', '\bPulled out of\b', '\bLeft Sprint\b', '\bRemoved from Sprint\b'], note: "Backlog heading says Moved out of; a row never says Taken out (25 Dec 2026 review)"}
+  - {prefer: "Where now",         banned: ['\bWhere it is now\b'], note: "the Backlog filter and the column carry one name"}
+  - {prefer: "tickets",           banned: ['\bissues read\b', '\bissues pulled\b'], note: "one word for Jira work in counts (tickets); Jira's own 'work items' only in the ticket panel"}
+  - {prefer: "sub-task",          banned: ['\b[Ss]ub ?tasks?\b', '\bSub-Task', '\bsubtasks?\b'], note: "always hyphenated, lower case inside a sentence"}
+  - {prefer: "India team",        banned: ['Outside the India team'], note: "never printed on the dashboard (Chetan, 25 Dec 2026)"}
+  - {prefer: "organization",      banned: ['(?i)\bestablishments?\b'], note: "the word establishment is not used in the product"}
+  - {prefer: "Sprint success",    banned: ['\bDelivery rate\b', '\bDelivered rate\b', '\bCompletion rate\b'], note: "one name for closed over committed"}
+  - {prefer: "Open",              banned: ['\bOpen up\b', '\bOpen out\b'], note: "plain verbs"}
+  - {prefer: "tap on a phone",    banned: ['(?i)\b(click|hover)\b(?!.*\btap\b)'], phone_only: true, note: "a phone has no click or hover: say tap (or 'click or tap')"}

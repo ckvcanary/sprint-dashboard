@@ -2046,6 +2046,48 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .bkf{width:min(400px,100%)}@media (max-width:420px){.bkbr{grid-template-columns:1fr}}
 #hwbacklog .bkfl{max-width:520px}
 
+/* ===== How it works as a comic strip (26 Dec 2026, Chetan): JB guides the reader panel by panel. Enterprise finish: strict grid, hairlines, one accent, hard offset shadow ===== */
+.cxpaper{--cx-ink:#14110f;--cx-paper:#f7f6f3;--cx-card:#fff;--cx-lens:#fff;--cx-sh:#14110f;--cx-hair:#d9d6cf;--cx-em:#b53a07;--cx-ln:#14110f;--cx-band:#14110f;--cx-bandi:#fff;--cx-bb:#fff;--cx-bbi:#14110f;--cx-chip:#fff;--cx-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  padding:36px 32px 48px;border:1px solid var(--cx-hair);border-radius:12px;background:var(--cx-paper);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cxpaper{--cx-ink:#ececf1;--cx-paper:#0b0b0d;--cx-card:#1c1c1e;--cx-lens:#1c1c1e;--cx-sh:#2e2e33;--cx-hair:#2a2a2f;--cx-em:#ffd84a;--cx-ln:#ececf1;--cx-band:#1c1c1e;--cx-bandi:#f3f3f5;--cx-bb:#26262b;--cx-bbi:#f3f3f5;--cx-chip:#26262b}}
+:root[data-theme="dark"] .cxpaper{--cx-ink:#ececf1;--cx-paper:#0b0b0d;--cx-card:#1c1c1e;--cx-lens:#1c1c1e;--cx-sh:#2e2e33;--cx-hair:#2a2a2f;--cx-em:#ffd84a;--cx-ln:#ececf1;--cx-band:#1c1c1e;--cx-bandi:#f3f3f5;--cx-bb:#26262b;--cx-bbi:#f3f3f5;--cx-chip:#26262b}
+.cxhero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.cxtag,.cxcap,.cxfl,.cxpaper .startsec h4,.cxfacts span{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.cxtag{display:inline-block;padding:4px 10px;border:2px solid var(--cx-ink);border-radius:4px;color:var(--ink)}
+.cxbig{margin:18px 0 12px;font:700 40px/1.04 var(--cx-serif);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+.cxbig em,.cxt em{font-style:italic;text-transform:none;color:var(--cx-em)}
+.cxsub{margin:0 0 24px;font-size:16px;color:var(--muted)}
+.cxfacts{display:flex;flex-wrap:wrap;border-top:1px solid var(--cx-hair);padding-top:14px;gap:12px 0}
+.cxfacts span{padding-right:22px;margin-right:22px;border-right:1px solid var(--cx-hair);color:var(--muted)}.cxfacts span:last-child{border:0;margin:0;padding:0}
+.cxfacts b{display:block;margin-bottom:2px;font:700 22px var(--sans);letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+.cxfig,.cxp{position:relative;border:2px solid var(--cx-ink);border-radius:10px;background:var(--cx-card);box-shadow:4px 4px 0 var(--cx-sh)}
+.cxfig{padding:36px 24px 28px;text-align:center}.cxfig .cxfl{position:absolute;left:16px;top:12px}
+.cxfl{color:var(--muted)}
+.cxp{margin:44px 4px 0 0;padding:20px 28px 28px}
+.cxm{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--cx-hair)}
+.cxcap{padding:3px 9px;border-radius:3px;background:#ffd84a;color:#14110f}
+.cxt{margin:0 0 20px;font:700 28px/1.1 var(--cx-serif);letter-spacing:-.01em;color:var(--ink)}
+.cxhd{display:flex;align-items:center;margin:0 0 24px}.cxp.alt .cxhd{flex-direction:row-reverse}
+.cxjb{flex:none;width:104px}.cxjb.big{width:150px;margin:0 auto}.cxmini{flex:none;width:40px}
+.jb{display:block;width:100%;height:auto;fill:none;stroke:var(--cx-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.jb .y{fill:#ffd84a}.jb .p{fill:var(--cx-lens)}.jb .e,.jb .bk{fill:var(--cx-ink);stroke:none}.jb .th{stroke-width:1.4}.jb .ac{stroke:var(--cx-em)}
+.jb .jbe{transform-box:fill-box;transform-origin:center;animation:jbblink 6s infinite}
+@keyframes jbblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.cxsay{position:relative;margin:0 0 0 28px;max-width:460px;padding:12px 16px;border:2px solid var(--cx-ink);border-radius:6px;background:var(--cx-card);color:var(--ink);font:500 14px/1.45 var(--sans)}
+.cxsay::before{content:"";position:absolute;left:-30px;top:50%;width:28px;border-top:2px solid var(--cx-ln)}
+.cxp.alt .cxsay{margin:0 28px 0 0}.cxp.alt .cxsay::before{left:auto;right:-30px}
+.cxsay.top{margin:26px auto 0;text-align:left}.cxsay.top::before{left:50%;top:-26px;width:0;height:24px;border-top:0;border-left:2px solid var(--cx-ln)}
+.cxp.band{background:var(--cx-band);color:var(--cx-bandi)}.cxp.band .cxt{color:var(--cx-bandi)}.cxp.band .cxt em{color:#ffd84a}.cxp.band .cxm{border-color:#3a3a42}.cxp.band .cxfl{color:#c9c9d0}
+.cxp.band .cxsay{background:var(--cx-bb);color:var(--cx-bbi);border-color:var(--cx-bandi)}.cxp.band .cxsay::before{border-color:var(--cx-bandi)}
+.cxp.band .jb{--cx-ink:var(--cx-bandi);--cx-lens:var(--cx-band)}.cxp.band .chipc{background:var(--cx-chip);color:var(--ink)}
+.cxp .hxm{margin:0 0 20px;border-radius:8px}.cxp .startsec{margin:28px 0 0}
+.cxpaper .startsec h4{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--muted)}
+.cxp .acc{margin:20px 0 0}.cxp .acc details{margin:0;border:2px solid var(--cx-ink);border-radius:8px;background:var(--cx-card)}
+.armed .reveal{transform:translateY(8px);transition:transform .6s ease}.armed .reveal.in{transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{transform:none!important;transition:none!important}.jb .jbe{animation:none}}
+@media (max-width:900px){.cxhero{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:560px){.cxpaper{padding:16px 4px 24px}.cxp{padding:14px 10px 18px;margin:32px 3px 0 0}.cxp .acc details{padding:0 8px}.cxp .lim td,.cxp .lim th{padding-left:6px;padding-right:6px}.cxbig{font-size:28px}.cxt{font-size:24px}.cxjb{width:72px}.cxjb.big{width:120px}.cxsay{margin-left:22px;font-size:14px}.cxsay::before{left:-24px;width:22px}.cxp.alt .cxsay{margin:0 22px 0 0}.cxp.alt .cxsay::before{right:-24px}.cxsay.top{margin:24px auto 0}}
+
 .acct{table-layout:fixed;width:100%}.hwt.acct thead th{padding-left:8px;padding-right:8px}.hwt.acct th:nth-child(1){width:17%}.hwt.acct th:nth-child(2){width:31%}.hwt.acct th:nth-child(3){width:18%}.hwt.acct th:nth-child(4){width:16%}.hwt.acct th:nth-child(5){width:18%}.acct th,.acct td{overflow-wrap:anywhere;word-break:break-word}.acct .accg th{background:var(--soft);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px}
 .accsoon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--amberBg);color:var(--amber);font:600 11px var(--sans)}.accsoon.hot{background:var(--redBg);color:var(--red)}
 .accnext{margin:0 0 10px;color:var(--muted);font-size:13px}
@@ -2060,7 +2102,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .fninfo{position:absolute;left:62.5%;top:calc(18% - 16px);right:8px;min-height:84px}.fit{font-size:20px;font-weight:700;color:var(--ink);line-height:1.25}.fiv{margin-top:6px;font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}.fis{margin-top:4px;color:var(--muted);font-size:13px}
 @media (max-width:640px){.fnwrap{padding:4px 0 16px}.fnsvg{max-width:380px;margin:0 auto}.fninfo{position:static;text-align:center;padding:8px 14px 0;min-height:84px}.fbr{display:none}}
 @media (prefers-reduced-motion:reduce){.fdisc{transition:none}.fbr.show path{animation:none}}
-.card[data-r="none"]:hover,.card[data-r="none"]:focus-visible{transform:none!important;box-shadow:none!important}.card[data-r="none"]{box-shadow:var(--shadow,none)}
+.card[data-r="none"]{pointer-events:none}      /* a card that does nothing never reacts to the pointer */
 @media (max-width:720px){.dgc.chk{position:relative}.dgc.chk::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}}
 /* light-theme column headings (26 Dec 2026): one quiet slate bar on every table, dark ink (about 14:1), a lower rule; group rows stay the lighter --soft */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--thBg:#d6deec;--thInk:#101828;--thLine:#9eacc4;}}
@@ -2370,7 +2412,7 @@ function renderMap() {
   $('#map').style.setProperty('--n', Math.max(1, win.length)); $('#map').style.setProperty('--gap', ({ 1: 150, 2: 110 })[win.length] ? ({ 1: 150, 2: 110 })[win.length] + 'px' : win.length >= 4 ? '28px' : '70px'); $('#map').style.setProperty('--cw', win.length >= 4 ? '170px' : '190px');      // four sprints or more: tighter columns, so more of them fit on one screen
   if (!win.length && mapCleared && SP.length) { const run = defaultSprint(), pick = `<div class="empty pickone" id="mappick" role="status"><b>No sprint chosen</b><span>Pick one or more sprints above, or use the running sprint.</span><button type="button" class="btn sm" data-userun>Use ${esc(spName(run))}, the running sprint</button></div>`; $('#mapnote').hidden = true; $('#map').innerHTML = pick; $('#mm').innerHTML = pick; $('#mlist').innerHTML = ''; return; }
   if (!out.length && !win.length && SP.length) { selMap = [defaultSprint()]; try { localStorage.setItem('sprintdash.map', JSON.stringify(selMap)); } catch (e) {} ddLabel(); return renderMap(); }      // never leave the Map empty when a sprint is there to show: fall back to the running sprint
-  if (!out.length) { const none = '<div class="empty">' + (win.length ? 'No user stories in the selected sprints.' : 'No sprints are in the data yet. Press Refresh to read Jira.') + '</div>'; $('#mapnote').hidden = true; $('#map').innerHTML = none; $('#mm').innerHTML = none; $('#mlist').innerHTML = ''; return; }      // the phone map (#mm) says it too, so it never keeps showing the last choice
+  if (!out.length) { const none = '<div class="empty">' + (win.length ? 'No user stories in the selected sprints.' : 'No sprints are in the data yet. Press Refresh to read them from Jira.') + '</div>'; $('#mapnote').hidden = true; $('#map').innerHTML = none; $('#mm').innerHTML = none; $('#mlist').innerHTML = ''; return; }      // the phone map (#mm) says it too, so it never keeps showing the last choice
   const en = endedNote(win.map(w => w.id)); $('#mapnote').innerHTML = en; $('#mapnote').hidden = !en;
   let h = '<svg id="lines"></svg><div></div>' + win.map(w => `<div class="colh">${esc(w.name)}</div>`).join('');
   out.forEach((r, i) => {
@@ -2634,6 +2676,7 @@ const hasRetro = () => false;   // the chart ends on Day 10 (Friday). The Monday
 const dUTC = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
 const dStr = ms => new Date(ms).toISOString().slice(0, 10);
 const fmtD = s => { const d = new Date(dUTC(s)); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
+const fmtRng = (a, b) => { const x = fmtD(a), y = fmtD(b); return x.split(' ')[1] === y.split(' ')[1] ? x.split(' ')[0] + ' – ' + y : x + ' – ' + y; };      /* one way to write a date range everywhere: 9 – 20 Nov */
 const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const dayName = s => DAYN[new Date(dUTC(s)).getUTCDay()];
 const asOfMs = () => META ? Date.parse(META.refreshedAt) : Date.now();
@@ -2778,7 +2821,7 @@ function lineChart(rs, ctx) {
     days.push({ d, i, end: i >= sd.length, future, partial, atTxt: partial ? hmText(at) : '', total: sumE, rem, ideal: id, px: X(hx), py: Y(rem), pi: Y(id), wdn: i < plan ? 0 : Math.min(n, wd.length), nwd: wd.length, lateH: i === sd.length - 1 && !future ? rs.reduce((a, r) => a + (r.lateB || 0), 0) : 0, endRem: last[1] });
   }
   BDV = { days, L, pw, W, slots, plan, Tp, bfs, tasks, stories, epics };
-  const leg = `<div class="bdleg">${plan ? `<span><i></i>Sprint Planning · ${esc(fmtD(sd[0]))}${plan > 1 ? ' to ' + esc(fmtD(sd[plan - 1])) : ''}</span>` : ''}<span><i></i>Sprint end · ${esc(dayName(sd[sd.length - 1]) + ' ' + fmtD(sd[sd.length - 1]))}</span></div>`;
+  const leg = `<div class="bdleg">${plan ? `<span><i></i>Sprint Planning · ${esc(plan > 1 ? fmtRng(sd[0], sd[plan - 1]) : fmtD(sd[0]))}</span>` : ''}<span><i></i>Sprint end · ${esc(dayName(sd[sd.length - 1]) + ' ' + fmtD(sd[sd.length - 1]))}</span></div>`;
   return `<div class="cw" id="cw">${leg}<svg class="chart" viewBox="0 0 ${W} ${H}" role="group" tabindex="0" aria-roledescription="chart" aria-label="Burndown: remaining estimate by sprint day. Hover a day for a summary, click it to list the tickets. With the keyboard, use the left and right arrow keys to move between days and Enter to list a day's tickets.">${g}</svg><div class="tip" id="tip" hidden></div></div>`;
 }
 const hmText = at => { const h = +at.slice(11, 13), m = at.slice(14, 16); return (h % 12 || 12) + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM'); };
@@ -3032,7 +3075,7 @@ function renderBd() {
       return `<div class="sdc ${isPlan ? 'plan' : 'cap'} ${st}" title="${esc(dayName(d) + ' ' + fmtD(d) + (isPlan ? ', Sprint Planning, no capacity' : ''))}"><span class="w">${wkd[new Date(dUTC(d)).getUTCDay()]}</span><span class="n">${+d.slice(8)}</span><span class="l"><i class="lf">${lab}</i><i class="ls">${({ Planning: 'Plan', Today: 'Now' })[lab] || lab}</i></span></div>`; }).join('');
     const tiles = [['Capacity per person', CAP + ' h', wd.length * DH === CAP ? `${wd.length} days × ${DH} h` : 'Fixed for Sprint 24 and earlier'], ['Working time', '11:00 – 19:00', 'IST, every working day'], ['Capacity days', String(wd.length), plan ? `Days ${plan + 1} to ${plan + wd.length}` : `Days 1 to ${wd.length}`], ['Sprint Planning', plan ? plan + (plan > 1 ? ' days' : ' day') : 'None', plan ? `${plan > 1 ? 'Days 1 to ' + plan : 'Day 1'}, no capacity` : 'Capacity from day 1']]
       .map(([k, v, sub]) => `<div class="sfc"><span class="fl">${k}</span><b>${v}</b><small>${sub}</small></div>`).join('');
-    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtD(first))} to ${esc(fmtD(last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="sfacts">${tiles}</div></div>
+    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtRng(first, last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="sfacts">${tiles}</div></div>
       <div class="panel" id="capov">${capBars('Whole team', rs.length + ' people', aggOf(rs), wd.length)}</div>${funnelPanel(selOne)}
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Hours by person</h3></div>${isNarrow() ? groupBarsM(rs) : groupBars(rs)}</div>${leavePanel(rs)}`;
@@ -3210,9 +3253,9 @@ function renderLog() {
   const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
   const picker = `<div class="pick" style="margin-bottom:14px"><label class="field"><span class="fl">Sprint</span><select id="plsel" class="ctl" aria-label="Sprint">${SP.map(x => x.id).reverse().map(id => `<option value="${esc(id)}" ${id === selOne ? 'selected' : ''}>${esc(spName(id))}</option>`).join('')}</select></label></div>`;
   $('#v-log').innerHTML = pageTitle('Pull log') + picker + `<div class="sched3">
-      <div class="stat s1"><span class="fl">Timers</span><b>Every day, twice a day</b><small>10:50 AM and 6:50 PM IST</small></div>
+      <div class="stat s1"><span class="fl">Timers</span><b>Twice a day, every day</b><small>10:50 AM and 6:50 PM IST</small></div>
       <div class="stat s2"><span class="fl">${lab('Next scheduled pull', 'next')}</span><b>${m.next ? esc(tfmt(m.next.t)) : '–'}</b><small>${m.next ? 'in ' + inM(m.next.t) : ''}</small></div>
-      <div class="stat s3"><span class="fl">${lab('Latest scheduled pull', 'latest')}</span><b>${m.lastOk ? esc(tfmt(m.lastOk.ms)) : 'None yet'}</b><small>${m.lastOk ? Number(m.lastOk.issues).toLocaleString('en-US') + ' issues read from Jira' : ''}</small></div>
+      <div class="stat s3"><span class="fl">${lab('Latest scheduled pull', 'latest')}</span><b>${m.lastOk ? esc(tfmt(m.lastOk.ms)) : 'None yet'}</b><small>${m.lastOk ? Number(m.lastOk.issues).toLocaleString('en-US') + ' tickets read from Jira' : ''}</small></div>
       <div class="stat s4"><span class="fl">${lab('Runs under', 'cron')}</span><b>GitHub and <span class="nw">cron-job.org</span></b><small>Owner: chetan@canaryai.com</small></div></div>
     <div class="panel budget acc-blue" id="budget"><div class="cardhead"><h3>Refresh button${tip('budget')}</h3></div>
       <div class="bhead"><b id="bleft">${Math.max(0, LIMIT - RESERVE - u.n)}</b><span>refreshes left of ${LIMIT - RESERVE}</span></div>
@@ -3338,7 +3381,7 @@ function renderPeople() { requestAnimationFrame(pehSet);
   else body = tree.map(x => { const it = x.stories.reduce((a, r) => a + r.items.length, 0);
     return `<details class="pe${x.key ? '' : ' nk'}" ${pplAll ? 'open' : ''}><summary><span class="kb ${x.key ? 'e' : 'n'}">${x.key ? 'Epic' : 'No epic'}</span><span class="tt">${x.key ? `<span class="kk">${esc(x.key)}</span>` : ''}${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span>${x.epic ? stChip(x.epic.s, 'e') : '<span class="pst pst0" aria-hidden="true"></span>'}<span class="pm">${!many && x.epic && x.epic.a !== pplWho ? `<span class="pown">Owner ${esc(x.epic.a || 'Unassigned')}</span>` : ''}${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span>${x.key ? `<button type="button" class="pdet" data-pk="e" data-pkey="${esc(x.key)}" aria-label="Details of epic ${esc(x.key)}">Details</button>` : ``}</summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
       const solo = r.items.length === 1 && r.items[0].self;      /* D19 (25 Dec 2026): a user story with no sub-tasks is one row; a small "No sub-tasks" tag says it counts as one task, and no extra row repeats it */
-      return `<details class="ps${solo ? ' solo' : ''}" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span>${stChip(st.s, 's')}<span class="pm">${!many && st.a !== pplWho ? `<span class="pown">Owner ${esc(st.a || 'Unassigned')}</span>` : ''}${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${r.items.length === 1 && !of ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary>${solo ? '' : `<div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div>`}</details>`; }).join('')}</div></details>`; }).join('');
+      return `<details class="ps${solo ? ' solo' : ''}" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span>${stChip(st.s, 's')}<span class="pm">${!many && st.a !== pplWho ? `<span class="pown">Owner ${esc(st.a || 'Unassigned')}</span>` : ''}${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${(of ? tk(st).length : r.items.length) === 1 ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary>${solo ? '' : `<div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div>`}</details>`; }).join('')}</div></details>`; }).join('');
   box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every dropdown"><button type="button" data-fold="open">Expand all</button><button type="button" data-fold="close">Collapse all</button></div>` : ''}</div>
     ${gone}<div id="pplpanel" role="tabpanel" aria-label="${esc({ epic: 'Epics', story: 'User stories', task: 'Tasks', tree: 'All levels' }[pplView] || '')}">${scTiles(ownE.filter(x => x.key && x.epic), ownS.map(r => r.s), flat, hours, capH, lvH, pc, { inCap, hoursIn, outside: many ? hours - hoursIn : 0, n: capNames.length })}
     ${body || '<div class="empty">No work is assigned to ' + esc(pplWho) + ' in ' + esc(spName(sp)) + '.</div>'}</div>`;
@@ -3376,8 +3419,8 @@ let bkSprint = 'All', bkWho = 'Everyone', bkWhere = 'All', bkOpen = new Set(), b
 const bkIdea = i => !i.nt && !(i.eo > 0);                 // no open tasks and no estimate: listed last in its group
 const bkWhy = i => { const n = BKN[i.k] || {}; return n['S' + i.left] || ''; };
 /* F04 (24 Dec 2026): every row says why it is here. The recorded reason for the sprint it left; otherwise a factual line from Jira and a quiet "Reason not recorded" tag */
-const bkAuto = i => 'Not finished in Sprint ' + i.left + (i.leftOn ? '; taken out on ' + fmtD(String(i.leftOn).slice(0, 10)) : '') + '.';
-const bkReason = (i, hl) => { const w = bkWhy(i); return w ? `<span class="bkwhy">${hl(w)}</span>` : `<span class="bkwhy auto">${hl(bkAuto(i))} <span class="bknr">Reason not recorded</span></span>`; };
+const bkAuto = i => i.leftOn ? 'Moved out on ' + fmtD(String(i.leftOn).slice(0, 10)) + '.' : '';      /* the group heading already names the sprint, so the row says only what is new (the date) */
+const bkReason = (i, hl) => { const w = bkWhy(i); return w ? `<span class="bkwhy">${hl(w)}</span>` : `<span class="bkwhy auto">${bkAuto(i) ? hl(bkAuto(i)) + ' ' : ''}<span class="bknr">Reason not recorded</span></span>`; };
 const bkPeople = i => { const o = Object.create(null); (i.tasks.length ? i.tasks : [{ a: i.a, r: i.rem }]).forEach(t => { const a = t.a || i.a || 'Unassigned'; o[a] = (o[a] || 0) + (t.r || 0); }); return o; };
 const repD = iso => { if (!iso) return '–'; const d = new Date(dUTC(iso.slice(0, 10))); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
 const stTone = st => { const u = String(st || '').toUpperCase(); return /^(IN PROGRESS|CODE_REVIEW|ACTIVE|REOPENED)$/.test(u) ? 'tn-prog' : /^(IN TESTING|TECHNICAL REVIEW|IN DOCUMENTATION)$/.test(u) ? 'tn-rev' : /ON-HOLD|ON HOLD|BLOCKED/.test(u) ? 'tn-hold' : /^(DONE|FIXED|DEPLOYED TO (TEST|UAT|PROD)|INVALID|DEFERRED)$/.test(u) ? 'tn-done' : 'tn-plan'; };      /* status chip tone by stage: planned grey, working blue, testing and review violet, on hold amber, closed green */
@@ -3407,7 +3450,7 @@ function renderBacklog(onlyResults) {
   const neTag = '<span class="bst bkne">No estimate</span>', neNote = n => n ? ` · ${n} without estimate` : '';
   const nt = list.reduce((a, i) => a + (one ? myT(i) : allT(i)), 0), ne = list.reduce((a, i) => a + noEst(i), 0), hrs = list.reduce((a, i) => a + (one ? (bkPeople(i)[bkWho] || 0) : i.rem), 0), planned = list.filter(i => i.now.length).length;
   const sel = (id, label, opts, cur) => `<label class="field"><span class="fl">${label}</span><select id="${id}" class="ctl" aria-label="${label}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
-  const bar = `<div class="bkbar">${sel('bksp', 'Moved out of', [['All', 'Any sprint']].concat(lefts.map(n => [n, 'Sprint ' + n])), bkSprint)}${sel('bkwho', 'Person', [['Everyone', 'Everyone']].concat(owners.map(n => [n, n])), bkWho)}${sel('bkwh', 'Where it is now', [['All', 'Anywhere'], ['backlog', 'In the backlog'], ['sprint', 'Already in a sprint']], bkWhere)}<label class="field bksearch"><span class="fl">Search</span><span class="bkq"><svg class="bkqi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="bkq" class="ctl" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isNarrow() ? 'Search the backlog' : 'Ticket, title, epic, person or task'}" aria-label="Search the backlog" value="${esc(bkQ)}">${bkQ ? BKX : ''}</span></label></div>`;
+  const bar = `<div class="bkbar">${sel('bksp', 'Moved out of', [['All', 'Any sprint']].concat(lefts.map(n => [n, 'Sprint ' + n])), bkSprint)}${sel('bkwho', 'Person', [['Everyone', 'Everyone']].concat(owners.map(n => [n, n])), bkWho)}${sel('bkwh', 'Where now', [['All', 'Anywhere'], ['backlog', 'In the backlog'], ['sprint', 'Already in a sprint']], bkWhere)}<label class="field bksearch"><span class="fl">Search</span><span class="bkq"><svg class="bkqi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="bkq" class="ctl" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isNarrow() ? 'Search the backlog' : 'Ticket, title, epic, person or task'}" aria-label="Search the backlog" value="${esc(bkQ)}">${bkQ ? BKX : ''}</span></label></div>`;
   const sumLine = terms.length ? `<div class="bksum" role="status" aria-live="polite">${list.length} of ${list0.length} user ${list0.length === 1 ? 'story' : 'stories'} match “${esc(bkQ.trim())}” · <button type="button" class="bkclr" data-bkclear>Clear search</button></div>` : '';
   const srch = terms.length > 0 && isNarrow();      /* PH-07 (25 Dec 2026): while a search runs on a phone, the tiles and the group headers step aside, so the first match sits right under the search box (above the keyboard) */
   const stats = srch ? '' : `<div class="pplstats"><div class="stat"><span class="fl">User stories</span><b>${list.length}</b></div><div class="stat"><span class="fl">Open tasks${one ? ' · ' + esc(bkWho) : ''}</span><b>${nt}</b></div><div class="stat"><span class="fl">${lab('Remaining hours' + (one ? ' · ' + esc(bkWho) : ''), 'bkrem')}</span><b>${f1(hrs)} h</b>${ne ? `<span class="vsm">${ne} open ${ne === 1 ? 'task has' : 'tasks have'} no estimate</span>` : ''}</div><div class="stat"><span class="fl">${lab('Already in a sprint', 'bkin')}</span><b>${planned}</b></div></div>`;
@@ -3433,7 +3476,7 @@ function renderBacklog(onlyResults) {
   if (isNarrow()) {      /* PH-06 and PH-07 (24 Dec 2026): on a phone the stories come first. Search stays on top; the three filters sit behind a Filters button that counts the active ones; the board check follows the list */
     const nf = [bkSprint !== 'All', bkWho !== 'Everyone', bkWhere !== 'All'].filter(Boolean).length;
     const sbox = bar.replace(/<div class="bkbar">[\s\S]*?(<label class="field bksearch">)/, '<div class="bkbar bkph">$1');
-    const filt = `<div class="bkfrow"><button type="button" class="btn ghost sm bkfbtn" data-bkf aria-expanded="${bkFOpen}" aria-controls="bkfp">Filters${nf ? ' (' + nf + ')' : ''}</button>${nf ? '<button type="button" class="btn ghost sm" data-bkfreset>Clear filters</button>' : ''}</div><div class="bkfp" id="bkfp"${bkFOpen ? '' : ' hidden'}>${sel('bksp', 'Moved out of', [['All', 'Any sprint']].concat(lefts.map(n => [n, 'Sprint ' + n])), bkSprint)}${sel('bkwho', 'Person', [['Everyone', 'Everyone']].concat(owners.map(n => [n, n])), bkWho)}${sel('bkwh', 'Where it is now', [['All', 'Anywhere'], ['backlog', 'In the backlog'], ['sprint', 'Already in a sprint']], bkWhere)}</div>`;
+    const filt = `<div class="bkfrow"><button type="button" class="btn ghost sm bkfbtn" data-bkf aria-expanded="${bkFOpen}" aria-controls="bkfp">Filters${nf ? ' (' + nf + ')' : ''}</button>${nf ? '<button type="button" class="btn ghost sm" data-bkfreset>Clear filters</button>' : ''}</div><div class="bkfp" id="bkfp"${bkFOpen ? '' : ' hidden'}>${sel('bksp', 'Moved out of', [['All', 'Any sprint']].concat(lefts.map(n => [n, 'Sprint ' + n])), bkSprint)}${sel('bkwho', 'Person', [['Everyone', 'Everyone']].concat(owners.map(n => [n, n])), bkWho)}${sel('bkwh', 'Where now', [['All', 'Anywhere'], ['backlog', 'In the backlog'], ['sprint', 'Already in a sprint']], bkWhere)}</div>`;
     box.innerHTML = `<h2 class="pgtitle">Backlog${tip('bkdef')}</h2>${sbox.replace('</label></div>', '</label>' + filt + '</div>')}<div id="bkres">${res}</div>${boardCheck()}`;
     return;
   }
@@ -3475,7 +3518,7 @@ const rtLink = (id, dl) => id.startsWith('gen/') ? 'data/retrospectives/' + enco
 let rtView = '';
 const rtSize = n => n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1000)) + ' KB';
 const rtOver = n => { const a = rtSize(n), b = rtSize(RT.max); return a === b ? 'That file is over the ' + b + ' limit.' : 'That file is ' + a + '. The limit is ' + b + '.'; };      // 5,000,001 bytes and 5,000,000 bytes both print as 5.0 MB, so then say over the limit instead of two equal sizes
-const rtWhen = iso => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }) + ' IST';
+const rtWhen = iso => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\b(am|pm)\b/i, m => m.toUpperCase()) + ' IST';      /* 6:49 PM, the same as every other time on the page */
 async function loadRetroBlobs() {
   try {
     const r = await fetch(RETRO_URL + '?list=1', { cache: 'no-store' });
@@ -3585,7 +3628,7 @@ function renderRetro() {
     list = pick + (shown.length ? ids.map(group).join('') : '<div class="empty">No retrospectives yet.</div>');
   }
   const keep = document.activeElement && document.activeElement.id;
-  box.innerHTML = `<h2 class="pgtitle">Retrospectives</h2><p class="empty" style="padding:0 0 14px;font-size:14px">Read the retrospectives of earlier sprints.</p><div id="rtlist">${list}</div><div class="rtname" style="margin-top:26px">${sel('rtby', 'Your name', [['', 'Choose your name']].concat(LV_PEOPLE.map(n => [n, n])), rtBy)}<span class="rtmsg">Used for both generating and adding a retrospective.</span></div><div style="margin-top:14px">${gen}</div><div style="margin-top:26px">${up}</div>`;      /* PH-26: the name is asked once */
+  box.innerHTML = `<h2 class="pgtitle">Retrospectives</h2><p class="empty" style="padding:0 0 14px;font-size:14px">Read the retrospectives of earlier sprints.</p><div id="rtlist">${list}</div><div class="rtname" style="margin-top:26px">${sel('rtby', 'Your name', [['', 'Choose your name']].concat(LV_PEOPLE.map(n => [n, n])), rtBy)}<span class="rtmsg">Your name is used when you generate or add a retrospective.</span></div><div style="margin-top:14px">${gen}</div><div style="margin-top:26px">${up}</div>`;      /* PH-26: the name is asked once */
   if (keep && $('#' + keep)) $('#' + keep).focus({ preventScroll: true });
 }
 const rtSay = (msg, kind) => { RT.msg = msg; RT.msgKind = kind || ''; if (tab === 'retro') { const m = $('#rtmsg'); if (m) { m.textContent = msg; m.className = 'rtmsg ' + (kind || ''); } else renderRetro(); } };
@@ -3757,8 +3800,8 @@ const lvLong = d => dayName(d) + ' ' + fmtD(d) + ' ' + d.slice(0, 4);      /* D2
 function lvPreset() { const hs = [...new Set(lvSel.map(d => lvSaved(lvMe, d)))]; if (hs.length === 1 && hs[0] > 0) { lvMode = hs[0] === 8 ? 'full' : hs[0] === 4 ? 'half' : 'custom'; if (lvMode === 'custom') lvHours = hs[0]; } }
 function lvSummary() {
   if (!lvMe) return 'Choose your name to update your leave.';
-  if (lvR0 && lvSel.length === 1) return 'First day: ' + dayName(lvR0) + ' ' + fmtD(lvR0) + '. Click the last day of the leave, or save for this day only.';
-  if (!lvSel.length) return 'Click the first day of the leave, then the last day. Weekends are skipped. Hold Cmd or Ctrl to add single days.';
+  if (lvR0 && lvSel.length === 1) return 'First day: ' + dayName(lvR0) + ' ' + fmtD(lvR0) + '. ' + (innerWidth <= 720 ? 'Tap' : 'Click') + ' the last day of the leave, or save for this day only.';
+  if (!lvSel.length) return innerWidth <= 720 ? 'Tap the first day of the leave, then the last day. Weekends are skipped.' : 'Click the first day of the leave, then the last day. Weekends are skipped. Hold Cmd or Ctrl to add single days.';
   const n = lvSel.length, names = [...lvSel].sort().slice(0, 3).map(d => dayName(d) + ' ' + fmtD(d)).join(', ') + (n > 3 ? ' and ' + (n - 3) + ' more' : '');
   return `${n} ${n === 1 ? 'day' : 'days'} selected: ${names}`;
 }
@@ -3849,33 +3892,8 @@ const chip = (h, s, d) => `<div class="chipc"><div class="nh"><b>${h}</b>${infoB
 const LINKS = [['Use', [['Team dashboard (Vercel)', 'https://sprint-dashboard-umber.vercel.app/'], ['Jira board', 'https://canaryai.atlassian.net/jira/software/c/projects/PROD/boards/243']]],
   ['Behind the scenes', [['GitHub repository', 'https://github.com/ckvcanary/sprint-dashboard'], ['Vercel storage', 'https://vercel.com/chetan-3565/sprint-dashboard/stores'], ['GitHub Actions runs', 'https://github.com/ckvcanary/sprint-dashboard/actions/workflows/refresh.yml'], ['Vercel project', 'https://vercel.com/chetan-3565/sprint-dashboard']]],
   ['Backup', [['GitHub Pages copy', 'https://ckvcanary.github.io/sprint-dashboard/']]]];
-const HWI = {
-  jira: '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/>',
-  gha: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>',
-  blob: '<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
-  fn: '<path d="M9 4C7 4 6.5 5 6.5 7v2c0 1.2-.8 2.2-2 3 1.2.8 2 1.8 2 3v2c0 2 .5 3 2.5 3"/><path d="M15 4c2 0 2.5 1 2.5 3v2c0 1.2.8 2.2 2 3-1.2.8-2 1.8-2 3v2c0 2-.5 3-2.5 3"/>',
-  page: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M7 13.5h4M7 16.5h7"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
-  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/>',
-  tap: '<path d="M20 11.5a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5v5h-5"/>',
-  repo: '<circle cx="7" cy="6" r="2.2"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="9" r="2.2"/><path d="M7 8.2v7.6"/><path d="M17 11.2c0 3.3-5 3-9 5.2"/>',
-  lock: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
-  shield: '<path d="M12 3 5 6v5.5c0 4.4 3 7.9 7 9.5 4-1.6 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
-  file: '<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/>',
-  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
-  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.2 4.5 2 4.5 4.9"/>',
-  ok: '<circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/>'
-};
-const hwIc = (k, cls) => `<span class="hwic${cls ? ' ' + cls : ''}" aria-hidden="true"><svg viewBox="0 0 24 24">${HWI[k]}</svg></span>`;
 const HXA = '<svg viewBox="0 0 30 14"><path d="M2 7h24"/><path d="m21 2 5 5-5 5"/></svg>';
 /* a station of a flow: icon, name, one short line and its (i); i is its place, so the travelling dot lights it up in turn */
-const stn = (i, ic, h, s, d, cls) => `<div class="stn${cls ? ' ' + cls : ''}" style="--i:${i}" role="listitem">${hwIc(ic)}<div class="stx"><div class="stb"><b>${h}</b>${infoBtn(d)}</div><span class="s">${s}</span></div></div>`;
-const lnk = i => `<div class="hxcn" style="--i:${i}" aria-hidden="true">${HXA}<i></i></div>`;
-const rail = (id, label, steps, cls) => `<div class="hxrail${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''}>${label ? `<div class="hxrl">${label}</div>` : ''}<div class="flow hxflow mini" role="list" aria-label="${label || ''}">${steps.map((s, i) => (i ? lnk(i - 1) : '') + stn(i, s[0], s[1], s[2], s[3], 'mini')).join('')}</div></div>`;
-const hxClk = ms => { const d = new Date(ms + 5.5 * 3600e3), h = d.getUTCHours(); return (h % 12 || 12) + ':' + String(d.getUTCMinutes()).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); };
-const hxPos = ms => { const d = new Date(ms + 5.5 * 3600e3); return (d.getUTCHours() * 60 + d.getUTCMinutes()) / 1440 * 100; };
-const rcard = (id, h, d, vis, cap, ex, live) => `<div class="hxr" id="${id}"><div class="hxbh"><b>${h}</b>${infoBtn(d)}</div><div class="rv"${live ? '' : ' aria-hidden="true"'}>${vis}</div><p class="hxc">${cap}</p>${ex ? `<div class="rex"><span class="rexl">Example</span>${ex.map(x => `<span class="rexr">${x}</span>`).join('')}</div>` : ''}</div>`;
 /* Every account and secret setting the dashboard ACTUALLY USES, by NAME only (never a value), from one list (26 Dec 2026, Chetan: only what is used). A date is shown only when it is known; otherwise "Not recorded". Settings for features that are not built (JB, Groq, Cloudflare, Gemini) are added when the feature goes live, never before. */
 const ACCOUNTS = [
   ['GitHub', [['GitHub Actions schedule', 'Starts the pull on a timer', 'Repository workflow', 'GitHub: ckvcanary', 'No expiry'], ['GH_TOKEN', 'Lets the relays start GitHub runs: Refresh, Leave, reasons, retrospectives', 'Vercel setting', 'GitHub: ckvcanary', 'No expiry set'], ['GitHub token, publishing', 'Lets the dashboard owner publish changes to the GitHub repository', 'The owner\'s computer', 'GitHub: ckvcanary', 'No expiry set'], ['Generated retrospectives', 'Keeps the PDFs built by the dashboard', 'Repository folder data/retrospectives', 'GitHub: ckvcanary', 'No expiry']]],
@@ -3889,23 +3907,46 @@ function accRenew(v) { const d = accDate(v); if (!d) return esc(v); const n = ac
 function accRows() { return ACCOUNTS.map(([g, items]) => `<tr class="accg"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` + items.map(r => `<tr><td><b>${esc(r[0])}</b></td><td data-l="What it does">${esc(r[1])}</td><td data-l="Stored in">${esc(r[2])}</td><td data-l="Account">${esc(r[3])}</td><td data-l="Renew by">${accRenew(r[4])}</td></tr>`).join('')).join(''); }
 function accNext() { const L = ACCOUNTS.flatMap(([, it]) => it).filter(r => accDate(r[4])).sort((a, b) => a[4] < b[4] ? -1 : 1), x = L[0]; return x ? `<p class="accnext">Next renewal: <b>${esc(x[0])}</b> on <b>${esc(fmtD(x[4]) + ' ' + x[4].slice(0, 4))}</b> (${accDays(x[4])} days). Dates not recorded yet are marked Not recorded.</p>` : ''; }
 function hxFlow(items) { return '<div class="flow hwflow">' + items.map((x, i) => (i ? `<span class="arr">${HXA}</span>` : '') + `<div class="chipc fnode"><div class="nh"><span class="fnn">${i + 1}</span><b>${x[0]}</b>${x[2] ? infoBtn(x[2]) : ''}</div><span class="s">${x[1]}</span></div>`).join('') + '</div>'; }
+/* JB, the Jira Bot, is only the guide of this page (26 Dec 2026): a canary drawn with a few shapes and one stroke weight. The pose is what the right wing holds. */
+const JBL = '<path d="M22 70q-9 12-4 28"/>', JBR = '<path d="M98 70q9 12 4 28"/>', JBA = '<path d="M96 76q6-6 6-14"/>';
+const JBX = {
+  wave: [JBL, '<path d="M96 66q16-4 16-26M116 30l3-3M118 40h4"/>'],
+  point: [JBL, '<path d="M96 74l22-8M112 62l6 4-5 6"/>'],
+  magnify: [JBL, JBA + '<circle class="p" cx="104" cy="46" r="12"/><path d="M95 55l-4 5"/>'],
+  clock: [JBL, JBA + '<circle class="p" cx="104" cy="46" r="13"/><path d="M104 46v-8M104 46l6 4"/>'],
+  carry: ['<rect class="p" x="32" y="82" width="56" height="26" rx="3"/><path d="M60 82v26M24 76q-4 14 10 18"/>', '<path d="M96 76q4 14-10 18"/>'],
+  calendar: [JBL, JBA + '<rect class="p" x="84" y="32" width="28" height="30" rx="3"/><path d="M84 42h28M92 28v7M104 28v7M91 50h.1M98 50h.1M105 50h.1M91 56h.1M98 56h.1"/>'],
+  report: [JBL, JBA + '<rect class="p" x="84" y="34" width="28" height="34" rx="3"/><path class="ac" d="M91 62v-6M98 62v-12M105 62v-18"/>'],
+  thumbs: [JBL, '<path d="M96 74q14-4 14-18M110 56V46M14 34v8M10 38h8"/>']
+};
+function jbSvg(pose) {
+  const x = JBX[pose] || JBX.wave;
+  return `<svg class="jb" viewBox="0 0 124 120" aria-hidden="true" focusable="false"><path d="M50 106v8M70 106v8M45 114h10M65 114h10"/><circle class="y" cx="60" cy="66" r="40"/><path d="M54 27q-3-9 3-12M63 26q2-9 9-9"/><circle class="p" cx="47" cy="58" r="10"/><circle class="p" cx="73" cy="58" r="10"/><path d="M57 57q3-3 6 0M37 56l-9-3M83 56l9-3"/><g class="jbe"><circle class="e" cx="47" cy="58" r="2.8"/><circle class="e" cx="73" cy="58" r="2.8"/></g><path class="bk" d="M54 72h12l-6 8z"/><path d="M46 82l11 8M74 82l-11 8"/><rect class="p" x="52" y="90" width="16" height="11" rx="2"/><path class="th" d="M57 94v4q0 2-2 2M62 94v6M62 94h2q2 0 2 2t-2 2h-2"/>${x[0]}${x[1]}</svg>`;
+}
+const cxp = (n, N, title, pose, say, body, cls) => { const z = s => String(s).padStart(2, '0'); return `<section class="cxp reveal ${cls || ''}"><div class="cxm"><span class="cxcap">Step ${z(n)} / ${z(N)}</span><span class="cxfl">Fig. ${z(n)}</span></div><h3 class="cxt">${title}</h3><div class="cxhd"><div class="cxjb">${jbSvg(pose)}</div><p class="cxsay">${say}</p></div>${body}</section>`; };
+function cxReveal() {
+  const els = [...document.querySelectorAll('#v-how .reveal')]; if (!els.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  $('#v-how .cxpaper').classList.add('armed');
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px 120px 0px' });
+  els.forEach(e => io.observe(e)); setTimeout(() => els.forEach(e => e.classList.add('in')), 2500);
+}
 function renderHow() {
   const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
   const SRC = [['Jira', 'Read-only: tickets and time logs', 'n1'], ['GitHub Actions timer', 'Every day, 10:50 AM and 6:50 PM IST', 'c1'], ['cron-job.org timer', 'Every day, 10:50 AM and 6:50 PM IST', 'c3'], ['Refresh button', 'Anyone on the team, any time', 'c2']];
   const tick = '<svg class="hxt" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-7"/></svg>';
-  $('#v-how').innerHTML = `<div class="hw"><h2 class="pgtitle">How it works</h2><p class="sub">Jira to this dashboard, with no one needed.</p>
-    <div class="hxm" id="hxm"><div class="hxsrc">${SRC.map((x, i) => `<div class="chipc hxs" data-i="${i}"><div class="nh"><b>${x[0]}</b>${infoBtn(x[2])}${tick}</div><span class="s">${x[1]}</span></div>`).join('')}</div>
+  const f1 = `<div class="hxm" id="hxm"><div class="hxsrc">${SRC.map((x, i) => `<div class="chipc hxs" data-i="${i}"><div class="nh"><b>${x[0]}</b>${infoBtn(x[2])}${tick}</div><span class="s">${x[1]}</span></div>`).join('')}</div>
       <div class="hxhub" id="hxhub"><div class="hxcore"><b>Pull</b><small>Vercel function</small></div></div>
       <div class="hxout" id="hxout"><h3>Dashboard</h3><div class="hxstore"><b>Vercel Blob store</b><span>the latest data, private</span></div><div class="hxpages">${['Map', 'Scrum', 'Backlog', 'Capacity', 'Burndown', 'Time logging', 'Leave', 'Documents'].map(x => `<span>${x}</span>`).join('')}</div></div>
-      <svg class="hxlines" id="hxlines" aria-hidden="true"></svg><button type="button" class="hxpause" id="hxpause" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button></div>
-    <div class="feat glance"><div><b>Two timers</b>GitHub Actions and cron-job.org, every day at <span class="tnw">10:50 AM and 6:50 PM IST</span></div><div><b>Refresh button</b>Anyone, any time. About 15 seconds</div><div><b>Hosted on Vercel</b>No laptop needs to be on</div></div>
-    <section class="startsec" id="hwdata"><h3>Where the data comes from</h3>${hxFlow([['Jira', 'Tickets and time logs', 'n1'], ['Vercel function', 'Reads the Jira REST API', 'n2'], ['Vercel Blob store', 'Private store in Mumbai', 'n3'], ['Dashboard', 'Your browser', 'n5']])}</section>
-    <section class="startsec" id="hwfiles"><h3>Where retrospective files are kept</h3>${hxFlow([['Dashboard', 'A PDF is added or generated', ''], ['Vercel function', 'Checks the file and your name', ''], ['Vercel Blob store', 'Private store in Mumbai', ''], ['Dashboard', 'Everyone sees the same list', '']])}</section>
-    <section class="startsec" id="hwbacklog"><h3>How the Backlog is found</h3>${bkFlowBody()}</section>
-    <section class="startsec" id="hwrules"><h3>Rules every page follows</h3><div class="sc rules">${chip('Closed', 'Epics at Done. User stories at Done or Deployed. Sub-tasks also at Fixed, Invalid or Deferred', 'closed')}${chip('Backlog', 'In no active or coming sprint, after leaving a sprint unfinished', 'bkdef')}${chip('Time logged', 'Counts for the sprint of its ticket, even when logged later', 'late')}${chip('Capacity', 'Working days × 8 h, minus leave. Sprint Planning carries none', 'capcol')}</div></section>
-    <section class="startsec" id="hwleave"><h3>How leave is saved</h3>${hxFlow([['Dashboard', 'You save your leave', ''], ['Vercel function', 'Checks the days and hours', ''], ['GitHub Actions', 'Writes the leave file', ''], ['Dashboard', 'Everyone sees the same leave', '']])}</section>
-    <div class="acc"><details><summary>Accounts and renewal</summary><div>${accNext()}<table class="hwt acct"><thead><tr><th>What</th><th>What it does</th><th>Stored in</th><th>Account</th><th>${lab('Renew by', 'renew')}</th></tr></thead><tbody>${accRows()}</tbody></table></div></details>
-      <details><summary>Refresh limits</summary><div class="lim"><div class="capb" style="padding:12px 0 4px"><div class="capt"><b>Team refreshes, last 24 hours</b><span>${u.n} of ${LIMIT}</span></div><div class="meter2" role="img" aria-label="${u.n} of ${LIMIT} refreshes used"><i class="u" style="width:${pu}%"></i><i class="l" style="width:${100 - pu}%"></i></div></div>
+      <svg class="hxlines" id="hxlines" aria-hidden="true"></svg><button type="button" class="hxpause" id="hxpause" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button></div>`;
+  const f2 = `<div class="feat glance"><div><b>Two timers</b>GitHub Actions and cron-job.org, every day at <span class="tnw">10:50 AM and 6:50 PM IST</span></div><div><b>Refresh button</b>Anyone, any time. About 15 seconds</div><div><b>Hosted on Vercel</b>No laptop needs to be on</div><div><b>Refresh limit</b>The button stops at ${LIMIT - RESERVE} pulls in 24 hours</div></div>`;
+  const f3 = `<section class="startsec" id="hwdata"><h4>Where the data comes from</h4>${hxFlow([['Jira', 'Tickets and time logs', 'n1'], ['Vercel function', 'Reads the Jira REST API', 'n2'], ['Vercel Blob store', 'Private store in Mumbai', 'n3'], ['Dashboard', 'Your browser', 'n5']])}</section>`;
+  const f4 = `<section class="startsec" id="hwfiles"><h4>Where retrospective files are kept</h4>${hxFlow([['Dashboard', 'A PDF is added or generated', ''], ['Vercel function', 'Checks the file and your name', ''], ['Vercel Blob store', 'Private store in Mumbai', ''], ['Dashboard', 'Everyone sees the same list', '']])}</section>`;
+  const f5 = `<section class="startsec" id="hwbacklog">${bkFlowBody()}</section>`;
+  const f6 = `<section class="startsec" id="hwrules"><div class="sc rules">${chip('Closed', 'Epics at Done. User stories at Done or Deployed. Sub-tasks also at Fixed, Invalid or Deferred', 'closed')}${chip('Backlog', 'In no active or coming sprint, after leaving a sprint unfinished', 'bkdef')}${chip('Time logged', 'Counts for the sprint of its ticket, even when logged later', 'late')}${chip('Capacity', 'Working days × 8 h, minus leave. Sprint Planning carries none', 'capcol')}</div></section>`;
+  const f7 = `<section class="startsec" id="hwleave"><h4><span class="cxmini">${jbSvg('calendar')}</span>How leave is saved</h4>${hxFlow([['Dashboard', 'You save your leave', ''], ['Vercel function', 'Checks the days and hours', ''], ['GitHub Actions', 'Writes the leave file', ''], ['Dashboard', 'Everyone sees the same leave', '']])}</section>`;
+  const dA = `<details><summary>Accounts and renewal</summary><div>${accNext()}<table class="hwt acct"><thead><tr><th>What</th><th>What it does</th><th>Stored in</th><th>Account</th><th>${lab('Renew by', 'renew')}</th></tr></thead><tbody>${accRows()}</tbody></table></div></details>`;
+  const dL = `<details><summary>Refresh limits</summary><div class="lim"><div class="capb" style="padding:12px 0 4px"><div class="capt"><b>Team refreshes, last 24 hours</b><span>${u.n} of ${LIMIT}</span></div><div class="meter2" role="img" aria-label="${u.n} of ${LIMIT} refreshes used"><i class="u" style="width:${pu}%"></i><i class="l" style="width:${100 - pu}%"></i></div></div>
         <div class="scroll"><table><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody>
         <tr><td><b>Refresh button</b>${tip('budget')}</td><td>Stops at ${LIMIT - RESERVE} of ${LIMIT} pulls a day</td></tr>
         <tr><td><b>Pressing twice</b></td><td>Ignored while your refresh is running</td></tr>
@@ -3915,9 +3956,18 @@ function renderHow() {
         <tr><td><b>Data store writes</b></td><td>2 per pull, 1 per leave save. 2,000 a month, so the button stops after 800 pulls in 30 days (800 × 2 = 1,600)</td></tr>
         <tr><td><b>Site builds</b></td><td>Only code changes and generated retrospectives, 100 a day</td></tr>
         <tr><td><b>GitHub Actions</b></td><td>No limit (public repository)</td></tr>
-        <tr><td><b>GitHub API</b></td><td>5,000 requests an hour</td></tr></tbody></table></div></div></details>
-      <details><summary>Links</summary><div class="lgrp">${LINKS.map(g => `<div><h4>${g[0]}</h4>${g[1].map(l => `<a target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a>`).join('')}</div>`).join('')}</div></details></div></div>`;
-  hxDraw(); requestAnimationFrame(hxDraw);
+        <tr><td><b>GitHub API</b></td><td>5,000 requests an hour</td></tr></tbody></table></div></div></details>`;
+  const dK = `<details><summary>Links</summary><div class="lgrp">${LINKS.map(g => `<div><h4>${g[0]}</h4>${g[1].map(l => `<a target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a>`).join('')}</div>`).join('')}</div></details>`;
+  const N = 7, hero = `<div class="cxhero"><div class="cxl"><span class="cxtag">Your guide: JB, the Jira Bot</span><h3 class="cxbig">How your numbers <em>get here.</em></h3><p class="cxsub">Jira to this dashboard, with no one needed.</p><div class="cxfacts"><span><b>Read-only</b>from Jira</span><span><b>${LIMIT - RESERVE}</b>refreshes a day</span><span><b>About 15 s</b>per refresh</span></div></div><div class="cxfig"><span class="cxfl">FIG. 00</span><div class="cxjb big">${jbSvg('wave')}</div><p class="cxsay top">Hi, I am JB. I will show you where every number comes from.</p></div></div>`;
+  $('#v-how').innerHTML = `<div class="hw"><h2 class="pgtitle">How it works</h2><div class="cxpaper">${hero}
+    ${cxp(1, N, 'A number\'s <em>journey</em>', 'point', 'I follow every number back to Jira, and I never change a ticket.', f1 + f3)}
+    ${cxp(2, N, 'When it <em>refreshes</em>', 'clock', 'Two timers pull fresh data every day, and the button pulls it any time.', f2 + `<div class="acc">${dL}</div>`, 'alt')}
+    ${cxp(3, N, 'Where things are <em>kept</em>', 'carry', 'I carry each file to a private store, so everyone sees the same list.', f4 + f7)}
+    ${cxp(4, N, 'How the Backlog is <em>found</em>', 'magnify', 'I read the change log in Jira to find work that left a sprint.', f5, 'alt')}
+    ${cxp(5, N, 'Rules every page <em>follows</em>', 'report', 'These four rules give the same answer on every page.', f6, 'band')}
+    ${cxp(6, N, 'Every account, <em>by name</em>', 'thumbs', 'Here is each account and key by name, with the day it renews.', `<div class="acc">${dA}</div>`, 'alt')}
+    ${cxp(7, N, 'Useful <em>links</em>', 'wave', 'Want to look closer? These links open the tools themselves.', `<div class="acc">${dK}</div>`)}</div></div>`;
+  hxDraw(); requestAnimationFrame(hxDraw); cxReveal();
 }
 
 /* The motion graphic on How it works (25 Dec 2026): lines are drawn from the real card positions, a few dots travel along them. It pauses on request and never moves under Reduce Motion. */
@@ -4201,12 +4251,13 @@ function calcFor(key) {
   };
   const r = rows[key] && rows[key](); return r ? { who: ['success', 'capday'].includes(key) ? 'Everyone · ' + spName(selOne) : who, rows: r } : null;      // Sprint success and Capacity day are sprint-wide (the widgets above show the whole team), so they never carry the chosen person's name
 }
+const fullStop = t => { t = String(t == null ? '' : t); return /^[^=]{18,}[A-Za-z0-9)]$/.test(t) && t.trim().split(/\s+/).length >= 4 && !/\d [-−] /.test(t) && !/^\(/.test(t) ? t + '.' : t; };      /* every sentence in an info box ends with a full stop, also the short definition rows */
 function ttHtml(d, key) {   // the same card as the graph hover: a title, short lines, small-caps section titles, tables with the values on the right
   const c = key && calcFor(key), m = c ? { live: true, who: c.who, rows: c.rows } : ((d.math || [])[0] ? { live: false, h: d.math[0].h, rows: d.math[0].rows } : null);
   const formula = (d.rows || []).filter(r => r[1] === 'Formula'), list = (d.rows || []).filter(r => r[1] !== 'Formula');
   const head = `<div class="tph"><div class="tpd tth">${esc(d.h)}</div>${d.p ? `<div class="tpl ttp">${esc(d.p)}</div>` : ''}</div>`;
   const fsec = formula.length ? `<div class="tps"><div class="tpt">Formula</div>${formula.map(r => `<div class="tpf">${esc(r[2])}</div>`).join('')}</div>` : '';
-  const lsec = list.length ? `<div class="tps"><div class="tpt">What each one means</div><table class="mt lg"><tbody>${list.map(r => d.sym ? `<tr class="ttr"><td class="tsy"><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>` : `<tr class="ttr"><td><span class="ttn">${mark(d.mk, r[0], r[1])}</span><small class="ttd">${esc(r[2])}</small></td></tr>`).join('')}</tbody></table></div>` : '';
+  const lsec = list.length ? `<div class="tps"><div class="tpt">What each one means</div><table class="mt lg"><tbody>${list.map(r => d.sym ? `<tr class="ttr"><td class="tsy"><b>${esc(r[1])}</b></td><td>${esc(fullStop(r[2]))}</td></tr>` : `<tr class="ttr"><td><span class="ttn">${mark(d.mk, r[0], r[1])}</span><small class="ttd">${esc(fullStop(r[2]))}</small></td></tr>`).join('')}</tbody></table></div>` : '';
   const ssec = d.steps ? `<div class="tps"><div class="tpt">${esc(d.steps.h)}</div><ol class="ttsteps">${d.steps.rows.map(r => `<li><b>${esc(r[0])}.</b> ${esc(r[1])}.</li>`).join('')}</ol></div>` : '';
   const gsec = (d.groups || []).map(g => `<div class="tps ttg"><div class="tpt ttgl">${esc(g[0])}</div>${chips(g[1])}</div>`).join('');
   const msec = m ? `<div class="tps ttm"><div class="tpt tpsub"><span class="tmk${m.live ? ' live' : ''}">${m.live ? 'Calculation' : esc(m.h || 'Example')}</span>${m.live ? `<span class="tpn">${esc(m.who)}</span>` : ''}</div><table class="mt ttmt"><tbody>${m.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>` : '';
@@ -4313,7 +4364,7 @@ function refreshTip() {
   const srcRow = META ? `<div class="tps"><div class="tpt">The data on screen</div><table class="mt"><tbody><tr class="ttr"><td>Read from Jira</td><td>${esc(tfmt(Date.parse(META.refreshedAt)))}</td></tr><tr class="ttr"><td>Made by</td><td>${esc(src ? src[0].toUpperCase() + src.slice(1) : 'Unknown')}</td></tr>${why ? `<tr class="ttr"><td>Check</td><td>${esc(why)}</td></tr>` : ''}</tbody></table></div>` : '';
   return `<div class="tt ttc">${srcRow}<div class="tph"><div class="tpd tth">Refresh limit</div><div class="tpl">Pulls are limited so the free Vercel data store is never used up.</div></div>
     <div class="tps"><div class="tpt">Limit</div><table class="mt"><tbody><tr class="ttr"><td>Limit</td><td>100 pulls in 24 hours</td></tr><tr class="ttr"><td>Used</td><td><b>${u.n} of ${LIMIT}</b>, whole team</td></tr><tr class="ttr"><td>Two clicks</td><td>Every click starts a pull</td></tr></tbody></table></div>
-    <div class="tps"><div class="tpt">The dot beside the time</div><table class="mt lg"><tbody><tr class="ttr"><td><span class="ttn"><i class="td ok"></i> Green</span><small class="ttd">Under 14 hours old</small></td></tr><tr class="ttr"><td><span class="ttn"><i class="td warn"></i> Orange</span><small class="ttd">Older than 14 hours, a scheduled pull has not arrived, or a data file did not load</small></td></tr><tr class="ttr"><td><span class="ttn"><i class="td blue"></i> Blue, pulsing</span><small class="ttd">Refreshing now</small></td></tr></tbody></table></div></div>`;
+    <div class="tps"><div class="tpt">The dot beside the time</div><table class="mt lg"><tbody><tr class="ttr"><td><span class="ttn"><i class="td ok"></i> Green</span><small class="ttd">Under 14 hours old.</small></td></tr><tr class="ttr"><td><span class="ttn"><i class="td warn"></i> Orange</span><small class="ttd">Older than 14 hours, a scheduled pull has not arrived, or a data file did not load.</small></td></tr><tr class="ttr"><td><span class="ttn"><i class="td blue"></i> Blue, pulsing</span><small class="ttd">Refreshing now.</small></td></tr></tbody></table></div></div>`;
 }
 
 /* ---------- messages ---------- */
@@ -4713,24 +4764,24 @@ const GUIDE = [
   { sec: 'work', tab: 'people', pview: 'tree', sel: '.pplstats', t: 'Closed counts and capacity', x: 'Tiles show what is closed at the level you chose, and the (i) says what closed and open mean. The last tile is estimate against capacity.' },
   { sec: 'bk', tab: 'backlog', sel: '#bchk', opt: 1, t: 'Backlog: board check', x: 'Every ticket that entered or left a sprint is remembered and compared with Jira on each pull.' },
   { sec: 'bk', tab: 'backlog', sel: '.bkbar', t: 'Backlog: choose what to see', x: 'Stories that left a sprint unfinished. Search by ticket, title, epic, person or task, or filter by sprint, person and place.' },
-  { sec: 'bk', tab: 'backlog', sel: '.bkt2', t: 'Backlog: the stories', x: 'Owner, date reported, open tasks, remaining hours, points and why it moved. Click a title for its open tasks.' },
+  { sec: 'bk', tab: 'backlog', sel: '.bkt2', t: 'Backlog: the stories', x: 'Owner, date reported, open tasks, remaining hours, points and why it moved. Open a title to see its open tasks.' },
   { sec: 'time', tab: 'tlog', sel: '#v-tlog .pplstats, #v-tlog .empty', t: 'Time logging', x: 'User stories and epics with no time logged yet. Press a tile to filter; open a row for its ticket.' },
   { sec: 'docs', tab: 'docs', sel: '#v-docs .pplstats, #v-docs .empty', t: 'Technical documents', x: 'Each user story and epic with its technical document: exists, via the epic, not required or missing.' },
   { sec: 'docs', tab: 'pts', sel: '#v-pts .pplstats, #v-pts .empty', t: 'Story points', x: 'Points in Jira against the points the hours call for. A story with no sub-tasks counts as one task.' },
-  { sec: 'docs', tab: 'retro', sel: '#rtlist', t: 'Retrospectives', x: 'Read the retrospectives of earlier sprints. Click a file to read it here, or press Download.' },
+  { sec: 'docs', tab: 'retro', sel: '#rtlist', t: 'Retrospectives', x: 'Read the retrospectives of earlier sprints. Open a file to read it here, or press Download.' },
   { sec: 'docs', tab: 'retro', sel: '#rtgen', t: 'Retrospectives: generate a PDF', x: 'Pick the sprint and your name, then Generate. The PDF is built from the latest Jira pull and opens here in about a minute.' },
   { sec: 'docs', tab: 'retro', sel: '#rtup', t: 'Retrospectives: add a file', x: 'Pick the sprint and your name, then a PDF. Everyone sees it.' },
-  { sec: 'prog', tab: 'cap', sel: '.capgrid', t: 'Capacity', x: 'Each person\'s original estimate against their capacity, after leave. Click a row to see the math.' },
+  { sec: 'prog', tab: 'cap', sel: '.capgrid', t: 'Capacity', x: 'Each person\'s original estimate against their capacity, after leave. Open a row to see the math.' },
   { sec: 'prog', tab: 'bd', view: 'overall', sel: '[aria-label="Burndown view"]', t: 'Overall or per person', x: 'Overall is the whole team. Per person is one developer, with the chart and the two tables.' },
   { sec: 'prog', tab: 'bd', view: 'overall', sel: '#daywidgets', t: 'Timeline, sprint day, capacity day and success', x: 'The timeline gives the first and last working day. Sprint Planning days carry no capacity, so capacity day runs behind sprint day.' },
   { sec: 'prog', tab: 'bd', view: 'overall', sel: '#capov', t: 'Capacity bars', x: 'Capacity used, capacity left and the remaining estimate. Remaining above left means the work will not fit.' },
   { sec: 'prog', tab: 'bd', view: 'person', sel: '#cw', t: 'Remaining work and ideal pace', x: 'The blue line is the work left. The dashed line is the ideal pace. Hover or tap a day for details.' },
   { sec: 'prog', tab: 'bd', view: 'person', sel: '#fsbtn', t: 'Full screen chart', x: 'Opens the chart over the whole screen. Escape or the same button closes it.' },
   { sec: 'time', tab: 'bd', view: 'person', sel: '#dgrid', t: 'Time logged each day', x: 'Each day\'s hours, by log date. Hours logged after the sprint ended are listed under the grid.' },
-  { sec: 'prog', tab: 'bd', view: 'person', sel: '#tplan', t: 'Can the work be finished?', x: 'Estimates against the time left give the verdict. Leave lowers capacity. Click a row to see the math.' },
+  { sec: 'prog', tab: 'bd', view: 'person', sel: '#tplan', t: 'Can the work be finished?', x: 'Estimates against the time left give the verdict. Leave lowers capacity. Open a row to see the math.' },
   { sec: 'nav', tab: 'bd', view: 'person', sel: '#tplan .ibtn', opt: 1, t: 'The (i) buttons', x: 'Every number with an (i) has a formula and a worked example. Hover or tap it.' },
   { sec: 'time', tab: 'bd', view: 'person', sel: '#tlog', t: 'Logging pace', x: 'Hours logged against the pace target by now. Leave days are taken out of the target.' },
-  { sec: 'time', tab: 'leave', sel: '#lvedit .lvrow', t: 'Leave: your name and the month', x: 'Choose your name. Click the days you will be away. Hold Shift to select a range.' },
+  { sec: 'time', tab: 'leave', sel: '#lvedit .lvrow', t: 'Leave: your name and the month', x: 'Choose your name. Select the first and the last day you will be away. Weekends are skipped.' },
   { sec: 'time', tab: 'leave', sel: '#lvdet', t: 'Leave: full day, half day or hours', x: 'Choose the length, then Save leave. Remove leave clears the selected days.' },
   { sec: 'time', tab: 'leave', sel: '#lvteam', opt: 1, t: 'Team calendar', x: 'Everyone\'s leave by day. Hover a day for who is away and for how many hours.' },
   { sec: 'time', tab: 'leave', sel: '#lvlist', t: 'Leave: who is away', x: 'Everyone\'s leave in the month. Capacity, Scrum and Burndown use it for the sprint that holds those days.' },

@@ -106,6 +106,17 @@ AUDITS = [
     dict(id="one_loading_sign", cls="two-loaders", js="one_loading_sign", min_total=1),
     dict(id="hover_only_interactive", cls="hover-on-static-card", py="hover_only_interactive", min_total=3),
     dict(id="popover_size_and_place", cls="popover", py="popover_size_and_place", min_total=3),
+    dict(id="copy_plural", cls="copy-plural", py="copy_plural", min_total=30),
+    dict(id="copy_leak_tokens", cls="copy-leak", py="copy_leak_tokens", min_total=500),
+    dict(id="copy_repeated_in_group", cls="copy-repeated-in-group", py="copy_repeated_in_group", min_total=1),
+    dict(id="copy_term_variants", cls="copy-term-variant", py="copy_term_variants", min_total=500),
+    dict(id="copy_date_format", cls="copy-date-format", py="copy_date_format", min_total=30),
+    dict(id="copy_units", cls="copy-units", py="copy_units", min_total=30),
+    dict(id="copy_case", cls="copy-case", py="copy_case", min_total=20),
+    dict(id="copy_em_dash", cls="copy-em-dash", py="copy_em_dash", min_total=500),
+    dict(id="copy_dangling_key", cls="copy-dangling-key", py="copy_dangling_key", min_total=3),
+    dict(id="copy_empty_label", cls="copy-empty-label", py="copy_empty_label", min_total=50),
+    dict(id="copy_stops", cls="copy-stops", py="copy_stops", min_total=5),
 ]
 BY_ID = {a["id"]: a for a in AUDITS}
 
@@ -164,10 +175,66 @@ def popover_size_and_place(pg):
     return tested, bad[:6]
 
 
+
+# ---------------------------------------------------------------- copy audits (text only; rules live in copyrules.py, vocabulary in vocab.yml)
+COPY_JS = """() => {
+  const data = new Set(); const walk = (o, d) => { if (d > 5 || o == null) return; if (typeof o === 'string') { if (o.length >= 5) data.add(o.trim()); return; } if (typeof o !== 'object') return; for (const k in o) walk(o[k], d + 1); };
+  try { if (typeof D !== 'undefined') walk(D, 0); } catch (e) {} try { if (typeof BK !== 'undefined') walk(BK, 0); } catch (e) {} try { if (typeof DOCS !== 'undefined') walk(DOCS, 0); } catch (e) {}
+  const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  const root = document.querySelector('section[id^=v-]:not([hidden])') || document.body, items = [], seen = new Set();
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const t = w.currentNode.textContent.replace(/\\s+/g, ' ').trim(); if (!t) continue; const p = w.currentNode.parentElement;
+    if (!p || p.closest('script,style,[hidden],svg,#gtip,#stack,select,option,textarea') || !vis(p)) continue; if (data.has(t) || /^PROD-\\d+$/.test(t)) continue;
+    const head = p.closest('h1,h2,h3,h4,.pgtitle,.bkh'), ctl = p.closest('button,th,label,.btn,[role=tab],.fl'), cell = p.closest('td,th,.kk,.k,a,button,.bkid,[data-pkey],.chip,.tchip,.kb');
+    items.push({ t, kind: head ? 'head' : ctl ? 'ctl' : 'text', cell: !!cell, sec: root.id || 'page' }); }
+  root.querySelectorAll('button, a[href], input:not([type=hidden]), select, [role=button]').forEach(e => { if (e.closest('[hidden],#gtip') || !vis(e)) return;
+    const txt = (e.innerText || e.textContent || e.value || '').trim(), nm = e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('placeholder') || (e.labels && e.labels.length ? 'label' : '') || (e.closest('label') ? 'label' : '') || (e.id && document.querySelector('label[for="' + e.id + '"]') ? 'label' : '');
+    items.push({ t: txt, kind: 'ctl-probe', empty: !txt && !nm, desc: (e.tagName + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\\s+/)[0] : '')), sec: root.id || 'page' }); });
+  return items; }"""
+COPY_TIP_JS = """() => { const t = document.getElementById('gtip'); if (!t || getComputedStyle(t).display === 'none' || t.getBoundingClientRect().height === 0) return [];
+  return [...t.querySelectorAll('.ttd, .tpl, .ttp, .ttnote, .tf, .tsy + td')].filter(e => e.getBoundingClientRect().height > 0).map(e => ({ t: e.innerText.replace(/\\s+/g, ' ').trim(), kind: 'tip', cell: false, sec: 'gtip' })).filter(x => x.t); }"""
+
+
+def _copy_items(pg):
+    c = getattr(pg, "_copy_cache", None)
+    if c is None: c = pg._copy_cache = pg.evaluate(COPY_JS)
+    return c
+
+
+def _copy(rule):
+    def run(pg):
+        import copyrules
+        items = _copy_items(pg)
+        if rule != "empty_label": items = [i for i in items if i["kind"] != "ctl-probe"]      # a control's own text is already counted as text; links that hold a ticket title are data
+        if rule == "term_variants": return copyrules.term_variants(items, phone=pg.evaluate("innerWidth") <= 720)
+        return getattr(copyrules, rule)(items)
+    return run
+
+
+copy_plural, copy_leak_tokens, copy_repeated_in_group, copy_term_variants = _copy("plural"), _copy("leak_tokens"), _copy("repeated_in_group"), _copy("term_variants")
+copy_date_format, copy_units, copy_case, copy_em_dash = _copy("date_format"), _copy("units"), _copy("case"), _copy("em_dash")
+copy_dangling_key, copy_empty_label = _copy("dangling_key"), _copy("empty_label")
+
+
+def copy_stops(pg):
+    """open the first two info boxes and check that every sentence in them ends with a full stop"""
+    import copyrules
+    n = pg.evaluate(POP_OPEN); items = []; phone = pg.evaluate("innerWidth") <= 720
+    for i in range(min(n, 2)):
+        loc = pg.locator('[data-gp="%d"]' % i)
+        try:
+            (loc.tap if phone else loc.hover)(timeout=2000); pg.wait_for_timeout(260); items += pg.evaluate(COPY_TIP_JS)
+        except Exception: continue
+        try: pg.mouse.click(2, 2) if phone else pg.mouse.move(1, 1)
+        except Exception: pass
+        pg.wait_for_timeout(60)
+    return copyrules.stops(items)
+
+
 # ---------------------------------------------------------------- running and the vacuity rule
 def run_page(pg, only=None):
     """run every applicable audit on the page as it is now; returns {audit_id: (n, [bad])}; n = -1 means 'not applicable at this width'"""
-    out = {}
+    out = {}; pg._copy_cache = None
     for a in AUDITS:
         if only and a["id"] not in only: continue
         try:
@@ -210,11 +277,28 @@ SYNTH = {   # audit id -> (good html, bad html, viewport width)
         _page("<button class=ibtn data-tip=1 style='margin-top:200px' onclick=\"var t=document.getElementById('gtip');t.style.display='block'\">i</button><div id=gtip style='display:none;position:fixed;left:0;top:150px;width:300px;height:500px;background:#eee'>tip</div>"), 390),
 }
 
+_CP = lambda *t: _page("".join(t))
+SYNTH.update({
+    "copy_plural": (_CP("<p>1 task open</p><p>3 tasks open</p><p>1 of 3 tasks</p>"), _CP("<p>1 tasks open</p><p>3 tasks open</p>"), 1280),
+    "copy_leak_tokens": (_CP("<p>Logged 8 h today</p>"), _CP("<p>Logged undefined h today</p>"), 1280),
+    "copy_repeated_in_group": (_CP("<h3>Moved out of Sprint 22</h3>", "".join("<p>Taken out on %d Nov by the team</p>" % i for i in range(1, 5))), _CP("<h3>Moved out of Sprint 22</h3>", "".join("<p>Not finished in Sprint 22; taken out on %d Nov.</p>" % i for i in range(1, 5))), 1280),
+    "copy_term_variants": (_CP("<p>Moved out on 6 Nov</p>"), _CP("<p>Taken out on 6 Nov</p>"), 1280),
+    "copy_date_format": (_CP("<p>Updated 13 Nov, 4:34 PM IST</p>"), _CP("<p>Updated 2026-11-13, 4:34 pm IST</p>"), 1280),
+    "copy_units": (_CP("<p>Logged 8 h of 12 hours</p>"), _CP("<p>Logged 8h of 12 hrs</p>"), 1280),
+    "copy_case": (_CP("<h3>Time logged each day</h3>"), _CP("<h3>Time Logged Each Day</h3>"), 1280),
+    "copy_em_dash": (_CP("<p>Sprint 24 – 10 working days</p>"), _CP("<p>Sprint 24 \u2014 10 working days</p>"), 1280),
+    "copy_dangling_key": (_CP("<p>The reason is in PROD-3981 (Care Advantage) for now</p>"), _CP("<p>The reason is in PROD-3981 for now</p>"), 1280),
+    "copy_empty_label": (_CP("<button aria-label='Close'><svg width=8 height=8></svg></button><button>Save</button>"), _CP("<button><svg width=8 height=8></svg></button><button>Save</button>"), 1280),
+    "copy_stops": (
+        _page("<button class=ibtn data-tip=1 onmouseover=\"var t=document.getElementById('gtip');t.style.display='block'\">i</button><div id=gtip style='display:none;position:fixed;left:200px;top:300px;width:300px'><small class=ttd>Any other status, such as Backlog.</small><small class=ttd>Work has not begun yet.</small></div>"),
+        _page("<button class=ibtn data-tip=1 onmouseover=\"var t=document.getElementById('gtip');t.style.display='block'\">i</button><div id=gtip style='display:none;position:fixed;left:200px;top:300px;width:300px'><small class=ttd>Any other status, such as Backlog.</small><small class=ttd>Work has not begun yet</small></div>"), 1280),
+})
+
 
 def synth_run(browser, audit_id, which):
     good, bad, w = SYNTH[audit_id]; c = browser.new_context(viewport={"width": w, "height": 844}, has_touch=w < 700, is_mobile=w < 700)
     try:
         pg = c.new_page(); pg.set_content(good if which == "good" else bad); pg.wait_for_timeout(60)
-        if audit_id == "popover_size_and_place": pg.evaluate("document.querySelector('.ibtn').style.marginTop='300px'")
+        if audit_id in ("popover_size_and_place", "copy_stops"): pg.evaluate("document.querySelector('.ibtn').style.marginTop='300px'")
         return run_page(pg, only=[audit_id])[audit_id]
     finally: c.close()

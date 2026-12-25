@@ -24,3 +24,15 @@ classes:
   - {class: dead-test-reference,    check: catalogue_lint.py, keywords: [dead test, test not found, duplicate case]}
   - {class: vacuous-audit,          check: test_gate_selfcheck.py, keywords: [vacuous, zero elements, passes on nothing, selector]}
   - {class: data-rule-wrong,        check: mathmodel differential + baseline.py, keywords: [rule, closed, capacity, leave, estimate, remaining, sprint success]}
+  # ---- copy classes (26 Dec 2026, the Backlog "Not finished in Sprint N" review): every kind of wording mistake found in the whole UI gets an audit that reads the visible text of every page, theme and width
+  - {class: copy-repeated-in-group, audit: copy_repeated_in_group, keywords: [repeated in every row, heading and row say the same, noise, group heading repeated, same sentence in each row, moved out of sprint repeated]}
+  - {class: copy-term-variant,      audit: copy_term_variants,     keywords: [two names, same thing named two ways, taken out moved out, where now, issues tickets, banned term, vocabulary, click on phone]}
+  - {class: copy-plural,            audit: copy_plural,            keywords: [1 tasks, plural, singular, 1 user stories, 0 task, of 1 tasks, grammar number]}
+  - {class: copy-leak,              audit: copy_leak_tokens,       keywords: [undefined, null, NaN, object Object, leaked value, template placeholder]}
+  - {class: copy-date-format,       audit: copy_date_format,       keywords: [date format, 9 Nov to 20 Nov, lower case pm, ISO date, range written two ways, am pm]}
+  - {class: copy-units,             audit: copy_units,             keywords: [8h, hrs, hours unit, unit spacing, h with a space]}
+  - {class: copy-case,              audit: copy_case,              keywords: [Title Case, sentence case, capitals in heading, button capitals]}
+  - {class: copy-em-dash,           audit: copy_em_dash,           keywords: [em dash, long dash, double hyphen]}
+  - {class: copy-dangling-key,      audit: copy_dangling_key,      keywords: [ticket number without label, bare key, PROD key, key not followed by label]}
+  - {class: copy-empty-label,       audit: copy_empty_label,       keywords: [empty button, no aria-label, icon only, unnamed control, empty label]}
+  - {class: copy-stops,             audit: copy_stops,             keywords: [full stop, no full stop, sentence ends, info box sentences, mixed punctuation]}
