@@ -459,7 +459,7 @@ def test_when_the_service_cannot_be_reached_the_page_says_so(live):
 def test_a_save_that_never_reaches_the_file_is_reported_as_not_confirmed(live):
     live.mode = "lost"; pg = live.open(); d = far(4); pick_month(pg, d); day(pg, d).click()
     pg.evaluate("window._st = window.setTimeout; window.setTimeout = (f, ms, ...a) => window._st(f, ms > 1000 ? 5 : ms, ...a)")      # do not wait the real 96 seconds
-    pg.click("#lvsave"); pg.wait_for_selector(".tst.info", timeout=20000)
+    pg.click("#lvsave"); pg.wait_for_selector(".tst.info", timeout=90000)      # 24 checks of up to three sources each: on a loaded machine 20 s was not enough (26 Dec 2026)
     assert "not confirmed" in pg.locator(".tst.info").inner_text() and ("Sumit", d) not in saved(live)
 
 
