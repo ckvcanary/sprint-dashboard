@@ -123,7 +123,9 @@ def compare_bd(pg, sc, plan, log, panels):
     if len(M) > 1:
         ev = rows["Everyone"]
         for i, key in ((1, "capP"), (2, "E"), (3, "remain"), (4, "left")):
-            if not close(float(ev[i]), sum(m[key] for m in M.values())): probs.append(f"Everyone {key}: {ev[i]} vs {sum(m[key] for m in M.values()):.3f}")
+            # the table must add up as printed (QA1-12): the Everyone cell is the exact total, or, when the printed people would not add up to it, the sum of the printed people
+            exact = sum(m[key] for m in M.values()); printed = sum(float(r[i]) for n, r in rows.items() if n != "Everyone")
+            if not (close(float(ev[i]), exact) or (abs(float(ev[i]) - printed) < .001 and abs(float(ev[i]) - exact) <= TOL * len(M))): probs.append(f"Everyone {key}: {ev[i]} vs {exact:.3f} (printed people add up to {printed:.1f})")
         if not M[next(iter(M))]["late"]:
             want = "Not achievable" if any(m["remain"] > .05 and m["gap"] > .05 for m in M.values()) else "Achievable"
             if not ev[5].startswith(want): probs.append(f"Everyone verdict {ev[5]!r} vs model {want}")
