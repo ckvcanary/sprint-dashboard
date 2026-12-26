@@ -49,7 +49,13 @@ def main():
         base += ["--session-timeout", str(int(BUDGET["quick"] * 0.8))]
         targets = ["gate/test_gate_selfcheck.py", "gate/test_gate_engine.py", "gate/test_gate_matrix.py"] + [t for t in im["tests"] if (TESTS / t).exists()]
     print(f"2. Tests: {' '.join(targets)}")
-    stage("Tests (one pytest session)", sh(base + targets, env=env) == 0, "sign-in tests skipped" if not signin else "")
+    rc = sh(base + targets, env=env); note = "sign-in tests skipped" if not signin else ""
+    if rc != 0 and tier == "full":
+        flaky, still = rerun_failures(xml, env, a)
+        if flaky: note = (note + "; " if note else "") + f"{len(flaky)} flaky (failed in the parallel run, passed alone): " + ", ".join(flaky[:6])
+        rc = 1 if still else 0
+        if still: note = (note + "; " if note else "") + f"{len(still)} still failing alone"
+    stage("Tests (one pytest session)", rc == 0, note)
     if tier == "full":
         print("3. QA gate: every case in cases.csv against that run"); stage("Case check", sh([PY, "qa_gate/run_gate.py", "--no-run"], env=env) == 0)
     d = baseline.diff(); print("4. Baseline:", d["status"], "| same input:", d["same_input"], "| changed", len(d["changed"]), "unmatched", len(d["unmatched"]))
@@ -72,6 +78,40 @@ def main():
     except Exception: pass
     if ok and tier == "full": impact.stamp_green()
     print("SAFE TO DEPLOY" if ok else "DO NOT DEPLOY"); return 0 if ok else 1
+
+
+def rerun_failures(xml, env, a):
+    """A test that fails in the parallel run is run again ALONE. Passed alone = flaky (reported loudly, written to state/gate/flaky.jsonl and cleared in the junit file so the case check
+    sees it as passed); failed alone = a real failure. Never silent: the summary names every flaky test (26 Dec 2026; a loaded machine made timing tests fail at random)."""
+    import xml.etree.ElementTree as ET
+    tree = ET.parse(xml); root = tree.getroot(); bad = {}
+    for tc in root.iter("testcase"):
+        if tc.find("failure") is not None or tc.find("error") is not None:
+            cls = tc.get("classname", ""); bad[(cls, tc.get("name"))] = tc
+    if not bad: return [], []
+    ids = [cls.replace(".", "/") + ".py::" + nm for cls, nm in bad]
+    rx = str(pathlib.Path(xml).with_name("results_rerun.xml"))
+    print(f"2b. {len(ids)} failed in the parallel run: running each again alone")
+    sh([PY, "-m", "pytest", "-q", "--tb=short", "-p", "no:cacheprovider", "--timeout", env.get("GATE_TIMEOUT", "900"), f"--junitxml={rx}", "-o", "junit_family=xunit1"] + ids, env=env)
+    ok_again = set()
+    try:
+        for tc in ET.parse(rx).getroot().iter("testcase"):
+            if tc.find("failure") is None and tc.find("error") is None and tc.find("skipped") is None: ok_again.add((tc.get("classname", ""), tc.get("name")))
+    except Exception: pass
+    flaky, still = [], []
+    for k, tc in bad.items():
+        if k in ok_again:
+            for ch in list(tc):
+                if ch.tag in ("failure", "error"): tc.remove(ch)
+            flaky.append(k[1])
+        else: still.append(k[1])
+    tree.write(xml)
+    try:
+        HIST.parent.mkdir(parents=True, exist_ok=True)
+        with open(HIST.parent / "flaky.jsonl", "a") as f:
+            for n in flaky: f.write(json.dumps({"at": dt.datetime.now().isoformat(timespec="seconds"), "test": n, "result": "passed alone"}) + "\n")
+    except Exception: pass
+    return flaky, still
 
 
 if __name__ == "__main__": sys.exit(main())

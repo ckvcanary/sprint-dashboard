@@ -214,3 +214,20 @@ def test_copy_empty_label_and_stops():
 
 def test_every_copy_audit_is_registered_with_a_class_and_a_seeded_defect():
     ids = {a["id"] for a in A.AUDITS if a["id"].startswith("copy_")}; assert len(ids) >= 11 and ids <= set(A.SYNTH) and ids <= {c.get("audit") for c in cs.registry()}
+
+
+# ---- a test that fails in the parallel run and passes alone is reported as flaky, and a test that fails alone stays a failure (26 Dec 2026)
+def test_rerun_failures_clears_flaky_and_keeps_real_failures(tmp_path, monkeypatch):
+    import gate as G
+    xml = tmp_path / "results.xml"
+    xml.write_text('<testsuite><testcase classname="test_a" name="test_flaky"><failure message="x"/></testcase><testcase classname="gate.test_b" name="test_real[1]"><failure message="y"/></testcase><testcase classname="test_c" name="test_ok"/></testsuite>')
+    def fake_sh(cmd, cwd=None, env=None):
+        (tmp_path / "results_rerun.xml").write_text('<testsuite><testcase classname="test_a" name="test_flaky"/><testcase classname="gate.test_b" name="test_real[1]"><failure message="y"/></testcase></testsuite>'); assert "test_a.py::test_flaky" in cmd and "gate/test_b.py::test_real[1]" in cmd; return 1
+    monkeypatch.setattr(G, "sh", fake_sh); monkeypatch.setattr(G, "HIST", tmp_path / "state" / "history.jsonl")
+    flaky, still = G.rerun_failures(str(xml), {}, None)
+    assert flaky == ["test_flaky"] and still == ["test_real[1]"]
+    import xml.etree.ElementTree as ET
+    left = [t.get("name") for t in ET.parse(xml).getroot().iter("testcase") if t.find("failure") is not None]
+    assert left == ["test_real[1]"], "the flaky one is cleared, the real one stays red"
+    assert (tmp_path / "state" / "flaky.jsonl").exists()
+    xml.write_text('<testsuite><testcase classname="t" name="n"/></testsuite>'); assert G.rerun_failures(str(xml), {}, None) == ([], [])
