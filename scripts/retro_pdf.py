@@ -863,14 +863,14 @@ body{{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#1F2E3D;fon
 .keyline{{display:flex;gap:26px;font-size:11px;color:#4A5B6C;margin-top:2px}}
 .whybox{{background:#fff;border:1px solid #D3DEF0;border-left:3px solid {AMBER};padding:10px 16px 8px;margin-top:14px}}.whybox h5{{font-size:10px;letter-spacing:.1em;color:{AMBER};margin-bottom:4px}}
 .whybox ul{{margin-left:16px;font-size:12px;line-height:16px}}.whybox li{{padding:2px 0}}.whybox.v{{margin-top:0}}.whybox.v ul{{font-size:11px;line-height:15px}}
-.verd{{display:flex;gap:18px}}.vl{{width:410px;flex:none;background:{NAVY};color:#fff;padding:20px 26px;height:{BODY_H - 6}px;position:relative}}.vl small{{font-size:10px;letter-spacing:.08em;color:#C3D3F8}}
+.verd{{display:flex;gap:18px;align-items:stretch}}.vl{{width:410px;flex:none;background:{NAVY};color:#fff;padding:20px 26px;position:relative}}.vl small{{font-size:10px;letter-spacing:.08em;color:#C3D3F8}}
 .vw{{font:700 44px/50px Cambria,Georgia,"Liberation Serif",serif;margin:6px 0 10px}}.vw.ok{{color:#33C3FF}}.vw.no{{color:#FFB4A8}}.vw.run{{color:#FFE29A}}
 .vr{{font:700 72px/76px Cambria,Georgia,"Liberation Serif",serif}}
 .vbar{{position:relative;height:14px;background:#17364d;margin-top:22px}}.vbar i{{display:block;height:14px;background:{CYAN}}}.vbar em{{position:absolute;right:0;top:-6px;width:2px;height:26px;background:#fff}}
 .vmark{{display:flex;justify-content:space-between;font-size:10px;color:#C3D3F8;margin-top:5px}}
 .vfacts{{margin-top:26px;border-top:1px solid #1E3A52}}.vfacts div{{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1E3A52;font-size:12px}}.vfacts span{{color:#C3D3F8}}.vfacts b{{font-size:13px}}
-.vnote{{position:absolute;left:26px;right:26px;bottom:20px;border-top:1px solid #1E3A52;padding-top:10px}}.vnote small{{color:#33C3FF;font-weight:700}}.vnote p{{font-size:11px;line-height:15px;margin-top:4px}}
-.vr2{{flex:1;display:flex;flex-direction:column;gap:8px;height:{BODY_H - 6}px}}.stat{{background:#fff;border:1px solid #D3DEF0;padding:7px 18px;display:flex;align-items:center;justify-content:space-between}}
+.vnote{{margin-top:22px;border-top:1px solid #1E3A52;padding-top:10px}}.vnote small{{color:#33C3FF;font-weight:700}}.vnote p{{font-size:11px;line-height:15px;margin-top:4px}}
+.vr2{{flex:1;display:flex;flex-direction:column;gap:8px}}.stat{{background:#fff;border:1px solid #D3DEF0;padding:7px 18px;display:flex;align-items:center;justify-content:space-between}}
 .stat.hl{{background:#C3D3F8;border-color:#C3D3F8}}.stat b{{font:700 26px/30px Cambria,Georgia,"Liberation Serif",serif;color:{NAVY}}}.stat span{{font-size:13px;color:#1F2E3D}}.stat.hl span{{font-weight:700;color:{NAVY}}}
 .sits{{margin:0}}.sits h4,.vr2 h4{{font:700 10px/14px Arial,sans-serif;letter-spacing:.1em;color:{BLUE};margin-bottom:4px}}
 .srow{{display:flex;align-items:center;gap:10px;padding:3px 0;border-top:1px solid #E3EBF8}}.sl{{width:330px;flex:none;font-size:11px;line-height:14px}}.srow b{{font-size:12px;flex:none;white-space:nowrap}}.srow .bar{{flex:none;height:12px}}
@@ -927,7 +927,7 @@ def build_html(M):
     toc = "".join(f'<div><span class="n">{secno[k]}</span><span class="tl">{E(t)}</span><span class="pg">{first[k]}</span></div>' for k, t in SECTIONS if k in first)
     lg = f'<img class="hlogo" alt="Canary" src="{logo}">' if logo else ""
     chrome = lambda num, cap, title, body, pg, part=(1, 1): f'''<section class="page"><div class="hd"><div class="num">{num}</div><div class="cap">{cap}</div>{f'<div class="part">PART {part[0]} OF {part[1]}</div>' if part[1] > 1 else ""}<div class="ttl">{E(title)}</div>{lg}</div><div class="body">{body}</div><div class="foot"><span>{E(footer_l)}</span><span>{E(footer_c)}</span><span>{pg}</span></div></section>'''
-    out = [cover, chrome("", "CONTENTS", "Contents", f'<div class="toch"><span>SECTION</span><span>TITLE</span><span>PAGE</span></div><div class="toc">{toc}</div>', 2)]
+    out = [cover, chrome("i", "CONTENTS", "Contents", f'<div class="toch"><span>SECTION</span><span>TITLE</span><span>PAGE</span></div><div class="toc">{toc}</div>', 2)]
     for i, p in enumerate(pages):
         out.append(chrome(secno[p["sec"]], CAPS[p["sec"]], p["title"], p["html"], i + 3, p.get("part", (1, 1))))
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{PRINT_CSP}"><title>Sprint {n} Retrospective</title><style>{CSS}</style></head><body>{"".join(out)}</body></html>', total

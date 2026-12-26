@@ -327,7 +327,9 @@ def test_dr05_sub_task_panel_shows_its_type_story_epic_and_sprint(page):
 
 def test_dr06_epic_points_say_which_sprints_they_count(page):
     assert "selected on the Map" in page.locator(".card.epic .pill.n").first.get_attribute("title")
-    page.click("#map .card.epic[data-e]"); assert "all sprints" in page.locator("#drawer.on").inner_text().lower()      # labels are shown in capitals
+    page.click("#map .card.epic[data-e]"); d = page.locator("#drawer.on")      # since round 1b the epic drawer labels carry the sprint scope in their (i) text, not in the label
+    assert d.locator('.ibtn[data-tip="@drus"]').count() == 1 and d.locator('.ibtn[data-tip="@drsp"]').count() == 1
+    assert "every sprint" in page.evaluate("TT.drus.p") and "every sprint" in page.evaluate("TT.drsp.p") and "not only the sprint you are looking at" in page.evaluate("TT.drus.p")
 
 
 def test_dr07_sprint_wide_boxes_never_carry_a_persons_name(page):
@@ -585,7 +587,7 @@ def test_mc10_work_nobody_in_the_table_owns_is_named_under_it(page):
     _cap(page); assert page.locator(".capnote").count() == 0
     page.evaluate("() => { D.stories.push({ key: 'PROD-9303', title: 'Unowned work', epic: null, sprint: 'S24', a: null, sp: 1, own: 0, s: 'Backlog', tasks: [{ key: 'PROD-9304', t: 'No owner yet', a: null, h: 8, s: 'Backlog', st: 0 }] }); ingest(); show(); }")
     _cap(page); t = page.inner_text(".capnote")
-    assert "8 h with no assignee" in t and "Team row" in t, t
+    assert "8 h of work has no owner" in t and "not counted in the Team row" in t, t
 
 
 def test_mc11_stacked_capacity_cards_all_have_the_same_height(ctx_factory, mock):

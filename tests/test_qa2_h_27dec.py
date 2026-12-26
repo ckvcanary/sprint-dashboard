@@ -62,7 +62,7 @@ def test_qa2_05_pull_log_run_link_is_44_px_tall_on_a_phone(browser, rsite):
 
 
 def test_qa2_24_the_sprint_end_band_name_is_written_in_full():
-    i = TEMPLATE.find("rot = !fit(long)"); assert i > 0 and "rotate(90)" in TEMPLATE[i:i + 1200], "a band too narrow for its name writes the full name sideways"
+    i = TEMPLATE.find("rot = (rotAll || !fit(long))"); assert i > 0 and "rotate(90)" in TEMPLATE[i:i + 1200], "a band too narrow for its name writes the full name sideways"
     assert "['SPRINT END']" in TEMPLATE
 
 

@@ -259,8 +259,9 @@ def test_no_blue_anywhere_on_the_calendar_and_selection_is_a_dark_outline_over_a
     st = pg.evaluate("[...document.querySelectorAll('#lvcal .lvd[data-d]')].map(e => { const c = getComputedStyle(e); return [e.dataset.d, c.borderTopColor, c.outlineColor, c.outlineStyle, c.boxShadow, c.color, e.classList.contains('today')]; })")
     assert all(blue not in (x[1], x[2], x[4], x[5]) and "rgb(25, 103, 210)" not in x[4] for x in st), "no blue border, outline, shadow or text on any day: today is only a dot (26 Dec 2026)"
     saved_sel = next(x for x in st if x[0] == "2026-11-13"); plain_sel = next(x for x in st if x[0] == "2026-11-17")
-    assert saved_sel[1] == amber and saved_sel[2] == ink and saved_sel[3] == "solid", "saved and selected: amber border with a dark outline"
-    assert plain_sel[2] == ink and plain_sel[1] != amber
+    edge = lambda d: pg.evaluate("d => { const b = getComputedStyle(document.querySelector('#lvcal [data-d=\"' + d + '\"]'), '::before'); return [b.borderTopColor, b.borderTopStyle, b.borderTopWidth]; }", d)      # N4-01: the selection is a drawn edge, so no focus rule can remove it
+    assert saved_sel[1] == amber and edge("2026-11-13") == [ink, "solid", "2px"], "saved and selected: amber border with a dark selection edge"
+    assert edge("2026-11-17") == [ink, "solid", "2px"] and plain_sel[1] != amber
     today = pg.evaluate("[...document.querySelectorAll('#lvcal .lvd.today')].map(e => getComputedStyle(e).boxShadow)"); assert all(t == "none" for t in today), "today has no ring (26 Dec 2026): it is only a dot, so it never fights leave or the selection outline"
 
 

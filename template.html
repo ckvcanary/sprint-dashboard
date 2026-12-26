@@ -977,7 +977,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 
 .lvd.we{background:var(--wkBg);border-color:var(--wkLine);color:var(--wkInk)}
 .lvd.today .n{font-weight:700}.lvd.today .n::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--blue);vertical-align:middle}      /* 26 Dec 2026 (Chetan): a day has ONE fill (leave, part day, weekend) and today is only a blue dot, so no state ever fights another; the only outline on the calendar is the dark ring of a selected day */
-.lvd.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.lvd.sel::before{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:9px;pointer-events:none}      /* N4-01: a drawn edge, not an outline, so no focus rule can remove the selection */
 
 .lvd.on,.lvd.oth{background:var(--orBg);border-color:var(--amber);color:var(--orInk)}.lvd.on .o,.lvd.oth .o{background:var(--amber);border-color:var(--amber);color:var(--bg)}
 .lvleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:12px 0 0}.lvleg span{display:inline-flex;align-items:center;gap:6px}.lvleg i{width:12px;height:12px;border-radius:4px;border:1px solid var(--lineStrong)}
@@ -1069,7 +1069,7 @@ body.lvs{overflow:hidden}
 .bkh{border-left:3px solid var(--amber);padding-left:10px}
 #v-backlog .pplstats .stat{border-top:3px solid var(--amber)}
 .bkt .bkep{color:var(--epicInk)}      /* one epic colour on every page (Chetan, 25 Dec 2026) */
-.bst.bkne{background:color-mix(in srgb,var(--amber) 14%,transparent);border-color:color-mix(in srgb,var(--amber) 45%,transparent);color:var(--amber)}
+.bst.bkne{background:color-mix(in srgb,var(--amber) 14%,transparent);border-color:color-mix(in srgb,var(--amber) 45%,transparent);color:var(--amber);box-sizing:border-box;min-width:92px;text-align:center}      /* N4-11: one width on story and task rows */
 .bst.pl{background:color-mix(in srgb,var(--blue) 13%,transparent);border-color:color-mix(in srgb,var(--blue) 40%,transparent);color:var(--blue)}
 .bst.tn-plan{background:var(--soft);color:var(--muted)}
 .bst.tn-prog{background:color-mix(in srgb,var(--blue) 13%,transparent);border-color:color-mix(in srgb,var(--blue) 40%,transparent);color:var(--blue)}
@@ -1300,6 +1300,7 @@ mark.bkm{background:color-mix(in srgb,var(--amber) 34%,transparent);color:inheri
 .capnote{margin:10px 2px 0;font-size:12px;color:var(--muted)}
 @media (max-width:1500px){.capgrid table{height:auto}}
 @media (max-width:1120px){.capx tbody tr:first-child td{padding-top:5px}}      /* a stacked card never has the extra header gap of the table's first row */
+@media (max-width:1120px){.fit tbody tr:first-child td{padding-top:5px}}@media (max-width:720px){.fit tbody tr:first-child:is(.pcc) td{padding-top:3px}}      /* N4-04: the table's extra first-row gap never reaches a stacked card, so every card in a list has the same row rhythm */
 @media (min-width:1501px){.capgrid .capr>div{flex:1;display:flex}.capgrid .capr .capx{height:100%}}      /* side by side, the table fills its panel, so no empty band sits under the Team row */
 
 /* Phone audit fixes (21 Dec 2026) */
@@ -1566,7 +1567,7 @@ table.cvt{table-layout:fixed;width:100%}
 @media (max-width:1100px){#v-backlog .pplstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Leave: pick single days or a range */
 .lvpick{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:4px 0 16px}.lvpick .seg{margin:0}
-.lvd.anchor{outline:2px dashed var(--blue);outline-offset:-4px}
+.lvd.anchor::after{content:"";position:absolute;inset:3px;border:1px dashed var(--ink);border-radius:6px;pointer-events:none}      /* N4-01: the first-clicked day is marked in the neutral ink, never blue */
 @media (max-width:720px){.lvpick .seg{width:100%}.lvpick .seg button{flex:1}.lvft{width:100%}.lvft .field{flex:1 1 40%;min-width:0}.lvft .ctl{width:100%}.lvft .btn{flex:1 1 100%;justify-content:center;min-height:44px}}
 /* Retrospective generation: stepper and bar */
 .rtgp{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
@@ -1673,7 +1674,7 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 @media (max-width:720px){.lvd{height:44px;min-height:44px;overflow:hidden}.lvd .h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lvd .o{top:3px!important;bottom:auto!important;right:3px!important}}      /* PH-18: the count badge never covers the On leave label */
 .trg .nh .nhl{display:inline;line-height:1.35}.trg .nh .nhl .ibtn{margin-left:7px!important;vertical-align:middle;position:relative;top:-1px}      /* D07: the (i) sits right after its label */
 .chip.unv{background:var(--st-plan-bg)!important;color:var(--st-plan-ink)!important;border-color:var(--st-plan-ln)!important}.chip.unv i{background:var(--st-plan-ink)!important}      /* D25: unverified is not a warning */
-.rtfoot{flex-wrap:wrap}.rtmsg.bad,.rtmsg.err,.rtmsg.error{flex-basis:100%;display:block}.rtmsg.why{color:var(--muted);font-style:italic}.rtname{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}.rtname .field{min-width:220px}
+.rtfoot{flex-wrap:wrap}.rtmsg.bad,.rtmsg.err,.rtmsg.error{flex-basis:100%;display:block}.rtmsg.why{color:var(--muted);font-style:normal}.rtname{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}.rtname .field{min-width:220px}
 /* PH-14: while an epic or a user story is open, its header stays at the top of the screen as you scroll its list */
 #v-people .pe,#v-people .ps{overflow:visible}
 #capper .bdhero{box-shadow:none;margin:0 0 14px;padding:4px 0 14px;border:0;border-bottom:1px solid var(--line);border-radius:0}
@@ -1714,6 +1715,7 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 @media (max-width:720px){body.kbd .tabs{display:none!important}body.kbd #v-backlog .bkfrow,body.kbd #v-backlog .bkfp{display:none!important}body.kbd #v-backlog,#v-backlog{min-height:calc(100dvh - 40px)}}
 /* D15: the Remaining estimate bar uses the agreed palette: amber when it fits, red when it does not */
 .meter3 .a{background:var(--amber)!important}
+@media (max-width:720px){.stripkey{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}}      /* N4-12: the day key wraps in two even columns, never one word alone on a third row */
 /* D17: the focus ring shows for the keyboard only, never after a mouse click */
 :is(select,button,.ctl,.bkopen,.bkid):focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 /* D13: the full screen chart fills the screen */
@@ -2002,12 +2004,13 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 #v-people .ps>.ptasks>:last-child{border-bottom-left-radius:11px;border-bottom-right-radius:11px}
 /* Retrospectives file table: the file name takes the room and shortens with an ellipsis, the other columns never break a word */
 @media (min-width:721px){
-  .rtt{table-layout:fixed;width:100%}
+  table.fit.rtt{table-layout:fixed;width:100%}      /* must out-rank "table.fit{table-layout:auto}" above, or the long file name stretches the table past the page */
   .rtt th:nth-child(1){width:auto}.rtt th:nth-child(2){width:116px}.rtt th:nth-child(3){width:204px}.rtt th:nth-child(4){width:84px}.rtt th:nth-child(5){width:272px}
   .rtt th,.rtt td{padding-right:14px!important}
   .rtt td:nth-child(n+2){white-space:nowrap}.rtt td:nth-child(2),.rtt td:nth-child(3),.rtt th:nth-child(2),.rtt th:nth-child(3){text-align:left!important}
   .rtt td.rtn{min-width:0;overflow:hidden}.rtf{display:flex;align-items:center;gap:10px;min-width:0}.rtt .rtf .bkopen{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rtt .rtf .rttag{flex:none;margin:0}
+  .rtt td.rtn>.v{display:block;min-width:0;max-width:100%;margin-left:0;text-align:left}      /* the shared cell wrapper is inline-block, so on a tablet (rows stacked as cards) it was as wide as the whole file name and pushed the row past the page */
 }
 @media (max-width:720px){.rtf{display:block}}
 @media (min-width:721px) and (max-width:1179px){.rtt th:nth-child(3){width:128px}.rtt td:nth-child(3){white-space:normal}.rtt th:nth-child(5){width:252px}}
@@ -2181,7 +2184,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 @media (max-width:720px){.hr .rfcard .fl{font-size:11px!important;letter-spacing:.05em!important}.hr .rfcard .fl .ibtn{font-size:11px}}
 .rfcard .fl{word-spacing:.15em}
 /* QA3-M: chart band swatches match the band (a visible tint with an outline), one legend row for the strip */
-.bdleg i{background:color-mix(in srgb,var(--line) 70%,var(--lineStrong));border:1px solid var(--lineStrong);opacity:1;box-sizing:border-box;width:12px;height:12px}
+.bdleg i{background:color-mix(in srgb,var(--line) 70%,var(--lineStrong));border:1px solid var(--lineStrong);opacity:1;box-sizing:border-box;width:16px;height:8px;border-radius:4px}      /* N4-09: a short rounded bar, so a legend swatch never reads as an unticked checkbox */
 /* QA2-17: one weekend style on the whole Leave page, the neutral hatched grey of the Team calendar (no violet) */
 .lvd.we,.lvd.we:disabled,.lvleg i.we,.lvleg i.wk{background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--ink) 6%,transparent) 5px 6px),color-mix(in srgb,var(--ink) 3%,var(--bg));border-color:var(--line);color:var(--faint)}
 </style>
@@ -2328,7 +2331,7 @@ function teamOnly() {
   ((D && D.stories) || []).forEach(s => { if (s) { own[s.key] = s.a; (s.tasks || []).forEach(t => { if (t) own[t.key] = s.a; }); } });
   const keepStory = s => { const had = Array.isArray(s.tasks) && s.tasks.length; if (had && !inTeam(s.a)) s.tasks = s.tasks.filter(t => t && inTeam(t.a)); return had ? s.tasks.length > 0 : inTeam(s.a); };      /* under a story owned by others only India sub-tasks stay; with none it leaves */
   const mask = o => {};      /* 25 Dec 2026 (Chetan): names are never hidden and never replaced by 'Outside the India team'; a story owned by India shows every sub-task owner (Robert, Edgar) like any other */
-  if (D && Array.isArray(D.stories)) { D.stories = D.stories.filter(s => s && keepStory(s)); D.stories.forEach(mask); }
+  if (D && Array.isArray(D.stories)) { D.stories = D.stories.filter(s => s && keepStory(s)); D.stories.forEach(mask); D.stories.forEach(s => { s.tasks = Array.isArray(s.tasks) ? s.tasks.filter(Boolean) : []; }); }      /* Q4-02: a story whose tasks key is missing or damaged is a story with no tasks, so one bad row never blanks Capacity, Scrum and Burndown */
   let bk = null; try { bk = BK; } catch (e) {}
   if (bk && Array.isArray(bk.items)) { bk.items = bk.items.filter(i => i && keepStory(Object.assign(i, { tasks: Array.isArray(i.tasks) ? i.tasks : [] }))); bk.items.forEach(mask); }
   const kept = new Set(), epOf = new Set();      /* user stories that stayed (an India owner, or India work under someone else's story) and the epics they sit under */
@@ -2720,7 +2723,7 @@ function renderCap() {
   MATH.cap = { sp: selOne, rows, cnt, noE, nst, wdn: BD[selOne] && BD[selOne].win ? workDays(BD[selOne].win).length : 0 };      // the numbers the math panels explain
   const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => Math.max(r.h, r.lg))) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = W < 560 ? 44 : 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
   const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(W < 560 ? 22 : 26, gw * .22);
-  let g = ''; for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${Math.round(v)}</text>`;
+  let g = ''; for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${f1(Math.round(v))}</text>`;      /* Q4-03: the axis uses the same number format as the bars */
   g += `<text x="2" y="${Tp - 10}" text-anchor="start" font-size="11" font-weight="600" letter-spacing=".06em" fill="var(--muted)">HOURS</text>`;      // the unit of the axis, a title at the left edge
   rows.forEach((r, i) => { const cx = L + gw * i + gw / 2, fs = W < 560 ? 11 : 12, bar = (x, v, fill, k) => `<rect x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(0, y(0) - y(v))}" rx="4" fill="${fill}"/><text x="${x + bw / 2}" y="${LY[k]}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--ink)">${f1(v)}</text>`, LY = [];
     [r.cap, r.h, r.lg].forEach((v, k) => { let yy = y(v) - 6; if (gw < 78) for (let pass = 0; pass < 2; pass++) for (let j = 0; j < k; j++) if (Math.abs(yy - LY[j]) < 13) yy = Math.min(yy, LY[j] - 13); LY[k] = yy; });      /* QA2-01: on a narrow chart a value label that would touch the label of its neighbour bar moves up above it, whatever the two heights are */
@@ -2870,8 +2873,9 @@ function lineChart(rs, ctx) {
   const act = xs.map(x => [plan + x / DH, remAt(x)]);
   let g = '';
   const spN = (String(spName(selOne)).match(/\d+/) || [0])[0] | 0, bfs = nw ? 10 : (bdFull ? 11 : 10);
+  const rotAll = [plan ? [0, plan, 'SPRINT PLANNING'] : null, [sd.length - 1, sd.length, 'SPRINT END']].filter(Boolean).some(([a, b, t]) => t.length * (bfs * .62 + .8) > X(b) - X(a) - 8);      /* N4-05: when one band label has to be written sideways, both are, so one chart never mixes two orientations */
   const band = (a, b, long, short, tt, tiny) => { const cx = (X(a) + X(b)) / 2, wpx = X(b) - X(a) - 8, cw = t => t.length * (bfs * .62 + .8);   // slim band: a light tint and small spaced capitals at the top
-    const fit = L2 => L2 && L2.every(t => cw(t) <= wpx), pick = fit(long) ? long : fit(short) ? short : fit(tiny) ? tiny : [], rot = !fit(long) && long.length === 1 && cw(long[0]) <= ph - 24 && wpx >= bfs + 2;      /* QA2-24: a band too narrow for its full name (one day on a phone) writes it sideways, so "SPRINT END" is never cut to "END" */
+    const fit = L2 => L2 && L2.every(t => cw(t) <= wpx), pick = fit(long) ? long : fit(short) ? short : fit(tiny) ? tiny : [], rot = (rotAll || !fit(long)) && long.length === 1 && cw(long[0]) <= ph - 24 && wpx >= bfs + 2;      /* QA2-24: a band too narrow for its full name (one day on a phone) writes it sideways, so "SPRINT END" is never cut to "END" */
     if (rot) return `<g class="bnd"><title>${esc(tt)}</title><rect x="${X(a)}" y="${Tp}" width="${X(b) - X(a)}" height="${ph}" fill="var(--line)" opacity=".38"/><text transform="translate(${cx + bfs * .35} ${Tp + 10}) rotate(90)" text-anchor="start" font-size="${bfs}" font-weight="600" letter-spacing=".8" fill="var(--muted)">${esc(long[0])}</text></g>`;
     return `<g class="bnd"><title>${esc(tt)}</title><rect x="${X(a)}" y="${Tp}" width="${X(b) - X(a)}" height="${ph}" fill="var(--line)" opacity=".38"/>${pick.map((t, i) => `<text x="${cx}" y="${Tp + 14 + i * (bfs + 4)}" text-anchor="middle" font-size="${bfs}" font-weight="600" letter-spacing=".8" fill="var(--muted)">${esc(t)}</text>`).join('')}</g>`; };
   if (plan) g += band(0, plan, ['SPRINT PLANNING'], ['PLANNING'], 'Sprint Planning', ['PLAN']);
@@ -3811,7 +3815,7 @@ async function rtDelete(id) {
 function rtOpenView(id) {
   const f = rtAll().find(x => x.id === id); if (!f) return; rtCloseView(); rtView = id;
   const o = document.createElement('div'); o.className = 'rtv'; o.id = 'rtv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', f.name + '.pdf');
-  o.innerHTML = `<div class="rtvh"><b>${esc(f.name)}.pdf</b><small>${esc(spName(f.sprint))} · ${esc(f.by)} · ${esc(rtWhen(f.at))}</small><span class="rtvs"></span><a class="rtdel plain" href="${esc(rtLink(id, true))}" download="${esc(f.name)}.pdf">Download</a><a class="rtdel plain" target="_blank" rel="noopener" href="${esc(rtLink(id))}">Open in a new tab</a><button type="button" class="rtdel yes close" id="rtvx" aria-label="Close the viewer">Close</button></div><iframe class="rtvf" title="${esc(f.name)}.pdf" src="${esc(rtLink(id))}#view=FitH"></iframe>`;
+  o.innerHTML = `<div class="rtvh"><b>${esc(f.name)}.pdf</b><small>${esc(spName(f.sprint))} · ${esc(f.by)} · ${esc(rtWhen(f.at))}</small><span class="rtvs"></span><a class="rtdel plain" href="${esc(rtLink(id, true))}" download="${esc(f.name)}.pdf">Download</a><a class="rtdel plain" target="_blank" rel="noopener" href="${esc(rtLink(id))}">Open in a new tab</a><button type="button" class="rtdel yes close" id="rtvx" aria-label="Close the viewer">Close (Esc)</button></div><iframe class="rtvf" title="${esc(f.name)}.pdf" src="${esc(rtLink(id))}#view=FitH"></iframe>`;
   rtOpener = document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-rtv]') : null; rtInert = [];
   document.body.appendChild(o); document.body.classList.add('rtvopen');
   [...document.body.children].forEach(c => { if (c !== o && c.tagName !== 'SCRIPT' && !c.inert) { c.inert = true; rtInert.push(c); } });      // the page behind cannot take focus while the viewer is open
@@ -5008,6 +5012,7 @@ function guidePlace(st, again) {
     p.style.right = '24px'; p.style.left = 'auto';
     if (below >= ph) p.style.top = (bottom + 14) + 'px';
     else if (spot.t > ph + 24) p.style.top = (spot.t - ph - 14) + 'px';
+    else if (innerHeight - ph - 38 - top >= 160) { const nb = innerHeight - ph - 38; h.style.height = (nb - top) + 'px'; p.style.top = (nb + 14) + 'px'; }      /* N4-02 and N4-03: a target taller than the screen is highlighted across its full width down to the card, and the card sits right under that part, so neither the table nor the highlight is cut or covered */
     else { p.style.top = Math.max(12, innerHeight - ph - 24) + 'px'; if (overlaps(innerHeight - ph - 24) && spot.t > 40) p.style.top = '12px';
       /* QA3-07: a target as tall as the page (Map, Backlog stories, Capacity) leaves no room above or below, so the highlight stops short of the card on the left and the card never covers what it points at */
       const cl = innerWidth - 24 - pw, cT = parseFloat(p.style.top) || 0; if (right > cl - 12 && left < cl - 12 - 280 && !(cT + ph < top || cT > bottom)) h.style.width = (cl - 14 - left) + 'px'; }

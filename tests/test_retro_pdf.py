@@ -218,8 +218,8 @@ def all_html(tmp_path):
 
 def test_pages_come_in_order_sections_match_contents_and_rules_hold(tmp_path):
     for sp, h, total in all_html(tmp_path):
-        caps = re.findall(r'<div class="num">(\d*)</div><div class="cap">([^<]*)</div>', h)
-        assert caps[0] == ("", "CONTENTS"), sp
+        caps = re.findall(r'<div class="num">(\w*)</div><div class="cap">([^<]*)</div>', h)
+        assert caps[0] == ("i", "CONTENTS"), sp      # R4-01: the Contents page carries a front-matter number so its title sits like every other page's
         body = [(int(n), c) for n, c in caps[1:]]; assert [c for _, c in body][0] == "HOW WORK IS CLASSIFIED" and [c for _, c in body][-1] == "VERDICT"
         seen = []
         for n, c in body:
