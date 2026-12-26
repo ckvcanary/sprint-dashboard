@@ -100,6 +100,7 @@ def test_cron_job_org_dispatch_is_recorded_as_a_scheduled_pull(monkeypatch, tmp_
 
 def test_retries_stand_down_after_a_cron_job_org_pull(monkeypatch, tmp_path):
     monkeypatch.setattr(R, "DATA", tmp_path); monkeypatch.setattr(R, "ENV", {"GITHUB_EVENT_NAME": "workflow_dispatch", "PULL_SOURCE": "cron-job.org"})
+    monkeypatch.setattr(R, "STAMP", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))      # the pull's own stamp is taken when the module loads; near a slot boundary an old stamp falls before the slot (the test failed at 6:50 PM IST)
     assert not R.scheduled_pull_done_recently()
     R.record(True, 5)
     assert R.scheduled_pull_done_recently() and R.is_scheduled()

@@ -141,7 +141,7 @@ def test_open_label_never_overlaps_caption_or_line(page, slot):
 def test_the_clicked_day_keeps_its_shade_while_another_day_is_hovered(page):
     open_bd(page); click_slot(page, 4); page.wait_for_selector("#dayd:not([hidden])")
     pin = page.evaluate("[document.getElementById('guidepin').getAttribute('x'), document.getElementById('guidepin').getAttribute('width')]")
-    box = page.locator("#cw svg").bounding_box(); page.mouse.move(box["x"] + box["width"] * .75, box["y"] + box["height"] * .4); page.wait_for_timeout(250)
+    box = page.locator("#cw svg").bounding_box(); page.mouse.move(box["x"] + box["width"] * .75, box["y"] + box["height"] * .4); page.wait_for_function("p => document.getElementById('guide').getAttribute('x') !== p", arg=pin[0], timeout=8000); page.wait_for_timeout(250)      # wait for the hover to land instead of a fixed pause (slow machine, 26 Dec 2026)
     now = page.evaluate("[document.getElementById('guidepin').getAttribute('x'), document.getElementById('guidepin').getAttribute('width'), document.getElementById('guidepin').getAttribute('visibility'), document.getElementById('guide').getAttribute('fill'), document.getElementById('guide').getAttribute('x')]")
     assert now[:2] == pin and now[2] == "visible" and now[3] == "var(--blue)" and now[4] != pin[0], (pin, now)
     page.click("[data-dayclose]"); assert page.get_attribute("#guidepin", "visibility") == "hidden"
