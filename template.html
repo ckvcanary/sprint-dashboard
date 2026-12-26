@@ -2630,7 +2630,7 @@ const hasDates = sp => { const b = BD[sp]; return !!(b && b.win && b.win[0] && b
 function phoneChartText(root) {
   if (!root || !isNarrow()) return;
   root.querySelectorAll('svg.chart').forEach(svg => { const vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; const sc = w / vb.width;
-    svg.querySelectorAll('text').forEach(tx => { const fs = parseFloat(tx.getAttribute('font-size')) || parseFloat(getComputedStyle(tx).fontSize) || 12; if (fs * sc < 11) tx.setAttribute('font-size', (11.2 / sc).toFixed(2)); }); });
+    svg.querySelectorAll('text').forEach(tx => { if (tx.id === 'nowlbl') return; const fs = parseFloat(tx.getAttribute('font-size')) || parseFloat(getComputedStyle(tx).fontSize) || 12; if (fs * sc < 11) tx.setAttribute('font-size', (11.2 / sc).toFixed(2)); }); });
 }
 function renderCap() {
   if (!hasDates(selOne)) { $('#v-cap').innerHTML = pageTitle('Capacity') + noDatesMsg(selOne, 'capacity'); return; }
