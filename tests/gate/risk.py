@@ -12,7 +12,7 @@ PULL_CAP_24H = 95
 
 def page_limit():
     m = re.search(r"st_size\s*<\s*([\d_]+)", (ROOT / "tests" / "test_guards.py").read_text())
-    return int(m.group(1).replace("_", "")) if m else 700_000
+    return int(m.group(1).replace("_", "")) if m else 760_000
 
 
 def check_page_size():

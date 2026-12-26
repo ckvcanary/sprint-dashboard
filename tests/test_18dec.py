@@ -117,9 +117,10 @@ def test_retro_add_button_shows_a_spinner_and_real_progress_while_adding(ctx_fac
     pg, svc = open_retro(ctx_factory, mock)
     pg.evaluate("RT.busy = true; RT.pct = 0; renderRetro(); rtProgress(42)")
     b = pg.locator("#rtgo")
+    pg.wait_for_function("document.querySelector('#rtgo .rtpct') && document.querySelector('#rtgo .rtpct').textContent === 'Adding 42%'", timeout=8000)      # 26 Dec 2026: the percentage is smoothed up from 0 (rtProgress), so wait for it to arrive
     assert b.locator(".rtspin").count() == 1 and "Adding 42%" in b.inner_text() and b.get_attribute("aria-busy") == "true"
     assert pg.evaluate("getComputedStyle(document.querySelector('#rtgo .rtspin')).animationName") == "rtsp"
-    assert pg.evaluate("document.querySelector('#rtgo .rtbar').style.width") == "42%"
+    assert pg.evaluate("document.querySelector('#rtgo .rtbar').style.transform") == "scaleX(0.42)"      # the bar is full width scaled by the percentage (smooth bar, 26 Dec 2026)
     pg.evaluate("RT.busy = false; renderRetro()"); assert b.inner_text().strip() == "Add" and b.locator(".rtspin").count() == 0
 
 

@@ -70,8 +70,8 @@ def test_table_header_text_ends_where_the_numbers_end(ctx_factory, mock, width):
     pg = open_all(ctx_factory, mock, width); pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tlog"); bad = []
     for t in ("#tplan", "#tlog"):
         res = pg.evaluate("""t => { const th = [...document.querySelectorAll(t + ' thead th')], row = document.querySelector(t + ' tbody tr'); return th.slice(1).map((h, i) => {
-          const g = document.createRange(); g.selectNodeContents([...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim())); const hr = g.getBoundingClientRect();
-          const c = row.cells[i + 1], v = c.querySelector('.v') || c; const g2 = document.createRange(); g2.selectNodeContents(v); const vr = g2.getBoundingClientRect(); return [h.innerText.trim(), Math.round(hr.right - vr.right)]; }); }""", t)
+          const g = document.createRange(); g.selectNodeContents([...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim())); const hr0 = g.getBoundingClientRect(); let hr = hr0; const ib = h.querySelector('.ibtn'); const alt = ib ? ib.getBoundingClientRect().right : null;      /* 26 Dec 2026: the label is the text plus its (i) button (16 px + 6 px gap since the heading bar work), so the label ends where the (i) ends */
+          const c = row.cells[i + 1], v = c.querySelector('.v') || c; const g2 = document.createRange(); g2.selectNodeContents(v); const vr = g2.getBoundingClientRect(); const d1 = Math.round(hr.right - vr.right), d2 = alt == null ? d1 : Math.round(alt - vr.right); return [h.innerText.trim(), Math.abs(d1) <= Math.abs(d2) ? d1 : d2]; }); }""", t)      # either the text or the text with its (i) ends at the numbers: up to 1320 px the (i) hangs in the padding on purpose, above that it sits in the line
         bad += [(t, n, d) for n, d in res if abs(d) > 2 and not n.upper().startswith(("VERDICT", "FLAG"))]
     assert not bad, bad
 

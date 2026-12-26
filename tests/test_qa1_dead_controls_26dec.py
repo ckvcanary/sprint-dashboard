@@ -7,7 +7,7 @@ pytestmark = pytest.mark.guard
 PAGES = ["backlog", "people", "cap"]
 SAMPLE, MAXEL = 2, 30
 SKIP = re.compile(r"refresh|sign out|generate|delete|save leave|remove leave|upload|^add (?!a reason)|confirm|download", re.I)
-KNOWN_DEAD = {"backlog|bkedwho": "P2: the reason editor name select (value is read only on Save) changes nothing visible; when fixed, delete this entry (the test is strict both ways)"}
+KNOWN_DEAD = {}      # F4 fixed 26 Dec 2026 (the name choice now shows beside the select)
 
 ENUM = """(sc) => {
   const root = document.querySelector(sc), out = [];

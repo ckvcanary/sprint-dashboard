@@ -1402,8 +1402,8 @@ html.locked #gate{align-items:flex-start}#gate .gwrap{margin-block:auto}@media (
 @media (max-width:720px){.stbtn{min-height:44px;padding:0 16px}}
 @media (min-width:721px){.fit tr.mrow>td:first-child{position:relative;padding-left:36px;white-space:nowrap}.fit tr.mrow>td:first-child .mbtn{position:absolute;left:8px;top:50%;transform:translateY(-50%);margin:0}}      /* the arrow sits in the cell's left padding, so the name never drops under it */
 @media (min-width:721px) and (max-width:1200px){#tplan th:nth-child(n+2),#tplan td:nth-child(n+2),#tlog th:nth-child(n+2),#tlog td:nth-child(n+2){padding-right:30px}#tplan th:nth-child(n+2) .ibtn,#tlog th:nth-child(n+2) .ibtn{right:8px}}
-@media (min-width:721px) and (max-width:1320px){#tplan th .ibtn,#tlog th .ibtn{position:static!important;transform:none!important;margin:-4px -22px -4px 4px!important;vertical-align:middle!important}}
-@media (min-width:721px) and (max-width:1320px){#tplan th,#tlog th{white-space:normal;height:auto;line-height:1.25;padding-top:7px;padding-bottom:7px}}      /* long column names take two lines on a laptop, so the tables fit */
+@media (min-width:721px) and (max-width:1400px){#tplan th .ibtn,#tlog th .ibtn{position:static!important;transform:none!important;margin:-4px -22px -4px 4px!important;vertical-align:middle!important}}
+@media (min-width:721px) and (max-width:1400px){#tplan th,#tlog th{white-space:normal;height:auto;line-height:1.25;padding-top:7px;padding-bottom:7px}}      /* long column names take two lines on a laptop, so the tables fit */
 @media (min-width:721px){#tplan th:first-child,.capx th:first-child,#tplan tr.mrow>td:first-child,#tlog tr.mrow>td:first-child,.capx tr.mrow>td:first-child{padding-left:36px}}      /* the header NAME lines up with the names under it */
 
 /* ===================== 24 Dec 2026: one design system for both themes ===================== */
@@ -1947,7 +1947,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .fdisc.on{transform:translateY(-4px);--fc:color-mix(in srgb,var(--blue) 82%,#fff)}.fnsvg.has-on .fdisc:not(.on){opacity:.65}.fdisc:focus-visible .ft{stroke:var(--ink);stroke-width:3}
 .fdisc:hover .ft{stroke:var(--blue);stroke-width:2.5}.fdisc:hover .fs{filter:brightness(1.06)}.fnli:hover{border-color:var(--blue);background:var(--card,#fff)}
 @media (prefers-reduced-motion:reduce){.fdisc{transition:none}}
-.card[data-r="none"]{pointer-events:none}      /* a card that does nothing never reacts to the pointer */
+.card.epic[data-r="none"]{pointer-events:none}      /* a card that does nothing never reacts to the pointer */
 @media (max-width:720px){.dgc.chk{position:relative}.dgc.chk::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}}
 /* light-theme column headings (26 Dec 2026): one quiet slate bar on every table, dark ink (about 14:1), a lower rule; group rows stay the lighter --soft */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--thBg:#d6deec;--thInk:#101828;--thLine:#9eacc4;}}
@@ -2041,6 +2041,8 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkt2 .bkother{margin:4px 0 0 20px;font-size:13px;font-weight:400}
 #v-backlog .bkt2 td.n .vsm{margin-left:auto;font-size:12px}
 #v-backlog .bkt2 tr.bktask td{font-size:14px;color:var(--ink)}
+#v-backlog .bkas{font-size:13px;color:var(--muted);align-self:center}
+#v-backlog .bkt2 tr.bktclk{cursor:pointer}#v-backlog .bkt2 tr.bktclk:hover>td{background:var(--hover,rgba(34,81,255,.06))}#v-backlog .bkt2 tr.bktclk:focus-visible{outline:2px solid var(--accent2,#2251ff);outline-offset:-2px}
 #v-backlog .bkt2 tr.bktask td:first-child{font-size:13px;color:var(--muted)}
 #v-backlog .bkt2 tr.bktask .bst{margin-left:8px;font-size:11px;padding:1px 8px;vertical-align:1px}
 #v-backlog .bkt2 .bkmv{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
@@ -3123,7 +3125,7 @@ document.addEventListener('mouseleave', hideBdTip); window.addEventListener('blu
 $('#v-bd').addEventListener('mouseout', e => { if (e.target.closest('#cw') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#cw'))) hideBdTip(); });
 $('#v-bd').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.dfk; if (!k) return; bdFilt[k] = e.target.checked; renderDay(); });   // at least one group stays ticked
 function setFull(on) { bdFull = on; document.body.classList.toggle('fsopen', on); hideBdTip(); renderBd(); const b = $('#fsbtn'); if (b) b.focus({ preventScroll: true }); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && bdFiltOpen) { bdFiltOpen = false; renderDay(); } else if (e.key === 'Escape' && bdFull) setFull(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && bdFiltOpen) { bdFiltOpen = false; renderDay(); } else if (e.key === 'Escape' && bdFull) setFull(false); else if (e.key === 'Escape' && bdDay != null && !dr.classList.contains('on') && !GD) { bdDay = null; tipSkip = -1; if (BDV) setGuide(0, false); renderDay(); } });      /* F6: Escape also lets go of a pinned day (the tap tip on a phone) */
 $('#v-bd').addEventListener('click', e => {
   if (e.target.closest('[data-dayclose]')) { bdDay = null; tipSkip = -1; if (BDV) setGuide(0, false); return bdFull ? renderBd() : renderDay(); }
   if (e.target.closest('[data-dfilter]')) { bdFiltOpen = !bdFiltOpen; return renderDay(); }
@@ -3428,7 +3430,7 @@ let bkEdit = '', bkNoteBusy = false, bkNoteMsg = '', bkDraft = null;      // the
 function bkEditor(i) {
   const saved = (BKN[i.k] || {})['S' + i.left] || '', cur = bkDraft && bkDraft.k === i.k ? bkDraft.text : saved, me0 = bkDraft && bkDraft.k === i.k ? bkDraft.who : '', me = me0 || ((typeof lvMe === 'string' && LV_PEOPLE.includes(lvMe)) ? lvMe : (typeof rtBy === 'string' && LV_PEOPLE.includes(rtBy) ? rtBy : ''));
   return `<div class="bked" data-bked="${esc(i.k)}"><label class="fl" for="bkedt">Why it left Sprint ${i.left}</label><textarea id="bkedt" maxlength="280" rows="3" placeholder="One or two plain sentences, for example: the team focused on CADC support, so this moved to the backlog.">${esc(cur)}</textarea>
-    <div class="bkedr"><label class="field bkedw"><span class="fl">Your name</span><select id="bkedwho" class="ctl"><option value="">Choose your name</option>${LV_PEOPLE.map(n => `<option${n === me ? ' selected' : ''}>${n}</option>`).join('')}</select></label><span class="bkcnt" id="bkcnt">${cur.length}/280</span>
+    <div class="bkedr"><label class="field bkedw"><span class="fl">Your name</span><select id="bkedwho" class="ctl"><option value="">Choose your name</option>${LV_PEOPLE.map(n => `<option${n === me ? ' selected' : ''}>${n}</option>`).join('')}</select></label><span class="bkas" id="bkas" role="status">${me ? 'Saved as ' + esc(me) : 'No name chosen yet'}</span><span class="bkcnt" id="bkcnt">${cur.length}/280</span>
     <button type="button" class="btn ghost" data-bkedcancel>Cancel</button>${saved ? '<button type="button" class="btn ghost" data-bkedremove>Remove reason</button>' : ''}<button type="button" class="btn" data-bkedsave ${bkNoteBusy ? 'disabled aria-busy="true"' : ''}>${bkNoteBusy ? 'Saving' : 'Save reason'}</button></div><div class="bkednote" id="bkednote" role="status">${esc(bkNoteMsg)}</div></div>`;
 }
 async function bkSaveNote(i, remove) {
@@ -3488,7 +3490,7 @@ function renderBacklog(onlyResults) {
     const tr = `<tr data-bkr="${esc(i.k)}" class="bkrow${open ? ' open' : ''}">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(i.k)}" title="Open the ticket panel">${hl(i.k)}</button>`)}<td data-l="User story" class="bkt"><button type="button" class="bkopen" data-bko="${esc(i.k)}" aria-expanded="${open}"><svg class="bkchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>${hl(i.t)}</span></button><div class="bkm1">${i.epT ? `<span class="bkep">${hl(i.ep + ' (' + i.epT + ')')}</span>` : ''}${bkReason(i, hl)}</div>${one && (i.a || 'Unassigned') !== bkWho ? `<span class="bkother">Owned by ${esc(i.a || 'nobody')}. ${esc(bkWho)} has ${myT(i)} open ${myT(i) === 1 ? 'task' : 'tasks'} here (${f1(bkPeople(i)[bkWho] || 0)} h).</span>` : ''}</td>
       ${cl('Owner', '', hl(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(allT(i)), 'n')}${cl('Remaining (h)', 'bkrem', remCell, 'n')}${cl('Where now', '', i.now.length ? `<span class="bst pl">${hl(i.now.map(n => 'Sprint ' + n).join(', '))}</span>` : `<span class="bst">${hl('Backlog')}</span>`)}</tr>`;
     const meta = `<tr class="bkmeta"><td colspan="${cols}"><div class="bkdet"><dl class="bkdl"><div><dt>Status</dt><dd><span class="bst ${stTone(i.s)}">${hl(i.s)}</span></dd></div><div><dt>Story points</dt><dd>${i.sp != null ? String(i.sp) : '–'}</dd></div>${i.leftOn ? `<div><dt>Taken out on</dt><dd>${esc(repD(String(i.leftOn)))}</dd></div>` : ''}</dl><div class="bkrs"><button type="button" class="cvlink bkdet2" data-bki="${esc(i.k)}">Details</button>${bkEdit === i.k ? '' : '<span class="fl">Reason</span>'}${bkEdit === i.k ? bkEditor(i) : `${bkWhy(i) ? `<span class="bkwhy">${hl(bkWhy(i))}</span>` : '<span class="bknr">Reason not recorded</span>'} <button type="button" class="cvlink bkedb" data-bkedit="${esc(i.k)}">${bkWhy(i) ? 'Edit reason' : 'Add a reason'}</button>`}</div></div></td></tr>`;
-    const tasks = open ? meta + (i.tasks.length ? i.tasks.map((t, ti) => `<tr class="bkx bktask${mm && mm.tasks[ti] ? ' hit' : ''}">${cl('Task', '', hl(t.k))}<td data-l="Title" class="bkt">${hl(t.t)} <span class="bst ${stTone(t.s)}">${hl(t.s)}</span>${t.mv ? `<small class="bkmv">Moved here from ${esc(t.mv.from)} on ${esc(repD(t.mv.on))}</small>` : ''}</td>${cl('Owner', '', hl(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}<td class="bke" data-l="Where now"></td></tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no sub-tasks, so it counts as one open task. ${i.eo > 0 ? `Its own estimate is ${f1(i.eo)} h.` : 'It has no estimate yet.'}</span></td></tr>`) : '';
+    const tasks = open ? meta + (i.tasks.length ? i.tasks.map((t, ti) => `<tr class="bkx bktask bktclk${mm && mm.tasks[ti] ? ' hit' : ''}" data-bkt="${esc(t.k)}" data-bkp="${esc(i.k)}" tabindex="0" role="button" aria-label="Open ${esc(t.k)}">${cl('Task', '', hl(t.k))}<td data-l="Title" class="bkt">${hl(t.t)} <span class="bst ${stTone(t.s)}">${hl(t.s)}</span>${t.mv ? `<small class="bkmv">Moved here from ${esc(t.mv.from)} on ${esc(repD(t.mv.on))}</small>` : ''}</td>${cl('Owner', '', hl(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}<td class="bke" data-l="Where now"></td></tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no sub-tasks, so it counts as one open task. ${i.eo > 0 ? `Its own estimate is ${f1(i.eo)} h.` : 'It has no estimate yet.'}</span></td></tr>`) : '';
     return tr + tasks;
   };
   const groups = lefts.filter(n => list.some(i => i.left === n)).map(n => { const g = list.filter(i => i.left === n).sort((x, y) => (one ? ((x.a || 'Unassigned') !== bkWho) - ((y.a || 'Unassigned') !== bkWho) : 0) || bkIdea(x) - bkIdea(y) || x.k.localeCompare(y.k)), h = g.reduce((a, i) => a + (one ? (bkPeople(i)[bkWho] || 0) : i.rem), 0), t = g.reduce((a, i) => a + (one ? myT(i) : allT(i)), 0), gne = g.reduce((a, i) => a + noEst(i), 0);
@@ -3532,13 +3534,17 @@ $('#v-backlog').addEventListener('input', e => {
   if (e.target.id !== 'bkq') return; bkQ = e.target.value; bkShut.clear();
   clearTimeout(bkTm); bkTm = setTimeout(() => renderBacklog(true), 90);      // the list under the box is drawn again as you type; the box itself is never replaced
 });
+$('#v-backlog').addEventListener('change', e => { if (e.target.id === 'bkedwho') { const a = $('#bkas'); if (a) a.textContent = e.target.value ? 'Saved as ' + e.target.value : 'No name chosen yet'; } });      /* F4: the name choice is visible beside the select */
 $('#v-backlog').addEventListener('input', e => { if (e.target.id === 'bkedt') { const c = $('#bkcnt'); if (c) c.textContent = e.target.value.length + '/280'; } });
 $('#v-backlog').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.id === 'bkq' && bkQ) { e.preventDefault(); bkQ = ''; bkShut.clear(); clearTimeout(bkTm); renderBacklog(); const q = $('#bkq'); if (q) q.focus(); } });
+function bkOpenTask(tr) { const k = tr.dataset.bkt; stack = []; if (T[k]) openItem('t', k); else openBk(k); }
+$('#v-backlog').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const tr = e.target.closest && e.target.closest('tr[data-bkt]'); if (tr && e.target === tr) { e.preventDefault(); bkOpenTask(tr); } });
 $('#v-backlog').addEventListener('click', e => {
   if (e.target.closest('[data-bkclear]')) { bkQ = ''; bkShut.clear(); clearTimeout(bkTm); renderBacklog(); const q = $('#bkq'); if (q) q.focus(); return; }
   const ed = e.target.closest('[data-bkedit]'); if (ed) { bkEdit = ed.dataset.bkedit; bkNoteMsg = ''; bkDraft = null; bkOpen.add(bkEdit); renderBacklog(true); const t = $('#bkedt'); if (t) t.focus(); return; }
   if (e.target.closest('[data-bkedcancel]')) { bkEdit = ''; bkNoteMsg = ''; bkDraft = null; renderBacklog(true); return; }
   const sv = e.target.closest('[data-bkedsave], [data-bkedremove]'); if (sv) { const it = (BK ? BK.items : []).find(x => x.k === bkEdit); if (it && !bkNoteBusy) bkSaveNote(it, sv.hasAttribute('data-bkedremove')); return; }
+  const bt = e.target.closest('tr[data-bkt]'); if (bt && !e.target.closest('a, button, input, select, textarea, .ibtn') && !(window.getSelection && String(window.getSelection()))) { bkOpenTask(bt); return; }      // F2: a task row opens its own ticket panel
   const bi = e.target.closest('[data-bki]'); if (bi) { const k = bi.dataset.bki; stack = []; if (S[k]) openItem('s', k); else if (T[k]) openItem('t', k); else openBk(k); return; }
   let o = e.target.closest('[data-bko]');
   if (!o && !e.target.closest('a, button, input, select, textarea, .ibtn, mark') && !(window.getSelection && String(window.getSelection()))) { const r = e.target.closest('tr.bkrow'); if (r) o = r.querySelector('[data-bko]'); }      // a click anywhere on the story row opens or closes it, not only the small title button
@@ -4103,7 +4109,9 @@ function openItem(kind, key) {
 }
 /* 27 Dec 2026: the ticket panel for a Backlog story that is not on the Scrum map (no sprint now, or an older sprint). Built from the backlog row; tasks that are on the map open as usual, the others link to Jira. */
 function openBk(key) {
-  const i = (BK ? BK.items : []).find(x => x.k === key) || (BK && BK.outTasks ? BK.outTasks.find(x => x.k === key) : null); if (!i) return;
+  let i = (BK ? BK.items : []).find(x => x.k === key) || (BK && BK.outTasks ? BK.outTasks.find(x => x.k === key) : null);
+  if (!i && BK) for (const it of BK.items) { const t = (it.tasks || []).find(x => x.k === key); if (t) { i = Object.assign({}, t, { parent: it.k, parentT: it.t, left: it.left, leftOn: it.leftOn, now: it.now || [] }); break; } }      // F2: an open task under a Backlog story that is not on the map
+  if (!i) return;
   const isT = !i.tasks, now = isT ? 'Moved out of Sprint ' + i.left : (i.now.length ? i.now.map(n => 'Sprint ' + n).join(', ') : 'Backlog');
   stack = [key]; let h = '<button class="x" data-close>Close</button>' + crumbs();
   const facts = fact(esc(i.a || 'Unassigned'), 'Assignee') + fact(esc(i.s || '–'), lab('Status', 'jira')) + fact(esc(now), 'Where now') + fact(esc(i.leftOn ? repD(String(i.leftOn)) : '–'), 'Taken out of Sprint ' + i.left) + fact(f1(isT ? i.h : i.eo) + ' h', 'Original estimate', true) + fact(f1(i.rem != null ? i.rem : i.r) + ' h', 'Remaining estimate', true) + (!isT && i.sp != null ? fact(i.sp, 'Story points', true) : '');
@@ -4600,7 +4608,8 @@ function tlSwitch() {
 }
 function covSetPop(open, focusBtn) { covSt.pop = !!open; const p = $('#cvpop'), b = $('#cvfb'); if (p) p.hidden = !open; if (b) { b.setAttribute('aria-expanded', String(!!open)); if (!open && focusBtn) b.focus(); } if (open && p) { const c = p.querySelector('select'); if (c && !matchMedia('(pointer:coarse)').matches) c.focus(); } }
 function covSync() { const set = (id, v) => { const n = document.getElementById(id); if (n) n.value = v; }; set('cvwho', covSt.who); set('cvlvl', covSt.lvl); set('cvst', covSt.st); set('cvform', covSt.form); const f = document.getElementById('cvf'); if (f) f.value = covSt.f[tab] || 'All'; }
-document.addEventListener('click', e => { if (covSt.pop && !(e.target.closest && e.target.closest('.cvfw, .cvchips'))) covSetPop(false, false); }, true);      /* a click anywhere else closes the Filter and still does what it was meant to do */
+document.addEventListener('click', e => { if (covSt.pop && !(e.target.closest && e.target.closest('#cvpop, #cvfb, .cvchips'))) covSetPop(false, false); }, true);      /* F5: inside means the popover, its button or the chips, not the wider wrapper, so a tap beside the sheet closes it on a phone too */
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && covSt.pop && !(e.target.closest && e.target.closest('.cvfw'))) covSetPop(false, false); });      /* F5/F6: Escape closes the Filter from anywhere on the page */      /* a click anywhere else closes the Filter and still does what it was meant to do */
 function covClear(t) { covSt.who = 'Everyone'; whoSave('Everyone'); covSt.lvl = 'All'; covSt.st = 'All'; covSt.f[t] = 'All'; covSt.form = 'All'; }
 function renderCov(t) {
   ['docs', 'pts', 'tlog'].forEach(x => { if (x !== t) $('#v-' + x).innerHTML = ''; });      // one coverage page in the document at a time, so its ids are unique

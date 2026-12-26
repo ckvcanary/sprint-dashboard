@@ -50,7 +50,8 @@ def scan_page(pg, tab):
     pg.evaluate(f"() => {{ tab = '{tab}'; show(); }}"); pg.wait_for_timeout(200)
     if tab == "bd": pg.evaluate("() => { bdView = 'person'; const n = Object.keys(BD[selOne].people)[0]; MATH.open.add(mkey('bd', n)); MATH.open.add(mkey('bd', 'Everyone')); renderBd(); }")
     if tab == "backlog": pg.evaluate("() => { document.querySelectorAll('[data-bko]').forEach((b, i) => { if (i < 3) b.click(); }); }")
-    pg.wait_for_timeout(450); return pg.evaluate(JS)
+    pg.evaluate("() => document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))")      # 26 Dec 2026: scroll-reveal blocks (How it works) fade in on scroll; judge their text as shown, not at opacity 0
+    pg.wait_for_timeout(900); return pg.evaluate(JS)
 
 
 if __name__ == "__main__":

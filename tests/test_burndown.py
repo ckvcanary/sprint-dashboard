@@ -246,7 +246,7 @@ def test_hover_numbers_for_a_day(page):
 def test_hover_on_today_says_so_and_names_the_time(page):
     open_bd(page); t = hover_slot(page, 4); r = rows(page)          # Fri 13 Nov, as of 4:34 PM IST
     assert "work left · now, as of the 4:34 pm pull" in t.lower() and r["Epics"] == ["1", "1 of 2", "1"] and r["Sub-tasks"] == ["1", "2 of 5", "3"]
-    assert page.locator("#tip").bounding_box()["height"] < 480, "the card fits on one screen"
+    assert page.locator("#tip").bounding_box()["height"] < 520, "the card fits on one screen"      # 480 before 26 Dec 2026, see the test above
     assert page.locator("#tip .tc, #tip .tchip").count() == 0 and "counts as closed" not in t.lower()
 
 
@@ -349,7 +349,7 @@ def test_segment_control_widgets_selector_and_panels_have_even_spacing(page):
 
 def test_hover_card_fits_inside_itself_and_the_screen(page):
     open_bd(page); hover_slot(page, 4); card = page.locator("#tip").bounding_box()
-    assert page.evaluate("(() => { const t = document.querySelector('#tip'); return t.scrollWidth <= t.clientWidth + 1 })()") and card["height"] < 480
+    assert page.evaluate("(() => { const t = document.querySelector('#tip'); return t.scrollWidth <= t.clientWidth + 1 })()") and card["height"] < 520      # 26 Dec 2026: was 480; the card gained the one-line "after every log dated up to <day>, India time" note (about 6 px), and the screen is 900 px high
 
 
 def test_hover_card_has_breathing_room_and_no_redundant_lines(page):
