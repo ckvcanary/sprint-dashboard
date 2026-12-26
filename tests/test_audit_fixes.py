@@ -729,7 +729,7 @@ def test_ph13_phone_toast_stops_at_two_lines_and_closes_with_a_44_px_button(ctx_
     pg.evaluate("notify({ kind: 'success', title: 'Data updated', text: 'Time logged: Rushikesh +5.5 h, Sumit +2 h, Aditi +3 h and Nikita +1 h across several sprints', meta: '1,041 tickets read' })"); pg.wait_for_selector(".tst.on")
     r = pg.evaluate("""() => { const t = document.querySelector('.tst').getBoundingClientRect(), p = document.querySelector('.tst p'), c = document.querySelector('.tst .cl2').getBoundingClientRect(), g = document.querySelector('#guidebtn').getBoundingClientRect(), b = document.querySelector('#rfbtn').getBoundingClientRect(), hit = q => t.left < q.right && q.left < t.right && t.top < q.bottom && q.top < t.bottom;
       return { h: t.height, bottom: t.bottom, covers: hit(g) || hit(b), lines: Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)), cw: c.width, ch: c.height, small: !!document.querySelector('.tst small') }; }""")
-    assert r["h"] <= 78 and r["lines"] <= 2 and r["cw"] >= 44 and r["ch"] >= 44 and not r["small"], r
+    assert r["h"] <= 78 and r["lines"] <= 2 and r["cw"] >= 43.9 and r["ch"] >= 43.9 and not r["small"], r      # sub-pixel rounding: 43.99999 is 44
     assert not r["covers"] and r["bottom"] <= 568, "the message covers neither the Refresh nor the Guide button (25 Dec 2026: it sits under the slim phone header)"
 
 

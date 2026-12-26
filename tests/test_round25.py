@@ -180,7 +180,8 @@ def test_d14_now_label_next_to_dot(browser, real, w):
         for who in pg.evaluate("['Team'].concat(Object.keys(BD[selOne].people))"):
             pg.evaluate(f"bdView = 'person'; bdWho = {json.dumps(who)}; renderBd();")
             if not pg.locator("#nowlbl").count(): continue
-            d, l = rect(pg, "#nowdot"), rect(pg, "#nowlbl")
+            pr = pg.evaluate("() => { const f = s => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return {l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height}; }; return [f('#nowdot'), f('#nowlbl')]; }")      # both boxes in ONE call: two calls could see the page before and after a redraw (flaky under load, 26 Dec 2026)
+            d, l = pr
             gap = max(0, l["l"] - d["r"], d["l"] - l["r"]) + max(0, l["t"] - d["b"], d["t"] - l["b"])
             assert gap <= 30, (who, d, l)
     finally: c.close()
