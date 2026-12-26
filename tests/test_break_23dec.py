@@ -102,7 +102,7 @@ def table_rows(pg, level):
 
 
 def tile_vals(pg):
-    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#covtiles .cvtile')].map(t => [t.querySelector('.fl').textContent.trim(), t.querySelector('b').textContent.trim()]))")
+    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#covtiles .cvtile')].map(t => [t.querySelector('.fl').textContent.replace(/i$/, '').trim(), t.querySelector('b').textContent.trim()]))")
 
 
 def test_story_points_need_attention_tile_counts_what_its_filter_lists(page):
@@ -123,7 +123,7 @@ def test_time_logging_tile_for_stories_does_not_also_switch_on_the_epic_tile(pag
     epics = [ep("PROD-9001", logged=0, time_logged_zero=True)]
     cov_page(page, stories, epics, "tlog")
     page.locator('#covtiles .cvtile', has_text="Stories with no time logged").click()
-    on = page.eval_on_selector_all("#covtiles .cvtile.on", "t => t.map(x => x.querySelector('.fl').textContent.trim())")
+    on = page.eval_on_selector_all("#covtiles .cvtile.on", "t => t.map(x => x.querySelector('.fl').textContent.replace(/i$/, '').trim())")
     assert on == ["Stories with no time logged"], on
 
 

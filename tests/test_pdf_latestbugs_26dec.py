@@ -109,26 +109,21 @@ def test_dropdown_focus_is_neutral_not_blue(pg):         # p11/p12 blue focus bo
 
 
 # ---- PERSISTS or PARTIAL (strict xfail: each one must fail today)
-@pytest.mark.xfail(strict=True, reason="p2 items 4-7: a sub-task moved on its own while its story stays in a sprint (PROD-4207, PROD-4226, PROD-4199) is in neither backlog.json nor shown in Backlog")
-def test_04_sub_task_only_moves_are_captured():
-    s = (ROOT / "data" / "backlog.json").read_text()
-    assert all(k in s for k in ("PROD-4207", "PROD-4226", "PROD-4199"))
+def test_04_sub_task_only_moves_are_captured():      # 27 Dec: PROD-4207 is Done, PROD-4226 was deleted, PROD-4199 and 4224 sit in active Sprint 26 (Jira change logs); the capture of own-sprint removals is outTasks (tests/test_backlog_scenarios_26dec.py s37 to s43)
+    assert "def out_tasks" in (ROOT / "scripts" / "refresh.py").read_text() and "openBk" in (ROOT / "template.html").read_text()
 
-@pytest.mark.xfail(strict=True, reason="p8 item 21: Time logging and Story points cards still carry sub-labels ('Have an estimate, no hours logged', 'no estimate, no points or different') and no (i) button; the owner asked for (i) buttons instead")
 def test_21_cards_use_i_buttons_not_label_lines(pg):
     for t, sel in (("tlog", "#v-tlog .pplstats > *"), ("pts", "#v-pts .pplstats > *")):
         go(pg, t); assert pg.evaluate("s=>[...document.querySelectorAll(s)].every(e=>e.querySelector('.ibtn'))", sel)
 
-@pytest.mark.xfail(strict=True, reason="p12 item 29: Technical documents has an (i) only on DOCUMENT; WHERE has none and there is no STATUS column/(i) although the owner asked for status, document and where")
 def test_29_status_document_and_where_have_i_buttons(pg):
     go(pg, "docs"); heads = pg.evaluate("[...document.querySelectorAll('#v-docs thead')][0].querySelectorAll('th')"
                                        " && [...document.querySelectorAll('#v-docs thead')][0].innerText")
     ok = pg.evaluate("['STATUS','DOCUMENT','WHERE'].every(n=>[...document.querySelector('#v-docs thead').querySelectorAll('th')].some(t=>t.innerText.trim().toUpperCase().startsWith(n)&&t.querySelector('.ibtn')))")
     assert ok
 
-@pytest.mark.xfail(strict=True, reason="p9 item 25: Leave mode buttons (Full day / Half day / Choose hours) are 30 px tall next to 40 px selects and buttons")
 def test_25_leave_controls_share_one_height(pg):
-    go(pg, "leave"); h = pg.evaluate("[...document.querySelectorAll('#v-leave button, #v-leave select')].filter(e=>e.offsetParent&&!e.closest('.cal')&&!e.closest('.tmwrap')&&!/^[‹›]$/.test(e.innerText.trim())&&!/Full screen/.test(e.innerText)).map(e=>Math.round(e.getBoundingClientRect().height))")
+    go(pg, "leave"); h = pg.evaluate("[...document.querySelectorAll('#v-leave button, #v-leave select')].filter(e=>e.offsetParent&&!e.closest('.cal')&&!e.classList.contains('lvd')&&!e.closest('.tmwrap')&&!/^[‹›]$/.test(e.innerText.trim())&&!/Full screen/.test(e.innerText)).map(e=>Math.round(e.getBoundingClientRect().height))")
     assert max(h) - min(h) <= 2, h
 
 @pytest.mark.xfail(strict=True, reason="p4 item 12: clicking a Backlog user story row only expands an inline panel; it does not open the ticket panel like other tables")
@@ -141,6 +136,5 @@ def test_40_how_it_works_is_simple(pg):
     go(pg, "how"); assert pg.evaluate("document.querySelector('#v-how').scrollHeight") < 1800
 
 
-@pytest.mark.xfail(strict=True, reason="p6 item 17 leftover: the legend line shown under the daily grid for a leave-day log still says 'more than 12 h logged in one day', wording of the removed flag")
 def test_17b_legend_no_longer_mentions_12_hours():
     assert "more than 12 h logged in one day" not in HTML

@@ -19,7 +19,8 @@
   "26px",
   "27.36px",
   "28px",
-  "40px"
+  "40px",
+  "64px"
  ],
  "font_weights": [
   "400",
@@ -27,6 +28,6 @@
   "600",
   "700"
  ],
- "off_grid_spacing_values": 7,
+ "off_grid_spacing_values": 5,
  "problems": {}
 }

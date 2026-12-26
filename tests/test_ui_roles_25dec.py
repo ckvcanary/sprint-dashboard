@@ -29,7 +29,8 @@ JS_CLIP = """() => { const out = [];
   document.querySelectorAll('section[id^=v-]:not([hidden]) *').forEach(e => { if (e.closest('svg,[hidden],#gtip')) return; const cs = getComputedStyle(e);
     if (!['hidden', 'clip'].includes(cs.overflowX) && !['hidden', 'clip'].includes(cs.overflowY)) return;
     const r = e.getBoundingClientRect(); if (r.width === 0) return;
-    [...e.children].forEach(c => { if (c.closest('[hidden]')) return; const cr = c.getBoundingClientRect(); if (cr.width === 0 || cr.height === 0) return;
+    [...e.children].forEach(c => { if (c.closest('[hidden]') || (e.matches('details:not([open])') && c.tagName !== 'SUMMARY')) return;      /* a closed details paints nothing but its summary */
+      const cr = c.getBoundingClientRect(); if (cr.width === 0 || cr.height === 0) return;
       const pos = getComputedStyle(c).position; if (pos === 'absolute' || pos === 'fixed') return;
       const x = Math.max(r.left - cr.left, cr.right - r.right), y = Math.max(r.top - cr.top, cr.bottom - r.bottom);
       if ((x > 2 || y > 2) && Math.max(x, y) < 300) out.push((e.className || e.tagName).toString().slice(0, 28) + ' cuts ' + (c.className || c.tagName).toString().slice(0, 28) + ' by ' + Math.round(Math.max(x, y)) + 'px'); }); });

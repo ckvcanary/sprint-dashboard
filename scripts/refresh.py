@@ -984,6 +984,34 @@ def task_origin(chain, par_cache, starts, ignore):
     return None
 
 
+def out_tasks(found, listed, chains, names, starts):
+    """27 Dec 2026: an open sub-task whose OWN Sprint field was cleared (it carries its own sprint in this Jira) while its story stays in a sprint is no backlog story, but the task did leave a started sprint unfinished.
+    Listed apart from the stories: [{k, t, a, s, parent, parentT, left, leftOn, h, l, r}], newest first. Reuses the sub-task change logs already read (no extra call). A task re-parented (chains) or whose story is already listed is skipped."""
+    out = []
+    for y in found:
+        f, k = y["fields"], y["key"]
+        par = f.get("parent") or {}
+        if k in chains or par.get("key") in listed or finished(y): continue
+        if any(sp.get("state") in ("active", "future") for sp in (f.get("customfield_10020") or [])): continue      # it is in a sprint again: no backlog
+        added, last = {}, None
+        for h in sorted((y.get("changelog") or {}).get("histories", []), key=lambda h: h["created"]):
+            for it in h.get("items", []):
+                if it.get("field") != "Sprint": continue
+                before = {sprint_no(n) for n in (it.get("fromString") or "").split(",")} - {None}
+                after = {sprint_no(n) for n in (it.get("toString") or "").split(",")} - {None}
+                for n in after - before: added[n] = h["created"]
+                for n in before - after:
+                    if n < BACKLOG_FROM or not began(starts.get(n), h["created"]): continue
+                    if added.get(n) and not began(shift(added[n], MISMOVE_H / 24), h["created"]): continue
+                    last = (n, ist_date(h["created"]))
+        if not last: continue
+        oe = round((f.get("timeoriginalestimate") or 0) / 3600, 2); lg = round((f.get("timespent") or 0) / 3600, 2)
+        out.append({"k": k, "t": clean(f.get("summary")), "a": first(f.get("assignee")), "s": f["status"]["name"], "parent": par.get("key"), "parentT": clean((par.get("fields") or {}).get("summary") or ""),
+                    "left": last[0], "leftOn": last[1], "h": oe, "l": lg, "r": round(max(0.0, oe - lg), 2)})
+    out.sort(key=lambda t: (-t["left"], t["k"]))
+    return out
+
+
 def build_backlog(write=True):
     """data/backlog.json: user stories (and stand-alone tasks) that were in Sprint 20 or later, left it unfinished and are still open.
     The sprint field of an issue loses its history when the sprint is cleared, so the history is read from the change log (JQL 'Sprint was in')."""
@@ -1007,10 +1035,10 @@ def build_backlog(write=True):
     top = [x for x in search(jql, BL_FIELDS, "changelog") if not x["fields"]["issuetype"].get("subtask")]
     # 26 Dec 2026: a story made BEFORE the window, or one that never sat in a sprint, can still receive an unfinished task moved out of a sprint story. Every open sub-task changed since Sprint 20 began is read with its change log;
     # its parent changes are kept (chains, so A to B to C is followed) and every story a task now sits in is added to the stories to check.
-    chains, seen = {}, set()
+    chains, seen, found = {}, set(), []
     try:
         dj = ('project = PROD AND issuetype in subTaskIssueTypes() AND updated >= -21d AND status not in (Done, "DEPLOYED TO TEST", "Deployed to UAT", "Deployed to Prod", Fixed, Invalid, Deferred)')
-        found = [y for y in search(dj, ["summary", "parent", "customfield_10020", "status", "issuetype"], "changelog") if y["fields"].get("issuetype", {}).get("subtask")]
+        found = [y for y in search(dj, ["summary", "parent", "customfield_10020", "status", "issuetype", "assignee", "timeoriginalestimate", "timespent"], "changelog") if y["fields"].get("issuetype", {}).get("subtask")]
         chains = task_chains([], found); seen.update(y["key"] for y in found)
         have = {x["key"] for x in top}
         extra = sorted({v[1][-1][2] for v in chains.values()} - have)
@@ -1089,7 +1117,7 @@ def build_backlog(write=True):
             ch = chains.get(t["k"])
             if ch and ch[1][-1][0]: t["mv"] = {"from": ch[1][-1][0], "on": ch[1][-1][1]}      # where the task came from and when it was put here
     items.sort(key=lambda i: (-i["left"], i["k"]))
-    out = {"asOf": STAMP, "from": BACKLOG_FROM, "sprints": {str(n): st for n, st in sorted(names.items())}, "items": items}
+    out = {"asOf": STAMP, "from": BACKLOG_FROM, "sprints": {str(n): st for n, st in sorted(names.items())}, "items": items, "outTasks": out_tasks(found, {i["k"] for i in items}, chains, names, starts)}
     if not write: return out
     dump(DATA / "backlog.json", out)
     return len(items)

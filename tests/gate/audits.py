@@ -34,7 +34,7 @@ const bad = []; let n = 0;
 document.querySelectorAll('section[id^=v-]:not([hidden]) *').forEach(e => { if (e.closest('svg,[hidden],#gtip')) return; const cs = getComputedStyle(e);
   if (!['hidden', 'clip'].includes(cs.overflowX) && !['hidden', 'clip'].includes(cs.overflowY)) return;
   const r = e.getBoundingClientRect(); if (r.width === 0) return; n++;
-  [...e.children].forEach(c => { if (c.closest('[hidden]')) return; const cr = c.getBoundingClientRect(); if (cr.width === 0 || cr.height === 0) return;
+  [...e.children].forEach(c => { if (c.closest('[hidden]') || (e.matches('details:not([open])') && c.tagName !== 'SUMMARY')) return; const cr = c.getBoundingClientRect(); if (cr.width === 0 || cr.height === 0) return;
     const pos = getComputedStyle(c).position; if (pos === 'absolute' || pos === 'fixed') return;
     const x = Math.max(r.left - cr.left, cr.right - r.right), y = Math.max(r.top - cr.top, cr.bottom - r.bottom);
     if ((x > 2 || y > 2) && Math.max(x, y) < 300) bad.push(name(e) + ' cuts ' + name(c) + ' by ' + Math.round(Math.max(x, y)) + 'px'); }); });
@@ -123,8 +123,9 @@ document.querySelectorAll('section[id^=v-]:not([hidden]) *, #gtip, .drawer, .cvp
   if (Math.max(...radii) < 3) return; const r = rr(P); if (r.width < 24 || r.height < 24) return;
   if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || cs.clipPath !== 'none' || cs.contain.includes('paint')) { n++; return; }
   n++; const pts = [[r.left, r.top, 1, 1, radii[0]], [r.right, r.top, -1, 1, radii[1]], [r.right, r.bottom, -1, -1, radii[2]], [r.left, r.bottom, 1, -1, radii[3]]];
-  const kids = [...P.querySelectorAll('*')].slice(0, 60).filter(d => !d.closest('svg') && vis(d) && d.getBoundingClientRect().width > 2 && d.getBoundingClientRect().height > 2);
+  const all = [...P.querySelectorAll('*')].slice(0, 1500);
   pts.forEach(([cx, cy, sx, sy, rc]) => { if (rc < 3) return; const d = rc * (1 - Math.SQRT1_2) * 0.5 + 0.2; const x = cx + sx * d, y = cy + sy * d;
+    const kids = all.filter(D => { const q = D.getBoundingClientRect(); return q.width > 2 && q.height > 2 && x >= q.left && x <= q.right && y >= q.top && y <= q.bottom && !D.closest('svg') && vis(D); });
     kids.forEach(D => { const dc = getComputedStyle(D); if (!paints(dc) || dc.position === 'fixed') return; const q = rr(D); if (!inside(D, dc, q, x, y)) return; bad.push(name(P) + ' corner is covered by square ' + name(D)); }); }); });
 return { n, bad: [...new Set(bad)].slice(0, 8) };"""
 

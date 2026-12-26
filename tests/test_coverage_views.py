@@ -33,7 +33,7 @@ def rows(pg, level):
 
 
 def tiles(pg):
-    return pg.evaluate("[...document.querySelectorAll('#covtiles .cvtile')].map(t => [t.querySelector('.fl').textContent.trim(), t.querySelector('b').textContent.trim()])")
+    return pg.evaluate("[...document.querySelectorAll('#covtiles .cvtile')].map(t => [t.querySelector('.fl').textContent.replace(/i$/, '').trim(), t.querySelector('b').textContent.trim()])")
 
 
 def test_documents_counts_every_state_and_filters(cov):
@@ -50,7 +50,7 @@ def test_documents_counts_every_state_and_filters(cov):
 
 def test_a_story_marked_not_required_but_with_a_link_is_shown_as_it_arrives(cov):
     go(cov, "docs"); r = {x[0]: x for x in rows(cov, "User stories")}
-    assert r["PROD-8101"][3] == "Not required" and r["PROD-8102"][3] == "Epic's document" and "Description link" in r["PROD-8102"][4]      # sentence case (D30) and r[cov.keys[0]][3] == "Exists"
+    assert r["PROD-8101"][4] == "Not required" and r["PROD-8102"][4] == "Epic's document" and "Description link" in r["PROD-8102"][5] and r["PROD-8102"][3] == "Backlog"      # sentence case (D30) and r[cov.keys[0]][3] == "Exists"
 
 
 def test_story_points_checks_each_gap_and_adds_the_epic_up(cov):
@@ -120,7 +120,7 @@ def test_only_tiles_that_filter_the_list_have_a_hover_effect(cov):
             tag, border, tr, cur = el.evaluate("e => { const s = getComputedStyle(e); return [e.tagName, s.borderLeftColor, s.transform, s.cursor]; }")
             rest = el.evaluate("e => { e.blur(); return getComputedStyle(e).borderLeftColor; }")
             if static: assert tag == "DIV" and tr in ("none", "matrix(1, 0, 0, 1, 0, 0)") and cur == "default" and border == rest, (tab, tag, tr, cur)
-            else: assert tag == "BUTTON" and cur == "pointer", (tab, tag, cur)
+            else: assert tag == "DIV" and el.get_attribute("role") == "button" and cur == "pointer", (tab, tag, cur)
             seen["static" if static else "button"] += 1
         assert seen["static"] + seen["button"] == 4, (tab, seen)
         assert (seen["button"] == 0) == (tab == "none"), seen

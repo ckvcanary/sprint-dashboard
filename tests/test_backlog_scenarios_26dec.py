@@ -184,3 +184,43 @@ def test_s35_task_moved_to_a_story_that_got_its_sprint_back_later(run):
 
 def test_s36_old_parent_left_the_sprint_before_it_began_replanning(run):
     a = mk("PROD-1", cur=(27,), hist=[sp_h("2026-12-10T10:00", "", "Sprint 27")]); assert run([a, B(), T(moves=(("2026-12-12T10:00", "PROD-1", "PROD-2"),))]) == {}
+
+
+# ---- 27 Dec 2026: a sub-task that carries its OWN sprint and loses it while its story stays in a sprint (PROD-4207 / 4199 / 4224 audit)
+@pytest.fixture
+def full(tmp_path, monkeypatch):
+    def go(issues):
+        w = World(issues); monkeypatch.setattr(R, "api", w.api); monkeypatch.setattr(R, "search", w.search); monkeypatch.setattr(R, "DATA", tmp_path)
+        return R.build_backlog(write=False)
+    return go
+
+
+def OWN(key="PROD-3", parent="PROD-2", cur=(), hist=None, status="Backlog", **kw):
+    h = hist if hist is not None else [sp_h("2026-12-16T10:00", "", "Sprint 26"), sp_h("2026-12-22T10:00", "Sprint 26", "")]
+    return mk(key, ty="Story sub-task", parent=parent, cur=cur, hist=h, status=status, **kw)
+
+
+def story_in_26(): return B(cur=(26,), hist=[ENTER26], status="In Progress")
+
+
+def test_s37_none_to_26_to_removed_while_the_story_stays(full):
+    r = full([story_in_26(), OWN()])
+    assert r["items"] == [] and [(t["k"], t["left"], t["leftOn"], t["parent"]) for t in r["outTasks"]] == [("PROD-3", 26, "2026-12-22", "PROD-2")]
+
+def test_s38_none_to_26_to_removed_to_27_is_no_backlog(full):
+    assert full([story_in_26(), OWN(cur=(27,), hist=[sp_h("2026-12-16T10:00", "", "Sprint 26"), sp_h("2026-12-22T10:00", "Sprint 26", "Sprint 27")])])["outTasks"] == []
+
+def test_s39_closed_or_deleted_sub_task_is_not_listed(full):
+    assert full([story_in_26(), OWN(status="Done")])["outTasks"] == [] and full([story_in_26()])["outTasks"] == []
+
+def test_s40_removed_within_two_hours_is_a_mis_move(full):
+    assert full([story_in_26(), OWN(hist=[sp_h("2026-12-22T10:00", "", "Sprint 26"), sp_h("2026-12-22T10:30", "Sprint 26", "")])])["outTasks"] == []
+
+def test_s41_removal_before_the_sprint_started_is_replanning(full):
+    assert full([story_in_26(), OWN(hist=[sp_h("2026-12-01T10:00", "", "Sprint 27"), sp_h("2026-12-02T10:00", "Sprint 27", "")])])["outTasks"] == []
+
+def test_s42_reparented_task_is_handled_by_its_story_not_listed_twice(full):
+    r = full([A(), B(), T()]); assert "PROD-2" in {i["k"] for i in r["items"]} and r["outTasks"] == []
+
+def test_s43_schema_is_backward_compatible(full):
+    r = full([story_in_26(), OWN()]); assert {"asOf", "from", "sprints", "items"} <= set(r)

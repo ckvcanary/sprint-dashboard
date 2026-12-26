@@ -170,13 +170,11 @@ def test_37_menu_is_grouped_into_four_parents(pgd):
 
 
 # ---------------- PERSISTS: strict xfail ----------------
-@pytest.mark.xfail(strict=True, reason="Page 1: the ticket panel tiles still read 'USER STORIES, ALL SPRINTS' and 'STORY POINTS, TOTAL OF ITS USER STORIES IN ALL SPRINTS' (owner: the all-sprints line is confusing)")
 def test_03_epic_panel_has_no_all_sprints_wording(pgd):
     tab(pgd, "people"); pgd.click("text=Expand all"); pgd.locator(".pdet").first.click(); pgd.wait_for_selector(".drawer.on")
     assert "ALL SPRINTS" not in pgd.evaluate("document.querySelector('.drawer').innerText").upper()
 
 
-@pytest.mark.xfail(strict=True, reason="Page 10: the TYPE (i) box lists Epic, User story, Sub-task but not the column's own values 'Task' and 'User story, no tasks'")
 def test_28_type_info_box_lists_every_value_of_the_column(pgd):
     open_tasks(pgd); t = tip(pgd, '.sctbl th:has-text("Type") .ibtn')
     for v in pgd.evaluate("[...document.querySelectorAll('#scty option')].map(o=>o.value).filter(v=>v!=='All')"): assert v in t, v
@@ -188,7 +186,6 @@ def test_10b_backlog_row_click_opens_the_right_panel(pgd):
     assert pgd.locator(".drawer.on").count() == 1
 
 
-@pytest.mark.xfail(strict=True, reason="Page 4: the ticket number in a Backlog row (button.bkid, title 'Open the ticket panel') opens nothing: no right-hand panel, no expansion")
 def test_10c_backlog_ticket_number_opens_the_right_panel(pgd):
     tab(pgd, "backlog"); pgd.locator("button.bkid").first.click(); pgd.wait_for_selector(".drawer.on", timeout=3000)
 
@@ -198,6 +195,5 @@ def test_09_backlog_shows_discrepancies_against_the_remembered_board(pgd):
     tab(pgd, "backlog"); assert "discrepan" in pgd.evaluate("document.querySelector('#v-backlog').innerText").lower()
 
 
-@pytest.mark.xfail(strict=True, reason="Page 11: Time logging has no Overall / Per person / story / epic switch; only Person and Level filters in the Filter popover")
 def test_29_time_logging_has_overall_and_per_person_views(pgd):
     tab(pgd, "tlog"); assert pgd.locator("#v-tlog [data-tlview], #v-tlog .seg").count() > 0
