@@ -740,7 +740,7 @@ def build_pages(M):
         rows = [dict(cells=r["cells"][:-1] + [cell(tl(s["epic"], M) if s["epic"] else "-")]) for r, s in zip(rows, open_stories)]
     strip = (f'<div class="whybox"><h5>WHY NOT DELIVERED</h5><ul>' + "".join(f"<li>{E(x)}</li>" for x in why) + "</ul></div>") if why and not so else ""
     sp_ = even_pages(rows, lambda r: row_cost(cols, r), BODY_H - 44 - (40 + 30 * len(why) if strip else 0)) if rows else [[]]
-    for i, rs in enumerate(sp_):
+    for i, rs in enumerate(sp_ if rows else []):      # 26 Dec 2026 (Chetan): a page that only says 'No user story is open.' is a blank page: when every story is delivered the section is left out and the contents are renumbered
         pages.append(dict(sec="open", title=(f"{plural(len(open_stories), 'user story', 'user stories')} {'is' if len(open_stories) == 1 else 'are'} {'open so far' if so else 'not delivered'}: {plural(pts(open_stories), 'story point')}" if rows else "Every user story reached a closing status") , part=(i + 1, len(sp_)),
                           html=(table_html(cols, rs) if rows else '<div class="empty">No user story is open.</div>') + (strip if i == len(sp_) - 1 else "")))
 
@@ -900,9 +900,10 @@ def period_text(M):
 def build_html(M):
     n, so = M["n"], M["so_far"]; pages = build_pages(M); logo = logo_uri()
     footer_l = f"Source: Jira (PROD), {dlong(M['pull'].date())}"; footer_c = f"Sprint {n} Retrospective{' (so far)' if so else ''} | Engineering, India"
-    first = {}; secno = {k: i + 1 for i, (k, _) in enumerate(SECTIONS)}
+    first = {}
     for i, p in enumerate(pages):
         first.setdefault(p["sec"], i + 3)      # page 1 cover, page 2 contents
+    secno = {k: i + 1 for i, k in enumerate(k for k, _ in SECTIONS if k in first)}      # numbers follow the sections that exist, so a left-out section leaves no gap
     total = len(pages) + 2
     cover = f'''<section class="page cover">{RIBBON}{f'<img class="clogo" alt="Canary" src="{logo}">' if logo else ""}{'<span class="sofar">SO FAR, BASED ON THE LATEST JIRA PULL</span>' if so else ""}
       <div class="eb">SPRINT {n}{" (SO FAR)" if so else ""}</div><h1>Sprint Retrospective</h1><div class="rule"></div>

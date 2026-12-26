@@ -40,7 +40,7 @@ def test_info_boxes_use_the_hover_card_colours_and_stand_apart_from_the_page(ctx
 
 
 def test_tooltip_also_opens_from_the_keyboard(page):
-    open_how(page); page.locator(".hw [data-tip]").nth(0).focus(); assert page.locator("#gtip").is_visible()
+    open_how(page); page.locator(".hw [data-tip]").nth(0).scroll_into_view_if_needed(); page.wait_for_timeout(200); page.locator(".hw [data-tip]").nth(0).focus(); assert page.locator("#gtip").is_visible()     # the hero is taller since 26 Dec 2026: scroll first, because a scroll closes the box
     page.keyboard.press("Escape"); assert not page.locator("#gtip").is_visible()
 
 

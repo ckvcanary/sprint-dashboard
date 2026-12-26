@@ -17,6 +17,10 @@ classes:
   - {class: overflow-x,             audit: no_horizontal_scroll,   keywords: [overflow, sideways, scrolls horizontally, wider than screen]}
   - {class: tap-target,             audit: tap_target_44,          keywords: [tap, 44, touch target, small button phone]}
   - {class: small-text,             audit: text_11px_phone,        keywords: [11 px, tiny text, small font, phone text]}
+  - {class: font-scale,             audit: font_scale,             keywords: [font size, huge text, bold cells, font regression, large numbers]}
+  - {class: corner-clip,            audit: corner_clip,            keywords: [corner, white patch, square background, nested border, rounded corner, radius, poking out]}
+  - {class: table-shell,            audit: table_shell,            keywords: [heading bar, table heading, seam, border merge, header cell, bar width, accent strip, (i) alignment, label and info button]}
+  - {class: focus-blue,             audit: focus_blue,             keywords: [blue border, focus ring, focus border, dropdown filter, select focus, outline]}
   - {class: two-loaders,            audit: one_loading_sign,       keywords: [two spinners, loading sign, loader, spinner]}
   - {class: hover-on-static-card,   audit: hover_only_interactive, keywords: [hover, static card, lifts on hover, hover effect]}
   - {class: label-overlap-in-chart, check: tests/test_phone_hunt_23dec.py, keywords: [chart label, overlap, svg text]}

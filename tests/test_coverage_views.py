@@ -124,3 +124,10 @@ def test_only_tiles_that_filter_the_list_have_a_hover_effect(cov):
             seen["static" if static else "button"] += 1
         assert seen["static"] + seen["button"] == 4, (tab, seen)
         assert (seen["button"] == 0) == (tab == "none"), seen
+
+
+def test_time_logging_shows_the_day_grid_first_then_the_search_and_filter_that_control_the_lists(cov):
+    """26 Dec 2026 (Chetan): the grid is not filtered by the search or the Filter button, so it sits above them; the controls sit directly above the lists they act on."""
+    go(cov, "tlog"); cov.wait_for_selector("#dgrid2")
+    y = cov.evaluate("() => { const t = s => document.querySelector(s).getBoundingClientRect().top; return { grid: t('#dgrid2'), tiles: t('#covtiles'), search: t('#cvq'), body: t('#covbody') }; }")
+    assert y["grid"] < y["tiles"] < y["search"] < y["body"], y

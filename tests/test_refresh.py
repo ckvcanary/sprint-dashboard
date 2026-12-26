@@ -12,7 +12,7 @@ def start(ctx_factory, mock, mode="ok", delay=1.5, rf=QUICK, now=None):
 
 def test_success_shows_progress_then_one_verified_toast(ctx_factory, mock):
     pg = start(ctx_factory, mock); pg.click("#rfbtn"); assert pg.is_disabled("#rfbtn")
-    pg.wait_for_selector("#rfprog", state="visible"); assert re.fullmatch(r"\d+ s left", pg.inner_text("#rfpt"))
+    pg.wait_for_selector("#rfprog", state="visible"); assert re.fullmatch(r"\d+ s / about \d+ s", pg.inner_text("#rfpt"))
     assert pg.locator(".tst.success").count() == 0, "no success before the data is checked"
     t = pg.locator(".tst.success"); t.wait_for(timeout=8000)
     txt = t.inner_text(); assert "Pulled from Jira" in txt and "1 ticket updated" in txt and "1,077 tickets read" in txt and "other" not in txt.lower()      # counts found by comparing the data before and after the pull
@@ -113,7 +113,7 @@ def test_progress_and_toast_never_overlap_the_header_or_push_the_page(ctx_factor
     pg = start(ctx_factory, mock, "ok", delay=2.5); h0 = pg.evaluate("document.documentElement.scrollHeight"); top0 = pg.locator("#v-map .colh").first.bounding_box()["y"]
     pg.click("#rfbtn"); pg.wait_for_selector("#rfprog", state="visible")
     rf, pr = pg.locator(".rfcard").bounding_box(), pg.locator("#rfprog").bounding_box()
-    title = pg.locator("#v-map .colh").first.bounding_box(); assert not overlap(rf, pr) and not overlap(title, pr) and pr["y"] + pr["height"] <= top0 + 1, "24 Dec 2026: the card sits in the header row and never covers a page title or its controls"
+    title = pg.locator("#v-map .colh").first.bounding_box(); assert pr["y"] + pr["height"] > rf["y"] and pr["y"] >= rf["y"] + rf["height"] - 2 and abs(pr["x"] - rf["x"]) <= 1, "26 Dec 2026: the progress hangs directly under the Last refreshed card, attached to it"
     assert pg.evaluate("document.documentElement.scrollHeight") == h0 and pg.locator("#v-map .colh").first.bounding_box()["y"] == top0, "the page must not move"
     t = pg.locator(".tst.success"); t.wait_for(timeout=9000); tb = t.bounding_box(); assert not overlap(rf, tb)
     assert pg.locator("#v-map .colh").first.bounding_box()["y"] == top0

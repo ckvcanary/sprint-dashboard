@@ -286,9 +286,9 @@ def test_weekends_have_their_own_contrasting_tint_that_is_not_grey_orange_or_blu
         assert wk != plain and wk != today and abs(wk[0] - wk[1]) + abs(wk[2] - wk[1]) > 18, (scheme, wk, "a visible violet tint, not a flat grey")
         assert wk[2] > wk[1] and wk[0] > wk[1] - 12 or scheme == "dark", wk
         assert css(day(pg, "2026-11-14"), "backgroundColor") == css(day(pg, "2026-11-15"), "backgroundColor") and "we" in day(pg, "2026-11-14").get_attribute("class").split()
-        t = pg.locator("#lvteam"); tw = rgb(t.locator(".tmr:not(.tmh) .tmc.we").first.evaluate("e => getComputedStyle(e).backgroundColor")); assert tw == wk, "the team calendar uses the same weekend tint"
+        t = pg.locator("#lvteam"); assert t.locator(".tmr:not(.tmh) .tmwk").count() >= 2 and t.locator(".tmr:not(.tmh) .tmwk").first.evaluate("e => getComputedStyle(e).backgroundImage").startswith("repeating-linear-gradient"), "the team calendar shows weekends as hatched bands, not boxes (26 Dec 2026)"
         assert [x.strip() for x in t.locator(".lvleg span").all_inner_texts()] == ["Full day", "Part day", "Weekend", "Today"]
-        assert rgb(t.locator(".lvleg i.we").evaluate("e => getComputedStyle(e).backgroundColor")) == wk and t.locator(".lvleg i.tdy").evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)", "the legend swatches match the cells: the weekend tint, and a dot for today (26 Dec 2026)"
+        assert t.locator(".lvleg i.we").evaluate("e => getComputedStyle(e).backgroundImage").startswith("repeating") and t.locator(".lvleg i.tdy").evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)", "the legend swatches match the cells: the weekend tint, and a dot for today (26 Dec 2026)"
 
 
 def test_all_leave_is_one_orange_whoever_it_belongs_to_in_light_and_dark(ctx_factory, mock):

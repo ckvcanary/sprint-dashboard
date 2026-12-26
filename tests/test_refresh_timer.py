@@ -18,7 +18,7 @@ def test_word_icon_and_one_countdown_that_never_restarts(ctx_factory, mock):
     pg.wait_for_selector("#rfprog", state="visible")
     assert pg.locator(".rfw .spark").is_visible() and pg.locator(".rfw .spark").bounding_box()["width"] > 8
     b = pg.locator("#rfprog").bounding_box(); rf = pg.locator(".rfcard").bounding_box(); g = pg.locator("#guidebtn").bounding_box()
-    assert abs(b["y"] - rf["y"]) <= 2 and b["x"] >= g["x"] + g["width"] + 8, "24 Dec 2026: the card sits in the header row, right of the Guide button, so it never covers a page title or its controls"
+    btn = pg.locator("#rfbtn").bounding_box(); assert b["y"] >= btn["y"] + btn["height"] - 1 and abs(b["x"] - rf["x"]) <= 1 and abs(b["width"] - rf["width"]) <= 1, "26 Dec 2026: the progress hangs under the Refresh button, as wide as the Last refreshed card"
     seen, words = [], set()
     for _ in range(30):
         seen.append(pg.inner_text("#rfpt")); words.add(pg.inner_text("#rfptxt")); pg.wait_for_timeout(250)
@@ -27,11 +27,11 @@ def test_word_icon_and_one_countdown_that_never_restarts(ctx_factory, mock):
     assert len(pg.evaluate("WORDS")) >= 100 and len(set(pg.evaluate("WORDS"))) == len(pg.evaluate("WORDS")), 'over a hundred different words'
     walk = pg.evaluate("(() => { const a = []; for (let i = 0; i < 12; i++) a.push(WORDS[nextWord()]); return a; })()"); assert len(set(walk)) == 12, f'no word twice in a row of twelve: {walk}'
     pg.wait_for_selector("#rfprog", state="hidden", timeout=20000)          # let the pretend refresh finish, so it cannot spill into the next test
-    left = [int(re.match(r"(\d+) s left", x).group(1)) for x in seen if re.match(r"\d+ s left", x)]
-    assert left == sorted(left, reverse=True), f"the countdown only goes down: {left}"
+    up = [int(re.match(r"(\d+) s", x).group(1)) for x in seen if re.match(r"\d+ s", x)]
+    assert up == sorted(up), f"the counter only goes up: {up}"
     if "Finishing up" in seen:
         after = seen[seen.index("Finishing up"):]; assert all(x in ("Finishing up", "") for x in after), f"no second countdown after it runs out: {after}"
-    assert not any("longer" in x or re.search(r"\d+ s$", x) and "left" not in x for x in seen), seen
+    assert not any("longer" in x for x in seen), seen
 
 
 def test_status_line_after_the_buffer_is_calm(ctx_factory, mock):

@@ -184,8 +184,8 @@ def test_ph08_backlog_card_shows_where_now(ctx_factory, mock):
 def test_ph05_refresh_progress_never_covers_panels(ctx_factory, mock):
     pg = ctx_factory(width=390, height=844, touch=True, rf="{ poll: 200, expect: 20 }"); pg.goto(mock.url + "/index.html"); pg.wait_for_function("LOADED")
     from conftest import ctl; ctl(mock, "ok", 3)
-    pg.click("#rfbtn"); pg.wait_for_function("document.body.classList.contains('rfrun')")
-    assert not pg.locator("#rfprog").is_visible() and pg.evaluate("WORDS.some(w => document.querySelector('#rfval').textContent.startsWith(w))")
+    pg.click("#rfbtn"); pg.wait_for_selector("#rfprog", state="visible")
+    b = pg.locator("#rfprog").bounding_box(); assert b["x"] >= 0 and b["x"] + b["width"] <= 390 and pg.locator("#rfbtn").bounding_box()["y"] + 40 <= b["y"] + 4      # 26 Dec 2026: under the Refresh button, inside the screen
 
 
 def test_ph05_progress_card_hidden_under_an_open_panel(page):

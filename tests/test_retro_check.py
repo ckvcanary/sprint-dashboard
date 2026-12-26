@@ -9,9 +9,10 @@ W, H = 841.92, 594.96
 STAMP = "25 Dec 2026, 1:55 PM IST"
 
 
-def page(doc, lines, n, footer_date="25 Dec 2026", bottom=None):
+def page(doc, lines, n, footer_date="25 Dec 2026", bottom=None, filler=True):
     p = doc.new_page(width=W, height=H); y = 60
     for l in lines: p.insert_text((60, y), l, fontsize=11); y += 22
+    if filler and n > 2: p.insert_text((60, 300), "A body of text that is long enough to count as real content on this page.", fontsize=11)      # a real page has a body; the near-empty rule needs 8 words between the header and the footer
     if n > 1:
         p.insert_text((60, H - 30), f"Source: Jira (PROD), {footer_date}", fontsize=8); p.insert_text((400, H - 30), "Sprint 25 Retrospective | Engineering, India", fontsize=8); p.insert_text((W - 60, H - 30), str(n), fontsize=8)
     if bottom: p.insert_text((60, H - 4), bottom, fontsize=9)
@@ -70,3 +71,11 @@ def test_all_committed_tasks_closed_headline_is_cross_checked(tmp_path):
     page(d, ["1", "EXECUTIVE SUMMARY", "11 user stories delivered; 1 not delivered", "66", "Tasks closed", "3", "Tasks open"], 3)
     page(d, ["2", "VERDICT", "Sprint 25 met the 100% bar: all 69 committed tasks closed", "Tasks committed in Sprint 25", "69", "Tasks closed", "69", "Tasks not closed", "0"], 4)
     out = tmp_path / "y.pdf"; d.save(str(out)); r = RC.run(out); assert any("executive summary says 66 tasks closed" in e for e in r["errors"]), r
+
+
+def test_a_page_that_only_says_nothing_is_open_is_an_almost_empty_page(tmp_path):
+    """26 Dec 2026 (Chetan): 'Every user story reached a closing status / No user story is open.' was a blank page with a header and a footer."""
+    pdf = build(tmp_path); d = fitz.open(str(pdf))
+    page(d, ["6", "NOT DELIVERED", "Every user story reached a closing status", "No user story is open."], 6, filler=False)
+    out = tmp_path / "blank.pdf"; d.save(str(out))
+    assert any("almost empty" in e for e in RC.run(out)["errors"])

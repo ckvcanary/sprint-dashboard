@@ -172,11 +172,12 @@ def test_table_header_and_cells_line_up(ctx_factory, mock, w):
     r = pg.evaluate("""() => { const t = document.querySelector('.bkt2'), out = {hd: [], left: []};
       const th = [...t.querySelectorAll('thead th')], row = t.querySelector('tbody tr[data-bkr]'), task = t.querySelector('tr.bkx');
       th.forEach((h, i) => { const hb = h.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(h); const tb = r.getBoundingClientRect(); out.hd.push([Math.abs((tb.top + tb.bottom) / 2 - (hb.top + hb.bottom) / 2), hb.height]);
-        [row, task].forEach(tr => { const c = tr.cells[i]; if (!c || c.classList.contains('bke') || !c.innerText.trim()) return; const rr = document.createRange(); rr.selectNodeContents(c); const right = getComputedStyle(h).textAlign === 'right' || getComputedStyle(h).textAlign === 'end'; const tn = [...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()), tr2 = document.createRange(); if (tn) tr2.selectNodeContents(tn); const lr = tn ? tr2.getBoundingClientRect().right : tb.right; out.left.push([i, right ? Math.abs(rr.getBoundingClientRect().right - lr) : Math.abs(rr.getBoundingClientRect().left - tb.left)]); }); });      // number columns are right-aligned: compare their right edges
+        [row, task].forEach(tr => { const c = tr.cells[i]; if (!c || c.classList.contains('bke') || !c.innerText.trim()) return; const rr = document.createRange(); rr.selectNodeContents(c); const right = getComputedStyle(h).textAlign === 'right' || getComputedStyle(h).textAlign === 'end'; const tn = right ? h : [...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()), tr2 = document.createRange(); if (tn) tr2.selectNodeContents(tn); const lr = tn ? tr2.getBoundingClientRect().right : tb.right; out.left.push([i, right ? Math.abs(rr.getBoundingClientRect().right - lr) : Math.abs(rr.getBoundingClientRect().left - tb.left)]); }); });      // number columns are right-aligned: compare their right edges
       return out; }""")
     assert all(d <= 3 for d, h in r["hd"]), ("header text is not vertically centred", r["hd"])
     assert max(h for d, h in r["hd"]) <= 56 and len({round(h) for d, h in r["hd"]}) == 1, ("headers differ in height", r["hd"])
-    assert all(d <= 12 for i, d in r["left"] if i not in (2,)), ("a cell does not start under its header", [x for x in r["left"] if x[1] > 12])      # the story column holds longer text but still starts under its header
+    assert all(d <= 12 for i, d in r["left"] if i not in (1, 2)), ("a cell does not start under its header", [x for x in r["left"] if x[1] > 12])
+    assert all(d <= 32 for i, d in r["left"] if i == 1), ("story or task title is indented by more than the chevron", [x for x in r["left"] if x[0] == 1])      # the story title sits 20 px in (chevron), and the task titles line up with it
 
 
 @pytest.mark.parametrize("w", [1100, 1024, 768, 390, 360, 320])
@@ -216,3 +217,12 @@ def test_a_removal_from_a_sprint_jira_still_calls_future_counts_once_its_start_d
     assert [(i["k"], i["left"], i["now"]) for i in out] == [("PROD-1", 26, [])]
     out = run(monkeypatch, tmp_path, [story("PROD-2", moves=[("2026-12-10", "Sprint 25", "Sprint 26"), ("2026-12-12", "Sprint 26", "")])])
     assert [i["left"] for i in out] == [25], "a removal before the planned start is still only re-planning"
+
+
+def test_a_click_anywhere_on_the_story_row_opens_it_but_links_and_buttons_keep_their_own_job(ctx_factory, mock):
+    """26 Dec 2026: only the small title button used to open a story, so a click in the grid did nothing."""
+    pg = open_backlog(ctx_factory, mock)
+    row = pg.locator('tr[data-bkr="PROD-8001"]'); assert pg.locator('[data-bko="PROD-8001"]').get_attribute("aria-expanded") == "false"
+    row.locator("td").nth(2).click(); assert pg.locator('[data-bko="PROD-8001"]').get_attribute("aria-expanded") == "true" and pg.locator("tr.bkx").count() == 2      # the owner cell
+    pg.locator('tr[data-bkr="PROD-8001"] td').nth(3).click(); assert pg.locator('[data-bko="PROD-8001"]').get_attribute("aria-expanded") == "false"      # the reported cell closes it again
+    pg.locator('[data-bki="PROD-8001"]').click(); assert pg.locator('[data-bko="PROD-8001"]').get_attribute("aria-expanded") == "false", "the ticket number opens the ticket panel, it does not unfold the row"

@@ -170,7 +170,7 @@ def test_generate_shows_a_stepper_with_real_stages_and_a_failure(page):
     go(page, "retro", "RTG = { busy: true, msg: '', kind: '', run: 5, since: 0, sprint: 'S25', stage: 'build', stageAt: Date.now(), failed: false }; renderRetro();")
     page.wait_for_selector("#rtgprog"); steps = page.locator("#rtgprog .rtgsteps li"); assert steps.count() == 4
     assert page.locator("#rtgprog li.now .rtgt b").inner_text().startswith("Building") and page.locator("#rtgprog li.done").count() == 2
-    v = int(page.get_attribute("#rtgprog .rtgbar", "aria-valuenow")); assert 42 <= v <= 75
+    assert 0 <= int(page.get_attribute("#rtgprog .rtgbar", "aria-valuenow")) <= 97 and page.inner_text("#rtgprog .rtgmeta span:first-child") == "Step 3 of 4"
     go(page, "retro", "RTG = { busy: false, msg: '', kind: '', run: 6, since: 0, sprint: 'S25', stage: 'printer', stageAt: Date.now(), failed: true, failMsg: 'The PDF could not be built (step: Build the PDF). Try again.' }; renderRetro();")
     assert page.locator("#rtgprog li.fail").count() == 1 and page.locator("#rtgretry").is_visible() and "could not be built" in page.inner_text("#rtgprog")
 

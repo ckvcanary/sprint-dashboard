@@ -19,12 +19,12 @@ def test_a_leave_day_that_is_today_keeps_its_amber_fill_and_gets_only_a_dot(ctx_
     assert ring == "none" and pg.locator(f'#lvcal .lvd[data-d="{t}"] .n').evaluate("e => getComputedStyle(e, '::after').content") != "none"
 
 
-def test_the_team_calendar_cell_of_a_person_on_leave_today_is_amber_with_a_dot(ctx_factory, mock):
+def test_the_team_calendar_bar_of_a_person_on_leave_today_is_amber_with_a_today_line(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock); t = today_of(pg)
     pg.evaluate("t => { setLeave({ _all: [{ name: 'Nikita', date: t, hours: 8 }] }); lvMonth = t.slice(0, 7); renderLeave(); }", t)
-    r = pg.evaluate("""() => { const e = document.querySelector('.tmc.tdy.on'); if (!e) return null; const p = document.createElement('i'); p.style.background = 'var(--amber)'; document.body.appendChild(p); const w = getComputedStyle(p).backgroundColor; p.remove(); return [getComputedStyle(e).backgroundColor, w, getComputedStyle(e).boxShadow]; }""")
+    r = pg.evaluate("""() => { const e = document.querySelector('.tmc.tdy.on'); if (!e) return null; const b = document.querySelector('.tmb'); const p = document.createElement('i'); p.style.background = 'var(--amber)'; document.body.appendChild(p); const w = getComputedStyle(p).backgroundColor; p.remove(); return [getComputedStyle(b).backgroundColor, w, getComputedStyle(e.querySelector('.tmtl')).width]; }""")
     if r is None: pytest.skip("the fixture's today is a weekend or outside the month")
-    assert r[0] == r[1] and r[2] == "none", r      # amber fill, no ring
+    assert r[0] == r[1] and r[2] == "1px", r      # amber bar, one thin today line under it
 
 
 def test_today_never_uses_the_old_blue_fill(ctx_factory, mock):

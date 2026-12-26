@@ -45,6 +45,9 @@ def check_pages(pages, pull=None):
         if abs(p["w"] - PAGE_W) > 2 or abs(p["h"] - PAGE_H) > 2: err(i, f"page size {p['w']:.0f} x {p['h']:.0f} is not A4 landscape")
         t = flat(p["text"])
         if i > 1 and len(t) < 25: err(i, "blank page")
+        if i > 2:      # 26 Dec 2026 (Chetan): a page whose body says almost nothing ("No user story is open.") is a blank page in disguise; the header and footer do not count
+            body_words = sum(len(sp["t"].split()) for sp in p["spans"] if p["h"] * 0.24 < sp["y0"] < p["h"] * 0.9)
+            if body_words < 8: err(i, f"almost empty page: only {body_words} words between the header and the footer")
         body_t = flat(re.sub(r"Source: Jira \(PROD\), .*$", "", p["text"].strip().rsplit("Source: Jira", 1)[0], flags=re.S)) if "Source: Jira" in p["text"] else t      # the footer (date, name, page number) is not content
         if body_t in seen and i > 1: err(i, f"same content as page {seen[body_t]}")
         seen.setdefault(body_t, i)
