@@ -56,4 +56,4 @@ def test_seven_steps_in_order(page):
     titles = [t.lower() for t in page.locator(".cxp .cxt").all_inner_texts()]
     for want, got in zip(["journey", "refreshes", "kept", "backlog", "rules", "account", "links"], titles): assert want in got, (want, got)
     for i in ("hwdata", "hwfiles", "hwbacklog", "hwrules", "hwleave", "hxm", "hxpause"): assert page.locator("#" + i).count() == 1, i
-    assert [t.upper() for t in page.locator(".cxfacts span").all_inner_texts()] and page.locator(".cxtag").inner_text().lower() == "how it works"
+    assert [t.upper() for t in page.locator(".cxfacts span").all_inner_texts()] and page.locator(".cxtag").count() == 0

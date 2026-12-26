@@ -663,7 +663,7 @@ html.locked #gate{padding-bottom:env(safe-area-inset-bottom,0px)}
 .lvg th:nth-child(n+2),.lvg td:nth-child(n+2){text-align:right!important}
 .lvg tbody tr:last-child td{border-bottom:0}
 h4.sub{margin:22px 0 10px;font:600 12px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.cardhead+h4.sub{margin-top:6px}
-.fit td.vd .v{display:inline-flex;flex-direction:column;align-items:flex-end;gap:4px}.fit td.vd .vsm{text-align:right}.fit td.vd .tag{min-width:124px;text-align:center}.fit td.fg .tag{min-width:136px;text-align:center}
+.fit td.vd .v{display:inline-flex;flex-direction:column;align-items:flex-end;gap:4px}.fit td.vd .vsm{text-align:right}.fit td.vd .tag{min-width:140px;text-align:center}.fit td.fg .tag{min-width:136px;text-align:center}
 .fit td .ci{display:none!important}
 .sched3 .stat{border-left-width:0;border-top:4px solid var(--lineStrong);background:var(--card)}
 .sched3 .s1{border-top-color:#5e5ce6;background:var(--card)}.sched3 .s1 .fl{color:#5e5ce6}
@@ -1707,7 +1707,7 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 @media (max-width:1120px){.bkt2 tr td:first-child{padding-left:10px}.fit.bkt2 tr.bkrow>td:first-child{padding-left:12px!important}}      /* 25 Dec retest: at 721 to 1120 px a card rule set it to 0; 3 px bar + 9 px gap */
 .bchk .bch b{font-weight:600}.bchk .bch b .ibtn{font-weight:600}
 /* QA2-09: the statement lines on the Backlog are separated by a middle dot on one row; on a phone they stack, so no dot there */
-.bchk .bch>span+span::before{content:"·";margin-right:14px;color:var(--faint)}@media (max-width:720px){.bchk .bch>span+span::before{content:none}}
+@media (min-width:1280px){.bchk .bch>span:not(:last-child)::after{content:"·";margin-left:14px;color:var(--faint)}}      /* a separator trails its item and only where the strip is one line, so it never starts or ends a wrapped line */
 /* F04: a row without a recorded reason shows the fact from Jira and a quiet tag */
 .bkwhy.auto{color:var(--muted)}.bknr{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;border:1px solid var(--line);font-size:11px;color:var(--muted);white-space:nowrap}
 /* D27: tiles carry no warning colour; orange means a warning everywhere else */
@@ -1927,12 +1927,12 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .bkf{width:min(400px,100%)}@media (max-width:420px){.bkbr{grid-template-columns:1fr}}
 
 /* ===== How it works, launch-page finish (26 Dec 2026, Chetan: calm, cinematic, premium). One ring of light, hairlines, quiet cards ===== */
-.cxpaper{--cx-ink:#14110f;--cx-paper:#faf8f3;--cx-card:rgba(20,17,15,.03);--cx-hair:#e2ddd0;--cx-em:#a85a00;--cx-r1:rgba(240,176,60,.5);--cx-r2:rgba(255,222,150,.9);--cx-g:rgba(255,200,100,.3);--cx-pill:#fff;
+.cxpaper{--cx-ink:#14110f;--cx-paper:var(--soft);--cx-card:rgba(20,17,15,.03);--cx-hair:var(--line);--cx-em:var(--blue);--cx-r1:color-mix(in srgb,var(--blue) 14%,transparent);--cx-r2:color-mix(in srgb,var(--blue) 26%,transparent);--cx-g:color-mix(in srgb,var(--blue) 10%,transparent);--cx-pill:#fff;
   position:relative;padding:32px 32px 48px;border:1px solid var(--cx-hair);border-radius:24px;background:var(--cx-paper);color:var(--cx-ink);overflow:hidden}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cxpaper{--cx-ink:#f2f2f4;--cx-paper:#0b0b0d;--cx-card:rgba(255,255,255,.04);--cx-hair:#2a2a2f;--cx-em:#ffd27a;--cx-r1:rgba(255,200,100,.5);--cx-r2:rgba(255,244,214,.95);--cx-g:rgba(255,170,60,.22);--cx-pill:rgba(255,255,255,.06)}}
-:root[data-theme="dark"] .cxpaper{--cx-ink:#f2f2f4;--cx-paper:#0b0b0d;--cx-card:rgba(255,255,255,.04);--cx-hair:#2a2a2f;--cx-em:#ffd27a;--cx-r1:rgba(255,200,100,.5);--cx-r2:rgba(255,244,214,.95);--cx-g:rgba(255,170,60,.22);--cx-pill:rgba(255,255,255,.06)}
-.cxhero{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;min-height:600px;display:grid;place-content:center;justify-items:center;text-align:center;padding:64px 24px}
-.cxhero::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(680px,150%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,transparent 72%,var(--cx-r1) 80%,var(--cx-r2) 83%,transparent 92%);filter:blur(6px);animation:cxb 7s ease-in-out infinite}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cxpaper{--cx-ink:#f2f2f4;--cx-paper:#0b0b0d;--cx-card:rgba(255,255,255,.04);--cx-hair:#2a2a2f;--cx-em:var(--blue);--cx-r1:color-mix(in srgb,var(--blue) 14%,transparent);--cx-r2:color-mix(in srgb,var(--blue) 26%,transparent);--cx-g:color-mix(in srgb,var(--blue) 14%,transparent);--cx-pill:rgba(255,255,255,.06)}}
+:root[data-theme="dark"] .cxpaper{--cx-ink:#f2f2f4;--cx-paper:#0b0b0d;--cx-card:rgba(255,255,255,.04);--cx-hair:#2a2a2f;--cx-em:var(--blue);--cx-r1:color-mix(in srgb,var(--blue) 14%,transparent);--cx-r2:color-mix(in srgb,var(--blue) 26%,transparent);--cx-g:color-mix(in srgb,var(--blue) 14%,transparent);--cx-pill:rgba(255,255,255,.06)}
+.cxhero{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;min-height:300px;display:grid;place-content:center;justify-items:center;text-align:center;padding:44px 24px}
+.cxhero::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(720px,100%);aspect-ratio:2;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--cx-r1),transparent);animation:cxb 7s ease-in-out infinite}
 .cxhero::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 115%,var(--cx-g),transparent 70%)}
 @keyframes cxb{0%,100%{opacity:.65}50%{opacity:1}}
 .cxtag,.cxcap,.cxpaper .startsec h4,.cxfacts span{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
@@ -1943,7 +1943,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .cxfacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .cxfacts span{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--cx-hair);border-radius:99px;background:var(--cx-pill);color:var(--muted)}
 .cxfacts b{font:600 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--cx-ink)}
-.cxp{margin:48px 0 0;padding:48px 0 0;border-top:1px solid var(--cx-hair)}
+.cxp{margin:40px 0 0;padding:40px 0 0;border-top:1px solid var(--cx-hair)}
 .cxm{display:flex;align-items:baseline;gap:16px;margin-bottom:16px}
 .cxn{font:400 40px/1 var(--sans);letter-spacing:-.03em;color:var(--cx-ink);font-variant-numeric:tabular-nums}
 .cxcap{color:var(--muted)}
@@ -1961,7 +1961,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .cxp .acc{margin:24px 0 0}.cxp .acc details{margin:0;border:1px solid var(--cx-hair);border-radius:16px;background:var(--cx-card)}
 .armed .reveal{opacity:0;transform:translateY(8px);transition:transform .7s ease,opacity .7s ease}.armed .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal,.armed .reveal{opacity:1!important;transform:none!important;transition:none!important}.cxhero::before{animation:none}}
-@media (max-width:560px){.cxpaper{padding:16px 16px 32px;border-radius:16px}.cxhero{min-height:440px;padding:48px 16px}.cxp{margin-top:32px;padding-top:32px}.cxp .acc details{padding:0 8px}.cxp .lim td,.cxp .lim th{padding-left:6px;padding-right:6px}.cxt{font-size:28px}.cxn{font-size:40px}}
+@media (max-width:560px){.cxpaper{padding:16px 16px 32px;border-radius:16px}.cxhero{min-height:300px;padding:40px 16px}.cxp{margin-top:32px;padding-top:32px}.cxp .acc details{padding:0 8px}.cxp .lim td,.cxp .lim th{padding-left:6px;padding-right:6px}.cxt{font-size:28px}.cxn{font-size:40px}}
 
 .acct{table-layout:fixed;width:100%}.hwt.acct thead th{padding-left:8px;padding-right:8px}.hwt.acct th:nth-child(1){width:17%}.hwt.acct th:nth-child(2){width:31%}.hwt.acct th:nth-child(3){width:18%}.hwt.acct th:nth-child(4){width:16%}.hwt.acct th:nth-child(5){width:18%}.acct th,.acct td{overflow-wrap:anywhere;word-break:break-word}.acct .accg th{background:var(--soft);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px}
 .accsoon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--amberBg);color:var(--amber);font:600 11px var(--sans)}.accsoon.hot{background:var(--redBg);color:var(--red)}
@@ -2180,7 +2180,13 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 /* QA2-08: the sprint strip is neutral (a plain card per capacity day, dashed for planning, only today carries blue) and has a legend, so the last days never read as selected */
 .sdc.cap{background:var(--bg);border-color:var(--line)}.sdc.now{background:color-mix(in srgb,var(--blue) 9%,var(--bg));border-color:var(--blue)}
 .stripkey{margin:10px 0 0}.stripkey .sk{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);vertical-align:-2px;margin-right:6px;box-sizing:border-box}
-.stripkey .sk.plan{background:var(--soft);border-style:dashed}.stripkey .sk.now{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--bg))}.stripkey .sk.past{opacity:.6}
+.stripkey .sk{border-color:var(--lineStrong);background:var(--bg)}.stripkey .sk.plan{background:var(--soft);border-style:dashed}.stripkey .sk.now{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--bg))}.stripkey .sk.past{background:var(--soft);border-color:var(--line);opacity:.8}
+/* QA3-M: N3-01 the verdict pill is never narrower than its caption (both share the right edge); N3-07 the Sprint success caption wraps on two-column layouts; N3-02 the phone Last refreshed card keeps its label; N3-04 caps words keep a gap */
+.dwc em{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;text-wrap:balance}      /* a caption wraps at every width, it is never cut */
+@media (max-width:720px){.hr .rfcard .fl{font-size:11px!important;letter-spacing:.05em!important}.hr .rfcard .fl .ibtn{font-size:11px}}
+.rfcard .fl{word-spacing:.15em}
+/* QA3-M: chart band swatches match the band (a visible tint with an outline), one legend row for the strip */
+.bdleg i{background:color-mix(in srgb,var(--line) 70%,var(--lineStrong));border:1px solid var(--lineStrong);opacity:1;box-sizing:border-box;width:12px;height:12px}
 /* QA2-17: one weekend style on the whole Leave page, the neutral hatched grey of the Team calendar (no violet) */
 .lvd.we,.lvd.we:disabled,.lvleg i.we,.lvleg i.wk{background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--ink) 6%,transparent) 5px 6px),color-mix(in srgb,var(--ink) 3%,var(--bg));border-color:var(--line);color:var(--faint)}
 </style>
@@ -2311,7 +2317,7 @@ const f1 = v => { const r = Math.round(v * 10) / 10; return Math.abs(r) >= 1000 
 const cst = d => d > 0.05 ? 'more work than time' : d < -0.05 ? 'time to spare' : 'at capacity';      /* PH-25: plain words, not over and under */
 const sg = d => d > 0.05 ? '+' + f1(d) : d < -0.05 ? '−' + f1(-d) : '0';
 /* QA2-05: the Capacity table says the unit and the direction in words: '12.5 h to spare', '10 h over capacity', '0 h at capacity' */
-const capGap = d => `<b>${f1(Math.abs(d) < .05 ? 0 : Math.abs(d))} h</b> <span class="cst${d > .05 ? ' ov' : ''}">${d > .05 ? 'over capacity' : d < -.05 ? 'to spare' : 'at capacity'}</span>`;
+const capGap = (d, cap) => cap !== undefined && cap < .05 && d > .05 ? `<b>${f1(d)} h</b> <span class="cst">not counted in team capacity</span>` : `<b>${f1(Math.abs(d) < .05 ? 0 : Math.abs(d))} h</b> <span class="cst${d > .05 ? ' ov' : ''}">${d > .05 ? 'over capacity' : d < -.05 ? 'to spare' : 'at capacity'}</span>`;
 const ini = n => n && n !== 'Unassigned' ? n.slice(0, 2).toUpperCase() : '–';
 let SP = [], IDX = {}, E = {}, S = {}, T = {}, TK = {};
 let BK = null, BKN = {};      // the backlog list and its reasons
@@ -2737,7 +2743,7 @@ function renderCap() {
     <div class="key keytop"><span><i style="background:var(--green)"></i>Capacity after leave (${/^S\d+$/.test(selOne) && +selOne.slice(1) >= 25 ? (CAP / DH) + ' capacity days × 8 h = ' + CAP + ' h per person' : CAP + ' h per person, fixed for Sprint 24 and earlier'}; Sprint Planning is not capacity)</span><span><i style="background:var(--blue)"></i>Original estimate</span><span><i style="background:var(--logged)"></i>Time logged so far</span></div>
     <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;margin-left:auto;margin-right:auto" role="img" aria-label="Capacity, original estimate and time logged so far per person, in hours">${g}</svg></div>
     <div class="panel capr"><span class="mhint mh2">Open a row to see the math</span><div><table class="fit capx"><thead><tr><th>Name</th><th>${lab('Original estimate (h)', 'cxOE')}</th><th>${lab('Leave (h)', 'cxLV')}</th><th>${lab('Capacity (h)', 'cxCP')}</th><th>${lab('Estimate against capacity (h)', 'cxOU')}</th></tr></thead><tbody>
-    ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : f1(r.lv)}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
+    ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : f1(r.lv)}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap, r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
     ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : f1(tl)}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)">${capGap(tot - tc)}</td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${unRow && unRow.h > .05 ? `<p class="hint capnote" id="capunnote">${f1(unRow.h)} h of work has no owner. It is listed in its own row and is not counted in the Team row or in team capacity, as on Scrum and Burndown.</p>` : ''}${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
   const en = endedNote([selOne]); if (en) { const h2 = $('#v-cap .pgtitle'); (h2 ? h2 : $('#v-cap')).insertAdjacentHTML(h2 ? 'afterend' : 'afterbegin', `<p class="note" id="capnote">${en}</p>`); }
   phoneChartText($('#v-cap'));
@@ -3013,7 +3019,7 @@ const pct1 = v => v >= 100 ? '100' : String(Math.min(99.9, Math.round(v * 10) / 
 function funnelPanel(sp) {
   const f = funnelData(sp); if (!f.c) return '';
   const pc = (a, b) => b ? (a === b ? '100%' : a === 0 ? '0%' : a / b * 100 < 1 ? '<1%' : pct1(a / b * 100) + '%') : '–';
-  const items = [{ t: 'Committed', v: f.c, s: 'Committed at the sprint end: every task in the sprint when it ended, also tasks that moved out later (Scrum shows the tasks now in the sprint)' }, { t: 'Started', v: f.stt, s: pc(f.stt, f.c) + ' of committed tasks are in progress or closed' + (f.mixed ? '. Progress is read from the ' + f.here + ' tasks in the sprint now; the other ' + Math.abs(f.c - f.here) + ' committed tasks cannot be checked' : '') }, { t: f.soFar ? 'Tasks closed so far' : 'Tasks closed', v: f.cl, s: pc(f.cl, f.c) + ' of committed tasks' + (f.c - f.cl ? ', ' + (f.c - f.cl) + ' still open' + (f.soFar ? '' : ', moving to the backlog') : ', none left open') }];
+  const items = [{ t: 'Committed', v: f.c, s: 'Committed at the sprint end: every task in the sprint when it ended, also tasks that moved out later (Scrum shows the tasks now in the sprint)' }, { t: 'Started', v: f.stt, s: pc(f.stt, f.c) + ' of committed tasks are in progress or closed' + (f.mixed ? '. Progress is read from the ' + f.here + (f.here === 1 ? ' task' : ' tasks') + ' in the sprint now' + (f.c > f.here ? '; the other ' + (f.c - f.here) + (f.c - f.here === 1 ? ' committed task cannot be checked' : ' committed tasks cannot be checked') : '; ' + (f.here - f.c) + (f.here - f.c === 1 ? ' task was' : ' tasks were') + ' added after the commitment') : '') }, { t: f.soFar ? 'Tasks closed so far' : 'Tasks closed', v: f.cl, s: pc(f.cl, f.c) + ' of committed tasks' + (f.c - f.cl ? ', ' + (f.c - f.cl) + ' still open' + (f.soFar ? '' : ', moving to the backlog') : ', none left open') }];
   const rows = [f.c, f.stt, f.cl]; const mx = Math.max(f.c, 1), mn = Math.min(...rows.filter(v => v > 0).concat([mx])) / mx, k = mn < .002 ? .3 : mn < .03 ? .5 : 1;
   const rx = rows.map(v => v === 0 ? 40 : Math.max(44, 168 * Math.pow(v / mx, k)));
   /* 26 Dec 2026 (Chetan): the discs never touch. Each disc sits a fixed gap below the lowest point of the one above (its side plus its bottom curve), so no curve ever runs into the next disc. */
@@ -3038,7 +3044,8 @@ document.addEventListener('focusin', e => { const g = e.target.closest && e.targ
 document.addEventListener('pointerout', e => { const s = e.target.closest && e.target.closest('#sfun .fnsvg, #sfun .fnleg'); if (s && e.pointerType !== 'touch' && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#sfun .fdisc, #sfun .fnli'))) funnelShow(-1); });
 function dayWidgets(sd, wd, plan, ad, s) {
   const sc = succOf(s), nT = sc ? sc.nT : 0, nC = sc ? sc.nC : 0, rate = nT ? nC / nT : 0, pct = nT ? (nC >= nT ? 100 : Math.min(99.9, Math.round(rate * 1000) / 10)) : 0;
-  const sdn = sd.filter(d => d <= ad).length, cdn = wd.filter(d => d <= ad).length, over = ad > sd[sd.length - 1], nm = wd.length, d1 = sd[Math.max(0, Math.min(sd.length, sdn) - 1)];
+  const nm = wd.length * DH === CAP ? wd.length : Math.round(CAP / DH);      /* QA3-04: Sprints 20 to 23 hold 64 h fixed = 8 capacity days, so the widget never says 10 of 10 next to 64 h */
+  const sdn = sd.filter(d => d <= ad).length, cdn = Math.min(nm, wd.filter(d => d <= ad).length), over = ad > sd[sd.length - 1], d1 = sd[Math.max(0, Math.min(sd.length, sdn) - 1)];
   const sprintBig = !sdn ? 'Not started' : over ? 'Complete' : String(sdn), capBig = !sdn ? 'Not started' : over ? 'Complete' : !cdn ? 'Planning' : String(cdn);
   const sprintSub = !sdn ? '' : over ? '10 of 10' : dayName(d1) + ' ' + fmtD(d1), capSub = !sdn ? '' : over ? nm + ' of ' + nm : !cdn ? 'Sprint Planning, no capacity' : dayName(wd[cdn - 1]) + ' ' + fmtD(wd[cdn - 1]);
   const t0 = sd[0], t1 = sd[sd.length - 1], a0 = fmtD(t0), a1 = fmtD(t1), span = a0.split(' ')[1] === a1.split(' ')[1] ? a0.split(' ')[0] + ' – ' + a1 : a0 + ' – ' + a1;
@@ -3102,7 +3109,7 @@ function leavePanel(sel) {
   const names = sel.map(r => r.name), wEnd = BD[selOne] && BD[selOne].win ? BD[selOne].win[1] : '';
   /* F11 (25 Dec 2026): every leave day of these people from the sprint's start up to 30 days after its last working day is listed. Days that no dated sprint holds yet (Nikita's 31 Dec and 1 Jan) used to vanish */
   const extra = wEnd ? LEAVE_FLAT.filter(x => names.includes(x.name) && x.date > wEnd && !Object.keys(BD).some(id => BD[id] && BD[id].win && BD[id].win[0] <= x.date && x.date <= BD[id].win[1]) && dUTC(x.date) - dUTC(wEnd) <= 30 * 864e5) : [];
-  const rows = (LEAVE[selOne] || []).filter(x => names.includes(x.name)).concat(extra).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  const seenLv = new Set(), rows = (LEAVE[selOne] || []).filter(x => names.includes(x.name)).concat(extra).filter(x => { const k = x.name + '|' + x.date; if (seenLv.has(k)) return false; seenLv.add(k); return true; }).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
   const eff = sel.filter(r => r.leaveH > .05), head = `<div class="cardhead"><h3>Leave and time off${tip('leave')}</h3><button type="button" class="btn ghost sm" data-gotab="leave">Open Leave page</button></div>`;
   if (!rows.length) return `<div class="panel" id="leavep" style="margin-top:16px">${head}<div class="empty" style="padding:8px 0">No leave in ${esc(BD[selOne] ? BD[selOne].name : 'this sprint')}</div></div>`;
   const G = '<colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>', sdl = sprintDays(BD[selOne]);
@@ -3149,7 +3156,7 @@ function renderBd() {
       return `<div class="sdc ${isPlan ? 'plan' : 'cap'} ${st}" title="${esc(dayName(d) + ' ' + fmtD(d) + (isPlan ? ', Sprint Planning, no capacity' : ''))}"><span class="w">${wkd[new Date(dUTC(d)).getUTCDay()]}</span><span class="n">${+d.slice(8)}</span><span class="l"><i class="lf">${lab}</i><i class="ls">${({ Planning: 'Plan', Today: 'Now' })[lab] || lab}</i></span></div>`; }).join('');
     const tiles = [['Capacity per person', CAP + ' h', wd.length * DH === CAP ? `${wd.length} days × ${DH} h` : 'Fixed for Sprint 24 and earlier'], ['Working time', '11:00 – 19:00', 'IST, every working day'], ['Capacity days', String(wd.length * DH === CAP ? wd.length : Math.round(CAP / DH)), wd.length * DH !== CAP ? `${wd.length} working days, 64 h fixed (${Math.round(CAP / DH)} × ${DH} h)` : plan ? `Days ${plan + 1} to ${plan + wd.length}` : `Days 1 to ${wd.length}`], ['Sprint Planning', plan ? plan + (plan > 1 ? ' days' : ' day') : 'None', plan ? `${plan > 1 ? 'Days 1 to ' + plan : 'Day 1'}, no capacity` : 'Capacity from day 1']]
       .map(([k, v, sub]) => `<div class="sfc"><span class="fl">${k}</span><b>${v}</b><small>${sub}</small></div>`).join('');
-    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtRng(first, last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="key stripkey" aria-label="How to read the days"><span><i class="sk plan"></i>Sprint Planning, no capacity</span><span><i class="sk cap"></i>Capacity day</span><span><i class="sk now"></i>Today</span><span><i class="sk past"></i>Past day</span></div><div class="sfacts">${tiles}</div></div>
+    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtRng(first, last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="key stripkey" aria-label="How to read the days"><span><i class="sk plan"></i>Sprint Planning, no capacity</span><span><i class="sk past"></i>Past day</span>${sd.some(d => d === ad) ? '<span><i class="sk now"></i>Today</span>' : ''}<span><i class="sk cap"></i>Coming day</span></div><div class="sfacts">${tiles}</div></div>
       <div class="panel" id="capov">${capBars('Whole team', rs.length + ' people', aggOf(rs), wd.length)}</div>${funnelPanel(selOne)}
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Hours by person</h3></div>${isNarrow() ? groupBarsM(rs) : groupBars(rs)}</div>${leavePanel(rs)}`;
@@ -3315,7 +3322,8 @@ const vPull = r => !!(r && r.ev === 'vercel' && r.src === 'button-vercel' && /^v
 const proven = r => !!(r && r.ok === true && (ghRun(r) || vPull(r)));
 const SRCN = { 'button-vercel': 'Refresh button', 'cron-job.org': 'cron-job.org timer', 'catch-up': 'cron-job.org catch-up timer', 'github-schedule': 'GitHub backup timer', button: 'Refresh button', local: 'Local run' };
 const ranOf = r => vPull(r) ? 'Vercel' : (ghRun(r) || (r && (r.trigger === 'schedule' || r.src === 'button' || r.ev === 'workflow_dispatch'))) ? 'GitHub Actions' : '';      // where the pull ran: every timer pull runs as a GitHub Actions run; only a Refresh button pull can run on Vercel
-const srcOf = r => r && typeof r.src === 'string' && Object.hasOwn(SRCN, r.src) ? SRCN[r.src] : '';      // who started the pull, from the row's src
+/* QA3: a GitHub timer row is the backup timer only when it ran in the backup window (11:20 AM and 7:20 PM IST, up to 3 h late); one that ran earlier came from the old 10:45 AM and 6:45 PM schedule */
+const srcOf = r => { if (!(r && typeof r.src === 'string' && Object.hasOwn(SRCN, r.src))) return ''; if (r.src !== 'github-schedule') return SRCN[r.src]; const t = Date.parse(r.at); if (!t) return SRCN[r.src]; const m = new Date(t + 330 * 60e3), mm = m.getUTCHours() * 60 + m.getUTCMinutes(); return (mm >= 11 * 60 + 15 && mm < 14 * 60 + 30) || (mm >= 19 * 60 + 15 && mm < 22 * 60 + 30) ? SRCN[r.src] : 'GitHub timer (earlier schedule)'; };      // who started the pull, from the row's src
 function pullModel() {
   const runs = (RUNS || []).filter(r => r.trigger === 'schedule').map(r => Object.assign({ ms: Date.parse(r.at) }, r)).sort((a, b) => a.ms - b.ms), now = Date.now(), used = new Set(), st = {};
   const sds = (RUNS || []).filter(r => r.trigger === 'stood-down').map(r => Object.assign({ ms: Date.parse(r.at) }, r));
@@ -3812,7 +3820,10 @@ function rtOpenView(id) {
   rtOpener = document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-rtv]') : null; rtInert = [];
   document.body.appendChild(o); document.body.classList.add('rtvopen');
   [...document.body.children].forEach(c => { if (c !== o && c.tagName !== 'SCRIPT' && !c.inert) { c.inert = true; rtInert.push(c); } });      // the page behind cannot take focus while the viewer is open
-  $('#rtvx').focus(); const fr = o.querySelector('iframe'); if (fr) fr.addEventListener('load', () => { if ($('#rtv') === o) $('#rtvx').focus(); });
+  $('#rtvx').focus(); const fr = o.querySelector('iframe');
+  /* QA3-09: Escape must close the viewer also when focus is inside the PDF. A same-origin frame passes the key to its own document, so it is listened to there too; the window listener below catches the rest, and focus returns to the page when the frame loads */
+  const esc2 = e => { if (e.key === 'Escape' && rtView) { e.stopPropagation(); rtCloseView(); } };
+  if (fr) fr.addEventListener('load', () => { if ($('#rtv') !== o) return; $('#rtvx').focus(); try { fr.contentWindow.addEventListener('keydown', esc2, true); } catch (e) { /* the frame belongs to another origin: only Close works there */ } });
 }
 let rtOpener = null, rtInert = [];
 function rtCloseView() {
@@ -3821,6 +3832,7 @@ function rtCloseView() {
   if (had && !document.documentElement.classList.contains('locked')) { const b = id && document.querySelector('#v-retro [data-rtv="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (b) b.focus({ preventScroll: true }); }
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && rtView) { e.stopPropagation(); rtCloseView(); } }, true);
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && rtView) { e.stopPropagation(); rtCloseView(); } }, true);      /* QA3-09: also on window */
 document.addEventListener('click', e => { if (e.target.closest('#rtvx')) rtCloseView(); });
 $('#v-retro').addEventListener('change', e => {
   const t = e.target;
@@ -4068,7 +4080,7 @@ function renderHow() {
         <tr><td><b>GitHub Actions</b></td><td>No limit (public repository)</td></tr>
         <tr><td><b>GitHub API</b></td><td>5,000 requests an hour</td></tr></tbody></table></div></div></details>`;
   const dK = `<details><summary>Links</summary><div class="lgrp">${LINKS.map(g => `<div><h4>${g[0]}</h4>${g[1].map(l => `<a target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a>`).join('')}</div>`).join('')}</div></details>`;
-  const N = 7, hero = `<div class="cxhero"><span class="cxtag">How it works</span><h3 class="cxbig">How your numbers<br><em>get here.</em></h3><p class="cxsub">Jira to this dashboard, with no one needed.</p><div class="cxfacts"><span><b>Read-only</b>from Jira</span><span><b>${LIMIT - RESERVE}</b>refreshes a day</span><span><b>About 30 s</b>per refresh</span></div></div>`;
+  const N = 7, hero = `<div class="cxhero"><h3 class="cxbig">How your numbers<br><em>get here.</em></h3><p class="cxsub">Jira to this dashboard, with no one needed.</p><div class="cxfacts"><span><b>Read-only</b>from Jira</span><span><b>${LIMIT - RESERVE}</b>refreshes a day</span><span><b>About 30 s</b>per refresh</span></div></div>`;
   $('#v-how').innerHTML = `<div class="hw"><h2 class="pgtitle">How it works</h2><div class="cxpaper">${hero}
     ${cxp(1, N, 'A number\'s <em>journey</em>', 'point', 'I follow every number back to Jira, and I never change a ticket.', f1 + f3)}
     ${cxp(2, N, 'When it <em>refreshes</em>', 'clock', 'Two timers pull fresh data every day, and the button pulls it any time.', f2 + `<div class="acc">${dL}</div>`, 'alt')}
@@ -4310,7 +4322,7 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   cvtenone: { h: 'Epics with no time logged', p: 'Epics that have an estimate but no hours logged. Press the card to list them.', rows: [['nil', 'Counts', 'Original estimate above 0 h and logged 0 h']] },
   covtl: { h: 'Flag', p: 'How much of the original estimate has been logged.', rows: [['ok', 'Fully logged', 'Logged hours reach the estimate'], ['blue', 'Partly logged', 'Some time logged, less than the estimate'], ['nil', 'No time logged', 'Estimate exists and nothing is logged yet'], ['nil', 'No estimate', 'Nothing to compare with']] },
   bchk: { h: 'Board check', p: 'What the latest pull read from Jira\'s change log for this list.', rows: [['', 'User stories', 'Stories that left a sprint unfinished and still have work open'], ['', 'Tasks moved in', 'Sub-tasks put under a backlog story, with the story they came from and the date']] },
-  type: { h: 'Type', p: 'The Jira issue type of each ticket in this list.', get rows() { return typeRows('day'); } },
+  type: { h: 'Type', p: 'The Jira issue type of each ticket in this list. Sub-tasks come in four kinds: Sub-task, Story sub-task, Bug sub-task, New Feature sub-task.', get rows() { return typeRows('day'); } },
   sctype: { h: 'Type', p: 'What each open item is. Sub-tasks of every kind show as Task.', get rows() { return typeRows('scrum'); } },
   timeline: { h: 'Sprint timeline', p: 'From the first to the last working day of the sprint.', rows: [['blue', 'Starts', 'Day 1 (Sprint Planning from Sprint 25; Sprint 24 had two planning days; Sprints 20 to 23 count none)'], ['blue', 'Ends', 'Day 10, the last working day. The next working day belongs to the next sprint.']] },
   day: { h: 'Sprint day', p: 'Working days since the sprint started. The first one is Sprint Planning (one day from Sprint 25; Sprint 24 had two; Sprints 20 to 23 none).', rows: [['nil', 'Not started', 'Before day 1'], ['blue', 'Day N of 10', 'Counts every working day'], ['ok', 'Complete', 'After day 10']] },
@@ -4929,9 +4941,9 @@ const GUIDE = [
   { sec: 'bk', tab: 'backlog', sel: '#bchk', opt: 1, t: 'Backlog: board check', x: 'Every ticket that entered or left a sprint is remembered and compared with Jira on each pull.' },
   { sec: 'bk', tab: 'backlog', sel: '.bkbar', t: 'Backlog: choose what to see', x: 'Stories that left a sprint unfinished. Search by ticket, title, epic, person or task, or filter by sprint, person and place.' },
   { sec: 'bk', tab: 'backlog', sel: '.bkt2', t: 'Backlog: the stories', x: 'Owner, date reported, open tasks, remaining hours, points and why it moved. Open a title to see its open tasks.' },
-  { sec: 'time', tab: 'tlog', sel: '#v-tlog .pplstats, #v-tlog .empty', t: 'Time logging', x: 'User stories and epics with no time logged yet. Press a tile to filter; open a row for its ticket.' },
-  { sec: 'docs', tab: 'docs', sel: '#v-docs .pplstats, #v-docs .empty', t: 'Technical documents', x: 'Each user story and epic with its technical document: exists, via the epic, not required or missing.' },
-  { sec: 'docs', tab: 'pts', sel: '#v-pts .pplstats, #v-pts .empty', t: 'Story points', x: 'Points in Jira against the points the hours call for. A story with no sub-tasks counts as one task.' },
+  { sec: 'time', tab: 'tlog', sel: '#v-tlog .pplstats, #v-tlog .empty:not(.dgnote)', t: 'Time logging', x: 'User stories and epics with no time logged yet. Press a tile to filter; open a row for its ticket.' },
+  { sec: 'docs', tab: 'docs', sel: '#v-docs .pplstats, #v-docs .empty:not(.dgnote)', t: 'Technical documents', x: 'Each user story and epic with its technical document: exists, via the epic, not required or missing.' },
+  { sec: 'docs', tab: 'pts', sel: '#v-pts .pplstats, #v-pts .empty:not(.dgnote)', t: 'Story points', x: 'Points in Jira against the points the hours call for. A story with no sub-tasks counts as one task.' },
   { sec: 'docs', tab: 'retro', sel: '#rtlist', t: 'Retrospectives', x: 'Read the retrospectives of earlier sprints. Open a file to read it here, or press Download.' },
   { sec: 'docs', tab: 'retro', sel: '#rtgen', t: 'Retrospectives: generate a PDF', x: 'Pick the sprint and your name, then Generate. The PDF is built from the latest Jira pull and opens here in about a minute.' },
   { sec: 'docs', tab: 'retro', sel: '#rtup', t: 'Retrospectives: add a file', x: 'Pick the sprint and your name, then a PDF. Everyone sees it.' },
@@ -5001,7 +5013,9 @@ function guidePlace(st, again) {
     p.style.right = '24px'; p.style.left = 'auto';
     if (below >= ph) p.style.top = (bottom + 14) + 'px';
     else if (spot.t > ph + 24) p.style.top = (spot.t - ph - 14) + 'px';
-    else { p.style.top = Math.max(12, innerHeight - ph - 24) + 'px'; if (overlaps(innerHeight - ph - 24) && spot.t > 40) p.style.top = '12px'; }
+    else { p.style.top = Math.max(12, innerHeight - ph - 24) + 'px'; if (overlaps(innerHeight - ph - 24) && spot.t > 40) p.style.top = '12px';
+      /* QA3-07: a target as tall as the page (Map, Backlog stories, Capacity) leaves no room above or below, so the highlight stops short of the card on the left and the card never covers what it points at */
+      const cl = innerWidth - 24 - pw, cT = parseFloat(p.style.top) || 0; if (right > cl - 12 && left < cl - 12 - 280 && !(cT + ph < top || cT > bottom)) h.style.width = (cl - 14 - left) + 'px'; }
   }
   $('#gdp [data-gd=next]').focus({ preventScroll: true });
 }

@@ -684,11 +684,14 @@ def build_pages(M):
             pgs[-1][col].append(cd); used[col] += c
         return pgs
     colpages = pack(BODY_H - 34) if themes else []
+    colpages_flat = [cd for cp in colpages for col in cp for cd in col]
     def card_html(cd):
         ttl, sub, ss, c, nn = cd
         rows_ = "".join(f'<li><span class="dot {"c" if s["closed"] else "o"}"></span><span class="lt">{E(s["key"])} ({E(s["title"])})</span><span class="ls">{E(s["shown"])}</span></li>' for s in ss)
         return f'<div class="card"><h4>{E(ttl)}</h4><div class="subrow"><span>{E(sub)}</span><span>{c} of {plural(nn, "task")} closed</span></div><div class="mini"><i style="width:{pct(c, nn):.1f}%"></i></div><ul>{rows_}</ul></div>'
-    legend = f'<div class="keyline"><span><span class="dot c"></span>Delivered: the status it reached</span><span><span class="dot o"></span>{"Open so far" if so else "Not delivered: the status now"}</span></div>'
+    any_open_story = so or any(not s["closed"] for cd in colpages_flat for s in cd[2])      # QA3-M R3-03: the "Not delivered" key shows only when a story is not delivered
+    undel = ('<span><span class="dot o"></span>' + ("Open so far" if so else "Not delivered: the status now") + "</span>") if any_open_story else ""
+    legend = f'<div class="keyline"><span><span class="dot c"></span>Delivered: the status it reached</span>{undel}</div>'
     if not themes: pages.append(dict(sec="themes", title=f"Sprint {n} has no user stories", html='<div class="empty">No user story is attached to this sprint in the dashboard data.</div>'))
     for i, cp in enumerate(colpages):
         h = f'<div class="two">' + "".join(f'<div>{"".join(card_html(x) for x in col)}</div>' for col in cp) + f'</div>{legend}'
@@ -727,11 +730,11 @@ def build_pages(M):
         pages.append(dict(sec="epics", title=f"{len(delivered)} of {plural(len(S), 'user story', 'user stories')} delivered, {M['closed']} of {plural(M['committed'], 'task')} closed", part=(i + 1, len(tp)),
                           html=(table_html(cols, rs) if rs else '<div class="empty">No user story is attached to this sprint.</div>') + (f'<p class="foot2">Epics in Sprint {n} with the user stories under them. Story points are as set in Jira: {pts(S.values())} in total. A user story with no sub-tasks counts as one task.</p>' if i == len(tp) - 1 else "")))
     if delivered and not so:
-        cols = norm([("TICKET", 168, "left"), ("USER STORY", 290, "left"), ("EPIC", 240, "left"), ("STATUS", 140, "left"), ("OWNER", 86, "left"), ("TASKS CLOSED", 118, "right"), ("POINTS", 76, "right")])
+        cols = norm([("TICKET", 160, "left"), ("USER STORY", 262, "left"), ("EPIC", 310, "left"), ("STATUS", 128, "left"), ("OWNER", 80, "left"), ("TASKS CLOSED", 112, "right"), ("POINTS", 70, "right")])      # QA3-M R3-02: a wide Epic column keeps each row to two lines, so the delivered stories fit one page
         rows = [dict(cells=[cell(f"{s['key']} (user story)", cls="key"), cell(s["title"]), cell(tl(s["epic"], M) if s["epic"] else "-"), cell(s["shown"], dot(s["shown"], True)), cell(s["a"] or "Unassigned"), cell(f"{s['c']} of {s['n']}"), cell("-" if s["sp"] is None else str(s["sp"]))])
                 for s in sorted(delivered, key=lambda s: (rank.get(s["shown"], 9), s["key"]))]
         small = sum(row_cost(cols, r) for r in rows) > BODY_H - 44      # a slightly smaller type keeps the table on one page when it would just run over
-        dp = even_pages(rows, lambda r: row_cost(cols, r, 11 if small else 12), BODY_H - 44)
+        dp = even_pages(rows, lambda r: row_cost(cols, r, 11 if small else 12) * 0.8, BODY_H - 44)      # QA3-M R3-02: the row estimate is cautious (a two-line row measures 36 px, not 44, and a three-line row about 50, not 59), so eleven stories fit one page instead of two half-empty ones
         for i, rs in enumerate(dp):
             pages.append(dict(sec="epics", title=f"The {plural(len(delivered), 'user story', 'user stories')} delivered in Sprint {n}: {plural(pts(delivered), 'story point')}", part=(i + 1, len(dp)), html=table_html(cols, rs, "small" if small else "")))
 
@@ -798,6 +801,8 @@ def build_pages(M):
       <div class="vr2"><div class="stat hl"><span>Tasks committed in Sprint {n}</span><b>{M["committed"]}</b></div><div class="stat"><span>Tasks closed</span><b>{M["closed"]}</b></div><div class="stat"><span>Tasks not closed</span><b>{M["open"]}</b></div>{f'<p class="vlate">{E(late_line(M))}</p>' if late_line(M) else ""}
         {f'<div class="card sits"><h4>WHERE THE {len(open_tasks)}{" OPEN TASK SITS" if len(open_tasks) == 1 else " OPEN TASKS SIT"}</h4>{sits}</div>' if open_tasks else '<div class="card sits"><h4>NOTHING LEFT OPEN</h4><div class="sub">' + ("Every committed task is closed." if M["committed"] else "No task was committed.") + '</div></div>'}
         <div class="whybox v"><h5>{"WHY THE SPRINT IS NOT COMPLETE" if so else f"WHY SPRINT {n} MISSED THE BAR" if word == "FAILURE" else "NOTHING WAS COMMITTED" if word == "NO TASKS" else "HOW THE SPRINT MET THE BAR"}</h5><ul>{"".join(f"<li>{x}</li>" for x in wl) or ("<li>No task was committed.</li>" if not M["committed"] else "<li>Every committed task reached a closing status.</li>")}</ul></div></div></div>'''
+    if word == "SUCCESS" and not open_tasks and not why:      # QA3-M R3-01: nothing was open and nothing needs explaining, so the second panel that only repeated the line above is left out
+        ver_html = re.sub(r'<div class="whybox v">.*?</ul></div>(?=</div></div>$)', "", ver_html, flags=re.S)
     pages.append(dict(sec="verdict", title=lead, html=ver_html))
     return pages
 
@@ -857,7 +862,7 @@ body{{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#1F2E3D;fon
 .mini{{height:4px;background:{PALE}}}.mini i{{display:block;height:4px;background:{BLUE}}}.card small{{font-size:10px;color:#4A5B6C}}
 .keyline{{display:flex;gap:26px;font-size:11px;color:#4A5B6C;margin-top:2px}}
 .whybox{{background:#fff;border:1px solid #D3DEF0;border-left:3px solid {AMBER};padding:10px 16px 8px;margin-top:14px}}.whybox h5{{font-size:10px;letter-spacing:.1em;color:{AMBER};margin-bottom:4px}}
-.whybox ul{{margin-left:16px;font-size:12px;line-height:16px}}.whybox li{{padding:2px 0}}.whybox.v{{margin-top:0;flex:1}}.whybox.v ul{{font-size:11px;line-height:15px}}
+.whybox ul{{margin-left:16px;font-size:12px;line-height:16px}}.whybox li{{padding:2px 0}}.whybox.v{{margin-top:0}}.whybox.v ul{{font-size:11px;line-height:15px}}
 .verd{{display:flex;gap:18px}}.vl{{width:410px;flex:none;background:{NAVY};color:#fff;padding:20px 26px;height:{BODY_H - 6}px;position:relative}}.vl small{{font-size:10px;letter-spacing:.08em;color:#C3D3F8}}
 .vw{{font:700 44px/50px Cambria,Georgia,"Liberation Serif",serif;margin:6px 0 10px}}.vw.ok{{color:#33C3FF}}.vw.no{{color:#FFB4A8}}.vw.run{{color:#FFE29A}}
 .vr{{font:700 72px/76px Cambria,Georgia,"Liberation Serif",serif}}

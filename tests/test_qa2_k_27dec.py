@@ -11,7 +11,7 @@ SRC = (Path(__file__).resolve().parent.parent / "template.html").read_text()
 
 def test_qa2_03_the_funnel_says_when_started_is_read_from_the_tasks_in_the_sprint_now():
     assert "mixed: !!sc && tasks.length !== committed" in SRC
-    assert "cannot be checked' : '')" in SRC
+    assert "committed task cannot be checked'" in SRC and "committed tasks cannot be checked'" in SRC
 
 
 def test_qa2_04_leave_after_the_sprint_uses_the_working_window_not_jiras_end_date():

@@ -44,7 +44,7 @@ def test_time_logged_uses_one_colour_everywhere():
 # ---- QA2-09 Backlog statement strip
 def test_backlog_statement_uses_the_refresh_card_date_and_has_separators():
     assert "Updated ${esc(tfmt(ms))}" in SRC
-    assert re.search(r"\.bchk \.bch>span\+span::before\{content:\"·\"", SRC)
+    assert re.search(r"\.bchk \.bch>span:not\(:last-child\)::after\{content:\"·\"", SRC)      # QA3-M N3-03: the separator trails its item, so it never starts a wrapped line
 
 
 def test_backlog_updated_text_matches_the_refresh_card_format(page):

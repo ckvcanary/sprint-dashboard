@@ -134,7 +134,7 @@ def test_escape_closes_the_full_screen_and_leaving_the_page_releases_the_scroll_
 def test_full_screen_shows_the_leave_and_the_weekend_and_today_colours(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock); pg.click("#lvfs"); t = pg.locator("#lvteam")
     assert t.locator(".tmc.on").count() >= 3 and t.locator(".tmc.part").count() >= 2 and t.locator(".tmc.we").count() >= 8
-    assert [x.strip() for x in t.locator(".lvleg span").all_inner_texts()] == ["Full day", "Part day", "Weekend", "Today"] and t.locator(".lvleg").is_visible()
+    assert [x.strip() for x in t.locator(".lvleg span:has(i)").all_inner_texts()] == ["Full day", "Part day", "Weekend", "Today"] and "Scroll sideways for every day" in t.locator(".lvleg").inner_text() and t.locator(".lvleg").is_visible()
     pg.keyboard.press("Escape")
 
 

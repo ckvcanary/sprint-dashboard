@@ -123,7 +123,7 @@ def test_three_capacity_bars_with_the_working_out_in_plain_words(page):
 
 
 def test_one_grouped_bar_chart_with_three_series(page):
-    open_bd(page, "overall"); k = page.locator("#v-bd .key").first.inner_text()
+    open_bd(page, "overall"); k = page.locator("#v-bd .key", has_text="Original estimate").first.inner_text()  # the chart key, not the day-widgets key above it
     assert "Original estimate (h)" in k and "Logged (h)" in k and "Pace target by now (h)" in k and page.locator(".brow").count() == 0
 
 

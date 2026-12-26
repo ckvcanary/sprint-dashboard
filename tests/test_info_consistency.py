@@ -3,6 +3,7 @@ import re, pathlib, pytest
 
 pytestmark = pytest.mark.guard
 SRC = (pathlib.Path(__file__).resolve().parent.parent / "template.html").read_text()
+SRC_WF = (pathlib.Path(__file__).resolve().parent.parent / ".github" / "workflows" / "refresh.yml").read_text()
 
 
 def all_tips(page):
@@ -50,9 +51,9 @@ def test_type_legend_names_the_real_issue_types(page):
 
 
 def test_times_and_numbers_in_info_boxes_equal_the_code(page):
-    t = all_tips(page); assert "10:50 AM and 6:50 PM IST" in t["c1"] and "10:50 AM and 6:50 PM IST" in t["c3"] and "10:55" not in "".join(t.values())
+    t = all_tips(page); assert "11:20 AM and 7:20 PM IST" in t["c1"] and "10:50 AM and 6:50 PM IST" in t["c3"] and "10:55" not in "".join(t.values())
     assert "Up to 100 pulls in 24 hours" in t["budget"] and "95" in t["budget"] and "const LIMIT = 100, RESERVE = 5" in SRC
-    assert "Retries 30 and 60 minutes later" in t["c1"]
+    assert "Retries" not in t["c1"] and "cron:" in SRC_WF and SRC_WF.count("- cron:") == 2  # the old per-slot retries were removed from the workflow
     assert "(sprint day) − (planning days)" in t["capday"] and "(6) − (1) = 5 of 9" in t["capday"]
 
 
