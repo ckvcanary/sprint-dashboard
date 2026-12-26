@@ -52,7 +52,7 @@ def test_scrolling_stays_smooth_on_a_phone(browser, mock):
     c.close()
 
 
-def test_three_dot_thinking_pulse_is_in_the_design_system(page):
-    d = page.locator("#rfprog .thinking i"); assert d.count() == 3
+def test_the_refresh_card_has_one_loading_sign_and_the_pulse_stays_in_the_design_system(page):
+    d = page.locator("#rfprog .thinking i"); assert d.count() == 0 and page.locator("#rfprog .spark").count() == 1, "one loading sign only (26 Dec 2026): the spinner, no dots"
     css = page.evaluate("[...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch (e) { return []; } }).some(r => r.selectorText && r.selectorText.includes('.thinking i'))")
     assert css

@@ -9,7 +9,7 @@ Everything else that looks like a marker is a plain grey bullet (.bl) or has no 
 import pytest
 
 pytestmark = pytest.mark.guard
-ALLOWED = [".rfcard .dot", ".chip i", ".capl2 i", ".legend i", ".ttn .bl", "#gtip .ttg .td", "#gtip .tt .td"]
+ALLOWED = [".rfcard .dot", ".chip i", ".capl2 i", ".legend i", ".ttn .bl", "#gtip .ttg .td", "#gtip .tt .td", ".lvleg i.td", ".lvleg i.tdy"]
 
 SCAN = """(allowed) => [...document.querySelectorAll('body *')].filter(e => {
   const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (r.width === 0 || r.width > 13 || Math.abs(r.width - r.height) > 1.5) return false;

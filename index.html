@@ -4273,7 +4273,7 @@ const BKA = '<span class="bkar" aria-hidden="true"><svg viewBox="0 0 12 16"><pat
 function bkFlowBody() {
   const I = { a: '<path d="M10 4H5v16h5M14 8l5 4-5 4M19 12H9"/>', b: '<path d="M4 8h12M12 4l4 4-4 4M20 16H8M12 12l-4 4 4 4"/>', c: '<path d="m5 12 5 5 9-10"/>' };
   const row = (ic, txt) => `<li><span class="bki"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]}</svg></span><span>${txt}</span></li>`;
-  return `<ul class="bkp" role="list">${row('a', 'A <b>user story</b> is listed when it was <b>taken out of a sprint</b> with work still open.')}${row('b', 'A <b>sub-task</b> moved to another story is listed under that story, even if that story is in no sprint.')}${row('c', '<b>Finished work</b> is never listed.')}</ul>`;
+  return `<ul class="bkp" role="list">${row('a', 'A user story is listed when it was taken out of a sprint with work still open.')}${row('b', 'A sub-task moved to another story is listed under that story, even if that story is in no sprint.')}${row('c', 'Finished work is never listed.')}</ul>`;
 }
 const bkFlowHtml = () => `<div class="tt ttc bkf"><div class="tph"><div class="tpd tth">How the Backlog is found</div><div class="tpl ttp">Jira's own change log, read again at every pull.</div></div>${bkFlowBody()}</div>`;
 const tipOf = b => { const k = b.dataset.tip; if (k === '@refresh') return refreshTip(); if (k === '@jira') return jiraPop(); if (k === '@bkdef') return bkFlowHtml(); return k[0] === '@' ? ttHtml(TT[k.slice(1)], k.slice(1)) : `<p class="ttp" style="margin:0">${esc(k)}</p>`; };

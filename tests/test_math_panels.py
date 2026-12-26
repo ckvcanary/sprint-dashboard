@@ -323,7 +323,7 @@ def test_the_sprint_success_box_is_laid_out_in_sections(bd):
         groups: [...d.querySelectorAll('.ttg')].map(g => [g.querySelector('.tpt').innerText.trim(), [...g.querySelectorAll('.tchip')].map(c => c.innerText.trim())]), note: q('.ttnote'), tables: d.querySelectorAll('table').length }; }""")
     assert parts["title"] == ["Sprint success"] and parts["sections"][:2] == ["Formula", "What each one means"]
     assert parts["formula"] == ["Success rate = C / T"] and parts["sym"] == ["C", "T"], "only the two letters sit in the symbol column"
-    assert parts["means"] == ["Tasks closed, also work closed after the sprint ended", "Tasks committed: every sub-task, and every user story with no sub-tasks, in the sprint at its end. A task that later moved out still counts"]      # the retrospective's rule (F01, 24 Dec 2026)
+    assert parts["means"] == ["Tasks closed, also work closed after the sprint ended.", "Tasks committed: every sub-task, and every user story with no sub-tasks, in the sprint at its end. A task that later moved out still counts."]      # the retrospective's rule (F01, 24 Dec 2026)
     assert [g[0] for g in parts["groups"]] == ["Epic is closed in", "User story is closed in", "Sub-task is closed in"]
     expect = bd.evaluate("() => [EPIC_CLOSED, STORY_CLOSED, TASK_CLOSED]")
     for (label, chips), want in zip(parts["groups"], expect): assert chips == want, (label, chips)

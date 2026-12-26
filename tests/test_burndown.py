@@ -72,7 +72,7 @@ def test_overall_has_the_overview_three_bars_hours_by_person_and_leave(page):
 
 def test_overview_shows_the_sprint_as_a_strip_of_days_and_four_fact_tiles(page):
     open_bd(page, "overall"); t = page.locator(".term")
-    assert t.locator(".sph h3").inner_text() == "Sprint 24" and "9 Nov to 20 Nov" in t.locator(".sph span").inner_text() and "10 working days" in t.locator(".sph span").inner_text()
+    assert t.locator(".sph h3").inner_text() == "Sprint 24" and "9 – 20 Nov" in t.locator(".sph span").inner_text() and "10 working days" in t.locator(".sph span").inner_text()
     cells = t.locator(".sdc"); assert cells.count() == 10 and t.locator(".sdc.plan").count() == 2 and t.locator(".sdc.cap").count() == 8
     assert [" ".join(c.split()) for c in cells.all_inner_texts()][:3] == ["MON 9 Planning", "TUE 10 Planning", "WED 11 Day 3"] and t.locator(".sdc.now").count() == 1
     tiles = {" ".join(x.split()) for x in t.locator(".sfc").all_inner_texts()}
@@ -89,7 +89,7 @@ def test_two_widgets_show_the_sprint_day_and_the_capacity_day(page):
         a, b = sp.bounding_box(), cp.bounding_box(); assert abs(a["y"] - b["y"]) <= 1 and abs(a["height"] - b["height"]) <= 1 and abs(a["width"] - b["width"]) <= 2, "two equal widgets side by side"
         assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('#wsprint b')).fontSize)") >= 24, "big and highlighted"
     open_bd(page, "overall"); t = page.locator(".term").inner_text().lower()
-    assert "10 working days" in t and "days 1 to 2" in t and "9 nov" in t, "the rest of the facts sit below the two widgets"
+    assert "10 working days" in t and "days 1 to 2" in t and "9 – 20 nov" in t, "the rest of the facts sit below the two widgets"
     assert page.locator("#daywidgets").bounding_box()["y"] < page.locator(".term").bounding_box()["y"]
 
 
