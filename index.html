@@ -2071,6 +2071,68 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
   #v-backlog .bkm1{margin-left:20px}
   #v-backlog .bkt2 tr.bkrow{cursor:pointer}
 }
+/* QA round 1, fixer E (26 Dec 2026): phone cards, tile baselines, one accent on the card edge, Retrospectives alignment */
+@media (max-width:720px){
+  .fit tr.pcc{padding-left:18px}      /* the 3 px accent sits on the card's own edge, so the text starts 15 px clear of it (QA1-01) */
+  .cvt tr.pcc[data-kind]>td:first-child,.bkt2 tr.bkrow.pcc>td:first-child,.bkt2 tr.bktask.pcc>td:first-child{box-shadow:none!important;padding-left:0!important}
+  .cvt tr.pcc[data-kind="e"]{box-shadow:inset 3px 0 0 var(--epicInk)}.cvt tr.pcc[data-kind="s"]{box-shadow:inset 3px 0 0 var(--storyInk)}.cvt tr.pcc[data-kind="t"]{box-shadow:inset 3px 0 0 var(--taskInk)}
+  .bkt2 tr.bkrow.pcc{box-shadow:inset 3px 0 0 var(--storyInk)}.bkt2 tr.bktask.pcc{box-shadow:inset 3px 0 0 var(--taskInk)}
+  .cvt tr.pcc td[data-l=Title]{justify-content:flex-start;text-align:left!important}.cvt tr.pcc td[data-l=Title] .v{margin-left:0;text-align:left}      /* QA1-02 */
+  .pplstats .stat .fl{display:block;height:2.7em;line-height:1.35}.pplstats .stat .fl .ibtn{vertical-align:top;margin-top:-2px}      /* QA1-05: two label lines reserved, so the numbers in one row share a baseline */
+  #v-backlog .bkt2 .bkchev{display:none}      /* QA1-06: one chevron per card, the card's own */
+  #v-backlog .bkt2 .bkep,#v-backlog .bkt2 .bkwhy{margin-left:0}
+  #v-backlog .bkt2 .bkm1{margin-left:0}
+  #v-backlog .bkt2 tr.bkrow td .bst:not(.pl):not(.bkne):not([class*=" tn-"]){border-color:var(--lineStrong)}      /* the grey Backlog chip gets a visible edge, so its box ends where the numbers end */
+}
+@media (min-width:721px){      /* QA1-16: the accent is a bar drawn over the row hairline, so the hairline never notches it */
+  .cvt tr[data-kind]>td:first-child,.bkt2 tr.bkrow>td:first-child,.bkt2 tr.bktask>td:first-child{box-shadow:none!important;position:relative}
+  .cvt tr[data-kind]>td:first-child::before,.bkt2 tr.bkrow>td:first-child::before,.bkt2 tr.bktask>td:first-child::before{content:"";position:absolute;left:0;top:0;bottom:-1px;width:3px;background:var(--accent,transparent);pointer-events:none}
+  .cvt tr[data-kind="e"],.cvt tr[data-kind="e"]:hover{--accent:var(--epicInk)}.cvt tr[data-kind="s"],.cvt tr[data-kind="s"]:hover{--accent:var(--storyInk)}.cvt tr[data-kind="t"],.cvt tr[data-kind="t"]:hover{--accent:var(--taskInk)}
+  .bkt2 tr.bkrow{--accent:var(--storyInk)}.bkt2 tr.bktask{--accent:var(--taskInk)}
+}
+@media (max-width:720px){      /* phone sweep: captions wrap instead of cutting, strip facts stay inside their tile, the leave control keeps three equal segments */
+  .dwc em{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+  .sfc{min-width:0;overflow:hidden}.sfc .fl{display:block;white-space:normal;overflow-wrap:anywhere;letter-spacing:.04em}.sfc b{white-space:normal;overflow-wrap:anywhere;font-size:20px;line-height:1.15}
+  .seg.lvseg button{flex:1 1 auto;white-space:nowrap;font-size:13px;padding-left:6px;padding-right:6px}
+}
+.rtname .rtmsg{align-self:flex-end;display:flex;align-items:center;min-height:40px}      /* QA1-09: the helper text shares the select's centre line */
+@media (max-width:720px){.rtname .rtmsg{min-height:44px}}
+/* ---------- QA round 1, fixer F (26 Dec 2026, desktop visuals) ---------- */
+/* QA1-03: the four Burndown widget tiles use the same flat tile as every other page (1 px border all round, no coloured left edge, no shadow) */
+.dwc,.dwc.cp,.dwc.sp,.dwc.tl,.dwc.su{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:none}
+/* QA1-04: a header label starts exactly where the cell text under it starts (th and td share one left padding in every heading-bar table) */
+@media (min-width:1251px){#tlog th,.lvg th,.leavecap th{padding-left:10px}}
+@media (min-width:721px){.fit.cvt th:first-child{padding-left:14px}.fit.cvt th:not(:first-child){padding-left:10px}}
+/* QA1-07: the hover card tables keep the same inner edge on the right as on the left */
+#gtip .mt th:last-child,#gtip .mt td:last-child,.tip .mt th:last-child,.tip .mt td:last-child{padding-right:8px}
+/* QA1-08: the drawer is focused as a container (no ring on a heading); the link uses the app colour */
+.drawer:focus,.drawer:focus-visible{outline:none}.drawer a.link,.drawer a.link:visited{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+/* QA1-12: the team calendar always scrolls inside its own frame (nothing is cut), and the columns shrink on a laptop so it fits at 1024 */
+.tmwrap{overflow:auto;scrollbar-width:thin}
+@media (max-width:1250px){.tmwrap{--nw:116px;--sw:84px}.tlin{min-width:calc(var(--nw) + var(--sw) + var(--dim,31) * 14px)}.tmd b{min-width:0;padding:0 1px;font-size:11px}.tmd i{font-size:0}.tmd i::first-letter{font-size:10px}.tmn{gap:8px;padding:0 8px 0 10px}.tmn::before{width:24px;height:24px}.tmsum,.tmft,.tmcap{padding:0 10px}}
+/* QA1-24: the Filter badge shows only when a filter is applied */
+.cvfn[hidden]{display:none!important}
+/* QA1-10: Map cards use the strong ink of their level on a clear tint, a visible 1 px edge and a solid avatar chip, in both themes */
+.card.epic{border-color:color-mix(in srgb,var(--epicInk) 38%,var(--epic));background:color-mix(in srgb,var(--epicInk) 7%,var(--bg))}
+.card.story{border-color:color-mix(in srgb,var(--storyInk) 38%,var(--story));background:color-mix(in srgb,var(--storyInk) 7%,var(--bg))}
+.card .k,.card.story .ksp{opacity:1}.card .av{background:color-mix(in srgb,currentColor 18%,var(--bg));color:currentColor}
+/* QA1-11: funnel discs are flat with a thin lighter top and a 1 px edge, one solid fill per level (committed light blue, started mid blue, closed green), no gradients, the same in both themes */
+:root{--fn0:#bcd3f7;--fn0e:#3f72c8;--fn1:#5b8fe0;--fn1e:#2f62b8;--fn2:#35a173;--fn2e:#17714a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fn0:#a9c7ff;--fn0e:#d2e2ff;--fn1:#5b8fe0;--fn1e:#9dbcf2;--fn2:#3fae7c;--fn2e:#8fdcb8}}
+:root[data-theme="dark"]{--fn0:#a9c7ff;--fn0e:#d2e2ff;--fn1:#5b8fe0;--fn1e:#9dbcf2;--fn2:#3fae7c;--fn2e:#8fdcb8}
+.fdisc{filter:none}.fdisc .fsh{display:none}
+.fdisc.fd0{--fc:var(--fn0);--fe:var(--fn0e)}.fdisc.fd1{--fc:var(--fn1);--fe:var(--fn1e)}.fdisc.fd2{--fc:var(--fn2);--fe:var(--fn2e)}
+.fdisc .fs{fill:var(--fc);stroke:var(--fe);stroke-width:1}.fdisc .ft{fill:color-mix(in srgb,var(--fc) 62%,#fff);stroke:var(--fe);stroke-width:1}
+.fdisc.on .fs,.fdisc.on .ft{stroke-width:2}.fdisc:hover .fs{filter:none}.fdisc:hover .ft{stroke:var(--fe);stroke-width:2}
+.fnli .fnk{width:12px;height:12px;border-radius:4px;box-sizing:border-box}
+.fnli .fk0{background:var(--fn0);border:1px solid var(--fn0e)}.fnli .fk1{background:var(--fn1);border:1px solid var(--fn1e)}.fnli .fk2{background:var(--fn2);border:1px solid var(--fn2e)}
+/* QA1-18: the four Pull log hero cards keep one-line titles and a quiet accent strip inside the card (no taper at the rounded corners) */
+.sched3 .stat{border-top:1px solid var(--line)!important;position:relative}.sched3 .s2{border-top-color:transparent!important}
+.sched3 .stat::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:var(--sa,var(--lineStrong))}
+.sched3 .s2::before{display:none}.sched3 .s3{--sa:var(--green)}.sched3 .s4{--sa:var(--faint)}
+@media (min-width:721px){.sched3 .stat b{font-size:20px;line-height:1.25}}
+/* QA1-19: calendar days are solid hairline cells (no dashed borders), weekends a quiet tint */
+.lvd:disabled,.lvd.on,.lvd.oth{border-style:solid}.lvd.we,.lvd.we:disabled{background:color-mix(in srgb,var(--wkBg) 55%,var(--bg))}
 </style>
 
 <script>
@@ -2149,7 +2211,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
       <div class="dd"><button class="ctl" id="ddbtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="ddlab">Sprint</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4.5 6 8l4-3.5"/></svg></button>
         <div class="ddpop" id="ddpop" hidden><input class="ddsearch" id="ddsearch" placeholder="Search sprint" aria-label="Search sprint" autocomplete="off"><div class="ddlist" id="ddlist"></div><div class="ddact" id="ddact"><button type="button" data-q="all">Select all</button><button type="button" data-q="none">Clear</button></div></div></div></div>
     <div class="field" id="fasof" hidden><span class="fl">As of<button class="ibtn" id="asinfo" type="button" data-tip="Time of the latest Jira pull, not the current time." aria-label="What does As of mean?">i</button></span><div class="ctl ro" id="asof" role="status" aria-label="Time of the latest Jira pull">Loading</div></div>
-    <div class="legend" id="legend"><span><i style="background:var(--epicInk)"></i>Epic</span><span><i style="background:var(--storyInk)"></i>User story</span><span><i style="background:var(--taskInk)"></i>Task, opens inside a user story</span></div>
+    <div class="legend" id="legend"><span><i style="background:var(--epicInk)"></i>Epic</span><span><i style="background:var(--storyInk)"></i>User story</span></div>
   </div>
   <div class="loaderr" id="loaderr" role="alert" hidden><b>Could not load the dashboard data</b><p>Check your connection, then press Refresh or reload the page.</p><p class="hint">If it keeps happening, the latest scheduled update may have failed. The Pull log shows every update.</p></div>
   <div class="datawarn" id="datawarn" role="alert" hidden></div>
@@ -2195,7 +2257,7 @@ const J = k => 'https://canaryai.atlassian.net/browse/' + k;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pageTitle = (name, extra) => `<h2 class="pgtitle">${name}${extra || ''}</h2>`;      /* D16 and PH-23 (24 Dec 2026): one title component on every page, no coloured dots */
-const f1 = v => (Math.round(v * 10) / 10).toString();
+const f1 = v => { const r = Math.round(v * 10) / 10; return Math.abs(r) >= 1000 ? r.toLocaleString('en-US', { maximumFractionDigits: 1 }) : r.toString(); };      /* thousands separator from 1,000 h (QA1-11) */
 const cst = d => d > 0.05 ? 'more work than time' : d < -0.05 ? 'time to spare' : 'at capacity';      /* PH-25: plain words, not over and under */
 const sg = d => d > 0.05 ? '+' + f1(d) : d < -0.05 ? '−' + f1(-d) : '0';
 const ini = n => n && n !== 'Unassigned' ? n.slice(0, 2).toUpperCase() : '–';
@@ -2597,8 +2659,9 @@ function renderCap() {
   const names = capPeople(selOne, by);
   const lgOf = n => { const p = ((BD[selOne] || {}).people || {})[n]; return p && p.logs ? Object.values(p.logs).reduce((a, h) => a + (+h || 0), 0) : 0; };      /* 26 Dec 2026: time logged so far, the sum Burndown shows as Logged */
   const rows = names.map(n => { const lv = leaveInSprint(n, selOne); return { n, h: by[n] || 0, lv, cap: Math.max(0, CAP - lv), lg: lgOf(n) }; });
+  const unH = (by.null || 0) + (by.undefined || 0) + (by[''] || 0); if (rows.length && unH > .05) rows.push({ n: 'Unassigned', h: unH, lv: 0, cap: 0, lg: 0 });      /* QA1-06: work with no assignee stays in the totals as its own row, with no capacity */
   if (!rows.length) { $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="empty">No estimated team work recorded for ${esc(spName(selOne))}.</div>`; return; }
-  const lost = Object.entries(by).filter(([n, h]) => !names.includes(n) && h > .05).map(([n, h]) => ({ n: n === 'null' || n === 'undefined' || n === '' ? 'no assignee' : n, h }));      // estimated work that belongs to nobody in the table
+  const lost = Object.entries(by).filter(([n, h]) => !names.includes(n) && !['null', 'undefined', ''].includes(n) && h > .05).map(([n, h]) => ({ n: n === 'null' || n === 'undefined' || n === '' ? 'no assignee' : n, h }));      // estimated work that belongs to nobody in the table
   MATH.cap = { sp: selOne, rows, cnt, noE, nst, wdn: BD[selOne] && BD[selOne].win ? workDays(BD[selOne].win).length : 0 };      // the numbers the math panels explain
   const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => Math.max(r.h, r.lg))) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
   const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(W < 560 ? 22 : 26, gw * .22);
@@ -2889,10 +2952,11 @@ function funnelData(sp) {
   const c = Math.max(committed, 0), cl = Math.min(done, c), stt = Math.min(Math.max(started, cl), c);
   return { c, stt, cl, stories: sts.length, sd: sts.filter(s => STORY_CLOSED.includes(s.s)).length, soFar: !!(sc && sc.soFar) };
 }
+const pct1 = v => v >= 100 ? '100' : String(Math.min(99.9, Math.round(v * 10) / 10));      /* one rounding rule for every percentage: one decimal below 100, 100 only when equal (QA1-09) */
 function funnelPanel(sp) {
   const f = funnelData(sp); if (!f.c) return '';
-  const pc = (a, b) => b ? (a === b ? '100%' : a === 0 ? '0%' : a / b * 100 < 1 ? '<1%' : Math.round(a / b * 100) + '%') : '–';
-  const items = [{ t: 'Committed', v: f.c, s: 'Every task in the sprint at its end' }, { t: 'Started', v: f.stt, s: pc(f.stt, f.c) + ' of committed tasks are in progress or closed' }, { t: f.soFar ? 'Tasks closed so far' : 'Tasks closed', v: f.cl, s: pc(f.cl, f.c) + ' of committed tasks' + (f.c - f.cl ? ', ' + (f.c - f.cl) + ' still open' + (f.soFar ? '' : ', moving to the backlog') : ', none left open') }];
+  const pc = (a, b) => b ? (a === b ? '100%' : a === 0 ? '0%' : a / b * 100 < 1 ? '<1%' : pct1(a / b * 100) + '%') : '–';
+  const items = [{ t: 'Committed', v: f.c, s: 'Committed at the sprint end: every task in the sprint when it ended, also tasks that moved out later (Scrum shows the tasks now in the sprint)' }, { t: 'Started', v: f.stt, s: pc(f.stt, f.c) + ' of committed tasks are in progress or closed' }, { t: f.soFar ? 'Tasks closed so far' : 'Tasks closed', v: f.cl, s: pc(f.cl, f.c) + ' of committed tasks' + (f.c - f.cl ? ', ' + (f.c - f.cl) + ' still open' + (f.soFar ? '' : ', moving to the backlog') : ', none left open') }];
   const rows = [f.c, f.stt, f.cl]; const mx = Math.max(f.c, 1), mn = Math.min(...rows.filter(v => v > 0).concat([mx])) / mx, k = mn < .002 ? .3 : mn < .03 ? .5 : 1;
   const rx = rows.map(v => v === 0 ? 40 : Math.max(44, 168 * Math.pow(v / mx, k)));
   /* 26 Dec 2026 (Chetan): the discs never touch. Each disc sits a fixed gap below the lowest point of the one above (its side plus its bottom curve), so no curve ever runs into the next disc. */
@@ -2915,7 +2979,7 @@ document.addEventListener('click', e => { const g = e.target.closest && e.target
 document.addEventListener('focusin', e => { const g = e.target.closest && e.target.closest('#sfun .fdisc, #sfun .fnli'); if (g) funnelShow(+g.dataset.fi); });
 document.addEventListener('pointerout', e => { const s = e.target.closest && e.target.closest('#sfun .fnsvg, #sfun .fnleg'); if (s && e.pointerType !== 'touch' && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#sfun .fdisc, #sfun .fnli'))) funnelShow(-1); });
 function dayWidgets(sd, wd, plan, ad, s) {
-  const sc = succOf(s), nT = sc ? sc.nT : 0, nC = sc ? sc.nC : 0, rate = nT ? nC / nT : 0, pct = nT ? Math.round(rate * 1000) / 10 : 0;
+  const sc = succOf(s), nT = sc ? sc.nT : 0, nC = sc ? sc.nC : 0, rate = nT ? nC / nT : 0, pct = nT ? (nC >= nT ? 100 : Math.min(99.9, Math.round(rate * 1000) / 10)) : 0;
   const sdn = sd.filter(d => d <= ad).length, cdn = wd.filter(d => d <= ad).length, over = ad > sd[sd.length - 1], nm = wd.length, d1 = sd[Math.max(0, Math.min(sd.length, sdn) - 1)];
   const sprintBig = !sdn ? 'Not started' : over ? 'Complete' : String(sdn), capBig = !sdn ? 'Not started' : over ? 'Complete' : !cdn ? 'Planning' : String(cdn);
   const sprintSub = !sdn ? '' : over ? '10 of 10' : dayName(d1) + ' ' + fmtD(d1), capSub = !sdn ? '' : over ? nm + ' of ' + nm : !cdn ? 'Sprint Planning, no capacity' : dayName(wd[cdn - 1]) + ' ' + fmtD(wd[cdn - 1]);
@@ -3034,7 +3098,7 @@ function renderBd() {
   } else {
     const sel = bdWho === 'Team' ? rs : rs.filter(r => r.name === bdWho), n = sel.length, nm = bdWho === 'Team' ? 'Everyone' : bdWho;
     const tasks = (s.tasks || []).filter(t => !t.y && (bdWho === 'Team' || t.a === bdWho)), stories = (s.stories || []).filter(t => bdWho === 'Team' || t.a === bdWho), epics = (s.epics || []).filter(t => bdWho === 'Team' || t.a === bdWho);
-    const sum = k => sel.reduce((a, r) => a + r[k], 0), tot_ = n > 1;
+    const sum = k => { const ex = sel.reduce((a, r) => a + r[k], 0), pr = sel.reduce((a, r) => a + Math.round(r[k] * 10) / 10, 0); return Math.abs(pr - ex) > .051 ? Math.round(pr * 10) / 10 : ex; }, tot_ = n > 1;      /* QA1-12: when the printed rows would not add up to the printed Everyone row (tiny hours), the row shows the sum of the printed rows */
     MATH.bd = { sp: selOne, rs, sel, wd, at, ad, late, s };      // the numbers the math panels explain
     const vcell = r => `<span class="tag ${r.vc}">${r.vd}</span><small class="vsm">${r.vd === 'Completed' ? 'No work left' : r.capP <= .05 && r.vd === 'Not achievable' ? 'No capacity left' : r.zeroOpen ? r.openN + (r.openN === 1 ? ' task' : ' tasks') + ' open, all logged' : r.vd === 'No work planned' ? 'No estimate' : r.gap > .05 ? 'Short by ' + f1(r.gap) + ' h' : f1(-r.gap) + ' h to spare'}</small>`;      /* D11: one phrase, "h to spare", as on the bars */
     const one1 = n === 1 ? sel[0] : null;
@@ -3045,7 +3109,7 @@ function renderBd() {
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Can the work be finished?</h3><span class="mhint">Open a row to see the math</span></div><table class="fit" id="tplan"><thead><tr><th>Name</th><th>${lab('Capacity (h)', 'capcol')}</th><th>Original estimate (h)</th><th>${lab('Remaining estimate (h)', 'remcol')}</th><th>${lab('Time left in the sprint (h)', 'left')}</th><th>${lab('Verdict', 'verdict')}</th></tr></thead><tbody>
     ${sel.map(r => `${mrowOpen('bd', r.name, `<b>${esc(r.name)}</b>`)}${cl('Capacity (h)', 'capcol', f1(r.capP))}${cl('Original estimate (h)', '', f1(r.E))}${cl('Remaining estimate (h)', 'remcol', f1(r.remain))}${cl('Time left in the sprint (h)', 'left', f1(r.left))}${cl('Verdict', 'verdict', vcell(r), 'vd')}${mrowClose('bd', r.name, 6)}`).join('')}
     ${tot_ ? `${mrowOpen('bd', 'Everyone', 'Everyone', 'tot')}${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remcol', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const sh = shortOf(sel), g = sh.reduce((a, r) => a + r.gap, 0); return late ? '' : `<span class="tag ${sh.length ? 'bad' : 'ok'}">${sh.length ? 'Not achievable' : 'Achievable'}</span><small class="vsm">${sh.length ? (sh.length === 1 ? '1 person' : sh.length + ' people') + ' short by ' + f1(g) + ' h' : f1(sum('left') - sum('remain')) + ' h to spare'}</small>`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table></div>
-    <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Logging pace</h3></div><table class="fit" id="tlog"><thead><tr><th>Name</th><th>Logged (h)</th><th>${lab('Over estimate (h)', 'over')}</th><th>${lab('Pace target by now (h)', 'expected')}</th><th>${lab('Pace gap (h)', 'missing')}</th><th>${lab('Leave (h)', 'leave')}</th><th>${lab('Flag', 'flag')}</th></tr></thead><tbody>
+    <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Logging pace</h3></div><table class="fit" id="tlog"><thead><tr><th>Name</th><th>${lab('Logged (h)', 'logcol')}</th><th>${lab('Over estimate (h)', 'over')}</th><th>${lab('Pace target by now (h)', 'expected')}</th><th>${lab('Pace gap (h)', 'missing')}</th><th>${lab('Leave (h)', 'leave')}</th><th>${lab('Flag', 'flag')}</th></tr></thead><tbody>
     ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Logged (h)', '', f1(r.logged) + (r.moved > .05 ? `<small class="vsm">incl. ${f1(r.moved)} h on tickets that moved on</small>` : ''))}${cl('Over estimate (h)', 'over', r.over > .05 ? f1(r.over) : '0')}${cl('Pace target by now (h)', 'expected', f1(r.exp))}${cl('Pace gap (h)', 'missing', r.miss > .05 ? f1(r.miss) : '0', r.cl)}${cl('Leave (h)', 'leave', r.leaveH > .05 ? f1(r.leaveH) : '0')}${cl('Flag', 'flag', `<span class="tag ${r.cl === 'ok' && r.st === 'Not started' ? 'nil' : r.cl}">${esc(r.st)}</span>`, 'fg')}</tr>`).join('')}
     ${tot_ ? `<tr class="tot"><td>Everyone</td>${cl('Logged (h)', '', f1(sum('logged')))}${cl('Over estimate (h)', 'over', f1(sum('over')))}${cl('Pace target by now (h)', 'expected', f1(sum('exp')))}${cl('Pace gap (h)', 'missing', f1(sum('miss')))}${cl('Leave (h)', 'leave', f1(sum('leaveH')))}<td></td></tr>` : ''}</tbody></table></div>${leavePanel(sel)}`;
   }
@@ -3293,7 +3357,7 @@ function scTiles(eps, sts, flat, hours, capH, lvH, pc, cap) {
 
   const open = k => `<div class="stat"><span class="fl">${lab(lv[k].name + ' open', k + 'O')}</span><b>${lv[k].n - lv[k].c}</b></div>`;
   const est = cap.inCap
-    ? `<div class="stat"><span class="fl">${lab('Original estimate', 'scEst')}</span><b>${eh}</b><small>of ${f1(capH)} h capacity${lvH > 0 ? ' after leave' : ''}</small>${cap.outside > .05 ? `<small>+ ${f1(cap.outside)} h not counted in team capacity</small>` : ''}<div class="pplbar"><i class="${pc > 100.05 ? 'over' : ''}" style="width:${Math.min(100, pc)}%"></i></div></div>`
+    ? `<div class="stat"><span class="fl">${lab('Original estimate', 'scEst')}</span><b>${eh}</b><small>${BD[selOne] && BD[selOne].win ? `of ${f1(capH)} h capacity${lvH > 0 ? ' after leave' : ''}` : 'capacity: – (capacity needs sprint dates)'}</small>${cap.outside > .05 ? `<small>+ ${f1(cap.outside)} h not counted in team capacity</small>` : ''}<div class="pplbar"><i class="${pc > 100.05 ? 'over' : ''}" style="width:${Math.min(100, pc)}%"></i></div></div>`
     : `<div class="stat"><span class="fl">${lab('Original estimate', 'scEst')}</span><b>${f1(hours)} h</b><small>not counted in team capacity</small></div>`;
   const one = { epic: 'scEpic', story: 'scStory', task: 'scTask' }[pplView];
   if (one) return `<div class="pplstats c3">${tile(one, lv[one].name)}${open(one)}${est}</div>${panel()}`;
@@ -3362,7 +3426,7 @@ const BM_KIND = { silent_move: 'Silent move', reparented: 'Re-parented', missing
 function boardCheck() {      /* 25 Dec 2026 (Chetan): no comparison with an earlier pull. The list is read from Jira's own change log at the moment of the pull; this strip says what that read found. */
   if (!BK || !Array.isArray(BK.items)) return '';
   const moved = BK.items.reduce((a, i) => a + (i.tasks || []).filter(t => t && t.mv).length, 0), ms = Date.parse(BK.asOf);
-  return `<div class="bchk" id="bchk"><div class="bch"><span>Work that left a sprint unfinished, with open work still to do.</span>${moved ? `<span>${moved} ${moved === 1 ? 'task was' : 'tasks were'} moved in from another story</span>` : ''}${isFinite(ms) ? `<span>Updated ${esc(tfmt(ms))}</span>` : ''}</div></div>`;
+  return `<div class="bchk" id="bchk"><div class="bch"><span>Work that left a sprint unfinished, with open work still to do.</span>${moved ? `<span>${moved} ${moved === 1 ? 'task was' : 'tasks were'} moved in from another story</span>` : ''}${isFinite(ms) ? `<span>Updated ${esc(repD(new Date(ms + 5.5 * 3600e3).toISOString()) + ', ' + tfmt(ms).split(', ')[1])}</span>` : ''}</div></div>`;
 }
 const NOTE_URL = /github\.io$/.test(location.hostname) ? 'https://sprint-dashboard-umber.vercel.app/api/backlog-note' : '/api/backlog-note';
 let bkEdit = '', bkNoteBusy = false, bkNoteMsg = '', bkDraft = null;      // the story whose reason is being written, whether a save is running, a message for the editor
@@ -3388,10 +3452,10 @@ let bkSprint = 'All', bkWho = 'Everyone', bkWhere = 'All', bkOpen = new Set(), b
 const bkIdea = i => !i.nt && !(i.eo > 0);                 // no open tasks and no estimate: listed last in its group
 const bkWhy = i => { const n = BKN[i.k] || {}; return n['S' + i.left] || ''; };
 /* F04 (24 Dec 2026): every row says why it is here. The recorded reason for the sprint it left; otherwise a factual line from Jira and a quiet "Reason not recorded" tag */
-const bkAuto = i => i.leftOn ? 'Moved out on ' + fmtD(String(i.leftOn).slice(0, 10)) + '.' : '';      /* the group heading already names the sprint, so the row says only what is new (the date) */
-const bkReason = (i, hl) => { const w = bkWhy(i); return w ? `<span class="bkwhy">${hl(w)}</span>` : `<span class="bkwhy auto">${bkAuto(i) ? hl(bkAuto(i)) + ' ' : ''}<span class="bknr">Reason not recorded</span></span>`; };
+const bkAuto = i => i.leftOn ? 'Moved out on ' + repD(String(i.leftOn)) : '';      /* the group heading already names the sprint, so the row says only what is new (the date) */
+const bkReason = (i, hl) => { const w = bkWhy(i); return w ? `<span class="bkwhy">${hl(w)}</span>` : `<span class="bkwhy auto">${bkAuto(i) ? hl(bkAuto(i)) + ' · ' : ''}<span class="bknr">Reason not recorded</span></span>`; };
 const bkPeople = i => { const o = Object.create(null); (i.tasks.length ? i.tasks : [{ a: i.a, r: i.rem }]).forEach(t => { const a = t.a || i.a || 'Unassigned'; o[a] = (o[a] || 0) + (t.r || 0); }); return o; };
-const repD = iso => { if (!iso) return '–'; const d = new Date(dUTC(iso.slice(0, 10))); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+const repD = iso => { if (!iso) return '–'; const s = iso.slice(0, 10), y = +s.slice(0, 4); return dayName(s) + ' ' + fmtD(s) + (y === 2026 ? '' : ' ' + y); };      /* one date format for running text and tables: Thu 17 Dec, with the year only when it is not 2026 (QA1-15) */
 const stTone = st => { const u = String(st || '').toUpperCase(); return /^(IN PROGRESS|CODE_REVIEW|ACTIVE|REOPENED)$/.test(u) ? 'tn-prog' : /^(IN TESTING|TECHNICAL REVIEW|IN DOCUMENTATION)$/.test(u) ? 'tn-rev' : /ON-HOLD|ON HOLD|BLOCKED/.test(u) ? 'tn-hold' : /^(DONE|FIXED|DEPLOYED TO (TEST|UAT|PROD)|INVALID|DEFERRED)$/.test(u) ? 'tn-done' : 'tn-plan'; };      /* status chip tone by stage: planned grey, working blue, testing and review violet, on hold amber, closed green */
 function renderBacklog(onlyResults) {
   const box = $('#v-backlog');
@@ -4040,7 +4104,7 @@ function openItem(kind, key) {
   const was = dr.classList.contains('on'); if (!was) drOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
   if (!was) ovlPush('d');      /* Back closes the panel (PH-04) */
   dr.innerHTML = h; dr.inert = false; dr.setAttribute('aria-labelledby', 'drtitle'); dr.classList.add('on'); scrim.classList.add('on'); document.body.classList.add('dlock'); dr.scrollTop = 0;
-  const x = dr.querySelector('#drtitle'); if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); }      // focus moves into the panel (to its title, so the Enter that opened it cannot press Close), and Tab never walks the page behind it
+  dr.tabIndex = -1; dr.focus({ preventScroll: true });      // QA1-08: focus moves into the panel container (a heading is not interactive and must not draw a ring); so the Enter that opened it cannot press Close), and Tab never walks the page behind it
 }
 /* 27 Dec 2026: the ticket panel for a Backlog story that is not on the Scrum map (no sprint now, or an older sprint). Built from the backlog row; tasks that are on the map open as usual, the others link to Jira. */
 function openBk(key) {
@@ -4055,7 +4119,7 @@ function openBk(key) {
   const was = dr.classList.contains('on'); if (!was) drOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
   if (!was) ovlPush('d');
   dr.innerHTML = h; dr.inert = false; dr.setAttribute('aria-labelledby', 'drtitle'); dr.classList.add('on'); scrim.classList.add('on'); document.body.classList.add('dlock'); dr.scrollTop = 0;
-  const x = dr.querySelector('#drtitle'); if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); }
+  dr.tabIndex = -1; dr.focus({ preventScroll: true });
 }
 const closeD = (back, keepHist) => { const was = dr.classList.contains('on'); if (was && !keepHist) ovlPop(); document.body.classList.remove('dlock'); dr.classList.remove('on'); scrim.classList.remove('on'); dr.inert = true; stack = [];      // inert: the closed panel sits off screen and must leave the Tab order
   const o = drOpener; drOpener = null; if (was && back && o && o.isConnected) try { o.focus({ preventScroll: true }); } catch (e) {} };
@@ -4156,6 +4220,7 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   drsp: { h: 'Story points', p: 'The points of every user story under this epic in every sprint, added up.', rows: [['blue', 'Formula', '(points of each user story) added up']], math: [{ h: 'Example', rows: [['Story A', '3'], ['Story B', '5'], ['Epic total', '(3) + (5) = 8']] }] },
   bkin: { h: 'Already in a sprint', p: 'Stories that left a sprint unfinished and have since been put into the current or a coming sprint. The rest are still in the backlog.', rows: [['blue', 'Formula', '(stories listed) − (stories with no sprint) = stories already in a sprint']], math: [{ h: 'Example', rows: [['Stories listed', '16'], ['Stories with no sprint', '13'], ['Already in a sprint', '(16) − (13) = 3']] }] },
   late: { h: 'Logged after the sprint ended', p: 'Time logged on a ticket of this sprint after its last working day. The day is the day the work was logged for.', rows: [['ok', 'Yes', 'Counted for this sprint: time belongs to the sprint its ticket is in, also after Jira closes the sprint'], ['nil', 'Not listed', 'Hours logged after the ticket moved to a later sprint count in that later sprint']] },
+  logcol: { h: 'Logged (h)', p: 'All hours logged by the person on this sprint\'s tickets. It also counts hours logged on tickets that later moved to another sprint (shown as "incl. N h on tickets that moved on"). The Time logging page counts only the tickets now in this sprint, so its total can be lower.', rows: [['blue', 'Formula', '(hours on tickets now in the sprint) + (hours on tickets that moved on) = logged']], math: [{ h: 'Example', rows: [['On tickets in the sprint', '30 h'], ['On tickets that moved on', '6 h'], ['Logged', '(30 h) + (6 h) = 36 h']] }] },
   remcol: { h: 'Remaining estimate (h)', p: 'The work still to do: each task\'s original estimate minus the hours logged on it.', rows: [['blue', 'Formula', '(original estimate) − (logged), per task, never below 0']], math: [{ h: 'Example', rows: [['Task A', '(6 h) − (2 h) = 4 h'], ['Task B', '(3 h) − (5 h) = −2 h, counted as 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
   remaining: { h: 'Remaining estimate', p: 'Blue line: the work still left. Each past day shows the end of that day.', rows: [['', 'A past day', 'Work left at the end of that day, India time, counting every log dated up to that day'], ['', 'The last point', 'Now, as of the latest Jira pull'], ['', 'A late log', 'Logged later but dated earlier: it changes that earlier day'], ['blue', 'Formula', '(original estimate) − (logged), never below 0']], math: [{ h: 'Example', rows: [['Sub-task A', '(6 h) − (2 h) = 4 h'], ['Sub-task B', '(3 h) − (5 h) = −2 h, counted as 0 h'], ['Remaining', '(4 h) + (0 h) = 4 h']] }] },
   slot: { h: 'Pull status', mk: 'chip', rows: [['ok', 'Pulled', 'Ran, with the id of its GitHub run, or its Vercel pull id. The arrow beside a GitHub run opens it.'], ['bad', 'Failed', 'Could not read Jira'], ['warn', 'Missed', 'No pull within 3 hours'], ['up', 'Upcoming', 'Not yet'], ['nil', 'Not scheduled', 'Before 13 Nov'], ['unv', 'Unverified', 'A row with neither a GitHub run nor a Vercel pull id, so it cannot be proven'], ['sd', 'Stood down', 'Only the GitHub backup timer ran, and it found a pull already done']] },
@@ -4176,7 +4241,7 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   cvdnr: { h: 'Not required', p: 'The description says no technical document is needed. Press the card to list them.', rows: [['nil', 'Counts', 'Nothing was added later']] },
   cvdmiss: { h: 'No document', p: 'Nothing is attached or linked yet. Press the card to list them.', rows: [['bad', 'Counts', 'No file and no link on the ticket or its sub-tasks']] },
   cvtest: { h: 'Original estimate', p: 'The original estimate of the user stories listed below, in hours.', rows: [['blue', 'Formula', 'Sum of the original estimates of the sub-tasks of each user story']] },
-  cvtlog: { h: 'Logged', p: 'Hours logged on the user stories listed below, and their share of the original estimate.', rows: [['blue', 'Formula', '(logged) / (original estimate) x 100']], math: [{ h: 'Example', rows: [['Logged', '12 h'], ['Original estimate', '40 h'], ['Share', '(12) / (40) x 100 = 30%']] }] },
+  cvtlog: { h: 'Logged', p: 'Hours logged on the user stories listed below, and their share of the original estimate. Burndown also counts hours logged on tickets that later moved to another sprint, so its Logged total can be higher.', rows: [['blue', 'Formula', '(logged) / (original estimate) x 100']], math: [{ h: 'Example', rows: [['Logged', '12 h'], ['Original estimate', '40 h'], ['Share', '(12) / (40) x 100 = 30%']] }] },
   cvtnone: { h: 'Stories with no time logged', p: 'User stories that have an estimate but no hours logged. Press the card to list them.', rows: [['nil', 'Counts', 'Original estimate above 0 h and logged 0 h']] },
   cvtenone: { h: 'Epics with no time logged', p: 'Epics that have an estimate but no hours logged. Press the card to list them.', rows: [['nil', 'Counts', 'Original estimate above 0 h and logged 0 h']] },
   covtl: { h: 'Flag', p: 'How much of the original estimate has been logged.', rows: [['ok', 'Fully logged', 'Logged hours reach the estimate'], ['blue', 'Partly logged', 'Some time logged, less than the estimate'], ['nil', 'No time logged', 'Estimate exists and nothing is logged yet'], ['nil', 'No estimate', 'Nothing to compare with']] },
@@ -4237,9 +4302,9 @@ function jiraPop() {
 }
 // Colour appears in a legend only as the same tag or chip the page draws (Flag, Verdict, Pull status) or the same dot beside the time; every other row is a plain grey bullet. A marker appears only when the page really shows it: a coloured tag (Flag, Verdict), a chip with a dot (Pull status), or nothing.
 const mark = (mk, c, t) => mk === 'tag' && ['na', 'now'].includes(c) ? `<span class="swc dgc ${c}"></span><span class="swl">${esc(t)}</span>` : mk === 'tag' && ['ok', 'bad', 'warn', 'nil'].includes(c) ? `<span class="tag ${c}">${esc(t)}</span>` : mk === 'chip' ? `<span class="chip ${c === 'nil' ? 'na' : c}"><i></i>${esc(t)}</span>` : `<i class="bl"></i>${esc(t)}`;      // a plain grey bullet where colour would mean nothing
-TT.scEpic = { h: 'Epics closed', p: 'Epics that reached their closing status. With a person chosen, only epics assigned to that person count. Every other status counts as open.', groups: [['Closed in', EPIC_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog or In Progress'], ['blue', 'Formula', '(epics) − (closed) = open']], note: 'An epic can include deployments. They sit in its user stories.' };
+TT.scEpic = { h: 'Epics closed', p: 'Epics that reached their closing status. With a person chosen, only epics assigned to that person count. Every other status counts as open.', groups: [['Closed in', EPIC_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog or In Progress'], ['blue', 'Formula', '(epics) − (closed) = open']], note: 'An epic can include deployments. They sit in its user stories. Epics owned outside the India team are not counted here, nor on Story points, Time logging and Technical documents. The Map shows every epic, so its count can be higher.' };
 TT.scStory = { h: 'User stories closed', p: 'User stories that reached a closing status. With a person chosen, only user stories assigned to that person count. Every other status counts as open.', groups: [['Closed in', STORY_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog, In Progress, Technical Review or In Documentation'], ['blue', 'Formula', '(user stories) − (closed) = open']] };
-TT.scTask = { h: 'Tasks closed', p: 'Sub-tasks, plus user stories that have no sub-tasks (each counts as one task). Every other status counts as open.', groups: [['Sub-tasks closed in', TASK_CLOSED], ['A user story with no sub-tasks closed in', STORY_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog, In Progress, Technical Review or In Documentation'], ['blue', 'Formula', '(tasks) − (closed) = open']] };
+TT.scTask = { h: 'Tasks closed', p: 'Sub-tasks, plus user stories that have no sub-tasks (each counts as one task). Every other status counts as open. This is the tasks now in the sprint. Burndown Sprint success counts the tasks committed at the sprint end, also tasks that later moved out, so its total can differ.', groups: [['Sub-tasks closed in', TASK_CLOSED], ['A user story with no sub-tasks closed in', STORY_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog, In Progress, Technical Review or In Documentation'], ['blue', 'Formula', '(tasks) − (closed) = open']] };
 TT.scAll = { h: 'All levels closed', p: 'Epics, user stories and tasks added together. Each level uses its own closing statuses.', groups: [['Epics closed in', EPIC_CLOSED], ['User stories closed in', STORY_CLOSED], ['Tasks closed in', TASK_CLOSED]], rows: [['nil', 'Open', 'Any other status'], ['blue', 'Formula', '(epics closed) + (user stories closed) + (tasks closed)']] };
 // the Open tiles and the estimate tile have their own boxes (they used to reuse the Closed box)
 [['scEpic', 'Epics', 'epics'], ['scStory', 'User stories', 'user stories'], ['scTask', 'Tasks', 'tasks']].forEach(([k, n, l]) => { TT[k + 'O'] = { h: n + ' open', p: n + ' that have not reached a closing status. With a person chosen, only ' + (k === 'scTask' ? 'their tasks' : l + ' assigned to that person') + ' count.', rows: [['nil', 'Open', 'Any status that is not a closing status'], ['blue', 'Formula', '(' + l + ') − (closed) = open']] }; });
@@ -4467,7 +4532,7 @@ const CV_CFG = {
 const covChip = (t, c) => `<span class="cvc ${c}">${esc(t)}</span>`;
 function covRows(t) {
   const c0 = COV && COV.sprints && Object.hasOwn(COV.sprints, selOne) ? COV.sprints[selOne] : null; if (!c0 || typeof c0 !== 'object') return null;
-  const st0 = Array.isArray(c0.stories) ? c0.stories.filter(x => x && typeof x === 'object' && inTeam(x.a)) : [];
+  const st0 = (Array.isArray(c0.stories) ? c0.stories : []).concat(Array.isArray(c0.tasks) ? c0.tasks : []).filter(x => x && typeof x === 'object' && inTeam(x.a));      /* QA1-03 and QA1-08: a top-level Task or Bug (no epic, or a SUP ticket) is listed under Tasks, never dropped */
   const c = { stories: st0, epics: Array.isArray(c0.epics) ? c0.epics.filter(x => x && typeof x === 'object' && inTeam(x.a)) : [] };
   const q = covSt.q.toLowerCase().split(/\s+/).filter(Boolean), who = covSt.who, et = {}; c.epics.forEach(e => { et[e.k] = e.t; });
   const flt = r => (who === 'Everyone' || (r.a || 'Unassigned') === who) && (covSt.st === 'All' || r.s === covSt.st) && (covSt.lvl === 'All' || cvLvl(r) === covSt.lvl) && q.every(w => [r.k, r.t, r.a || 'Unassigned', r.s, r.ep || '', et[r.ep] || ''].join(' ').toLowerCase().includes(w));

@@ -1538,7 +1538,21 @@ def add_success(data=None):
     import importlib.util
     root = pathlib.Path(data) if data else DATA
     spec = importlib.util.spec_from_file_location("retro_pdf", pathlib.Path(__file__).resolve().parent / "retro_pdf.py"); rp = importlib.util.module_from_spec(spec); spec.loader.exec_module(rp)
+    warn = None
+    try:      # QA1-01: a saved 'missing' story counts only when Jira still has it (one batched search of the few keys); a failed check keeps the old behaviour and leaves a warning
+        pp = root / "retro_planned.json"
+        if pp.exists():
+            PL = json.loads(pp.read_text())
+            keys = rp.all_keys({"planned": PL})
+            if keys:
+                found = rp.live_found(keys, search)
+                gone = keys - found
+                if gone and not (found == set() and len(gone) == len(keys) and len(keys) > 3):      # an empty answer for many keys is a broken search, not a mass deletion
+                    rp.drop_keys({"planned": PL}, gone); pp.write_text(json.dumps(PL, indent=1, ensure_ascii=False) + "\n"); print("saved tickets Jira no longer has, dropped:", ", ".join(sorted(gone)))
+    except Exception as ex: warn = f"saved tickets were not checked against Jira: {ex}"; print("success: ", warn)
     succ = rp.success_all(root)
+    if warn:
+        for v in succ.values(): v["warning"] = warn
     path = root / "burndown.json"; bd = json.loads(path.read_text())
     for sp, v in bd.items():
         if isinstance(v, dict):

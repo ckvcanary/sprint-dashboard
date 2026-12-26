@@ -107,7 +107,7 @@ def test_backlog_board_check_states_what_this_pull_read_and_compares_nothing(ctx
           "tasks": [{"k": "PROD-2", "t": "T", "a": "Nikita", "s": "Backlog", "h": 2, "l": 0, "r": 2, "mv": {"from": "PROD-9", "on": "2026-12-20"}}, {"k": "PROD-3", "t": "T2", "a": "Nikita", "s": "Backlog", "h": 2, "l": 0, "r": 2}]}]}
     pg.evaluate("b => { BK = b; tab = 'backlog'; show(); }", bk)
     t = pg.inner_text("#bchk"); assert "left a sprint unfinished" in t and "1 task was moved in from another story" in t and "Updated" in t and "difference" not in t.lower() and "remembered" not in t.lower(), t
-    pg.evaluate("document.querySelector('[data-bko=\"PROD-1\"]').click()"); assert "Moved here from PROD-9 on 20 Dec 2026" in pg.inner_text("#v-backlog")
+    pg.evaluate("document.querySelector('[data-bko=\"PROD-1\"]').click()"); assert "Moved here from PROD-9 on Sun 20 Dec" in pg.inner_text("#v-backlog")
 
 
 def test_only_tiles_that_filter_the_list_have_a_hover_effect(cov):

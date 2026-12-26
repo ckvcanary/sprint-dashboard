@@ -54,7 +54,7 @@ def test_reported_column_shows_the_created_date(ctx_factory, mock):
     heads = [h.strip().lower() for h in pg.locator(".bkt2 thead th").first.locator("xpath=..").locator("th").all_inner_texts()]
     assert heads[:4] == ["ticket", "user story", "owner", "reported"], heads
     row = {c[0]: c for c in cells(pg, ".bkt2") if len(c) > 5}
-    assert row["PROD-8001"][3] == "16 Sep 2026" and row["PROD-8002"][3] == "–"      # no date in the data: a dash
+    assert row["PROD-8001"][3] == "Wed 16 Sep" and row["PROD-8002"][3] == "–"      # no date in the data: a dash
 
 
 def test_filters(ctx_factory, mock):
