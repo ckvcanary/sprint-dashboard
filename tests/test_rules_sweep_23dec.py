@@ -84,7 +84,7 @@ def test_r2_r3_how_page_shows_generated_retrospectives_and_limits(page):
 
 def test_r4_budget_box_and_guide_name_the_shared_budget(page):
     t = tips(page)["budget"]; assert "Up to 100 pulls in 24 hours" in t and "2,000 writes a month" in t and "same budget" not in t      # 24 Dec 2026: pulls no longer publish the site
-    g = page.evaluate("GUIDE.find(s => s.sel === '#rfbtn').x"); assert "Up to 95 a day." in g and "about 15 seconds" in g and len(g) <= 140
+    g = page.evaluate("GUIDE.find(s => s.sel === '#rfbtn').x"); assert "Up to 95 a day." in g and "about 30 seconds" in g and len(g) <= 140
 
 
 def test_r5_capacity_legend_and_boxes_say_planning_is_not_capacity(page):

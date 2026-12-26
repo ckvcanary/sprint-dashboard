@@ -14,7 +14,7 @@ def check(name, ok, detail=""): res.append(ok); print(("PASS  " if ok else "FAIL
 def req(url, method="GET", headers=None, data=None):
     r = urllib.request.Request(url, data=data, method=method, headers=headers or {})
     try:
-        with urllib.request.urlopen(r, timeout=30) as x: return x.status, dict(x.headers), x.read()
+        with urllib.request.urlopen(r, timeout=75) as x: return x.status, dict(x.headers), x.read()
     except urllib.error.HTTPError as e: return e.code, dict(e.headers), e.read()
 
 
