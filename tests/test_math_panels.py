@@ -131,9 +131,9 @@ def test_nikitas_forty_hours_are_explained_step_by_step(bd):
     """56 h capacity, 16 h of it already passed (Thu 17 and Fri 18 Dec), so 40 h are left: five days from Monday 21 to Friday 25"""
     row(bd, "Nikita").locator("td").first.click(); b = blocks_of(bd, "Nikita")
     assert b["capacity"]["lines"][0] == "(9 working days) × (8 h a day) = 72 h" and b["capacity"]["lines"][1] == "(72 h) − (16 h of leave) = 56 h"
-    assert b["capacity"]["chips"] == [["leave", "Leave taken off Mon 28 – Tue 29 Dec"]]
+    assert b["capacity"]["chips"] == [["leave", "Leave taken off Mon 28 Dec – Tue 29 Dec"]]
     assert b["left"]["lines"] == ["(56 h capacity) − (16 h already passed) = 40 h"]
-    assert b["left"]["chips"] == [["passed", "Passed Thu 17 – Fri 18 Dec"], ["left", "Left Mon 21 – Fri 25 Dec"]], "the two leave days (Mon 28 and Tue 29 Dec) carry no capacity, so they are not left"
+    assert b["left"]["chips"] == [["passed", "Passed Thu 17 Dec – Fri 18 Dec"], ["left", "Left Mon 21 Dec – Fri 25 Dec"]], "the two leave days (Mon 28 and Tue 29 Dec) carry no capacity, so they are not left"
     assert b["remaining"]["lines"] == ["(56 h) − (7.1 h logged against the estimates) = 48.9 h"]
     assert b["verdict"]["lines"] == ["(48.9 h remaining) − (40 h time left) = 8.9 h more than the time left"] and b["verdict"]["value"] == "Not achievable"
 
@@ -141,7 +141,7 @@ def test_nikitas_forty_hours_are_explained_step_by_step(bd):
 def test_part_days_and_leave_on_a_day_are_named_in_the_time_left_note(bd):
     row(bd, "Sumit").locator("td").first.click(); b = blocks_of(bd, "Sumit")
     assert b["capacity"]["lines"][1] == "(72 h) − (12 h of leave) = 60 h" and b["capacity"]["chips"] == [["leave", "Leave taken off Fri 18 Dec, Mon 21 Dec (4 h)"]]
-    assert b["left"]["chips"] == [["passed", "Passed Thu 17 Dec"], ["left", "Left Mon 21 Dec (4 h), Tue 22 – Tue 29 Dec"]]
+    assert b["left"]["chips"] == [["passed", "Passed Thu 17 Dec"], ["left", "Left Mon 21 Dec (4 h), Tue 22 Dec – Tue 29 Dec"]]
 
 
 def test_a_person_with_no_work_and_a_person_with_nothing_left(ctx_factory, mock):
@@ -295,8 +295,8 @@ def test_days_on_leave_are_grouped_into_one_row_per_period(ctx_factory, mock):
     rows, heads = grouped(pg, leave)
     assert [re.sub(r"\s*i$", "", h.lower().split("\n")[0]).strip() for h in heads] == ["person", "leave period", "days", "hours on leave", "counts toward capacity"]
     assert rows == [["Rushikesh", "Wed 16 Dec", "1", "8", "No, Sprint Planning day"],
-                    ["Sumit", "Fri 18 – Fri 25 Dec", "6", "48", "Yes"],
-                    ["Nikita", "Mon 28 – Tue 29 Dec", "2", "16", "Yes"],
+                    ["Sumit", "Fri 18 Dec – Fri 25 Dec", "6", "48", "Yes"],
+                    ["Nikita", "Mon 28 Dec – Tue 29 Dec", "2", "16", "Yes"],
                     ["Nikita", "Wed 30 Dec", "1", "8", "No, after the sprint"]], rows
 
 
@@ -306,7 +306,7 @@ def test_a_change_in_hours_starts_a_new_period_and_people_keep_their_rows_togeth
                       {"name": "Aditi", "date": "2026-12-22", "hours": 8}, {"name": "Sumit", "date": "2026-12-28", "hours": 8}]}
     rows, _ = grouped(pg, leave)
     assert [r[0] for r in rows] == ["Sumit", "Sumit", "Sumit", "Aditi"], "each person's periods sit together, people ordered by their first leave day"
-    assert [r[1] for r in rows] == ["Mon 21 – Tue 22 Dec", "Wed 23 – Thu 24 Dec", "Mon 28 Dec", "Tue 22 Dec"] and [r[2] for r in rows] == ["2", "2", "1", "1"]
+    assert [r[1] for r in rows] == ["Mon 21 Dec – Tue 22 Dec", "Wed 23 Dec – Thu 24 Dec", "Mon 28 Dec", "Tue 22 Dec"] and [r[2] for r in rows] == ["2", "2", "1", "1"]
     assert [r[3] for r in rows] == ["16", "8", "8", "8"]
 
 

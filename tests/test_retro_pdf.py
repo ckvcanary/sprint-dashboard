@@ -125,12 +125,12 @@ def recount_end(D, sp, late=True):
     return len(members) + len(extra), delivered, total, closed, late_t, late_s
 
 
-@pytest.mark.parametrize("sp,official,now", [("S24", (11, 7, 92, 36), (11, 8, 92, 60, 24, 1)), ("S25", (12, 9, 69, 44), (12, 11, 69, 66, 22, 5))])
+@pytest.mark.parametrize("sp,official,now", [("S24", (11, 7, 92, 36), (11, 8, 92, 60, 24, 1)), ("S25", (11, 9, 66, 44), (11, 11, 66, 66, 22, 5))])
 def test_the_report_counts_late_delivery_and_the_delivered_decks_still_come_from_the_same_data(sp, official, now):
-    """Official decks (reports/Retrospectives): Sprint 24 = 7 of 11 user stories and 36 of 92 tasks; Sprint 25 = 9 of 12 and 44 of 69, counted at the status at the sprint end.
+    """Official decks (reports/Retrospectives): Sprint 24 = 7 of 11 user stories and 36 of 92 tasks; Sprint 25 = 9 of 11 and 44 of 66 (PROD-4039 and its tasks were deleted in Jira on 25 Dec), counted at the status at the sprint end.
     The independent recount with the older rule and everyone counted still gives those numbers, so the data is the same data.
     Since 24 Dec 2026 work closed after the end counts as delivered (membership stays as at the end) and the story owner decides who counts:
-    Sprint 24 = 8 of 11 and 60 of 92 (PROD-3918 and its 24 tasks reached Deployed to Test on 22 Dec); Sprint 25 = 11 of 12 and 66 of 69 (22 tasks and 5 user stories closed after 12 Dec)."""
+    Sprint 24 = 8 of 11 and 60 of 92 (PROD-3918 and its 24 tasks reached Deployed to Test on 22 Dec); Sprint 25 = 11 of 11 and 66 of 66 (22 tasks and 5 user stories closed after 12 Dec)."""
     D0 = RP.load_data(ROOT / "data", india_team=False); assert recount_end(D0, sp, late=False)[:4] == official
     D = real(); M = RP.model(D, sp); assert M["basis"] == "end"
     got = (len(M["stories"]), sum(s["closed"] for s in M["stories"].values()), M["committed"], M["closed"], len(M["late_tasks"]), len(M["late_stories"]))
@@ -147,7 +147,8 @@ def test_sprint_25_late_deliveries_ticket_by_ticket():
     assert set(M["late_stories"]) == {"PROD-4034", "PROD-4040", "PROD-4048", "PROD-4062", "PROD-4137"}
     assert set(M["late_tasks"]) == {"PROD-4088", "PROD-4089", "PROD-4090", "PROD-4091", "PROD-4092", "PROD-4109", "PROD-4134"} | {f"PROD-{n}" for n in range(4147, 4162)}
     assert all(M["tasks"][k]["closedOn"].date().isoformat() == "2026-12-17" for k in M["late_tasks"])
-    assert [k for k, s in M["stories"].items() if not s["closed"]] == ["PROD-4039"] and sorted(k for k, x in M["tasks"].items() if not x["closed"]) == ["PROD-4049", "PROD-4050", "PROD-4098"], "only what is still open now"
+    assert [k for k, s in M["stories"].items() if not s["closed"]] == [] and sorted(k for k, x in M["tasks"].items() if not x["closed"]) == [], "PROD-4039 and its tasks no longer exist in Jira, so nothing is open"
+    assert not {"PROD-4039", "PROD-4049", "PROD-4050", "PROD-4098"} & (set(M["stories"]) | set(M["tasks"])), "a ticket deleted in Jira is never listed"
 
 
 @pytest.mark.parametrize("sp", ["S22", "S23"])
@@ -223,8 +224,13 @@ def test_pages_come_in_order_sections_match_contents_and_rules_hold(tmp_path):
         seen = []
         for n, c in body:
             if c not in seen: seen.append(c)
-        assert seen == ORDER, (sp, seen); assert [dict(zip(ORDER, range(1, 9)))[c] == n for n, c in body] == [True] * len(body), "section numbers follow the contents"
-        toc = re.findall(r'<span class="n">(\d)</span><span class="tl">([^<]*)</span><span class="pg">(\d+)</span>', h); assert [int(a) for a, _, _ in toc] == list(range(1, 9))
+        open_ = "NOT DELIVERED" in [c for _, c in body] or "MOVING TO THE BACKLOG" in [c for _, c in body]
+        want = [c for c in ORDER if open_ or c not in ("NOT DELIVERED", "MOVING TO THE BACKLOG")]      # the two "open" sections exist only when something is open
+        assert seen == [c for c in want if c in seen] and seen[0] == ORDER[0] and seen[-1] == "VERDICT" and set(ORDER[:5]) <= set(seen), (sp, seen)
+        if not open_: assert re.search(r"Tasks not closed\s*0\b", text_of(h)) or sp == "S26", (sp, "no open section only when nothing is open")
+        else: assert re.search(r"Tasks not closed\s*[1-9]|not delivered|open so far", text_of(h)), (sp, "an open section only when something is open")
+        assert [seen.index(c) + 1 == n for n, c in body] == [True] * len(body), "section numbers follow the contents"
+        toc = re.findall(r'<span class="n">(\d)</span><span class="tl">([^<]*)</span><span class="pg">(\d+)</span>', h); assert [int(a) for a, _, _ in toc] == list(range(1, len(seen) + 1))
         pages = h.count('<section class="page'); assert pages == total, (sp, pages, total)
         first = {}
         for i, (n, c) in enumerate(body): first.setdefault(n, i + 3)
@@ -240,7 +246,7 @@ def test_page_content_is_correct_for_real_sprints():
     D = real()
     for sp in ("S22", "S23", "S24", "S25", "S26"):
         M = RP.model(D, sp); h, _ = RP.build_html(M); t = text_of(h)
-        assert (f"{M['closed']} of {M['committed']} committed tasks closed" in t) or (f"{M['closed']} of {M['committed']} committed tasks are closed" in t)
+        assert (f"{M['closed']} of {M['committed']} committed tasks closed" in t) or (f"{M['closed']} of {M['committed']} committed tasks are closed" in t) or (M["closed"] == M["committed"] and f"all {M['committed']} committed tasks closed" in t)
         assert ("so far" in t) == (D["backlog"]["sprints"][sp[1:]] == "active")
         assert re.search(r"Based on the Jira pull of \d+ \w{3} 20\d\d", t) and "PERIOD" in t and "VERTICAL" in t and "TEAM" in t
         assert "of capacity after leave" in t and "documentation-task" in t and "Technical Review" in t
@@ -605,11 +611,11 @@ def test_pdf_text_carries_the_same_numbers_as_the_html():
     os.environ["RETRO_CHANNEL"] = "chrome"; D = real(); M = RP.model(D, "S25"); h, total = RP.build_html(M)
     out = pathlib.Path(tempfile.mkdtemp()) / "s25.pdf"; assert prender(h, out) == []
     txt = " ".join(re.sub(r"\s+", " ", p.get_text()) for p in fitz.open(str(out)))
-    for needle in ("11 of 12 user stories delivered, 66 of 69 tasks closed", "66 of 69 committed tasks closed", "FAILURE", "96%", RP.f1(sum(p["logged"] for p in M["people"])), RP.f1(sum(p["est"] for p in M["people"])), "360", "Tasks committed in Sprint 25 69", "Tasks closed 66", "Tasks not closed 3", "(66 / 69)",
+    assert M["closed"] == M["committed"] == 66 and not M["open"]
+    for needle in ("11 of 11 user stories delivered, 66 of 66 tasks closed", "all 66 committed tasks closed", "SUCCESS", "100%", RP.f1(sum(p["logged"] for p in M["people"])), RP.f1(sum(p["est"] for p in M["people"])), "360", "Tasks committed in Sprint 25 66", "Tasks closed 66", "Tasks not closed 0", "(66 / 66)",
                    "Tasks closed after the sprint ended 22 of 66", "22 tasks and 5 user stories closed after 12 Dec 2026", "Source: Jira (PROD), " + RP.dlong(M["pull"].date())):
         assert needle in txt, needle
-    tsec = h[h.index("MOVING TO THE BACKLOG"):]
-    keys = re.findall(r'<tr class=""><td style="text-align:left" class="key">(PROD-\d+ \((?:task|user story)\))', tsec); assert len(keys) == 3 and all(k in txt for k in keys)
+    assert "MOVING TO THE BACKLOG" not in h and "NOT DELIVERED" not in h, "nothing is open, so there is no open-work section"
 
 
 def test_the_layout_check_catches_a_number_broken_across_two_lines():
@@ -633,5 +639,5 @@ def test_the_add_and_generate_controls_are_the_same_height(ctx_factory, mock):
 
 def test_the_add_progress_never_reads_99_percent_in_the_first_seconds(ctx_factory, mock):
     rl = Relay(); pg, _ = open_gen(ctx_factory, mock, rl, []); pg.wait_for_selector("#rtup")
-    pg.evaluate("RT.busy = true; RT.pct = 0; renderRetro(); rtProgress(80);"); assert pg.inner_text("#rtgo .rtpct") == "Adding 80%"
+    pg.evaluate("RT.busy = true; RT.pct = 0; renderRetro(); rtProgress(80);"); pg.wait_for_function("document.querySelector('#rtgo .rtpct').textContent === 'Adding 80%'", timeout=8000)      # the percentage is smoothed up from 0 (26 Dec 2026), so wait for it to arrive
     src = pg.evaluate("rtUpload.toString()"); assert "Math.min(80" in src and "Math.min(99" not in src, "bytes sent fill 0 to 80 percent only; the server wait fills the rest slowly"

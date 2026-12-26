@@ -28,11 +28,18 @@ NAVY, BLUE, CYAN, PALE, PALE2, SLATE, AMBER = "#051C2C", "#2251FF", "#00A9F4", "
 
 
 # ------------------------------------------------------------------ small helpers
+RAW_STATUS = {"Code_Review": "Code review", "Spec_Completed": "Spec completed"}
+PLACEHOLDER = re.compile(r"Reason to be added[^.]*\.?|\b(?:TBD|TODO|lorem ipsum)\b", re.I)
+
+
 def clean(s):
     """Text from Jira, safe for the page: no em dash and no three-dot ellipsis (house rules)."""
     s = "" if s is None else str(s)
     s = re.sub(r"\bonboarding\b", "Onboarding", s.replace("—", " - ").replace("…", "."))      # "Onboarding" always has a capital O (Chetan, 11 Dec 2026)
-    return re.sub(r"\.{3,}", ".", s)
+    s = re.sub(r"\.{3,}", ".", s)
+    for raw, nice in RAW_STATUS.items(): s = re.sub(r"(?<![\w-])" + raw + r"(?![\w-])", nice, s)      # a raw Jira status never reaches the page (Code_Review is printed Code review)
+    if PLACEHOLDER.search(s): s = PLACEHOLDER.sub("Reason not recorded.", s)      # a placeholder is never printed (27 Dec 2026)
+    return s
 
 
 NOBREAK = re.compile(r"(?<![\w-])([A-Za-z]{1,3}-\d{1,3})(?![\w-])")      # I-9, W-4: never broken at the hyphen
@@ -656,7 +663,7 @@ def build_pages(M):
     for i, rs in enumerate(ep_):
         head = (f'<div class="hero">{hero_html}</div>' + (f'<p class="lateln">{E(late_line(M))}</p>' if late_line(M) else "")) if i == 0 else ""
         pages.append(dict(sec="exec", title=(f"{len(delivered)} user {'story' if len(delivered) == 1 else 'stories'} delivered; {len(S) - len(delivered)} not delivered" + (" so far" if so else "")), part=(i + 1, len(ep_)),
-                          html=head + (table_html(cols, rs, "small") if rs else '<div class="empty">No epic or user story is attached to this sprint.</div>')))
+                          html=head + (table_html(cols, rs) if rs else '<div class="empty">No epic or user story is attached to this sprint.</div>')))
 
     # ---- 3 themes: one card per epic, then the user stories under no epic
     themes = []
@@ -727,6 +734,9 @@ def build_pages(M):
         dp = even_pages(rows, lambda r: row_cost(cols, r, 11 if small else 12), BODY_H - 44)
         for i, rs in enumerate(dp):
             pages.append(dict(sec="epics", title=f"The {plural(len(delivered), 'user story', 'user stories')} delivered in Sprint {n}: {plural(pts(delivered), 'story point')}", part=(i + 1, len(dp)), html=table_html(cols, rs, "small" if small else "")))
+
+    ep_pages = [p for p in pages if p["sec"] == "epics"]      # the epics table and the delivered-stories table are ONE section: one running "PART x OF y"
+    for j, p in enumerate(ep_pages): p["part"] = (j + 1, len(ep_pages))
 
     # ---- 6 user stories not delivered, with the reason
     reasons = {s["key"]: reason(M, s) for s in open_stories}
@@ -971,7 +981,9 @@ def text_problems(html_text):
     pages = re.findall(r'<section class="page">.*?</section>', html_text, flags=re.S)
     for i, pg in enumerate(pages):
         part = re.search(r'<div class="part">PART (\d+) OF (\d+)</div>', pg)
-        if part and "<tbody>" in pg:
+        ttl = lambda x: (re.search(r'<div class="ttl">(.*?)</div>', x) or [None, ""])[1]
+        cont = (i > 0 and ttl(pages[i - 1]) == ttl(pg)) or (i + 1 < len(pages) and ttl(pages[i + 1]) == ttl(pg))      # only a table that really runs over (same title on a neighbour) can leave one row alone; two tables of one section are not a continuation
+        if part and cont and "<tbody>" in pg:
             n_rows = len(re.findall(r'<tr class="">', pg.split("<tbody>", 1)[1]))
             if n_rows < 2: out.append(f"page {i + 2}: a continued table page holds a single row")
     return out

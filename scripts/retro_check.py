@@ -16,6 +16,9 @@ import argparse, json, pathlib, re, sys
 PAGE_W, PAGE_H = 841.92, 594.96
 TOL = 1.5
 BAD_TOKENS = re.compile(r"(?<![\w-])(undefined|NaN|Infinity|null|None)(?![\w-])|\[object|\{\{|\}\}|&amp;|&lt;|&gt;|<[a-z]+[ >]")
+PLACEHOLDER = re.compile(r"to be added|\bTBD\b|\bTODO\b|lorem ipsum|Scrum Master to|coming soon", re.I)
+CUT_TEXT = re.compile(r"\S*(?:\.{3}|\u2026)")
+RAW_STATUS = re.compile(r"\b[A-Z][a-z]+_[A-Z][a-z]+\b")
 
 
 def pages_of(path):
@@ -55,6 +58,12 @@ def check_pages(pages, pull=None):
             if s["x0"] < -TOL or s["x1"] > p["w"] + TOL or s["y0"] < -TOL or s["y1"] > p["h"] + TOL: err(i, f"text outside the page: {s['t'][:40]!r}")
             elif s["y1"] > p["h"] - 10: err(i, f"text in the bottom edge: {s['t'][:40]!r}")
             elif s["x1"] > p["w"] - 20 and i > 1: warn(i, f"text past the right margin: {s['t'][:40]!r}")
+        m = PLACEHOLDER.search(p["text"])
+        if m: err(i, f"placeholder text {m.group(0)!r}")
+        m = CUT_TEXT.search(p["text"])
+        if m: err(i, f"text cut with an ellipsis: {m.group(0)!r}")
+        m = RAW_STATUS.search(p["text"])
+        if m: err(i, f"raw Jira status {m.group(0)!r} (print it as plain words)")
         m = BAD_TOKENS.search(p["text"])
         if m: err(i, f"unfinished text {m.group(0)!r}")
         for m in re.finditer(r"(?<![\w.(-])(0|[2-9]|\d{2,}) (task|hour|user story|story point|open task)(?![\w-])", t): err(i, "singular after a number: " + m.group(0))

@@ -114,7 +114,7 @@ def test_pull_log_cards_use_clean_accent_colours(page):
     bg = cards.evaluate_all("els => els.map(e => getComputedStyle(e).backgroundImage + '|' + getComputedStyle(e).backgroundColor)")
     assert all("linear-gradient" not in b for b in bg), bg
     assert page.evaluate("getComputedStyle(document.querySelector('.sched3 .s2 b')).color") == "rgb(255, 255, 255)", "white text on the blue Next scheduled pull card (blue means upcoming)"
-    tops = cards.evaluate_all("els => els.map(e => getComputedStyle(e).borderTopColor)"); assert len(set(tops)) >= 3
+    tops = cards.evaluate_all("els => els.map(e => getComputedStyle(e).boxShadow)"); assert len(set(tops)) >= 3      # QA2-12: the accent strip is an inset shadow that follows the rounded corners
 
 
 def test_open_pull_log_updates_when_a_new_pull_is_recorded(page, mock):

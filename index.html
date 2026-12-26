@@ -128,7 +128,7 @@ input.ctl{cursor:text;min-width:240px}
 a.item{text-decoration:none;color:inherit}.item.lkd{background:var(--soft);border-color:var(--lineStrong);color:var(--ink)}.item.lkd .h{font-weight:500;color:var(--muted)}
 .scopebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;color:var(--muted);font-size:12.5px}.scopebar b{font-weight:600;color:var(--ink)}.scopebar .sep{color:var(--faint)}
 .where{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.where span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11.5px;color:var(--muted)}.where b{color:var(--ink);font-weight:600}
-.tbars{display:grid;gap:8px}.tb{display:grid;grid-template-columns:118px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:13px}.tb>span{color:var(--muted)}.trk{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}.trk i{display:block;height:100%;border-radius:999px}.trk i.est{background:color-mix(in srgb,var(--blue) 45%,var(--bg))}.trk i.log{background:var(--green)}.trk i.log.over{background:var(--red)}.tb b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.tpct{font-size:13px;font-weight:600;color:var(--blue)}.tpct.over{color:var(--red)}
+.tbars{display:grid;gap:8px}.tb{display:grid;grid-template-columns:118px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:13px}.tb>span{color:var(--muted)}.trk{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}.trk i{display:block;height:100%;border-radius:999px}.trk i.est{background:color-mix(in srgb,var(--blue) 45%,var(--bg))}.trk i.log{background:var(--logged)}.trk i.log.over{background:var(--red)}.tb b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.tpct{font-size:13px;font-weight:600;color:var(--blue)}.tpct.over{color:var(--red)}
 .lbls{display:flex;flex-wrap:wrap;gap:6px}.lbl{border:1px solid var(--lineStrong);border-radius:999px;padding:2px 10px;font-size:12px}.lbl.doc{background:color-mix(in srgb,var(--blue) 12%,var(--bg));border-color:color-mix(in srgb,var(--blue) 40%,transparent);color:var(--blue)}
 /* shared blocks */
 .panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -991,7 +991,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .lvwarn{color:var(--red);font-size:13px}.lvconf{color:var(--muted);font-size:13px}
 #lvedit .ctl:focus,#lvedit .ctl:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .lvfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
-@media (max-width:720px){.lvctl .seg{display:flex;width:100%}.lvctl .seg button{flex:1 1 0;min-width:0;white-space:normal;padding:8px 4px;font-size:13px;line-height:1.25}.lvfoot .btn{flex:1 1 40%}.lvd{min-height:48px;padding:5px 6px}.lvmonth b{min-width:110px}.lvrow .field{width:100%}}
+@media (max-width:720px){.lvctl .seg{display:flex;width:100%}.lvctl .seg button{flex:1 1 0;min-width:0;min-height:44px;white-space:normal;padding:8px 4px;font-size:13px;line-height:1.25}.lvfoot .btn{flex:1 1 40%}.lvd{min-height:48px;padding:5px 6px}.lvmonth b{min-width:110px}.lvrow .field{width:100%}}
 
 .lvpick{margin:16px 0 0}.lvteam{margin-top:12px}.lvteam .cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
 /* Team calendar as a timeline (26 Dec 2026): one row per person, leave as continuous bars, weekends as soft bands. Every x position is a fraction of ONE day-area width (var(--dim) equal columns), so ruler, gridlines, bands and bars share the same edges. */
@@ -1018,6 +1018,16 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .tmb{position:absolute;z-index:2;top:calc(var(--rh) / 2 - 13px);height:26px;left:calc(var(--a) / var(--dim) * 100%);width:calc(var(--n) / var(--dim) * 100%);box-sizing:border-box;border-radius:8px;background:var(--amber);color:var(--bg);box-shadow:0 0 0 1px var(--bg);display:flex;align-items:center;padding:0 8px;font:600 12px var(--sans);white-space:nowrap;overflow:hidden;pointer-events:none}
 .tmb.part{background:repeating-linear-gradient(135deg,var(--amberBg) 0 4px,color-mix(in srgb,var(--amber) 22%,var(--amberBg)) 4px 8px);color:var(--orInk);box-shadow:inset 0 0 0 1px var(--amber),0 0 0 1px var(--bg)}
 .tmwrap :focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* QA2-04 (27 Dec 2026): on a tablet the 31 days cannot share the card, so each day keeps a 26 px column (no packed numbers), the person column stays pinned while the days scroll sideways, and a hint says so */
+.tmhint{display:none}
+@media (min-width:721px) and (max-width:1120px){
+.lvteam .tlin{min-width:calc(var(--nw) + var(--sw) + var(--dim,31) * 26px)}.lvteam .tmwrap{--nw:132px;--sw:104px}
+.lvteam .tmd b{min-width:22px;padding:0 4px;font-size:12px}.lvteam .tmd i{font-size:11px}.lvteam .tmd i::first-letter{font-size:inherit}.lvteam .tmn{gap:10px;padding:0 12px 0 14px}.lvteam .tmn::before{width:28px;height:28px}.lvteam .tmsum,.lvteam .tmft,.lvteam .tmcap{padding:0 14px}
+.tmr>.tmn,.tmr>.tmcap:first-child,.tmr>.tmft{position:sticky;left:0;z-index:3;background:var(--bg);box-shadow:1px 0 0 var(--line)}
+.tmr.tmh>.tmcap:first-child,.tmr.tmf>.tmft{background:var(--soft)}
+.tmr>.tmsum,.tmr>.tmsc{position:sticky;right:0;z-index:3;background:var(--bg);box-shadow:-1px 0 0 var(--line)}.tmr.tmh>.tmsc,.tmr.tmf>.tmsum{background:var(--soft)}
+.tmhint{display:inline-flex;color:var(--muted)}
+}
 .lvteam .lvleg i.on{width:18px;height:10px;border-radius:5px;background:var(--amber);border-color:var(--amber)}.lvteam .lvleg i.part{width:18px;height:10px;border-radius:5px;background:repeating-linear-gradient(135deg,var(--amberBg) 0 3px,color-mix(in srgb,var(--amber) 22%,var(--amberBg)) 3px 6px);border:1px solid var(--amber)}.lvteam .lvleg i.we{width:18px;height:10px;border-radius:2px;background:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in srgb,var(--ink) 10%,transparent) 3px 4px),color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid var(--line)}.lvteam .lvleg i.tdy{width:2px;height:12px;margin:0 4px;border-radius:1px;background:var(--blue)}
 .lvleg i.part{background:repeating-linear-gradient(135deg,var(--amberBg) 0 3px,color-mix(in srgb,var(--amber) 55%,var(--amberBg)) 3px 6px);border-color:var(--amber)}.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine);border-style:solid}
 .lvscroll{max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
@@ -1539,6 +1549,9 @@ table.cvt{table-layout:fixed;width:100%}
 .chipg .runl:hover{filter:brightness(1.08)}.chipg .runl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .cvdot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:2px;align-self:center}.cvdot.e{background:var(--epicInk)}.cvdot.s{background:var(--storyInk)}.cvdot.t{background:var(--taskInk)}
 @media (pointer:coarse){.chipg .runl{min-width:44px}}
+/* QA2-05 (27 Dec 2026): on a phone the arrow beside a pulled slot is a real 44 px tall button; the painted chip part stays as slim as the chip (drawn by ::before) and the box grows through negative margins, so the row does not get taller */
+@media (max-width:720px),(pointer:coarse){.chipg .runl{margin-top:-10.5px;margin-bottom:-10.5px;min-width:44px;box-sizing:border-box;background:none;border:0;border-radius:0}.chipg .runl::after{display:none}
+.chipg .runl::before{content:"";position:absolute;left:0;right:0;top:10.5px;bottom:10.5px;border-radius:0 999px 999px 0;background:var(--st-done-bg);border:1px solid var(--st-done-ln);border-left:0;z-index:0}.chipg .runl svg{position:relative;z-index:1}}
 /* Backlog: calm, scannable */
 #v-backlog .pplstats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
 #v-backlog .pplstats .stat{border-top:0;border-left:3px solid var(--amber);padding:12px 16px;gap:2px}
@@ -1693,6 +1706,8 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 /* D36: the level bar of a card never touches the ticket key */
 @media (max-width:1120px){.bkt2 tr td:first-child{padding-left:10px}.fit.bkt2 tr.bkrow>td:first-child{padding-left:12px!important}}      /* 25 Dec retest: at 721 to 1120 px a card rule set it to 0; 3 px bar + 9 px gap */
 .bchk .bch b{font-weight:600}.bchk .bch b .ibtn{font-weight:600}
+/* QA2-09: the statement lines on the Backlog are separated by a middle dot on one row; on a phone they stack, so no dot there */
+.bchk .bch>span+span::before{content:"·";margin-right:14px;color:var(--faint)}@media (max-width:720px){.bchk .bch>span+span::before{content:none}}
 /* F04: a row without a recorded reason shows the fact from Jira and a quiet tag */
 .bkwhy.auto{color:var(--muted)}.bknr{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;border:1px solid var(--line);font-size:11px;color:var(--muted);white-space:nowrap}
 /* D27: tiles carry no warning colour; orange means a warning everywhere else */
@@ -1755,7 +1770,13 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 /* T3 (25 Dec 2026): the Last refreshed card says whether the latest pull is proven and when the next scheduled pull is due; a tap on its text opens the Pull log */
 .rfcard .rftx{cursor:pointer;min-width:0}.rfcard .rftx:hover .rfv{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 @media (min-width:721px) and (max-width:1120px){.hr{max-width:100%;min-width:0}.hr .rfcard{min-width:0;max-width:calc(100% - 120px)}.rfcard .rftx{min-width:0}.rfcard .fl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}      /* a tablet keeps the card inside the page; the pull line uses short words */
-/* R25-G1 (25 Dec 2026): on a laptop or tablet the label row of the Last refreshed card is a flex row; the pull status shrinks with an ellipsis (its words stay in its title), so it never runs under the Refresh button */
+/* QA2-13 (27 Dec 2026): the user story card sits 12 px inside its epic, so the epic band takes 10 px more left padding and the EPIC and USER STORY tags start on one vertical line */
+.pe>summary{padding-left:26px}
+/* QA2-03 (27 Dec 2026): in the card layout of Technical documents and Story points the title is the card's heading, left like its labels; only the value cells sit at the right */
+.cvt td[data-l="Title"] .v{display:block;text-align:left!important;margin-left:0}
+/* QA2-02 (27 Dec 2026): the date of the Last refreshed card never wraps ("13 Nov, 4:34 PM" then "IST" alone); on a tablet the card takes the width of its text and Guide stays beside it */
+@media (min-width:721px){.rfcard .rfv{white-space:nowrap}}
+@media (min-width:721px) and (max-width:1120px){.hr .rfcard{max-width:calc(100% - 110px);gap:8px;padding-left:12px}}      /* the card keeps room for the whole date and "IST" (it was cut to "PM IS"), with Guide still beside it *//* R25-G1 (25 Dec 2026): on a laptop or tablet the label row of the Last refreshed card is a flex row; the pull status shrinks with an ellipsis (its words stay in its title), so it never runs under the Refresh button */
 @media (min-width:721px){.rfcard .rftx{flex:1 1 auto;min-width:0;overflow:hidden}.rfcard #rfbtn{flex:none}.rfcard .fl{display:flex!important;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}.rfcard .fl .ibtn{flex:none}.rfcard .fl .rfage{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.rfcard .fl .rfpull{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 /* PH-24 and R25-N1 (25 Dec 2026): the phone header is an app bar. Row 1: logo, the sprint chip and Guide; row 2: one slim Last refreshed card with Refresh at its right end.
    Theme and Sign out live in More. As of repeats the refresh time, so it is not shown on a phone; the Map legend gives way to the Epics and User stories switch. */
@@ -2000,6 +2021,9 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 :is(a,button,input,select,textarea,summary,[tabindex],[role=button],[role=tab],.ctl,.card,tr,.cvtile,.gdsec,.pe>summary,.ps>summary):focus-visible:not(.fdisc){outline-color:var(--ring)!important;outline-style:solid!important}
 html[data-input=mouse] :is(a,button,input,select,textarea,summary,[tabindex],[role=button],[role=tab],.ctl,.card,tr):focus-visible:not(.fdisc){outline:none!important}
 html[data-input=mouse] :is(select,input:not([type=checkbox]):not([type=radio]),textarea,.ctl):focus{border-color:var(--ctlFocus)}
+/* QA2-21: one ring form everywhere: 2 px solid in the ring colour, no second shadow ring, no 3 px variant */
+:is(a,button,input,select,textarea,summary,[tabindex],[role=button],[role=tab],.ctl,.card,tr,.dx,.cvtile,.gdsec,.fnli):focus-visible{outline-width:2px!important;outline-style:solid!important;outline-color:var(--ring)!important}
+#lvedit .ctl:focus-visible,.bked textarea:focus-visible{box-shadow:none!important}
 select option{background-color:var(--card,var(--bg));color:var(--ink)}
 
 /* ---------- Backlog explanation: three plain rows (26 Dec 2026, Chetan) ---------- */
@@ -2073,6 +2097,12 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
   #v-backlog .bkm1{margin-left:20px}
   #v-backlog .bkt2 tr.bkrow{cursor:pointer}
 }
+/* QA2-11: on a laptop the row accent is a real 3 px bar that starts at the row's first pixel and runs through the row rule (bottom -1 px), so it never notches at a rule and shares the table's left edge with the heading bar. */
+@media (min-width:721px){
+  .cvt tr[data-kind]>td:first-child,.bkt2 tr.bkrow>td:first-child,.bkt2 tr.bktask>td:first-child,.cvt tr[data-kind]:hover>td:first-child{box-shadow:none!important;position:relative}
+  .cvt tr[data-kind]>td:first-child::before,.bkt2 tr.bkrow>td:first-child::before,.bkt2 tr.bktask>td:first-child::before{content:""!important;position:absolute;left:0;top:0;bottom:-1px;width:3px;background:var(--storyInk);pointer-events:none}
+  .cvt tr[data-kind="e"]>td:first-child::before{background:var(--epicInk)}.cvt tr[data-kind="s"]>td:first-child::before{background:var(--storyInk)}.cvt tr[data-kind="t"]>td:first-child::before,.bkt2 tr.bktask>td:first-child::before{background:var(--taskInk)}
+}
 /* QA round 1, fixer E (26 Dec 2026): phone cards, tile baselines, one accent on the card edge, Retrospectives alignment */
 @media (max-width:720px){
   .fit tr.pcc{padding-left:18px}      /* the 3 px accent sits on the card's own edge, so the text starts 15 px clear of it (QA1-01) */
@@ -2112,6 +2142,8 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 /* QA1-12: the team calendar always scrolls inside its own frame (nothing is cut), and the columns shrink on a laptop so it fits at 1024 */
 .tmwrap{overflow:auto;scrollbar-width:thin}
 @media (max-width:1250px){.tmwrap{--nw:116px;--sw:84px}.tlin{min-width:calc(var(--nw) + var(--sw) + var(--dim,31) * 14px)}.tmd b{min-width:0;padding:0 1px;font-size:11px}.tmd i{font-size:0}.tmd i::first-letter{font-size:10px}.tmn{gap:8px;padding:0 8px 0 10px}.tmn::before{width:24px;height:24px}.tmsum,.tmft,.tmcap{padding:0 10px}}
+/* QA2-05 (27 Dec 2026): the Full day / Half day / Choose hours segments on a phone are 44 px inside their 1 px border (it was 42), so each is a real 44 px tap target */
+@media (max-width:720px){.lvbar .seg{box-sizing:border-box;height:46px;min-height:46px}.lvbar .seg button{min-height:44px}}
 /* QA1-24: the Filter badge shows only when a filter is applied */
 .cvfn[hidden]{display:none!important}
 /* QA1-10: Map cards use the strong ink of their level on a clear tint, a visible 1 px edge and a solid avatar chip, in both themes */
@@ -2128,13 +2160,29 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 .fdisc.on .fs,.fdisc.on .ft{stroke-width:2}.fdisc:hover .fs{filter:none}.fdisc:hover .ft{stroke:var(--fe);stroke-width:2}
 .fnli .fnk{width:12px;height:12px;border-radius:4px;box-sizing:border-box}
 .fnli .fk0{background:var(--fn0);border:1px solid var(--fn0e)}.fnli .fk1{background:var(--fn1);border:1px solid var(--fn1e)}.fnli .fk2{background:var(--fn2);border:1px solid var(--fn2e)}
+/* QA2-06: calm flat discs in the task level colour (these are counts of tasks): three steps of the same blue, no gradient, no bevel, no shadow, a plain legend dot of the same fill */
+:root,:root[data-theme="light"]{--fn0:#dbe2f9;--fn1:#99afee;--fn2:#3f68de;--fn0e:#1d4ed8;--fn1e:#1d4ed8;--fn2e:#1d4ed8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fn0:#333742;--fn1:#5b6983;--fn2:#94addd;--fn0e:#a9c7ff;--fn1e:#a9c7ff;--fn2e:#a9c7ff}}
+:root[data-theme="dark"]{--fn0:#333742;--fn1:#5b6983;--fn2:#94addd;--fn0e:#a9c7ff;--fn1e:#a9c7ff;--fn2e:#a9c7ff}      /* the task level ink (#1d4ed8 light, #a9c7ff dark) mixed into the card at 16, 45 and 85 percent; plain colours so every browser reports the same value */
+.fdisc,.fdisc:hover{filter:none}.fdisc .fs{stroke-width:1;filter:none}.fdisc.on .fs,.fdisc:hover .fs{stroke-width:2}.fdisc:focus-visible .fs{stroke:var(--ink);stroke-width:2}
+.fnli .fnk{border-radius:50%}
+/* QA2-15: the drawer's Jira link is the ink colour with a quiet underline (never the browser blue), and every facts tile has one tint: the highlighted tiles no longer differ */
+.drawer a.link,.drawer a.link:visited{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lineStrong);text-underline-offset:3px;font-weight:600}.drawer a.link:hover{text-decoration-color:var(--ink)}
+.fact.hi{background:var(--soft);border-color:var(--lineStrong)}.fact.hi b{color:var(--ink)}
 /* QA1-18: the four Pull log hero cards keep one-line titles and a quiet accent strip inside the card (no taper at the rounded corners) */
 .sched3 .stat{border-top:1px solid var(--line)!important;position:relative}.sched3 .s2{border-top-color:transparent!important}
-.sched3 .stat::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:var(--sa,var(--lineStrong))}
-.sched3 .s2::before{display:none}.sched3 .s3{--sa:var(--green)}.sched3 .s4{--sa:var(--faint)}
+.sched3 .stat::before{display:none}      /* QA2-12: the strip is an inset shadow, so it follows the card's rounded corners exactly */
+.sched3 .stat{box-shadow:inset 0 3px 0 var(--sa,var(--lineStrong))}
+.sched3 .s2::before{display:none}.sched3 .s2{box-shadow:none}.sched3 .s3{--sa:var(--green)}.sched3 .s4{--sa:var(--faint)}
 @media (min-width:721px){.sched3 .stat b{font-size:20px;line-height:1.25}}
 /* QA1-19: calendar days are solid hairline cells (no dashed borders), weekends a quiet tint */
 .lvd:disabled,.lvd.on,.lvd.oth{border-style:solid}.lvd.we,.lvd.we:disabled{background:color-mix(in srgb,var(--wkBg) 55%,var(--bg))}
+/* QA2-08: the sprint strip is neutral (a plain card per capacity day, dashed for planning, only today carries blue) and has a legend, so the last days never read as selected */
+.sdc.cap{background:var(--bg);border-color:var(--line)}.sdc.now{background:color-mix(in srgb,var(--blue) 9%,var(--bg));border-color:var(--blue)}
+.stripkey{margin:10px 0 0}.stripkey .sk{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);vertical-align:-2px;margin-right:6px;box-sizing:border-box}
+.stripkey .sk.plan{background:var(--soft);border-style:dashed}.stripkey .sk.now{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--bg))}.stripkey .sk.past{opacity:.6}
+/* QA2-17: one weekend style on the whole Leave page, the neutral hatched grey of the Team calendar (no violet) */
+.lvd.we,.lvd.we:disabled,.lvleg i.we,.lvleg i.wk{background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--ink) 6%,transparent) 5px 6px),color-mix(in srgb,var(--ink) 3%,var(--bg));border-color:var(--line);color:var(--faint)}
 </style>
 
 <script>
@@ -2262,6 +2310,8 @@ const pageTitle = (name, extra) => `<h2 class="pgtitle">${name}${extra || ''}</h
 const f1 = v => { const r = Math.round(v * 10) / 10; return Math.abs(r) >= 1000 ? r.toLocaleString('en-US', { maximumFractionDigits: 1 }) : r.toString(); };      /* thousands separator from 1,000 h (QA1-11) */
 const cst = d => d > 0.05 ? 'more work than time' : d < -0.05 ? 'time to spare' : 'at capacity';      /* PH-25: plain words, not over and under */
 const sg = d => d > 0.05 ? '+' + f1(d) : d < -0.05 ? '−' + f1(-d) : '0';
+/* QA2-05: the Capacity table says the unit and the direction in words: '12.5 h to spare', '10 h over capacity', '0 h at capacity' */
+const capGap = d => `<b>${f1(Math.abs(d) < .05 ? 0 : Math.abs(d))} h</b> <span class="cst${d > .05 ? ' ov' : ''}">${d > .05 ? 'over capacity' : d < -.05 ? 'to spare' : 'at capacity'}</span>`;
 const ini = n => n && n !== 'Unassigned' ? n.slice(0, 2).toUpperCase() : '–';
 let SP = [], IDX = {}, E = {}, S = {}, T = {}, TK = {};
 let BK = null, BKN = {};      // the backlog list and its reasons
@@ -2304,6 +2354,8 @@ function teamOnly() {
 }
 function ingest() {
   teamOnly(); TYC = null; (D.epics || []).forEach(fixSt); (D.stories || []).forEach(s => { fixSt(s); (s.tasks || []).forEach(fixSt); }); Object.values(BD || {}).forEach(b => ((b && b.tasks) || []).forEach(fixSt)); if (BK) BK.items.forEach(i => { fixSt(i); (i.tasks || []).forEach(fixSt); });
+  /* QA2-01: a ticket with no estimate whose home is a LATER sprint (SUP-49: Sprint 25 and 27, home 27) is not an open task of the earlier sprint's burndown */
+  { const home = {}; (D.stories || []).forEach(s => { home[s.key] = s.sprint; }); Object.entries(BD || {}).forEach(([sp, b]) => { if (b && b.tasks) b.tasks = b.tasks.filter(t => { const h = home[t.k]; return !(h && /^S\d+$/.test(h) && +h.slice(1) > +sp.slice(1) && !(t.e > 0)); }); }); }
   SP = D.sprints.filter(s => isShown(s.id)); IDX = {}; D.sprints.forEach((s, i) => IDX[s.id] = i);
   E = {}; S = {}; T = {}; TK = {}; D.epics.forEach(e => E[e.key] = e); D.epics.forEach(e => TK[e.key] = { t: e.title, s: e.s || '', h: null, a: e.a, k: 'Epic' });
   D.stories.filter(s => isShown(s.sprint)).forEach(s => { S[s.key] = s; TK[s.key] = { t: s.title, s: s.s || '', h: s.tasks.length ? null : (s.own || 0), a: s.a, k: 'Story' }; s.tasks.forEach(t => { T[t.key] = Object.assign({ story: s.key }, t); TK[t.key] = { t: t.t, s: t.s, h: t.h, a: t.a, k: 'Task' }; }); });
@@ -2469,7 +2521,7 @@ const MATH = { open: new Set(), hot: {}, work: new Set(), cap: null, bd: null };
 const mkey = (page, who) => page + '|' + selOne + '|' + who;
 const mkeyParts = key => { const i = key.indexOf('|'), j = key.indexOf('|', i + 1); return [key.slice(0, i), key.slice(i + 1, j), key.slice(j + 1)]; };      // a name may hold a "|", so only the first two are separators
 const mdn = d => dayName(d) + ' ' + fmtD(d);
-const mdRange = (a, b) => a === b ? mdn(a) : (a.slice(0, 7) === b.slice(0, 7) ? dayName(a) + ' ' + (+a.slice(8)) + ' – ' + mdn(b) : mdn(a) + ' – ' + mdn(b));
+const mdRange = (a, b) => a === b ? mdn(a) : mdn(a) + ' – ' + mdn(b);      /* QA2-09: one leave period format everywhere, Fri 18 Dec – Fri 25 Dec */
 const mdDays = n => n + (n === 1 ? ' day' : ' days');
 const mdH = v => f1(v) + ' h';
 // Worked sums print one decimal and take more only when one decimal would make the sum itself look wrong: "(40 h) − (1.3 h) = 38.7 h", never 38.8 h.
@@ -2573,7 +2625,7 @@ function capMathHtml(who) {
   const capLine = fixed ? `${mdH(CAP)} per person, fixed for Sprint 24 and earlier` : `(${c.wdn} working days) × (${DH} h a day) = ${mdH(CAP)}`;
   const over = (e, cp) => { const d = e - cp, s = mdSub(e, cp), res = d > .05 && s.c[0] !== '−' ? '+' + s.c : s.c; return { v: sg(d) + ' h', line: `(${s.a} h estimate) − (${s.b} h capacity) = <b>${res} h</b>`, note: d > .05 ? `Over capacity: ${mdH(d)} more work than time.` : d < -.05 ? `Under capacity: room for ${mdH(-d)} more work.` : 'Exactly at capacity.' }; };
   if (who === 'Team') {
-    const R = c.rows, sum = k => R.reduce((a, r) => a + r[k], 0), eqSum = (k, rows = R) => { const s = mdSum(rows.map(r => r[k])); return `${rows.map((r, i) => mdWho(r.n, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; }, withWork = R.filter(r => r.h > .005), lvs = R.filter(r => r.lv > .05), o = over(sum('h'), sum('cap'));
+    const R = c.rows.filter(r => r.n !== 'Unassigned'), sum = k => R.reduce((a, r) => a + r[k], 0), eqSum = (k, rows = R) => { const s = mdSum(rows.map(r => r[k])); return `${rows.map((r, i) => mdWho(r.n, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; }, withWork = R.filter(r => r.h > .005), lvs = R.filter(r => r.lv > .05), o = over(sum('h'), sum('cap'));
     return hd('The math for the team')
       + mdBlock('estimate', 'Original estimate', mdH(sum('h')), 'Everyone\'s estimates, added up', [withWork.length ? eqSum('h', withWork) : 'Nobody has an original estimate yet'])
       + mdBlock('leave', 'Leave', mdH(sum('lv')), 'Everyone\'s leave, added up', [lvs.length ? (() => { const s = mdSum(lvs.map(r => r.lv)); return `${lvs.map((r, i) => mdWho(r.n, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; })() : ''], lvs.length ? '' : mdTag('Nobody is on leave'), hot === 'leave')
@@ -2609,7 +2661,7 @@ function mdSummary(page, who) {
     const days = r && r.kl > 0 ? r.left / (DH * r.kl) : 0, tight = !c.late && (team ? sh.length > 0 : remain > left + .05);
     return ans + `<div class="mtiles">${tile('Time available', mdH(cap), lv > .05 ? `after ${mdH(lv)} of leave` : 'no leave')}${tile('Work planned', mdH(E), 'original estimate')}${tile('Work left', mdH(remain), `${mdH(done)} already done`, tight ? 'bad' : '')}${tile('Time left', mdH(left), r ? (days >= .05 ? `${f1(days)} working ${Math.abs(days - 1) < .05 ? 'day' : 'days'}` : left > .05 ? 'less than half a day' : 'none') : 'in the sprint')}</div>`;
   }
-  const c = MATH.cap; if (!c) return ''; const team = who === 'Team', R = team ? c.rows : c.rows.filter(x => x.n === who); if (!R.length) return '';
+  const c = MATH.cap; if (!c) return ''; const team = who === 'Team', R = team ? c.rows.filter(x => x.n !== 'Unassigned') : c.rows.filter(x => x.n === who); if (!R.length) return '';
   const h = R.reduce((a, x) => a + x.h, 0), lv = R.reduce((a, x) => a + x.lv, 0), cap = R.reduce((a, x) => a + x.cap, 0), d = h - cap, nm = team ? 'The team' : esc(who);
   const ans = d > .05 ? say('bad', `${nm} has ${mdH(h)} of work for ${mdH(cap)} of time: ${mdH(d)} too much.`) : d < -.05 ? say('ok', `${nm} has ${mdH(h)} of work for ${mdH(cap)} of time: room for ${mdH(-d)} more.`) : say('ok', `${nm} has exactly as much work as time.`);
   return ans + `<div class="mtiles">${tile('Work planned', mdH(h), 'original estimate')}${tile('Leave', mdH(lv), lv > .05 ? 'taken off capacity' : 'none')}${tile('Time available', mdH(cap), 'after leave')}${tile('Over or under', sg(d) + ' h', d > .05 ? 'more work than time' : d < -.05 ? 'time to spare' : 'fits exactly', d > .05 ? 'bad' : '')}</div>`;
@@ -2665,26 +2717,28 @@ function renderCap() {
   if (!rows.length) { $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="empty">No estimated team work recorded for ${esc(spName(selOne))}.</div>`; return; }
   const lost = Object.entries(by).filter(([n, h]) => !names.includes(n) && !['null', 'undefined', ''].includes(n) && h > .05).map(([n, h]) => ({ n: n === 'null' || n === 'undefined' || n === '' ? 'no assignee' : n, h }));      // estimated work that belongs to nobody in the table
   MATH.cap = { sp: selOne, rows, cnt, noE, nst, wdn: BD[selOne] && BD[selOne].win ? workDays(BD[selOne].win).length : 0 };      // the numbers the math panels explain
-  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => Math.max(r.h, r.lg))) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
+  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => Math.max(r.h, r.lg))) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = W < 560 ? 44 : 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
   const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(W < 560 ? 22 : 26, gw * .22);
   let g = ''; for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${Math.round(v)}</text>`;
   g += `<text x="2" y="${Tp - 10}" text-anchor="start" font-size="11" font-weight="600" letter-spacing=".06em" fill="var(--muted)">HOURS</text>`;      // the unit of the axis, a title at the left edge
-  rows.forEach((r, i) => { const cx = L + gw * i + gw / 2, fs = W < 560 ? 11 : 12, bar = (x, v, fill) => `<rect x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(0, y(0) - y(v))}" rx="4" fill="${fill}"/><text x="${x + bw / 2}" y="${y(v) - 6 - (W < 420 && fill === 'var(--blue)' ? 13 : 0)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--ink)">${f1(v)}</text>`;
-    g += bar(cx - 1.5 * bw - 3, r.cap, 'var(--green)') + bar(cx - .5 * bw, r.h, 'var(--blue)') + bar(cx + .5 * bw + 3, r.lg, 'var(--logged)')
+  rows.forEach((r, i) => { const cx = L + gw * i + gw / 2, fs = W < 560 ? 11 : 12, bar = (x, v, fill, k) => `<rect x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(0, y(0) - y(v))}" rx="4" fill="${fill}"/><text x="${x + bw / 2}" y="${LY[k]}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--ink)">${f1(v)}</text>`, LY = [];
+    [r.cap, r.h, r.lg].forEach((v, k) => { let yy = y(v) - 6; if (gw < 78) for (let pass = 0; pass < 2; pass++) for (let j = 0; j < k; j++) if (Math.abs(yy - LY[j]) < 13) yy = Math.min(yy, LY[j] - 13); LY[k] = yy; });      /* QA2-01: on a narrow chart a value label that would touch the label of its neighbour bar moves up above it, whatever the two heights are */
+    g += bar(cx - 1.5 * bw - 3, r.cap, 'var(--green)', 0) + bar(cx - .5 * bw, r.h, 'var(--blue)', 1) + bar(cx + .5 * bw + 3, r.lg, 'var(--logged)', 2)      /* QA2-01: on a narrow chart the three value labels of a person sit at three heights, so "72" and "67" never run together */
       + (W < 560 ? `<text transform="translate(${cx + 6} ${Tp + ph + 16}) rotate(-35)" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${esc(r.n)}</text>` : `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(r.n)}</text>`); });
-  const tot = rows.reduce((a, r) => a + r.h, 0), tc = rows.reduce((a, r) => a + r.cap, 0), tl = rows.reduce((a, r) => a + r.lv, 0);
+  const prow = rows.filter(r => r.n !== 'Unassigned'), unRow = rows.find(r => r.n === 'Unassigned');      /* QA2-02: the Team row adds up the people only, as Scrum and Burndown do; work with no owner has its own row and a note */
+  const tot = prow.reduce((a, r) => a + r.h, 0), tc = prow.reduce((a, r) => a + r.cap, 0), tl = prow.reduce((a, r) => a + r.lv, 0);
   const addH = vals => { if (vals.length < 2) return f1(vals[0] || 0) + ' h'; const m = mdSum(vals); return m.p.map(x => `(${x} h)`).join(' + ') + ' = ' + m.t + ' h'; }, ou = mdSub(tot, tc), lvR = rows.filter(r => r.lv > .05);
   CAPX = { who: 'Team · ' + spName(selOne),      // the numbers behind the four column (i) boxes: the same sums as the table and the math panels
-    cxOE: rows.map(r => [r.n, f1(r.h) + ' h']).concat([['Team', addH(rows.map(r => r.h))]]),
+    cxOE: rows.map(r => [r.n, f1(r.h) + ' h']).concat([[unRow ? 'Team (people only)' : 'Team', addH(prow.map(r => r.h))]]),
     cxLV: (lvR.length ? lvR.map(r => [r.n, f1(r.lv) + ' h']) : [['Leave', 'Nobody is on leave']]).concat([['Team', addH(lvR.length ? lvR.map(r => r.lv) : [0])]]),
-    cxCP: [['Capacity per person', CAP + ' h'], ['Sprint Planning days', 'Not capacity, pure planning time']].concat(lvR.map(r => [r.n, subTxt(CAP, r.lv)]), [['Team', addH(rows.map(r => r.cap))]]),
+    cxCP: [['Capacity per person', CAP + ' h'], ['Sprint Planning days', 'Not capacity, pure planning time']].concat(lvR.map(r => [r.n, subTxt(CAP, r.lv)]), [['Team', addH(prow.map(r => r.cap))]]),
     cxOU: [['Team original estimate', f1(tot) + ' h'], ['Team capacity', f1(tc) + ' h'], ['Estimate against capacity', Math.abs(tot - tc) < .05 ? '0 h, at capacity' : `(${ou.a} h) − (${ou.b} h) = ${tot - tc > 0 ? '+' : ''}${ou.c} h`]] };
   $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="capgrid"><div class="panel capl">
     <div class="key keytop"><span><i style="background:var(--green)"></i>Capacity after leave (${/^S\d+$/.test(selOne) && +selOne.slice(1) >= 25 ? (CAP / DH) + ' capacity days × 8 h = ' + CAP + ' h per person' : CAP + ' h per person, fixed for Sprint 24 and earlier'}; Sprint Planning is not capacity)</span><span><i style="background:var(--blue)"></i>Original estimate</span><span><i style="background:var(--logged)"></i>Time logged so far</span></div>
     <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;margin-left:auto;margin-right:auto" role="img" aria-label="Capacity, original estimate and time logged so far per person, in hours">${g}</svg></div>
     <div class="panel capr"><span class="mhint mh2">Open a row to see the math</span><div><table class="fit capx"><thead><tr><th>Name</th><th>${lab('Original estimate (h)', 'cxOE')}</th><th>${lab('Leave (h)', 'cxLV')}</th><th>${lab('Capacity (h)', 'cxCP')}</th><th>${lab('Estimate against capacity (h)', 'cxOU')}</th></tr></thead><tbody>
-    ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : f1(r.lv)}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)"><b>${sg(r.h - r.cap)}</b> <span class="cst${r.h - r.cap > .05 ? ' ov' : ''}">${cst(r.h - r.cap)}</span></td>${mrowClose('cap', r.n, 5)}`).join('')}
-    ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : f1(tl)}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)"><b>${sg(tot - tc)}</b> <span class="cst${tot - tc > .05 ? ' ov' : ''}">${cst(tot - tc)}</span></td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
+    ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : f1(r.lv)}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
+    ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : f1(tl)}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)">${capGap(tot - tc)}</td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${unRow && unRow.h > .05 ? `<p class="hint capnote" id="capunnote">${f1(unRow.h)} h of work has no owner. It is listed in its own row and is not counted in the Team row or in team capacity, as on Scrum and Burndown.</p>` : ''}${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
   const en = endedNote([selOne]); if (en) { const h2 = $('#v-cap .pgtitle'); (h2 ? h2 : $('#v-cap')).insertAdjacentHTML(h2 ? 'afterend' : 'afterbegin', `<p class="note" id="capnote">${en}</p>`); }
   phoneChartText($('#v-cap'));
 }
@@ -2816,7 +2870,8 @@ function lineChart(rs, ctx) {
   let g = '';
   const spN = (String(spName(selOne)).match(/\d+/) || [0])[0] | 0, bfs = nw ? 10 : (bdFull ? 11 : 10);
   const band = (a, b, long, short, tt, tiny) => { const cx = (X(a) + X(b)) / 2, wpx = X(b) - X(a) - 8, cw = t => t.length * (bfs * .62 + .8);   // slim band: a light tint and small spaced capitals at the top
-    const fit = L2 => L2 && L2.every(t => cw(t) <= wpx), pick = fit(long) ? long : fit(short) ? short : fit(tiny) ? tiny : [];
+    const fit = L2 => L2 && L2.every(t => cw(t) <= wpx), pick = fit(long) ? long : fit(short) ? short : fit(tiny) ? tiny : [], rot = !fit(long) && long.length === 1 && cw(long[0]) <= ph - 24 && wpx >= bfs + 2;      /* QA2-24: a band too narrow for its full name (one day on a phone) writes it sideways, so "SPRINT END" is never cut to "END" */
+    if (rot) return `<g class="bnd"><title>${esc(tt)}</title><rect x="${X(a)}" y="${Tp}" width="${X(b) - X(a)}" height="${ph}" fill="var(--line)" opacity=".38"/><text transform="translate(${cx + bfs * .35} ${Tp + 10}) rotate(90)" text-anchor="start" font-size="${bfs}" font-weight="600" letter-spacing=".8" fill="var(--muted)">${esc(long[0])}</text></g>`;
     return `<g class="bnd"><title>${esc(tt)}</title><rect x="${X(a)}" y="${Tp}" width="${X(b) - X(a)}" height="${ph}" fill="var(--line)" opacity=".38"/>${pick.map((t, i) => `<text x="${cx}" y="${Tp + 14 + i * (bfs + 4)}" text-anchor="middle" font-size="${bfs}" font-weight="600" letter-spacing=".8" fill="var(--muted)">${esc(t)}</text>`).join('')}</g>`; };
   if (plan) g += band(0, plan, ['SPRINT PLANNING'], ['PLANNING'], 'Sprint Planning', ['PLAN']);
   g += band(sd.length - 1, sd.length, ['SPRINT END'], ['END'], 'Sprint end: ' + dayName(sd[sd.length - 1]) + ' ' + fmtD(sd[sd.length - 1]) + ', Day ' + sd.length, ['END']);   // the last working day, Friday, is marked as the end of the sprint
@@ -2925,7 +2980,7 @@ function pinK(k) {
   if (bdDay != null) { const r = $('#dayd').getBoundingClientRect(); if (!bdFull || r.top > innerHeight - 110) $('#dayd').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }   // in full screen the detail is already under the chart, so the page does not jump   // the detail opens right under the chart, so it is on screen with it
 }
 function groupBars(rs) {
-  const ser = [['Original estimate', 'E', 'var(--blue)'], ['Logged', 'logged', 'var(--green)'], ['Pace target by now', 'exp', 'var(--faint)']];
+  const ser = [['Original estimate', 'E', 'var(--blue)'], ['Logged', 'logged', 'var(--logged)'], ['Pace target by now', 'exp', 'var(--faint)']];
   const top = Math.max(16, Math.ceil(Math.max(...rs.map(r => Math.max(r.E, r.logged, r.exp))) * 1.15 / 16) * 16), W = CHW, H = 300, L = 44, R = 12, B = 34, pw = W - L - R;
   const gw = pw / rs.length, bw = Math.min(34, gw / 5), lw = Math.max(...rs.flatMap(r => [r.E, r.logged, r.exp].map(v => f1(v).length))) * 6.6, stag = lw > bw + 3;      // when the number above a bar is wider than the bar, every second number sits a little higher
   const Tp = stag ? 40 : 24, ph = H - Tp - B, y = v => Tp + ph - v / top * ph;
@@ -2962,14 +3017,15 @@ function funnelPanel(sp) {
   const rows = [f.c, f.stt, f.cl]; const mx = Math.max(f.c, 1), mn = Math.min(...rows.filter(v => v > 0).concat([mx])) / mx, k = mn < .002 ? .3 : mn < .03 ? .5 : 1;
   const rx = rows.map(v => v === 0 ? 40 : Math.max(44, 168 * Math.pow(v / mx, k)));
   /* 26 Dec 2026 (Chetan): the discs never touch. Each disc sits a fixed gap below the lowest point of the one above (its side plus its bottom curve), so no curve ever runs into the next disc. */
-  const DH = 46, GAP = 10, CX = 190, ry = r => Math.max(7, r * .22); let y = ry(rx[0]) + 8; const ys = [];
-  rx.forEach((r, i) => { if (i) y += ry(rx[i - 1]) + GAP + ry(r); ys.push(y); y += DH; });
-  const H = Math.ceil(y + ry(rx[2]) + 10);
+  /* QA2-06: flat discs, one plain ellipse each, a fixed 16 px clear gap between two discs so they never touch */
+  const DH = 44, GAP = 16, CX = 190, ry = () => DH / 2; let y = 4; const ys = [];
+  rx.forEach(() => { ys.push(y + DH / 2); y += DH + GAP; });
+  const H = Math.ceil(y - GAP + 4);
   const discs = [2, 1, 0].map(i => { const r = rx[i], e = ry(r), yy = ys[i];
-    return `<g class="fdisc fd${i}" tabindex="0" role="button" data-fi="${i}" aria-label="${esc(items[i].t)}: ${esc(String(items[i].v))}"><path class="fs" d="M${CX - r} ${yy} L${CX - r} ${yy + DH} A${r} ${e} 0 0 0 ${CX + r} ${yy + DH} L${CX + r} ${yy} Z"/><path class="fsh" d="M${CX - r} ${yy} L${CX - r} ${yy + DH} A${r} ${e} 0 0 0 ${CX + r} ${yy + DH} L${CX + r} ${yy} Z" fill="url(#fshade)"/><ellipse class="ft" cx="${CX}" cy="${yy}" rx="${r}" ry="${e}"/></g>`; }).join('');
+    return `<g class="fdisc fd${i}" tabindex="0" role="button" data-fi="${i}" aria-label="${esc(items[i].t)}: ${esc(String(items[i].v))}"><ellipse class="fs" cx="${CX}" cy="${yy}" rx="${r}" ry="${e}"/></g>`; }).join('');
   const leg = items.map((it, i) => `<li class="fnli" data-fi="${i}" tabindex="0"><i class="fnk fk${i}"></i><span class="fnx"><span class="fnt">${esc(it.t)}</span><span class="fnv">${esc(String(it.v))}</span><small class="fns">${esc(it.s)}</small></span></li>`).join('');
   return `<div class="panel funnelp" id="sfun" data-items="${esc(JSON.stringify(items))}"><div class="cardhead"><h3>From committed to closed</h3></div>
-    <div class="fnwrap"><svg class="fnsvg" viewBox="0 0 380 ${H}" role="group" aria-label="Sprint funnel"><defs><linearGradient id="fshade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".32"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>${discs}</svg><ol class="fnleg" aria-label="What each disc counts">${leg}</ol></div></div>`;
+    <div class="fnwrap"><svg class="fnsvg" viewBox="0 0 380 ${H}" role="group" aria-label="Sprint funnel">${discs}</svg><ol class="fnleg" aria-label="What each disc counts">${leg}</ol></div></div>`;
 }
 function funnelShow(i) {
   const p = document.getElementById('sfun'); if (!p) return;
@@ -3025,7 +3081,7 @@ function capBlock(label, sub, used, cap) {
 /* ---------- capacity: three bars (used, left, remaining estimate) and the working-out in plain words ---------- */
 const isNarrow = () => window.matchMedia('(max-width:720px)').matches;
 function groupBarsM(rs) {
-  const top = Math.max(1, ...rs.map(r => Math.max(r.E, r.logged, r.exp))), ser = [['Original estimate', 'E', 'var(--blue)'], ['Logged', 'logged', 'var(--green)'], ['Pace target by now', 'exp', 'var(--faint)'], ['Remaining estimate', 'remain', 'var(--amber)']];      /* PH-16: the phone list shows each person's remaining hours too */
+  const top = Math.max(1, ...rs.map(r => Math.max(r.E, r.logged, r.exp))), ser = [['Original estimate', 'E', 'var(--blue)'], ['Logged', 'logged', 'var(--logged)'], ['Pace target by now', 'exp', 'var(--faint)'], ['Remaining estimate', 'remain', 'var(--amber)']];      /* PH-16: the phone list shows each person's remaining hours too */
   return `<div class="key" style="margin-bottom:10px">${ser.map(x => `<span><i style="background:${x[2]}"></i>${x[0]}${x[1] === 'exp' ? tip('expected') : ''}</span>`).join('')}</div><div class="gbm" id="gbm">${rs.map(r => `<div class="gbr"><b>${esc(r.name)}</b>${ser.map(([l, k, c]) => `<div class="gbl"><span>${l}</span><span class="gbt"><i style="width:${r[k] / top * 100}%;background:${c}"></i></span><em>${f1(r[k])} h</em></div>`).join('')}</div>`).join('')}</div>`;
 }
 const hoursTxt = v => f1(v) + (Math.abs(v - 1) < .05 ? ' hour' : ' hours');
@@ -3093,7 +3149,7 @@ function renderBd() {
       return `<div class="sdc ${isPlan ? 'plan' : 'cap'} ${st}" title="${esc(dayName(d) + ' ' + fmtD(d) + (isPlan ? ', Sprint Planning, no capacity' : ''))}"><span class="w">${wkd[new Date(dUTC(d)).getUTCDay()]}</span><span class="n">${+d.slice(8)}</span><span class="l"><i class="lf">${lab}</i><i class="ls">${({ Planning: 'Plan', Today: 'Now' })[lab] || lab}</i></span></div>`; }).join('');
     const tiles = [['Capacity per person', CAP + ' h', wd.length * DH === CAP ? `${wd.length} days × ${DH} h` : 'Fixed for Sprint 24 and earlier'], ['Working time', '11:00 – 19:00', 'IST, every working day'], ['Capacity days', String(wd.length), plan ? `Days ${plan + 1} to ${plan + wd.length}` : `Days 1 to ${wd.length}`], ['Sprint Planning', plan ? plan + (plan > 1 ? ' days' : ' day') : 'None', plan ? `${plan > 1 ? 'Days 1 to ' + plan : 'Day 1'}, no capacity` : 'Capacity from day 1']]
       .map(([k, v, sub]) => `<div class="sfc"><span class="fl">${k}</span><b>${v}</b><small>${sub}</small></div>`).join('');
-    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtRng(first, last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="sfacts">${tiles}</div></div>
+    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtRng(first, last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="key stripkey" aria-label="How to read the days"><span><i class="sk plan"></i>Sprint Planning, no capacity</span><span><i class="sk cap"></i>Capacity day</span><span><i class="sk now"></i>Today</span><span><i class="sk past"></i>Past day</span></div><div class="sfacts">${tiles}</div></div>
       <div class="panel" id="capov">${capBars('Whole team', rs.length + ' people', aggOf(rs), wd.length)}</div>${funnelPanel(selOne)}
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Hours by person</h3></div>${isNarrow() ? groupBarsM(rs) : groupBars(rs)}</div>${leavePanel(rs)}`;
@@ -3201,8 +3257,8 @@ function renderLeave() {
       <div class="tmtools"><div class="lvmonth"><button type="button" data-lvm="-1" aria-label="Previous month" ${lvMonth <= mlo || lvBusy ? 'disabled' : ''}>‹</button><b>${esc(mname)}</b><button type="button" data-lvm="1" aria-label="Next month" ${lvMonth >= mhi || lvBusy ? 'disabled' : ''}>›</button></div>
       <label class="field tmfsel"><span class="fl">Show</span><select id="lvwho2" class="ctl" aria-label="Show leave of">${['Team'].concat(LV_PEOPLE).map(n => `<option value="${n}" ${n === lvWho ? 'selected' : ''}>${n === 'Team' ? 'Everyone' : n}</option>`).join('')}</select></label>
       <button type="button" class="fsbtn" id="lvfs" aria-pressed="${lvFull}"><svg viewBox="0 0 24 24" aria-hidden="true">${lvFull ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg><span class="fst">${lvFull ? 'Exit full screen' : 'Full screen'}</span></button></div></div>
-      <div class="tmwrap" role="img" aria-label="Who is on leave on each day of ${esc(mname)}"><div class="tlin">${head}${body}${foot}</div></div>
-      <div class="lvleg"><span><i class="on"></i>Full day</span><span><i class="part"></i>Part day</span><span><i class="we"></i>Weekend</span><span><i class="tdy"></i>Today</span></div></div>
+      <div class="tmwrap" role="img" aria-label="Who is on leave on each day of ${esc(mname)}"><div class="tlin" style="${grid}">${head}${body}${foot}</div></div>
+      <div class="lvleg"><span><i class="on"></i>Full day</span><span><i class="part"></i>Part day</span><span><i class="we"></i>Weekend</span><span><i class="tdy"></i>Today</span><span class="tmhint">Scroll sideways for every day</span></div></div>
     <div class="panel acc-amber" id="lvlist"><div class="cardhead"><h3>Leave in ${esc(mname)}</h3></div>
       <div class="pplstats" style="margin:0 0 14px;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><span class="fl">Days on leave</span><b>${list.length}</b></div><div class="stat"><span class="fl">People</span><b>${people}</b></div><div class="stat"><span class="fl">Hours on leave</span><b>${f1(hrsT)} h</b></div></div>
       ${per.length ? `<div class="lvscroll"><table class="fit hd lvl"><colgroup><col style="width:24%"><col style="width:36%"><col style="width:14%"><col style="width:26%"></colgroup><thead><tr><th>Person</th><th>Leave period</th><th>Days</th><th>Hours</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period">${esc(x.from === x.to ? dayName(x.from) + ' ' + fmtD(x.from) : dayName(x.from) + ' ' + fmtD(x.from) + ' – ' + dayName(x.to) + ' ' + fmtD(x.to))}</td><td data-l="Days">${x.days}</td><td data-l="Hours" class="lv">${f1(x.hours)} h <small>${esc(lenTxt(x))}</small></td></tr>`).join('')}</tbody></table></div>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(mname)}</div>`}</div>`;
@@ -3428,7 +3484,7 @@ const BM_KIND = { silent_move: 'Silent move', reparented: 'Re-parented', missing
 function boardCheck() {      /* 25 Dec 2026 (Chetan): no comparison with an earlier pull. The list is read from Jira's own change log at the moment of the pull; this strip says what that read found. */
   if (!BK || !Array.isArray(BK.items)) return '';
   const moved = BK.items.reduce((a, i) => a + (i.tasks || []).filter(t => t && t.mv).length, 0), ms = Date.parse(BK.asOf);
-  return `<div class="bchk" id="bchk"><div class="bch"><span>Work that left a sprint unfinished, with open work still to do.</span>${moved ? `<span>${moved} ${moved === 1 ? 'task was' : 'tasks were'} moved in from another story</span>` : ''}${isFinite(ms) ? `<span>Updated ${esc(repD(new Date(ms + 5.5 * 3600e3).toISOString()) + ', ' + tfmt(ms).split(', ')[1])}</span>` : ''}</div></div>`;
+  return `<div class="bchk" id="bchk"><div class="bch"><span>Work that left a sprint unfinished, with open work still to do.</span>${moved ? `<span>${moved} ${moved === 1 ? 'task was' : 'tasks were'} moved in from another story</span>` : ''}${isFinite(ms) ? `<span>Updated ${esc(tfmt(ms))}</span>` : ''}</div></div>`;
 }
 const NOTE_URL = /github\.io$/.test(location.hostname) ? 'https://sprint-dashboard-umber.vercel.app/api/backlog-note' : '/api/backlog-note';
 let bkEdit = '', bkNoteBusy = false, bkNoteMsg = '', bkDraft = null;      // the story whose reason is being written, whether a save is running, a message for the editor

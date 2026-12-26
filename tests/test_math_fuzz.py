@@ -202,7 +202,7 @@ def check_chart(pg, sc, M):
 
 
 def compare_runs(n, key, got, runs, kl):
-    """'Fri 13 Nov (1.9 h), Mon 16 – Fri 20 Nov' against the model's runs: the same days in the same order; the hours of a part day within the rounding of one decimal"""
+    """'Fri 13 Nov (1.9 h), Mon 16 Nov – Fri 20 Nov' against the model's runs: the same days in the same order; the hours of a part day within the rounding of one decimal"""
     items = [] if got == "none" else got.split(", "); want = []
     for a, b, k, h in runs: want.append((mm.range_txt(a, b), None if abs(h - 8 * kl) <= .05 else (h, k)))
     if len(items) != len(want): return [f"{n}: {key} days {got!r} vs model {[w[0] for w in want]}"]
@@ -290,7 +290,7 @@ def check_cap(pg, sc):
         g = got[r["n"]]; d = r["h"] - r["cap"]
         for i, key in ((1, "h"), (2, "lv"), (3, "cap")):
             if not close(float(g[i]), r[key]): probs.append(f"{r['n']}: table {key} {g[i]} vs model {r[key]:.3f}")
-        shown = g[4].split()[0]; val = 0.0 if shown == "0" else mm.num(shown)
+        shown = g[4].split()[0]; val = 0.0 if shown == "0" else mm.num(shown) * (1 if "over capacity" in g[4] else -1 if "to spare" in g[4] else 0)      # QA2-05: '44 h to spare', '10 h over capacity', '0 h at capacity' 
         if abs(val - d) > TOL and abs(d) > .05: probs.append(f"{r['n']}: over/under {g[4]!r} vs model {d:+.2f}")
     tot = lambda k: sum(r[k] for r in rows)
     for i, key in ((1, "h"), (2, "lv"), (3, "cap")):

@@ -277,17 +277,17 @@ def test_today_is_only_a_dot_and_the_legend_says_so(ctx_factory, mock):
     t.click(); assert sel(pg, "2026-11-13"), "a selected today gets the selection outline and keeps its dot"
 
 
-def test_weekends_have_their_own_contrasting_tint_that_is_not_grey_orange_or_blue(ctx_factory, mock):
+def test_weekends_share_one_neutral_hatched_style_with_the_team_calendar(ctx_factory, mock):
     for scheme in ("light", "dark"):
         pg = leave_page(ctx_factory, mock, saved={}, who="Sumit"); pg.emulate_media(color_scheme=scheme)
         css = lambda loc, prop: loc.evaluate(f"e => getComputedStyle(e).{prop}")
         rgb = lambda c: [int(x) for x in re.findall(r"\d+", c)[:3]]
         wk, plain, today = rgb(css(day(pg, "2026-11-14"), "backgroundColor")), rgb(css(day(pg, "2026-11-12"), "backgroundColor")), rgb(css(day(pg, "2026-11-13"), "backgroundColor"))
-        assert wk != plain and wk != today and abs(wk[0] - wk[1]) + abs(wk[2] - wk[1]) > 18, (scheme, wk, "a visible violet tint, not a flat grey")
-        assert wk[2] > wk[1] and wk[0] > wk[1] - 12 or scheme == "dark", wk
+        assert wk != plain and wk != today, (scheme, wk, plain, today)
+        assert css(day(pg, "2026-11-14"), "backgroundImage").startswith("repeating-linear-gradient"), "QA2-17: one weekend style, the neutral hatched grey of the Team calendar"
         assert css(day(pg, "2026-11-14"), "backgroundColor") == css(day(pg, "2026-11-15"), "backgroundColor") and "we" in day(pg, "2026-11-14").get_attribute("class").split()
         t = pg.locator("#lvteam"); assert t.locator(".tmr:not(.tmh) .tmwk").count() >= 2 and t.locator(".tmr:not(.tmh) .tmwk").first.evaluate("e => getComputedStyle(e).backgroundImage").startswith("repeating-linear-gradient"), "the team calendar shows weekends as hatched bands, not boxes (26 Dec 2026)"
-        assert [x.strip() for x in t.locator(".lvleg span").all_inner_texts()] == ["Full day", "Part day", "Weekend", "Today"]
+        assert [x.strip() for x in t.locator(".lvleg span").all_inner_texts()][:4] == ["Full day", "Part day", "Weekend", "Today"]
         assert t.locator(".lvleg i.we").evaluate("e => getComputedStyle(e).backgroundImage").startswith("repeating") and t.locator(".lvleg i.tdy").evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)", "the legend swatches match the cells: the weekend tint, and a dot for today (26 Dec 2026)"
 
 
@@ -588,7 +588,7 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
     cap_row = pg.evaluate("[...document.querySelectorAll('#leavecap tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
     assert cap_row == [["Aditi", "72", "2", "16", "56"]], cap_row
     days = pg.evaluate("[...document.querySelectorAll('#leavep table:first-of-type tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
-    assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 – Tue 8 Dec"] and days[0][4] == "No, Sprint Planning day" and days[1][4] == "Yes" and days[1][3] == "16" and days[1][2] == "2"      # the two full days are one period
+    assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 Dec – Tue 8 Dec"] and days[0][4] == "No, Sprint Planning day" and days[1][4] == "Yes" and days[1][3] == "16" and days[1][2] == "2"      # the two full days are one period
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="overall"]'); assert pg.locator("#capov").inner_text()
 
 

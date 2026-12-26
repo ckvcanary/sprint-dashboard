@@ -403,6 +403,24 @@ def home_sprint(cands, last_log, starts):
     return began[-1] if began else order[0]
 
 
+def drop_from_earlier(bd, key, home, cands, logged):
+    """QA2-01 (26 Dec 2026): a ticket whose home is a later sprint (SUP-49: Sprint 25 and Sprint 27, home Sprint 27) is not an open task of the earlier sprint's burndown.
+    It leaves that sprint's task list and its estimate leaves the owner's estimate. A ticket with hours logged inside the earlier sprint stays there, so a person's row still adds up (logged = burn + over + moved + free)."""
+    for sk in cands:
+        if sk == home: continue
+        b = bd.get(sk)
+        if not b or not b.get("tasks"): continue
+        t = next((x for x in b["tasks"] if x["k"] == key), None)
+        if not t or (logged.get(sk) or {}).get(key): continue
+        b["tasks"] = [x for x in b["tasks"] if x["k"] != key]
+        p = (b.get("people") or {}).get(t.get("a"))
+        if p: p["E"] = round(max(0.0, p["E"] - (t.get("e") or 0)), 2)
+        au = b.get("audit") or {}
+        for name in ("noEstimate",):
+            if key in (au.get(name) or []): au[name] = [x for x in au[name] if x != key]
+        au["overrun"] = [x for x in au.get("overrun") or [] if x.get("k") != key]
+
+
 CAND, LASTLOG = {}, {}      # story key -> {sprint: map row}; story key -> the last day its assignees logged time
 
 
@@ -827,6 +845,7 @@ def main():
         home = home_sprint(c, LASTLOG.get(k), starts); stories[k] = c[home]
         for sk2 in c:
             if sk2 != home: COV[sk2] = [r for r in COV.get(sk2, []) if r["k"] != k]
+        drop_from_earlier(bd, k, home, c, LOGGED)
     if total < 200 or not any(s['sprint'] in SHOW_BD for s in stories.values()):
         raise RuntimeError(f"Jira returned too little data ({total} issues); data files left unchanged")
     # epics: assignee and description

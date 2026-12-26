@@ -186,7 +186,7 @@ def runs(items, wd):
 
 def range_txt(a, b):
     if a == b: return mdn(a)
-    return f"{dayname(a)} {d_(a).day} – {mdn(b)}" if a[:7] == b[:7] else f"{mdn(a)} – {mdn(b)}"
+    return f"{mdn(a)} – {mdn(b)}"      # QA2-09: always the full form, Fri 18 Dec – Fri 25 Dec
 
 
 def capacity_page(sprint_id, wd, stories, leave, names):
