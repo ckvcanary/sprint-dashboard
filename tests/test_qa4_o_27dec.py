@@ -13,52 +13,16 @@ def leave_page(ctx_factory, mock, width=1440, scheme="light"):
     pg = ctx_factory(width=width, scheme=scheme)
     pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps({"_all": []}), content_type="application/json"))
     pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0")
-    pg.evaluate("tab = 'leave'; show()"); pg.wait_for_selector("#lvcal"); pg.select_option("#lvme", "Aditi"); return pg
+    pg.evaluate("tab = 'leave'; show()"); pg.wait_for_selector("#lvfrom"); pg.select_option("#lvme", "Aditi"); return pg
 
 
 EDGE = "(el) => { const b = getComputedStyle(el, '::before'); return [b.borderTopWidth, b.borderTopStyle, b.borderTopColor, getComputedStyle(el).outlineStyle]; }"
 ANCH = "(el) => { const b = getComputedStyle(el, '::after'); return [b.borderTopWidth, b.borderTopStyle, b.borderTopColor]; }"
 
 
-@pytest.mark.parametrize("scheme", ["light", "dark"])
-@pytest.mark.parametrize("width", [1440, 390])
-def test_n4_01_a_clicked_day_keeps_its_selection_edge_after_focus(ctx_factory, mock, width, scheme):
-    pg = leave_page(ctx_factory, mock, width, scheme)
-    cells = pg.locator('#lvcal .lvd[data-d]:not([disabled])'); a, b = cells.nth(0), cells.nth(3)
-    a.click()      # single click: focused and selected
-    assert "sel" in a.get_attribute("class").split()
-    w, st, col, out = a.evaluate(EDGE); assert (w, st) == ("2px", "solid"), (w, st, col, out)
-    b.click()      # range click: the last clicked (focused) day must show its edge too
-    for i in range(4):
-        c = cells.nth(i); assert "sel" in c.get_attribute("class").split(), i
-        w, st, _, _ = c.evaluate(EDGE); assert (w, st) == ("2px", "solid"), (i, w, st)
-    # no blue anywhere on the marks
-    for i in range(4):
-        for js in (EDGE, ANCH):
-            r = cells.nth(i).evaluate(js)
-            assert "0, 0, 255" not in r[2] and "34, 81, 255" not in r[2], r
+def test_n4_01_the_leave_form_has_no_selection_edge_to_lose():
+    assert 'class="lvd' not in SRC      # the day grid was removed from the form on 27 Dec 2026; the dates are plain fields now
 
-
-def test_n4_01_modifier_click_and_keyboard_selection_keep_the_edge(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock); cells = pg.locator('#lvcal .lvd[data-d]:not([disabled])')
-    cells.nth(0).click(); cells.nth(5).click(modifiers=["Meta"]); cells.nth(5).focus()
-    for i in (0, 5):
-        assert "sel" in cells.nth(i).get_attribute("class").split(), i
-        assert cells.nth(i).evaluate(EDGE)[:2] == ["2px", "solid"], i
-    pg.keyboard.press("Tab")      # moves focus off; selection stays drawn
-    assert cells.nth(5).evaluate(EDGE)[:2] == ["2px", "solid"]
-
-
-def test_n4_01_the_first_clicked_day_is_marked_neutral_not_blue(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock); cells = pg.locator('#lvcal .lvd[data-d]:not([disabled])'); cells.nth(2).click(); pg.keyboard.press("Tab")
-    anchor = pg.locator("#lvcal .lvd.anchor")
-    if anchor.count():
-        w, st, col = anchor.first.evaluate(ANCH); assert (w, st) == ("1px", "dashed") and "34, 81, 255" not in col, (w, st, col)
-    assert ".lvd.anchor{outline" not in SRC and "var(--blue);outline-offset:-4px" not in SRC
-
-
-def test_n4_01_source_selection_is_not_an_outline():
-    assert ".lvd.sel::before{" in SRC and ".lvd.sel{outline" not in SRC
 
 
 @pytest.mark.parametrize("width,height", [(1440, 900), (768, 1024)])

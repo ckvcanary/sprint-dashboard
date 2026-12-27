@@ -36,14 +36,12 @@ def test_people_page_capacity_follows_the_same_leave(ctx_factory, mock, name):
 @pytest.mark.parametrize("name", LEAVE_SCENARIOS)
 def test_burndown_per_person_uses_the_same_leave_for_capacity_time_left_verdict_and_pace(ctx_factory, mock, name):
     pg, M, info = load(ctx_factory, mock, name); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tplan")
-    plan = {r[0]: r for r in cells(pg, "#tplan")}; log = {r[0]: r for r in cells(pg, "#tlog")}; lc = {r[0]: r for r in cells(pg, "#leavecap")} if pg.locator("#leavecap").count() else {}
+    plan = {r[0]: r for r in cells(pg, "#tplan")}; log = {r[0]: r for r in cells(pg, "#tlog")}
     for n in NAMES:
         m = M[n]
         assert near(num(plan[n][2]), m["E"]) and near(num(plan[n][3]), m["remain"]), "estimates are never changed by leave"
         assert near(num(plan[n][4]), m["left"]) and plan[n][5].startswith(m["verdict"]), (name, n, plan[n], m["left"], m["verdict"])
         assert near(num(log[n][3]), m["exp"]) and near(num(log[n][5]), m["leave"]) and log[n][6] == m["flag"], (name, n, log[n])
-        if m["leave"] > .05: assert near(num(lc[n][3]), m["leave"]) and near(num(lc[n][4]), CAP - m["leave"]), (name, n, lc.get(n))
-        else: assert n not in lc
 
 
 @pytest.mark.parametrize("name", LEAVE_SCENARIOS)
@@ -71,7 +69,7 @@ def test_leave_on_planning_days_after_the_sprint_and_weekends_changes_nothing(ct
     pg, M, info = load(ctx_factory, mock, "leave_outside_capacity")
     assert all(M[n]["leave"] == 0 for n in NAMES); rows = cap_rows(pg)
     assert all(num(rows[n][2]) == 0 and num(rows[n][3]) == CAP for n in NAMES)
-    pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tlog"); assert pg.locator("#leavecap").count() == 0, "no capacity table when no leave counts"
+    pg.evaluate("goTab('cap')"); pg.wait_for_selector("#leavep"); assert pg.locator("#leavecap").count() == 0, "no capacity table inside the leave card"
     card = pg.locator("#leavep").inner_text(); assert "No, Sprint Planning day" in card, "leave on a planning day is shown, and says it carries no capacity"
     pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvlist"); assert "Sumit" in pg.locator("#lvlist").inner_text(), "the leave is still listed on the Leave page, it just carries no capacity"
 

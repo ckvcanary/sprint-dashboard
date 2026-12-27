@@ -46,8 +46,7 @@ def test_leave_on_the_planning_day_carries_nothing_and_leave_on_a_working_day_ta
     pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx"); rows = {r[0]: r for r in cells(pg, ".capx")}
     assert (num(rows["Nikita"][2]), num(rows["Nikita"][3])) == (0, 72), "Monday 9 Nov is Sprint Planning"
     assert (num(rows["Sumit"][2]), num(rows["Sumit"][3])) == (8, 64) and (num(rows["Aditi"][2]), num(rows["Aditi"][3])) == (3, 69)
-    pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Sumit"); pg.wait_for_selector("#leavecap")
-    assert cells(pg, "#leavecap")[0] == ["Sumit", "72", "1", "8", "64"]
+    pg.wait_for_selector("#leavep"); assert pg.locator("#leavep").inner_text().count("Sumit") >= 1      # 27 Dec: the leave card sits on Capacity and no longer repeats the capacity table (rows above hold 8 h and 64 h)
 
 
 def test_sprint_24_and_older_keep_their_own_64_hours_and_sprint_25_onwards_follow_their_working_days(ctx_factory, mock):

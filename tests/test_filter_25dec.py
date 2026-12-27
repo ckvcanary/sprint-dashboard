@@ -55,7 +55,7 @@ def test_a_story_with_no_where_list_does_not_break_the_form_filter(cov):
 def test_an_impossible_combination_says_so_and_clearing_restores_the_list(cov):
     go(cov, "docs"); cov.click("#cvfb"); cov.select_option("#cvwho", "Aditi"); cov.select_option("#cvf", "exists")
     assert "No items match" in cov.inner_text("#covbody") and sum(int(x[1]) for x in tiles(cov)) > 0, "the tiles still count the whole pool"
-    cov.click("#covbody [data-cvclear]"); assert len(rows(cov, "User stories")) == 4 and "No items match" not in cov.inner_text("#covbody")
+    cov.click("#cvdone"); cov.click("#covbody [data-cvclear]"); assert len(rows(cov, "User stories")) == 4 and "No items match" not in cov.inner_text("#covbody")
 
 
 def test_escape_closes_only_the_filter_and_returns_focus(cov):
@@ -87,5 +87,5 @@ def test_phone_sheet_is_above_the_tab_bar_with_big_targets(ctx_factory, mock):
     pg = ctx_factory(width=390, height=844, touch=True); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#tabs", state="attached"); pg.wait_for_function("D.stories.length > 0")
     from test_coverage_views import cov_for
     c, keys = cov_for(pg); pg.evaluate("c => { COV = c; }", c); pg.evaluate("() => { tab = 'docs'; show(); }"); pg.wait_for_selector("#v-docs .cvt"); pg.tap("#cvfb"); pg.wait_for_timeout(250)
-    g = pg.evaluate("(() => { const p = document.getElementById('cvpop').getBoundingClientRect(), t = document.getElementById('tabs').getBoundingClientRect(); return { pb: p.bottom, tt: t.top, ph: p.height, vh: innerHeight, small: [...document.querySelectorAll('#cvpop select, #cvpop button')].filter(x => x.getBoundingClientRect().height < 43.5).length, fb: document.getElementById('cvfb').getBoundingClientRect().height }; })()")
+    g = pg.evaluate("(() => { const p = document.getElementById('cvpop').getBoundingClientRect(), t = document.getElementById('tabs').getBoundingClientRect(); return { pb: p.bottom, tt: t.top, ph: p.height, vh: innerHeight, small: [...document.querySelectorAll('#cvpop select:not(.lbsel), #cvpop button')].filter(x => x.getBoundingClientRect().height < 43.5).length, fb: document.getElementById('cvfb').getBoundingClientRect().height }; })()")
     assert g["pb"] <= g["tt"] + 1 and g["ph"] <= g["vh"] * .75 and g["small"] == 0 and g["fb"] >= 43.5, g

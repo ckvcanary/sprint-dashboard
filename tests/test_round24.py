@@ -125,19 +125,17 @@ def test_coverage_pages_have_labelled_filters_that_work(page, t):
 
 
 # ---------- 8. leave ranges
-def test_leave_range_mode_selects_every_working_day_between_two_clicks(page):
+def test_leave_range_selects_every_working_day_between_from_and_to(page):
     go(page, "leave", "lvMe = 'Chetan'; lvMonth = todayIST().slice(0, 7); lvSel = []; renderLeave();")
-    days = page.evaluate("[...document.querySelectorAll('#lvcal .lvd[data-d]:not([disabled])')].map(b => b.dataset.d)")
-    a, b = days[0], days[min(6, len(days) - 1)]
-    page.click(f'#lvcal [data-d="{a}"]'); assert "Click the last day" in page.inner_text("#lvsum")
-    page.click(f'#lvcal [data-d="{b}"]'); sel = page.evaluate("lvSel.slice().sort()")
-    want = page.evaluate(f"lvRange('{a}', '{b}')"); assert sel == want and all(page.evaluate(f"new Date('{d}T00:00Z').getUTCDay()") not in (0, 6) for d in sel)
+    a, b = "2026-11-16", "2026-11-23"
+    page.fill("#lvfrom", a); page.fill("#lvto", b); sel = page.evaluate("lvSel.slice().sort()")
+    want = page.evaluate(f"lvRange('{a}', '{b}')"); assert sel == want and len(sel) == 6 and all(page.evaluate(f"new Date('{d}T00:00Z').getUTCDay()") not in (0, 6) for d in sel)
 
 
-def test_leave_has_no_from_to_fields_and_one_toolbar_of_equal_controls(page):
+def test_leave_has_from_and_to_fields_and_one_row_of_equal_controls(page):
     go(page, "leave", "lvMe = 'Chetan'; lvSel = []; renderLeave();")
-    assert page.locator("#lvfrom, #lvto, #lvaddr, [data-lvpick]").count() == 0
-    h = page.evaluate("[...document.querySelectorAll('#lvedit .lvbar .btn, #lvedit .lvbar .seg')].map(e => Math.round(e.getBoundingClientRect().height))"); assert h and max(h) - min(h) <= 1, h
+    assert page.locator("#lvfrom, #lvto").count() == 2 and page.locator("#lvaddr, [data-lvpick]").count() == 0
+    h = page.evaluate("[...document.querySelectorAll('#lvedit .lvform .ctl, #lvedit .lvfoot .btn')].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().height))"); assert h and max(h) - min(h) <= 1, h
 
 
 # ---------- 9. Pull log run link

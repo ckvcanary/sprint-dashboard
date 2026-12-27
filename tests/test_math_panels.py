@@ -284,7 +284,7 @@ def test_leave_larger_than_the_fixed_capacity_never_gives_a_negative_capacity(ct
 
 # ---------------------------------------------------------------- the grouped list of leave days
 def grouped(pg, leave, who="Team"):
-    md.load_bd(pg, md.bd_scenario("S26", PEOPLE | {"Rushikesh": {"E": 8.0, "logs": {}, "burn": {}}, "Aditi": {"E": 8.0, "logs": {}, "burn": {}}}, leave, AT, open_panels=False))
+    cap_page(pg, leave, people=("Nikita", "Sumit", "Rushikesh", "Aditi"))      # 27 Dec: the days-on-leave table is on Capacity
     return pg.evaluate(md.READ_TABLE, "#leavep table.lvg:not(#leavecap)"), pg.evaluate("() => [...document.querySelector('#leavep table.lvg:not(#leavecap)').querySelectorAll('thead th')].map(t => t.innerText)")      # F11 (25 Dec 2026): leave after the sprint has its own table with the same columns under a plain heading
 
 

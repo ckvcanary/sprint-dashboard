@@ -50,7 +50,7 @@ def test_documents_counts_every_state_and_filters(cov):
 
 def test_a_story_marked_not_required_but_with_a_link_is_shown_as_it_arrives(cov):
     go(cov, "docs"); r = {x[0]: x for x in rows(cov, "User stories")}
-    assert r["PROD-8101"][4] == "Not required" and r["PROD-8102"][4] == "Epic has a document" and "Description link" in r["PROD-8102"][5] and r["PROD-8102"][3] == "Backlog"      # sentence case (D30) and r[cov.keys[0]][3] == "Exists"
+    assert r["PROD-8101"][4] == "Not required" and r["PROD-8102"][4] == "Epic has a document" and "In the description" in r["PROD-8102"][5] and r["PROD-8102"][3] == "Backlog"      # sentence case (D30) and r[cov.keys[0]][3] == "Exists"
 
 
 def test_story_points_checks_each_gap_and_adds_the_epic_up(cov):

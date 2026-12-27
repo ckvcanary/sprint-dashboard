@@ -79,7 +79,7 @@ def test_07_capacity_info_box_says_planning_days_are_not_capacity(pgd):
 
 
 def test_16_17_capacity_math_panel_is_summary_tiles_and_old_wording_is_gone(pgd):
-    tab(pgd, "cap"); pgd.locator("#v-cap tbody tr", has_text="Nikita").first.click(); pgd.wait_for_timeout(400)
+    tab(pgd, "cap"); pgd.locator("#v-cap table.capx tbody tr", has_text="Nikita").first.click(); pgd.wait_for_timeout(400)
     t = pgd.evaluate("document.querySelector('#v-cap').innerText")
     assert "Show the working" in t and "WORK PLANNED" in t.upper() and "TIME AVAILABLE" in t.upper()
     assert "Sprint Planning days are not capacity" in t
@@ -93,8 +93,8 @@ def test_18_burndown_worked_out_box_is_a_labelled_list_and_mentions_planning(pgd
 
 # ---- Page 8 ----
 def test_19_capacity_row_chevron_does_not_run_into_the_name(pgd):
-    tab(pgd, "cap"); r = pgd.locator("#v-cap tbody tr").nth(2); r.hover(); pgd.wait_for_timeout(200)
-    res = pgd.evaluate("""() => { const c = document.querySelectorAll('#v-cap tbody tr')[2].cells[0], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let lab; while (w.nextNode()) { if (w.currentNode.textContent.trim()) { lab = w.currentNode; break; } }
+    tab(pgd, "cap"); r = pgd.locator("#v-cap table.capx tbody tr").nth(2); r.hover(); pgd.wait_for_timeout(200)
+    res = pgd.evaluate("""() => { const c = document.querySelectorAll('#v-cap table.capx tbody tr')[2].cells[0], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let lab; while (w.nextNode()) { if (w.currentNode.textContent.trim()) { lab = w.currentNode; break; } }
       const g = document.createRange(); g.selectNodeContents(lab); const l = g.getBoundingClientRect(), cr = c.getBoundingClientRect(); return [l.left - cr.left, cr.width]; }""")
     assert res[0] >= 24, res      # the label starts at least 24 px in, clear of the chevron
 
@@ -102,6 +102,7 @@ def test_19_capacity_row_chevron_does_not_run_into_the_name(pgd):
 # ---- Page 9 ----
 def test_20_21_leave_tables_have_no_hours_available_per_day_and_no_day_ranges(pgd):
     tab(pgd, "bd"); t = pgd.evaluate("document.querySelector('#v-bd').innerText") + pgd.evaluate("(tab=>{return ''})(0)")
+    tab(pgd, "cap"); t += pgd.evaluate("document.querySelector('#v-cap').innerText")      # the days-on-leave table moved from Burndown to Capacity on 27 Dec
     tab(pgd, "leave"); t += pgd.evaluate("document.querySelector('#v-leave').innerText")
     low = t.lower()
     assert "available per day" not in low and "hours available" not in low

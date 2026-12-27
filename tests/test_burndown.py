@@ -66,7 +66,7 @@ def test_as_of_info_shows_on_hover_only(page):
 # ---------- Overall (static)
 def test_overall_has_the_overview_three_bars_hours_by_person_and_leave(page):
     open_bd(page, "overall")
-    assert page.locator(".term").count() == 1 and page.locator("#capov").count() == 1 and page.locator("svg[aria-label^='Original estimate, logged']").count() == 1 and page.locator("#leavep").count() == 1
+    assert page.locator(".term").count() == 1 and page.locator("#capov").count() == 1 and page.locator("svg[aria-label^='Original estimate, logged']").count() == 1 and page.locator("#leavep").count() == 0
     assert page.locator("#bdwho").count() == 0 and page.locator("#cw").count() == 0 and page.locator("#tplan").count() == 0
 
 
@@ -118,7 +118,7 @@ def test_three_capacity_bars_with_the_working_out_in_plain_words(page):
     assert [c.locator(".meter3 i").nth(i).get_attribute("class") for i in range(2)] == ["g", "b"] and c.locator(".meter3 i").nth(2).get_attribute("class") in ("a", "r")
     used, left = (num(re.search(rf"{w}\s+([\d.]+) h of", t).group(1)) for w in ("Capacity used", "Capacity left")); assert abs(used + left - 192) < .2 and "of 192 h" in t
     w = c.locator(".calc").inner_text(); assert "HOW THIS IS WORKED OUT" in w.upper()
-    for line in ("(8 working days) × (8 hours a day) = 64 hours", "(3 people) × (64 hours each) = 192 hours", "Working hours that have passed since the sprint started", "(original estimate) − (hours logged on each sub-task, never below 0)"): assert line in w, line
+    for line in ("(8 working days) × (8 hours a day) = 64 hours", "(3 people) × (64 hours each) = 192 hours", "Working hours passed so far", "(original estimate) − (hours logged, never below 0)"): assert line in w, line
     assert "Leave taken off" not in w
 
 

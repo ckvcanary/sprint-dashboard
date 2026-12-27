@@ -67,8 +67,8 @@ def test_filters(ctx_factory, mock):
 
 def test_reason_and_open_tasks(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock)
-    assert "Not completed in Sprint 25." in pg.locator('tr[data-bkr="PROD-8001"]').inner_text()
-    pg.click('[data-bko="PROD-8001"]'); assert pg.locator("tr.bkx").count() == 2
+    assert "Not completed in Sprint 25." not in pg.locator('tr[data-bkr="PROD-8001"]').inner_text()      # the reason lives only in the opened properties
+    pg.click('[data-bko="PROD-8001"]'); assert "Not completed in Sprint 25." in pg.locator("tr.bkmeta").inner_text(); assert pg.locator("tr.bkx").count() == 2
     pg.click('[data-bko="PROD-8001"]'); assert pg.locator("tr.bkx").count() == 0
 
 

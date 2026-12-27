@@ -18,7 +18,7 @@ def test_funnel_discs_are_back_with_a_side_a_shade_and_a_top():
     i = SRC.index("function funnelPanel"); j = SRC.index("function funnelShow")
     body = SRC[i:j]
     assert 'class="fs"' in body and 'class="fsh"' in body and 'class="ft"' in body, "each disc has a side, a soft shade and a lighter top (27 Dec: the owner wanted the discs back)"
-    assert "GAP = 14" in body and "ryOf" in body, "a fixed clear gap measured from the lowest point of the disc above"
+    assert "GAP = 18" in body and "ryOf" in body, "a fixed clear gap measured from the lowest point of the disc above"
 
 
 def test_funnel_discs_never_touch_and_use_the_task_colour(page):
@@ -34,10 +34,10 @@ def test_funnel_discs_never_touch_and_use_the_task_colour(page):
 
 # ---- QA2-07 Time logged is one colour on Capacity and Burndown, not the colour of Capacity
 def test_time_logged_uses_one_colour_everywhere():
-    assert "['Logged', 'logged', 'var(--green)']" not in SRC, "Burndown Logged must not be green (green is Capacity)"
+    assert "['Logged', 'logged', 'var(--green)']" not in SRC, "Logged goes through the --logged token, which is green since 27 Dec"
     assert SRC.count("['Logged', 'logged', 'var(--logged)']") == 2
     assert ".trk i.log{background:var(--logged)}" in SRC
-    assert "r.lg, 'var(--logged)'" in SRC, "Capacity Time logged bar"
+    assert "r.lg, 'var(--logged)'" not in SRC, "27 Dec: Logged left the Capacity chart (one subsection, one page)"
 
 
 # ---- QA2-09 Backlog statement strip
@@ -91,12 +91,9 @@ def test_time_logged_each_day_grid_appears_at_most_once(page, tab, view):
 
 
 # ---- QA2-17 one weekend style on the Leave page
-def test_leave_weekend_cells_use_the_neutral_hatched_style(page):
-    open_tab(page, "leave"); page.wait_for_selector("#v-leave .lvd:not(.pad)", state="attached")
-    r = page.evaluate("""() => { const e = document.querySelector('#v-leave .lvd.we'); if (!e) return null; const s = getComputedStyle(e); return { bg: s.backgroundImage, c: s.backgroundColor }; }""")
-    if r is None: pytest.skip("no weekend cell in the shown month")
-    assert "repeating-linear-gradient" in r["bg"], r
-    assert ".lvd.we,.lvd.we:disabled,.lvleg i.we,.lvleg i.wk{background:repeating-linear-gradient" in SRC
+def test_leave_weekend_cells_of_the_team_calendar_use_the_quiet_tint(page):
+    open_tab(page, "leave"); page.wait_for_selector("#v-leave .tmcell.we", state="attached")
+    assert page.evaluate("getComputedStyle(document.querySelector('#v-leave .tmcell.we')).backgroundImage") == "none"
 
 
 # ---- QA2-21 one focus ring form

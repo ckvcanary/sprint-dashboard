@@ -115,7 +115,7 @@ def compare_bd(pg, sc, plan, log, panels):
         for i, key in ((1, "capP"), (2, "E"), (3, "remain"), (4, "left")):
             if not close(float(r[i]), m[key]): probs.append(f"{n}: table {key} {r[i]} vs model {m[key]:.3f}")
         if not r[5].startswith(m["verdict"]): probs.append(f"{n}: verdict {r[5]!r} vs model {m['verdict']}")
-        if m["zero_open"] and f"{m['openN']} task" not in r[5]: probs.append(f"{n}: the open-task note is missing: {r[5]!r}")
+        if m["zero_open"] and ("All hours logged" not in r[5] or f"{m['openN']} open" not in r[5]): probs.append(f"{n}: the open-task note is missing: {r[5]!r}")
         if l:
             for i, key in ((1, "logged"), (2, "over"), (3, "exp"), (4, "miss"), (5, "leaveH")):
                 if not close(mm.num(l[i]), m[key]): probs.append(f"{n}: logging table {key} {l[i]} vs model {m[key]:.3f}")

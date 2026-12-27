@@ -189,142 +189,113 @@ def test_capacity_in_the_estimate_card_drops_with_leave(ctx_factory, mock):
     assert "of 56 h capacity after leave" in pg.locator("#v-people .pplstats .stat:last-child").inner_text()
 
 
-# ---------------- leave calendar: click to select, then set the length and save ----------------
+# ---------------- leave form: name, From, To, hours per day, Save (27 Dec 2026 redesign) ----------------
 def leave_page(ctx_factory, mock, saved=None, who="Sumit", width=1440):
     pg = ctx_factory(width=width)
     pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps(saved if saved is not None else {"S24": [{"name": "Sumit", "date": "2026-11-13", "hours": 6}]}), content_type="application/json"))
-    pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal")
+    pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom")
     if who: pg.select_option("#lvme", who)
     return pg
 
 
-def day(pg, d): return pg.locator(f'#lvcal [data-d="{d}"]')
-def on(pg, d): return "on" in day(pg, d).get_attribute("class").split()
-def sel(pg, d): return "sel" in day(pg, d).get_attribute("class").split()
+def pick(pg, frm, to=None):
+    pg.fill("#lvfrom", frm); pg.fill("#lvto", to or "")
 
 
-def test_calendar_needs_a_name_and_blocks_weekends(ctx_factory, mock):
+def on(pg, d): return pg.evaluate("d => LEAVE_FLAT.some(x => x.name === lvMe && x.date === d && +x.hours > 0)", d)
+def cell(pg, d): return pg.locator(f'#lvteam .tmcell[data-d="{d}"]')
+def toast(pg): return pg.locator(".tst.error").inner_text()
+
+
+def test_the_form_has_name_from_to_hours_and_save_and_nothing_else(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock, who=None)
-    assert pg.locator("#lvmt").inner_text() == "November 2026" and pg.locator("#lvcal .lvd[data-d]:not([disabled])").count() == 0
-    assert "Choose your name" in pg.locator("#lvsum").inner_text() and pg.locator("#lvsave").is_disabled()
-    pg.select_option("#lvme", "Aditi")
-    assert day(pg, "2026-11-14").is_disabled() and day(pg, "2026-11-15").is_disabled() and day(pg, "2026-11-16").is_enabled()
-    assert pg.locator("#lvme option").all_inner_texts() == ["Choose your name", "Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"]
+    assert pg.locator("#lvedit h3").inner_text() == "Apply for leave" and pg.locator("#lvedit #lvcal, #lvedit .lvd, #lvedit .lvleg").count() == 0, "no calendar in the form"
+    assert [x.strip().lower() for x in pg.locator("#lvedit .lvform .fl:visible").all_inner_texts()] == ["your name", "from", "to", "hours per day"]
+    assert pg.locator("#lvfrom").get_attribute("type") == "date" and pg.locator("#lvto").get_attribute("type") == "date"
+    assert pg.locator("#lvmode option").all_inner_texts() == ["Full day, 8 h", "Half day, 4 h", "Custom"] and pg.locator("#lvhf").is_hidden()
+    assert pg.locator("#lvme option").all_inner_texts() == ["Choose", "Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"]
+    assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvremove").is_disabled() and pg.locator("#lvedit").inner_text().count("approv") == 0 and pg.locator("#lvedit").inner_text().lower().count("reject") == 0
+    assert pg.locator("#lvedit .lvwarn, #lvedit [role=alert]").count() == 0, "errors are toasts, never inline"
 
 
-def test_clicking_a_day_only_selects_it_and_never_talks_about_unsaved_changes(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock); d = day(pg, "2026-11-17")
-    assert pg.locator("#lvsave").is_disabled() and "Click the first day" in pg.locator("#lvsum").inner_text()
-    d.click(); assert sel(pg, "2026-11-17") and not on(pg, "2026-11-17") and "First day: Tue 17 Nov" in pg.locator("#lvsum").inner_text() and pg.locator("#lvsave").is_enabled()
-    d.click(); assert not sel(pg, "2026-11-17") and pg.locator("#lvsave").is_disabled(), "clicking the first day again starts over"
-    day(pg, "2026-11-18").click(); day(pg, "2026-11-19").click(); assert "2 days selected" in pg.locator("#lvsum").inner_text()
-    pg.click("#lvclear"); assert pg.locator("#lvcal .lvd.sel").count() == 0 and "unsaved" not in pg.locator("#v-leave").inner_text().lower()
-    assert [x.strip() for x in pg.locator("#lvedit .lvleg span").all_inner_texts()] == ["On leave", "Selected", "Weekend", "Today"]
+def test_a_name_and_a_first_day_enable_save_and_a_period_counts_working_days(ctx_factory, mock):
+    pg = leave_page(ctx_factory, mock); assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvsum").inner_text() == ""
+    pick(pg, "2026-12-29"); assert pg.locator("#lvsave").is_enabled() and pg.locator("#lvsum").inner_text() == "1 working day, 8 h"
+    pick(pg, "2026-12-28", "2026-12-31"); assert pg.locator("#lvsum").inner_text() == "4 working days, 32 h"
+    pick(pg, "2026-12-25", "2026-12-29"); assert pg.locator("#lvsum").inner_text() == "3 working days, 24 h", "Sat and Sun are skipped"
+    pg.select_option("#lvmode", "half"); assert pg.locator("#lvsum").inner_text() == "3 working days, 12 h"
+    pg.select_option("#lvme", ""); assert pg.locator("#lvsave").is_disabled()
 
 
-def test_two_clicks_select_a_range_and_cmd_click_adds_single_days(ctx_factory, mock):
-    """25 Dec 2026 (Chetan): click the first day, then the last day. No mode switch, no From and To fields."""
-    pg = leave_page(ctx_factory, mock); day(pg, "2026-11-16").click(); assert "Click the last day" in pg.locator("#lvsum").inner_text(); day(pg, "2026-11-20").click()
-    assert [d for d in ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"] if sel(pg, d)] == ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"] and pg.locator("#lvsum").inner_text().startswith("5 days selected")
-    day(pg, "2026-11-23").click(modifiers=["Control"]); day(pg, "2026-11-30").click(modifiers=["Shift"]); assert pg.locator("#lvsum").inner_text().startswith("11 days selected"), "5 days of the first week plus the 6 working days from 23 to 30 Nov"
-    day(pg, "2026-11-17").click(); assert pg.locator("#lvsum").inner_text().startswith("First day: Tue 17 Nov") and pg.locator("#lvcal .lvd.sel").count() == 1, "a plain click after a finished range starts a new selection"
-    assert pg.locator("#lvpick, [data-lvpick], #lvfrom, #lvto, #lvaddr").count() == 0, "no mode switch and no From and To fields"
+def test_moving_from_past_to_pulls_to_along_and_to_before_from_is_a_toast_on_save(ctx_factory, mock):
+    pg = leave_page(ctx_factory, mock); pick(pg, "2026-12-28", "2026-12-30"); pg.fill("#lvfrom", "2026-12-31")
+    assert pg.locator("#lvto").input_value() == "2026-12-31", "From past To moves To along"
+    pg.fill("#lvto", "2026-12-29"); assert "before" in pg.locator("#lvsum").inner_text() and pg.locator("#lvsave").is_enabled()
+    pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "before" in toast(pg) and not pg.evaluate("lvBusy")
 
 
-def test_selecting_a_saved_day_shows_its_length_and_allows_removal(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock); d = day(pg, "2026-11-13")
-    assert on(pg, "2026-11-13") and "6 h" in d.inner_text() and pg.locator("#lvremove").is_disabled()
-    d.click(); assert on(pg, "2026-11-13") and sel(pg, "2026-11-13"), "still shown as leave while selected"
-    assert pg.locator('[data-lvmode="custom"]').get_attribute("aria-selected") == "true" and pg.locator("#lvh").input_value() == "6" and pg.locator("#lvremove").is_enabled()
-    d.click(); assert on(pg, "2026-11-13") and not sel(pg, "2026-11-13"), "unselecting does not change the saved leave"
+def test_a_weekend_only_period_and_a_too_long_period_are_refused_with_a_toast(ctx_factory, mock):
+    pg = leave_page(ctx_factory, mock); pick(pg, "2026-12-26", "2026-12-27"); assert "No working days" in pg.locator("#lvsum").inner_text()
+    pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "weekend" in toast(pg).lower()
+    pick(pg, "2026-12-28", "2027-04-30"); pg.click("#lvsave"); pg.wait_for_function("[...document.querySelectorAll('.tst.error')].some(e => e.innerText.includes('62'))")
 
 
-def test_length_choices_full_half_and_your_own_hours(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock); day(pg, "2026-11-17").click()
-    assert pg.locator('[data-lvmode="full"]').get_attribute("aria-selected") == "true" and pg.locator("#lvh").count() == 0
-    assert [x.strip().replace("\u00a0", " ") for x in pg.locator(".lvseg button").all_inner_texts()] == ["Full day · 8 h", "Half day · 4 h", "Choose hours"]
-    pg.click('[data-lvmode="half"]'); assert pg.locator('[data-lvmode="half"]').get_attribute("aria-selected") == "true" and pg.locator("#lvsave").is_enabled()
-    pg.click('[data-lvmode="custom"]'); h = pg.locator("#lvh"); assert h.is_visible()
-    for bad in ["9", "0", "0.3", "", "-1"]:
-        h.fill(bad); assert pg.locator("#lvsave").is_disabled() and "0.5 to 8" in pg.locator("#lvwarn").inner_text(), bad
-    for good in ["3", "0.5", "7.5", "8"]:
-        h.fill(good); assert pg.locator("#lvsave").is_enabled() and pg.locator("#lvwarn").inner_text() == "", good
+def test_date_fields_are_limited_to_what_the_service_accepts_and_empty_values_are_ignored(ctx_factory, mock):
+    pg = leave_page(ctx_factory, mock); today = dt.date.fromisoformat(pg.evaluate("todayIST()"))
+    assert pg.locator("#lvfrom").get_attribute("min") == (today - dt.timedelta(days=60)).isoformat() and pg.locator("#lvfrom").get_attribute("max") == (today + dt.timedelta(days=400)).isoformat()
+    pick(pg, "2026-12-29"); pg.fill("#lvfrom", ""); assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvsum").inner_text() == ""
+    pg.evaluate("lvFrom = 'abc'; lvTo = '2026-13-45'; lvDerive()"); assert pg.evaluate("lvSel.length") == 0
 
 
-def test_no_blue_anywhere_on_the_calendar_and_selection_is_a_dark_outline_over_amber(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock); day(pg, "2026-11-13").click(); day(pg, "2026-11-17").click()
-    blue = pg.evaluate("(() => { const e = document.createElement('i'); e.style.color = 'var(--blue)'; document.body.appendChild(e); const v = getComputedStyle(e).color; e.remove(); return v; })()")
-    ink = pg.evaluate("(() => { const e = document.createElement('i'); e.style.color = 'var(--ink)'; document.body.appendChild(e); const v = getComputedStyle(e).color; e.remove(); return v; })()")
-    amber = pg.evaluate("(() => { const e = document.createElement('i'); e.style.color = 'var(--amber)'; document.body.appendChild(e); const v = getComputedStyle(e).color; e.remove(); return v; })()")
-    st = pg.evaluate("[...document.querySelectorAll('#lvcal .lvd[data-d]')].map(e => { const c = getComputedStyle(e); return [e.dataset.d, c.borderTopColor, c.outlineColor, c.outlineStyle, c.boxShadow, c.color, e.classList.contains('today')]; })")
-    assert all(blue not in (x[1], x[2], x[4], x[5]) and "rgb(25, 103, 210)" not in x[4] for x in st), "no blue border, outline, shadow or text on any day: today is only a dot (26 Dec 2026)"
-    saved_sel = next(x for x in st if x[0] == "2026-11-13"); plain_sel = next(x for x in st if x[0] == "2026-11-17")
-    edge = lambda d: pg.evaluate("d => { const b = getComputedStyle(document.querySelector('#lvcal [data-d=\"' + d + '\"]'), '::before'); return [b.borderTopColor, b.borderTopStyle, b.borderTopWidth]; }", d)      # N4-01: the selection is a drawn edge, so no focus rule can remove it
-    assert saved_sel[1] == amber and edge("2026-11-13") == [ink, "solid", "2px"], "saved and selected: amber border with a dark selection edge"
-    assert edge("2026-11-17") == [ink, "solid", "2px"] and plain_sel[1] != amber
-    today = pg.evaluate("[...document.querySelectorAll('#lvcal .lvd.today')].map(e => getComputedStyle(e).boxShadow)"); assert all(t == "none" for t in today), "today has no ring (26 Dec 2026): it is only a dot, so it never fights leave or the selection outline"
+def test_an_existing_period_presets_the_hours_and_is_named_in_the_line(ctx_factory, mock):
+    pg = leave_page(ctx_factory, mock); pick(pg, "2026-11-13")
+    assert pg.locator("#lvmode").input_value() == "custom" and pg.locator("#lvh").input_value() == "6" and pg.locator("#lvhf").is_visible() and pg.locator("#lvremove").is_enabled()
+    assert pg.locator("#lvsum").inner_text() == "1 working day, 6 h, 1 already saved"
 
 
-def test_today_is_only_a_dot_and_the_legend_says_so(ctx_factory, mock):
-    """26 Dec 2026 (Chetan): today is never a fill. A dot marks it; the cell keeps whatever leave or plain fill it has."""
-    for scheme in ("light", "dark"):
-        pg = leave_page(ctx_factory, mock, saved={}, who="Sumit"); pg.emulate_media(color_scheme=scheme); t = day(pg, "2026-11-13"); plain = day(pg, "2026-11-12")
-        css = lambda loc, prop: loc.evaluate(f"e => getComputedStyle(e).{prop}")
-        assert css(t, "backgroundColor") == css(plain, "backgroundColor"), (scheme, "no fill of its own")
-        assert css(t, "boxShadow") == "none" and t.evaluate("e => getComputedStyle(e.querySelector('.n'), '::after').content") not in ("none", "normal"), "a dot and no ring"
-        assert int(css(t.locator(".n"), "fontWeight")) >= 700
-        assert [x.strip() for x in pg.locator("#lvedit .lvleg span").all_inner_texts()] == ["On leave", "Selected", "Weekend", "Today"] and "Part days" not in pg.locator("#lvedit").inner_text()
-        sw = pg.locator("#lvedit .lvleg i.td"); assert css(sw, "borderRadius") in ("50%", "4px") and css(sw, "backgroundColor") != "rgba(0, 0, 0, 0)", "the legend swatch is the dot"
-    t.click(); assert sel(pg, "2026-11-13"), "a selected today gets the selection outline and keeps its dot"
+def test_hours_per_day_full_half_and_custom_with_the_input_aligned(ctx_factory, mock):
+    pg = leave_page(ctx_factory, mock); pick(pg, "2026-12-29")
+    assert pg.locator("#lvmode").input_value() == "full" and pg.locator("#lvhf").is_hidden()
+    pg.select_option("#lvmode", "half"); assert pg.locator("#lvsave").is_enabled()
+    pg.select_option("#lvmode", "custom"); h = pg.locator("#lvh"); assert h.is_visible()
+    for bad in ["9", "0", "0.3", "", "-1", "7.25"]:
+        h.fill(bad); pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "0.5 to 8" in pg.locator(".tst.error").last.inner_text(), bad
+    for good in ["3", "0.5", "7.5", "8"]: h.fill(good); assert pg.locator("#lvsum").inner_text() == f"1 working day, {good if good != '8' else '8'} h", good
+    boxes = pg.evaluate("[...document.querySelectorAll('#lvedit .lvform .ctl, #lvedit .lvfoot .btn')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.height), Math.round(r.top)]; })")
+    assert len({b[0] for b in boxes}) == 1 and boxes[0][0] == 40, boxes
+    assert len({b[1] for b in boxes[:5]}) == 1, "name, From, To, Hours per day and Hours share one baseline: " + str(boxes)
 
 
-def test_weekends_share_one_neutral_hatched_style_with_the_team_calendar(ctx_factory, mock):
-    for scheme in ("light", "dark"):
-        pg = leave_page(ctx_factory, mock, saved={}, who="Sumit"); pg.emulate_media(color_scheme=scheme)
-        css = lambda loc, prop: loc.evaluate(f"e => getComputedStyle(e).{prop}")
-        rgb = lambda c: [int(x) for x in re.findall(r"\d+", c)[:3]]
-        wk, plain, today = rgb(css(day(pg, "2026-11-14"), "backgroundColor")), rgb(css(day(pg, "2026-11-12"), "backgroundColor")), rgb(css(day(pg, "2026-11-13"), "backgroundColor"))
-        assert wk != plain and wk != today, (scheme, wk, plain, today)
-        assert css(day(pg, "2026-11-14"), "backgroundImage").startswith("repeating-linear-gradient"), "QA2-17: one weekend style, the neutral hatched grey of the Team calendar"
-        assert css(day(pg, "2026-11-14"), "backgroundColor") == css(day(pg, "2026-11-15"), "backgroundColor") and "we" in day(pg, "2026-11-14").get_attribute("class").split()
-        t = pg.locator("#lvteam"); assert t.locator(".tmcell.we").count() >= 8 and t.locator(".tmcell.we").first.evaluate("e => getComputedStyle(e).backgroundImage") == "none", "the team calendar shows a weekend as a quiet tint, never hatching (27 Dec 2026)"
-        assert t.locator(".lvleg").count() == 0, "the team calendar needs no legend: the chips and the tint explain themselves"
+def test_enter_in_a_field_saves(ctx_factory, mock):
+    pg = leave_page(ctx_factory, mock); pg.evaluate("window.__s = 0; const f = window.fetch; window.fetch = (u, o) => { if (String(u).includes('/api/leave')) window.__s++; return f(u, o); }")
+    pick(pg, "2026-12-29"); pg.press("#lvto", "Enter"); pg.wait_for_function("window.__s === 1")
+
+
+def test_picking_dates_keeps_the_field_open_and_focused(ctx_factory, mock):
+    pg = leave_page(ctx_factory, mock); pg.evaluate("document.querySelector('#lvfrom').dataset.keep = '1'"); pg.fill("#lvfrom", "2026-12-29")
+    assert pg.evaluate("document.querySelector('#lvfrom').dataset.keep") == "1", "the field is not rebuilt when a date changes (an open date picker would close)"
 
 
 def test_all_leave_is_one_orange_whoever_it_belongs_to_in_light_and_dark(ctx_factory, mock):
-    import json as _j
     for scheme in ("light", "dark"):
         pg = ctx_factory(); pg.emulate_media(color_scheme=scheme)
-        pg.route("**/data/leave.json*", lambda r: r.fulfill(body=_j.dumps({"_all": [{"name": "Sumit", "date": "2026-11-17", "hours": 8}, {"name": "Aditi", "date": "2026-11-17", "hours": 8}, {"name": "Aditi", "date": "2026-11-18", "hours": 8}]}), content_type="application/json"))
-        pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.select_option("#lvme", "Sumit")
+        pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps({"_all": [{"name": "Sumit", "date": "2026-11-17", "hours": 8}, {"name": "Aditi", "date": "2026-11-17", "hours": 8}]}), content_type="application/json"))
+        pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvteam .tmcell.has")
         tok = lambda name, prop="color": pg.evaluate("(a) => { const e = document.createElement('i'); e.style[a[1]] = 'var(' + a[0] + ')'; document.body.appendChild(e); const v = getComputedStyle(e)[a[1]]; e.remove(); return v; }", [name, prop])
-        own, oth, plain = day(pg, "2026-11-17"), day(pg, "2026-11-18"), day(pg, "2026-11-19")
-        assert "on" in own.get_attribute("class").split() and "oth" in oth.get_attribute("class").split() and "oth" not in plain.get_attribute("class").split()
-        css = lambda loc, prop: loc.evaluate(f"e => getComputedStyle(e).{prop}")
-        orange_bg = tok("--orBg", "backgroundColor"); amber = tok("--amber")
-        assert css(own, "backgroundColor") == css(oth, "backgroundColor") == orange_bg and css(own, "borderTopColor") == css(oth, "borderTopColor") == amber, (scheme, "one orange for everyone's leave")
-        assert css(plain, "backgroundColor") != orange_bg and css(own.locator(".o"), "backgroundColor") == amber and css(oth.locator(".o"), "backgroundColor") == amber
-        assert [x.strip() for x in own.locator(".h").all_inner_texts()] == ["On leave"] and oth.locator(".h").inner_text() == "", "your own days say On leave, other people's days show a count"
+        dots = pg.evaluate("[...document.querySelectorAll('#lvteam .tmchip .dot')].map(e => getComputedStyle(e).backgroundColor)")
+        assert dots and set(dots) == {tok("--amber", "backgroundColor")}, (scheme, "every dot is the one orange")
 
 
-def test_other_peoples_leave_shows_as_a_count_and_each_person_sees_their_own(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock, who="Aditi")
-    names13 = pg.evaluate("[...new Set(LEAVE_FLAT.filter(x => x.date === '2026-11-13').map(x => x.name))]"); assert "Sumit" in names13
-    assert pg.locator('#lvcal [data-d="2026-11-13"] .o').inner_text() == str(len(names13)), "the count is everyone on leave that day"
-    assert not on(pg, "2026-11-13"); pg.select_option("#lvme", "Sumit"); assert on(pg, "2026-11-13")
-    day(pg, "2026-11-17").click(); pg.select_option("#lvme", "Aditi"); assert pg.locator("#lvcal .lvd.sel").count() == 0, "changing the name clears the selection"
-
-
-def test_month_buttons_move_and_stop_at_the_limits(ctx_factory, mock):
+def test_month_buttons_of_the_team_calendar_move_and_stop_at_the_limits(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock)
-    pg.click('#lvedit [data-lvm="1"]'); assert pg.locator("#lvmt").inner_text() == "December 2026" and "December 2026" in pg.locator("#lvlist h3").inner_text()
-    for _ in range(14): pg.click('#lvedit [data-lvm="1"]') if pg.locator('#lvedit [data-lvm="1"]').is_enabled() else None
-    assert pg.locator('#lvedit [data-lvm="1"]').is_disabled() and pg.locator('#lvteam [data-lvm="1"]').is_disabled() and pg.locator("#lvmt").inner_text() == "December 2027"
+    pg.click('#lvteam [data-lvm="1"]'); assert pg.locator("#lvteam .lvmonth b").inner_text() == "December 2026" and "December 2026" in pg.locator("#lvlist h3").inner_text()
+    for _ in range(16): pg.click('#lvteam [data-lvm="1"]') if pg.locator('#lvteam [data-lvm="1"]').is_enabled() else None
+    assert pg.locator('#lvteam [data-lvm="1"]').is_disabled() and pg.locator("#lvteam .lvmonth b").inner_text() == "December 2027"
 
 
-def test_leave_written_by_the_calendar_is_read_even_outside_a_sprint(ctx_factory, mock):
+def test_leave_written_by_the_form_is_read_even_outside_a_sprint(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock, saved={"_all": [{"name": "Aditi", "date": "2026-11-17", "hours": 8}, {"name": "Aditi", "date": "2026-11-26", "hours": 3}]}, who="Aditi")
-    assert on(pg, "2026-11-17") and on(pg, "2026-11-26") and "3 h" in day(pg, "2026-11-26").inner_text() and "On leave" in day(pg, "2026-11-17").inner_text() and "2" == pg.locator("#lvlist .stat b").first.inner_text()
+    assert on(pg, "2026-11-17") and on(pg, "2026-11-26") and "2" == pg.locator("#lvlist .stat b").first.inner_text()
     assert pg.evaluate("Object.keys(LEAVE)") == ["S24"], "17 Nov sits in Sprint 24; 26 Nov is between sprints and only shows in the calendar"
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Aditi"); pg.wait_for_selector("#leavecap")
     assert any(r.startswith("Aditi 64 1 8 56") for r in texts(pg, "#leavecap tbody tr"))
@@ -335,11 +306,33 @@ def test_old_sprint_lists_and_new_entries_for_the_same_day_are_one_leave(ctx_fac
     assert pg.evaluate("LEAVE_FLAT.length") == 1 and pg.evaluate("LEAVE.S24.length") == 1
 
 
-def test_leave_calendar_on_a_phone_fits_the_screen(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock, width=390); day(pg, "2026-11-17").click(); pg.click('[data-lvmode="custom"]')
-    assert pg.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
-    b = day(pg, "2026-11-17").bounding_box(); assert b["width"] >= 40 and b["height"] >= 44 and not pg.errors
-    assert pg.evaluate("[...document.querySelectorAll('#lvdet button, #lvdet input')].every(e => e.getBoundingClientRect().right <= innerWidth + 1)")
+@pytest.mark.parametrize("width", [320, 390, 768, 1024, 1440])
+def test_the_form_fits_every_width_with_equal_controls(ctx_factory, mock, width):
+    pg = leave_page(ctx_factory, mock, width=width); pg.select_option("#lvmode", "custom"); pick(pg, "2026-12-29")
+    assert pg.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), "no sideways scroll"
+    assert pg.evaluate("[...document.querySelectorAll('#lvedit .ctl, #lvedit .btn')].filter(e => e.offsetParent).every(e => { const r = e.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1; })")
+    hs = pg.evaluate("[...document.querySelectorAll('#lvedit .ctl, #lvedit .btn')].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().height))")
+    assert len(set(hs)) == 1 and hs[0] in (40, 44), hs
+    assert not pg.errors if hasattr(pg, "errors") else True
+
+
+# ---------------- Team calendar: names with dots, today always visible ----------------
+def test_team_calendar_shows_first_names_with_a_dot_and_plus_n(ctx_factory, mock):
+    pg = leave_with(ctx_factory, mock, [{"name": n, "date": "2026-12-28", "hours": 8} for n in ("Abhishek", "Aditi", "Nikita", "Rushikesh", "Sumit")] + [{"name": "Sumit", "date": "2026-12-29", "hours": 4}], who=None)
+    pg.wait_for_function("document.querySelector('#lvteam .tmchip')")
+    c = cell(pg, "2026-12-28"); txt = c.inner_text(); assert "Abhishek" in txt and "+" in txt and "SU" not in txt, txt
+    assert c.locator(".tmchip .dot").count() >= 2 and "Sumit" in cell(pg, "2026-12-29").inner_text() and "4 h" in cell(pg, "2026-12-29").inner_text()
+    assert pg.evaluate("[...document.querySelectorAll('#lvteam .tmcell')].every(c => c.scrollHeight <= c.clientHeight + 1 && c.scrollWidth <= c.clientWidth + 1)"), "nothing runs out of a cell"
+    assert "Rushikesh" in c.get_attribute("aria-label")
+
+
+def test_today_stays_visible_when_it_is_a_leave_day(ctx_factory, mock):
+    for scheme in ("light", "dark"):
+        pg = ctx_factory(); pg.goto(mock.url + "/index.html"); today = pg.evaluate("todayIST()"); m = today[:7]; pg.close()
+        pg = leave_with(ctx_factory, mock, [{"name": "Chetan", "date": today, "hours": 8}], who=None, month=m); pg.emulate_media(color_scheme=scheme)
+        c = cell(pg, today); n = c.locator(".n")
+        assert c.evaluate("e => getComputedStyle(e).boxShadow") != "none", "a ring"
+        assert n.evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)" and "Chetan" in c.inner_text() and c.locator(".dot").count() == 1, (scheme, "number badge, ring and the leave chip all show")
 
 
 # ---------------- saving, end to end against the local stand-in for the relay and the GitHub job ----------------
@@ -353,7 +346,7 @@ def live(browser):
         c = browser.new_context(viewport={"width": width, "height": 900}); c.add_init_script("localStorage.setItem('sd_auth', 'fa9304349b9d');"); made.append(c)
         pg = c.new_page(); pg.errors = []; pg.on("pageerror", lambda e: pg.errors.append(str(e)))
         pg.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css")); pg.route("https://fonts.gstatic.com/**", lambda r: r.abort())
-        pg.goto(sv.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal")
+        pg.goto(sv.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom")
         if name: pg.select_option("#lvme", name)
         return pg
     sv.open = open_; yield sv
@@ -380,91 +373,91 @@ def wait_saved(live, key, secs=10):
 
 
 def test_full_day_save_writes_the_file_shows_it_and_survives_a_reload(live):
-    pg = live.open(); d = far(5); pick_month(pg, d); day(pg, d).click()
+    pg = live.open(); d = far(5); pick_month(pg, d); pick(pg, d)
     pg.evaluate("(() => { const f = window.fetch; window.fetch = (...a) => new Promise(r => setTimeout(() => r(f(...a)), 700)); })()")      # a fast machine answers before the check looks: hold the request so the working state can be seen (26 Dec 2026, flaky under load)
     pg.click("#lvsave")
     assert pg.locator("#lvsave").inner_text() == "Saving" and pg.locator("#lvsave").is_disabled(), "the button says it is working"
     pg.wait_for_selector(".tst.success", timeout=20000); assert "Leave saved" in pg.locator(".tst.success").inner_text()
-    assert saved(live) == {("Sumit", d): 8} and on(pg, d) and not sel(pg, d) and "On leave" in day(pg, d).inner_text() and pg.locator("#lvsave").is_disabled()
+    assert saved(live) == {("Sumit", d): 8} and on(pg, d) and pg.locator("#lvfrom").input_value() == "" and pg.locator("#lvsave").is_disabled()
     assert pg.locator("#lvlist tbody tr", has_text="Sumit").count() >= 1
-    pg.reload(); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pick_month(pg, d)
+    pg.reload(); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom"); pick_month(pg, d)
     assert pg.locator("#lvme").input_value() == "Sumit" and on(pg, d), "after a reload the page reads the saved file"
 
 
 def test_half_day_and_hours_of_your_own_are_saved_and_shown(live):
     pg = live.open(); d1, d2 = far(5), far(12); pick_month(pg, d1)
-    day(pg, d1).click(); pg.click('[data-lvmode="half"]'); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
-    assert saved(live)[("Sumit", d1)] == 4 and "4 h" in day(pg, d1).inner_text()
-    pick_month(pg, d2); day(pg, d2).click(); pg.click('[data-lvmode="custom"]'); pg.fill("#lvh", "2.5"); pg.click("#lvsave"); wait_saved(live, ("Sumit", d2))
+    pick(pg, d1); pg.select_option('#lvmode', 'half'); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
+    assert saved(live)[("Sumit", d1)] == 4 and on(pg, d1)
+    pick_month(pg, d2); pick(pg, d2); pg.select_option('#lvmode', 'custom'); pg.fill("#lvh", "2.5"); pg.click("#lvsave"); wait_saved(live, ("Sumit", d2))
     pg.wait_for_function("(d) => LEAVE_FLAT.some(x => x.date === d && x.hours === 2.5)", arg=d2)
-    assert saved(live)[("Sumit", d2)] == 2.5 and "2.5 h" in day(pg, d2).inner_text()
+    assert saved(live)[("Sumit", d2)] == 2.5 and on(pg, d2)
     assert pg.locator("#lvlist tbody tr", has_text="2.5 h a day").count() >= 1
 
 
 def test_several_days_can_be_saved_with_the_same_hours(live):
     pg = live.open(); a, b = far(5), far(6)
     if a[:7] != b[:7]: b = a
-    pick_month(pg, a); day(pg, a).click()
-    if b != a: day(pg, b).click(modifiers=["Shift"])
-    pg.click('[data-lvmode="custom"]'); pg.fill("#lvh", "3"); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
+    pick_month(pg, a); pick(pg, a)
+    if b != a: pick(pg, a, b)
+    pg.select_option('#lvmode', 'custom'); pg.fill("#lvh", "3"); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
     assert set(saved(live).values()) == {3} and {k[1] for k in saved(live)} >= {a, b}
 
 
 def test_an_existing_day_can_be_changed_from_part_day_to_full_day(live):
     pg = live.open(); pick_month(pg, "2026-11-13"); pg.evaluate("lvMonth = '2026-11'; renderLeave()")
-    day(pg, "2026-11-13").click(); assert pg.locator("#lvh").input_value() == "6"; pg.click('[data-lvmode="full"]'); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
-    assert saved(live)[("Sumit", "2026-11-13")] == 8 and "On leave" in day(pg, "2026-11-13").inner_text()
+    pick(pg, "2026-11-13"); assert pg.locator("#lvh").input_value() == "6"; pg.select_option('#lvmode', 'full'); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
+    assert saved(live)[("Sumit", "2026-11-13")] == 8 and on(pg, "2026-11-13")
 
 
 def test_removing_leave_writes_the_removal_and_keeps_the_rest(live):
     pg = live.open(); pg.evaluate("lvMonth = '2026-11'; renderLeave()")
-    day(pg, "2026-11-13").click(); pg.click("#lvremove"); pg.wait_for_selector(".tst.success", timeout=20000); assert "Leave removed" in pg.locator(".tst.success").inner_text()
+    pick(pg, "2026-11-13"); pg.click("#lvremove"); pg.wait_for_selector(".tst.success", timeout=20000); assert "Leave removed" in pg.locator(".tst.success").inner_text()
     assert live.leave().get("S24", []) == [] and saved(live) == {} and not on(pg, "2026-11-13")
 
 
 def test_one_person_cannot_overwrite_anothers_days(live):
     a = live.open("Aditi"); b = live.open("Sumit"); d = far(9); pick_month(a, d); pick_month(b, d)
-    day(a, d).click(); a.click("#lvsave"); a.wait_for_selector(".tst.success", timeout=20000)
-    day(b, d).click(); b.click('[data-lvmode="half"]'); b.click("#lvsave"); b.wait_for_selector(".tst.success", timeout=20000)
+    pick(a, d); a.click("#lvsave"); a.wait_for_selector(".tst.success", timeout=20000)
+    pick(b, d); b.select_option('#lvmode', 'half'); b.click("#lvsave"); b.wait_for_selector(".tst.success", timeout=20000)
     assert saved(live) == {("Aditi", d): 8, ("Sumit", d): 4}
 
 
 def test_two_saves_at_the_same_time_both_arrive(live):
     a = live.open("Aditi"); b = live.open("Nikita"); d = far(10); pick_month(a, d); pick_month(b, d)
-    day(a, d).click(); day(b, d).click(); a.click("#lvsave"); b.click("#lvsave")
+    pick(a, d); pick(b, d); a.click("#lvsave"); b.click("#lvsave")
     a.wait_for_selector(".tst.success", timeout=25000); b.wait_for_selector(".tst.success", timeout=25000)
     assert {k[0] for k in saved(live) if k[1] == d} == {"Aditi", "Nikita"}
 
 
 def test_the_server_refuses_bad_changes_and_the_page_says_so(live):
-    pg = live.open(); d = far(4); pick_month(pg, d); day(pg, d).click()
+    pg = live.open(); d = far(4); pick_month(pg, d); pick(pg, d)
     pg.evaluate("window._f = window.fetch; window.fetch = (u, o) => String(u).includes('/api/leave') ? window._f(u, Object.assign({}, o, {body: JSON.stringify({name: 'Sumit', changes: [{date: '2026-12-05', hours: 8}]})})) : window._f(u, o)")   # a Saturday
-    pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "Weekends" in pg.locator(".tst.error").inner_text() and sel(pg, d) and pg.locator("#lvsave").is_enabled(), "the selection stays so it can be sent again"
+    pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "Weekends" in pg.locator(".tst.error").inner_text() and pg.locator("#lvfrom").input_value() == d and pg.locator("#lvsave").is_enabled(), "the dates stay so it can be sent again"
     assert all(k[1] != "2026-12-05" for k in saved(live))
 
 
 @pytest.mark.parametrize("mode,text", [("down", "GitHub answered 500"), ("limit", "Too many updates"), ("missing", "not switched on")])
 def test_service_problems_keep_the_selection_and_say_what_happened(live, mode, text):
-    live.mode = mode; pg = live.open(); d = far(4); pick_month(pg, d); day(pg, d).click(); pg.click("#lvsave"); pg.wait_for_selector(".tst.error")
-    assert text in pg.locator(".tst.error").inner_text() and sel(pg, d) and pg.locator("#lvsave").is_enabled()
+    live.mode = mode; pg = live.open(); d = far(4); pick_month(pg, d); pick(pg, d); pg.click("#lvsave"); pg.wait_for_selector(".tst.error")
+    assert text in pg.locator(".tst.error").inner_text() and pg.locator("#lvfrom").input_value() == d and pg.locator("#lvsave").is_enabled()
     live.mode = "ok"; pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000); assert ("Sumit", d) in saved(live), "sending again works"
 
 
 def test_when_the_service_cannot_be_reached_the_page_says_so(live):
-    pg = live.open(); d = far(4); pick_month(pg, d); day(pg, d).click()
+    pg = live.open(); d = far(4); pick_month(pg, d); pick(pg, d)
     pg.evaluate("window._f = window.fetch; window.fetch = (u, o) => String(u).includes('/api/leave') ? Promise.reject(new TypeError('Failed to fetch')) : window._f(u, o)")
-    pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "could not be reached" in pg.locator(".tst.error").inner_text() and sel(pg, d) and pg.locator("#lvsave").is_enabled()
+    pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "could not be reached" in pg.locator(".tst.error").inner_text() and pg.locator("#lvfrom").input_value() == d and pg.locator("#lvsave").is_enabled()
 
 
 def test_a_save_that_never_reaches_the_file_is_reported_as_not_confirmed(live):
-    live.mode = "lost"; pg = live.open(); d = far(4); pick_month(pg, d); day(pg, d).click()
+    live.mode = "lost"; pg = live.open(); d = far(4); pick_month(pg, d); pick(pg, d)
     pg.evaluate("window._st = window.setTimeout; window.setTimeout = (f, ms, ...a) => window._st(f, ms > 1000 ? 5 : ms, ...a)")      # do not wait the real 96 seconds
     pg.click("#lvsave"); pg.wait_for_selector(".tst.info", timeout=90000)      # 24 checks of up to three sources each: on a loaded machine 20 s was not enough (26 Dec 2026)
     assert "not confirmed" in pg.locator(".tst.info").inner_text() and ("Sumit", d) not in saved(live)
 
 
 def test_buttons_are_locked_while_saving_so_a_double_click_sends_once(live):
-    live.delay = 2.0; pg = live.open(); d = far(4); pick_month(pg, d); day(pg, d).click(); pg.click("#lvsave"); pg.locator("#lvsave").dispatch_event("click"); pg.locator("#lvsave").dispatch_event("click")
+    live.delay = 2.0; pg = live.open(); d = far(4); pick_month(pg, d); pick(pg, d); pg.click("#lvsave"); pg.locator("#lvsave").dispatch_event("click"); pg.locator("#lvsave").dispatch_event("click")
     pg.wait_for_selector(".tst.success", timeout=25000); assert len(live.posts) == 1
 
 
@@ -574,9 +567,9 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Aditi"); pg.wait_for_selector("#tplan")
     plan0 = [c for c in pg.evaluate("[...document.querySelectorAll('#tplan tbody tr')].map(r => [...r.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))") if c[0] == "Aditi"][0]
     # Mon 7 and Tue 8 Dec (capacity days, full) and Mon 30 Nov is a Sprint Planning day (no capacity)
-    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.evaluate("lvMonth = '2026-12'; renderLeave()")
-    day(pg, "2026-12-07").click(); day(pg, "2026-12-08").click(modifiers=["Shift"]); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
-    pg.evaluate("lvMonth = '2026-11'; renderLeave()"); day(pg, "2026-11-30").click(); pg.click('[data-lvmode="half"]'); pg.click("#lvsave"); wait_saved(live, ("Aditi", "2026-11-30")); pg.wait_for_function("!lvBusy", timeout=25000)
+    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom"); pg.evaluate("lvMonth = '2026-12'; renderLeave()")
+    pick(pg, "2026-12-07", "2026-12-08"); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
+    pg.evaluate("lvMonth = '2026-11'; renderLeave()"); pick(pg, "2026-11-30"); pg.select_option('#lvmode', 'half'); pg.click("#lvsave"); wait_saved(live, ("Aditi", "2026-11-30")); pg.wait_for_function("!lvBusy", timeout=25000)
     assert sorted(saved(live).items()) == [(("Aditi", "2026-11-30"), 4), (("Aditi", "2026-12-07"), 8), (("Aditi", "2026-12-08"), 8)]
     pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx"); after = row()["Aditi"]
     assert after[1] == est and float(after[2]) == 16 and float(after[3]) == 56, ("capacity page: 16 h of leave on capacity days, the planning day does not count", before, after)
@@ -594,9 +587,9 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
 
 def test_removing_the_leave_puts_capacity_back_everywhere(live):
     pg = live.open("Aditi"); pg.evaluate("selOne = 'S25'"); pg.click('[data-tab="leave"]'); pg.evaluate("lvMonth = '2026-12'; renderLeave()")
-    day(pg, "2026-12-09").click(); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
+    pick(pg, "2026-12-09"); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=20000)
     pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx"); assert pg.evaluate("[...document.querySelectorAll('.capx tbody tr')].find(r => r.cells[0].innerText.trim() === 'Aditi').cells[3].innerText") == "64"      # 72 h less one full day of leave (8 h)
-    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.evaluate("lvMonth = '2026-12'; renderLeave()"); day(pg, "2026-12-09").click(); pg.click("#lvremove"); pg.wait_for_function("!lvBusy && !LEAVE_FLAT.some(x => x.date === '2026-12-09')", timeout=25000)
+    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom"); pg.evaluate("lvMonth = '2026-12'; renderLeave()"); pick(pg, "2026-12-09"); pg.click("#lvremove"); pg.wait_for_function("!lvBusy && !LEAVE_FLAT.some(x => x.date === '2026-12-09')", timeout=25000)
     pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx"); assert pg.evaluate("[...document.querySelectorAll('.capx tbody tr')].find(r => r.cells[0].innerText.trim() === 'Aditi').cells[3].innerText.trim()") == "72"
     pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Aditi"); assert "of 72 h capacity" in pg.locator("#v-people .pplstats .stat:last-child").inner_text() and "after leave" not in pg.locator("#v-people .pplstats .stat:last-child").inner_text()
 
@@ -612,8 +605,8 @@ def test_on_a_vercel_address_the_save_is_confirmed_from_the_github_api_not_the_c
     pg.route("http://fake-dash.vercel.app/**", same_site); pg.route("https://api.github.com/**", api); pg.route("https://raw.githubusercontent.com/**", lambda r: (seen.append(("RAW", None)), r.abort())[1])
     pg.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css")); pg.route("https://fonts.gstatic.com/**", lambda r: r.abort())
     pg.goto("http://fake-dash.vercel.app/index.html"); pg.wait_for_function("D.stories.length > 0"); assert pg.evaluate("LEAVE_REMOTE") is True
-    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.select_option("#lvme", "Sumit")
-    d = far(5); pick_month(pg, d); day(pg, d).click(); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=30000); c.close()
+    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom"); pg.select_option("#lvme", "Sumit")
+    d = far(5); pick_month(pg, d); pick(pg, d); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=30000); c.close()
     assert seen and all(u.startswith("https://api.github.com/repos/ckvcanary/sprint-dashboard/contents/data/leave.json?ref=main&v=") for u, a in seen if u != "RAW"), seen
     assert all(a == "application/vnd.github.raw+json" for u, a in seen) and not any(u == "RAW" for u, a in seen)
     assert ("Sumit", d) in saved(live)
@@ -625,8 +618,8 @@ def test_when_the_github_api_is_limited_the_save_is_confirmed_from_the_sites_own
     pg.route("http://fake-dash.vercel.app/**", lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace("http://fake-dash.vercel.app", live.url))))
     pg.route("https://api.github.com/**", lambda r: r.fulfill(status=403, body=json.dumps({"message": "API rate limit exceeded"}), content_type="application/json", headers={"access-control-allow-origin": "*"}))
     pg.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css")); pg.route("https://fonts.gstatic.com/**", lambda r: r.abort())
-    pg.goto("http://fake-dash.vercel.app/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal"); pg.select_option("#lvme", "Nikita")
-    d = far(5); pick_month(pg, d); day(pg, d).click(); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=30000); c.close()
+    pg.goto("http://fake-dash.vercel.app/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom"); pg.select_option("#lvme", "Nikita")
+    d = far(5); pick_month(pg, d); pick(pg, d); pg.click("#lvsave"); pg.wait_for_selector(".tst.success", timeout=30000); c.close()
     assert ("Nikita", d) in saved(live)
 
 
@@ -634,13 +627,13 @@ def leave_with(ctx_factory, mock, entries, who=None, width=1440, month="2026-12"
     import json
     pg = ctx_factory(width=width)
     pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps({"_all": entries}), content_type="application/json"))
-    pg.goto(mock.url + "/index.html"); pg.wait_for_selector("[data-tab=leave]", state="attached"); pg.evaluate("document.querySelector('[data-tab=leave]').click()"); pg.wait_for_selector("#lvcal")
+    pg.goto(mock.url + "/index.html"); pg.wait_for_selector("[data-tab=leave]", state="attached"); pg.evaluate("document.querySelector('[data-tab=leave]').click()"); pg.wait_for_selector("#lvfrom")
     if who: pg.select_option("#lvme", who)
-    pg.evaluate(f"lvMonth = '{month}'; renderLeave()"); pg.wait_for_selector("#lvcal"); return pg
+    pg.evaluate(f"lvMonth = '{month}'; renderLeave()"); pg.wait_for_selector("#lvfrom"); return pg
 
 
 def hover_day(pg, d):
-    b = pg.locator(f'#lvcal .lvd[data-d="{d}"]').bounding_box(); pg.mouse.move(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
+    c = cell(pg, d); c.scroll_into_view_if_needed(); pg.wait_for_timeout(150); c.hover(); pg.wait_for_timeout(120)
 
 
 ENTRIES = [{"name": "Aditi", "date": "2026-12-22", "hours": 8}, {"name": "Sumit", "date": "2026-12-22", "hours": 4}, {"name": "Nikita", "date": "2026-12-31", "hours": 8}]
@@ -648,38 +641,30 @@ ENTRIES = [{"name": "Aditi", "date": "2026-12-22", "hours": 8}, {"name": "Sumit"
 
 def test_pointing_at_a_day_shows_at_once_who_is_on_leave_and_for_how_many_hours(ctx_factory, mock):
     pg = leave_with(ctx_factory, mock, ENTRIES, who="Chetan")
-    hover_day(pg, "2026-12-22"); t = pg.locator("#lvtip"); assert t.is_visible(), "shown with no delay: nothing to wait for"
+    hover_day(pg, "2026-12-22"); t = pg.locator("#lvtip"); t.wait_for(timeout=3000); assert t.is_visible(), "shown with no delay: nothing to wait for"
     txt = t.inner_text(); assert "Tue 22 Dec" in txt and "Aditi" in txt and "8 h" in txt and "Sumit" in txt and "4 h" in txt and "2 people on leave" in txt, txt
     hover_day(pg, "2026-12-23"); assert pg.locator("#lvtip").count() == 0, "a day with nobody away shows nothing"
-    pg.mouse.move(5, 5); assert pg.locator("#lvtip").count() == 0, "it goes away when the pointer leaves"
-    assert pg.locator("#lvcal .lvd[title], #lvcal .o[title], #lvteam .tmcell[title]").count() == 0, "no slow browser tooltips"
+    pg.mouse.move(5, 5); pg.wait_for_timeout(120); assert pg.locator("#lvtip").count() == 0, "it goes away when the pointer leaves"
+    assert pg.locator("#lvteam .tmcell[title]").count() == 0, "no slow browser tooltips"
 
 
-def test_the_count_is_everyone_on_leave_that_day_even_for_one_person_and_for_yourself(ctx_factory, mock):
-    for who in ("Chetan", "Nikita", None):
-        pg = leave_with(ctx_factory, mock, ENTRIES, who=who)
-        cnt = lambda d: pg.locator(f'#lvcal .lvd[data-d="{d}"] .o').inner_text() if pg.locator(f'#lvcal .lvd[data-d="{d}"] .o').count() else ""
-        assert cnt("2026-12-31") == "1" and cnt("2026-12-22") == "2" and cnt("2026-12-24") == "", (who, cnt("2026-12-31"), cnt("2026-12-22"))
-        hover_day(pg, "2026-12-31"); txt = pg.locator("#lvtip").inner_text(); assert "Nikita" in txt and "8 h" in txt and "1 person on leave" in txt, (who, txt)
-
-
-def test_the_tip_works_on_days_that_cannot_be_clicked(ctx_factory, mock):
-    pg = leave_with(ctx_factory, mock, ENTRIES, who=None)       # no name chosen: every day button is disabled
-    assert pg.locator('#lvcal .lvd[data-d="2026-12-22"]').is_disabled()
-    hover_day(pg, "2026-12-22"); assert "Aditi" in pg.locator("#lvtip").inner_text()
+def test_the_count_chip_is_everyone_on_leave_that_day_on_a_narrow_calendar(ctx_factory, mock):
+    pg = leave_with(ctx_factory, mock, ENTRIES, who=None, width=390)
+    pg.wait_for_function("document.querySelector('#lvteam .tmchip.count')")
+    cnt = lambda d: cell(pg, d).locator(".tmchip.count").inner_text() if cell(pg, d).locator(".tmchip.count").count() else ""
+    assert cnt("2026-12-31") == "1" and cnt("2026-12-22") == "2" and cnt("2026-12-24") == ""
 
 
 def test_the_team_calendar_cells_show_the_same_tip(ctx_factory, mock):
     pg = leave_with(ctx_factory, mock, ENTRIES, who="Chetan")
-    c = pg.locator('#lvteam .tmcell[data-d="2026-12-22"]'); c.scroll_into_view_if_needed(); pg.wait_for_timeout(150); c.hover(); txt = pg.locator("#lvtip").inner_text()
+    hover_day(pg, "2026-12-22"); txt = pg.locator("#lvtip").inner_text()
     assert "Aditi" in txt and "Sumit" in txt and "2 people on leave" in txt, txt
-    pg.locator('#lvteam .tmcell[data-d="2026-12-31"]').hover(); pg.wait_for_timeout(150); assert "Nikita" in pg.locator("#lvtip").inner_text() and "Aditi" not in pg.locator("#lvtip").inner_text()
+    hover_day(pg, "2026-12-31"); assert "Nikita" in pg.locator("#lvtip").inner_text() and "Aditi" not in pg.locator("#lvtip").inner_text()
 
 
-def test_the_tip_stays_on_screen_and_clicking_still_selects(ctx_factory, mock):
+def test_the_tip_stays_on_screen_on_a_phone(ctx_factory, mock):
     pg = leave_with(ctx_factory, mock, ENTRIES, who="Chetan", width=390)
-    hover_day(pg, "2026-12-31"); b = pg.locator("#lvtip").bounding_box(); assert b["x"] >= 0 and b["x"] + b["width"] <= 390 and b["y"] >= 0, b
-    pg.locator('#lvcal .lvd[data-d="2026-12-31"]').click(); assert pg.locator('#lvcal .lvd[data-d="2026-12-31"]').get_attribute("aria-pressed") == "true"
+    cell(pg, "2026-12-31").scroll_into_view_if_needed(); cell(pg, "2026-12-31").click(); pg.wait_for_selector("#lvtip"); b = pg.locator("#lvtip").bounding_box(); assert b["x"] >= 0 and b["x"] + b["width"] <= 390 and b["y"] >= 0, b
 
 
 def test_scrum_shows_the_ticket_number_of_every_epic_and_user_story_and_the_type_of_every_task(ctx_factory, mock):

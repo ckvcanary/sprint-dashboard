@@ -12,16 +12,12 @@ def boxes_overlap(a, b): return not (a["x"] + a["width"] <= b["x"] or b["x"] + b
 
 
 @pytest.mark.parametrize("width", [320, 360, 390, 430, 720, 1024, 1440])
-def test_leave_badge_never_covers_the_day_number(ctx_factory, mock, width):
+def test_leave_chips_never_cover_the_day_number(ctx_factory, mock, width):
     pg = leave_page(ctx_factory, mock, saved=LEAVE, width=width)
-    pg.evaluate("() => { const m = document.querySelector('#lvmt'); }")
-    for _ in range(2):                       # December 2026 is two months ahead of the sample sprint data: step the month until the badges show
-        if pg.locator("#lvcal .lvd .o").count(): break
-        pg.click("#lvnext") if pg.locator("#lvnext").count() else None
-    bad = pg.evaluate("""() => [...document.querySelectorAll('#lvcal .lvd[data-d]')].map(c => { const o = c.querySelector('.o'); if (!o) return null;
-        const r = document.createRange(), n = [...c.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()) || c.querySelector('.n'); if (!n) return null; r.selectNodeContents(n);
-        const a = r.getBoundingClientRect(), b = o.getBoundingClientRect(); const hit = !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top); return hit ? c.dataset.d : null; }).filter(Boolean)""")
-    assert bad == [], f"badge covers the number on {bad} at {width}px"
+    pg.evaluate("lvMonth = '2026-11'; renderLeave()")
+    bad = pg.evaluate("""() => [...document.querySelectorAll('#lvteam .tmcell.has')].map(c => { const n = c.querySelector('.n'), k = c.querySelector('.tmchips'); if (!n || !k) return null;
+        const a = n.getBoundingClientRect(), b = k.getBoundingClientRect(); return !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top) ? c.dataset.d : null; }).filter(Boolean)""")
+    assert bad == [], f"chips cover the number on {bad} at {width}px"
 
 
 def test_table_headers_with_an_info_button_sit_on_the_same_line(ctx_factory, mock):

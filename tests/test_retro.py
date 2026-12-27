@@ -83,18 +83,18 @@ def test_the_list_follows_changes_made_by_someone_else(ctx_factory, mock):
 
 def test_bad_files_are_refused_before_anything_is_sent(ctx_factory, mock):
     pg, svc = open_retro(ctx_factory, mock)
-    pg.set_input_files("#rtfile", {"name": "notes.txt", "mimeType": "text/plain", "buffer": b"hello"}); assert "Only PDF files" in pg.locator("#rtmsg").inner_text() and pg.locator("#rtgo").is_disabled()
-    pg.set_input_files("#rtfile", {"name": "fake.pdf", "mimeType": "application/pdf", "buffer": b"<html>not a pdf</html>"}); assert "does not look like a PDF" in pg.locator("#rtmsg").inner_text() and pg.locator("#rtgo").is_disabled()
-    pg.set_input_files("#rtfile", pdf("big.pdf", b"%PDF-" + b"0" * 5_100_000)); assert "limit is 5.0 MB" in pg.locator("#rtmsg").inner_text() and pg.locator("#rtgo").is_disabled()
+    pg.set_input_files("#rtfile", {"name": "notes.txt", "mimeType": "text/plain", "buffer": b"hello"}); assert "Only PDF files" in pg.locator("#toasts").inner_text() and pg.locator("#rtgo").is_disabled()
+    pg.set_input_files("#rtfile", {"name": "fake.pdf", "mimeType": "application/pdf", "buffer": b"<html>not a pdf</html>"}); assert "does not look like a PDF" in pg.locator("#toasts").inner_text() and pg.locator("#rtgo").is_disabled()
+    pg.set_input_files("#rtfile", pdf("big.pdf", b"%PDF-" + b"0" * 5_100_000)); assert "limit is 5.0 MB" in pg.locator("#toasts").inner_text() and pg.locator("#rtgo").is_disabled()
     assert not [c for c in svc.calls if c[0] == "POST"]
 
 
 def test_service_refusals_are_shown_in_plain_words(ctx_factory, mock):
     pg, svc = open_retro(ctx_factory, mock); pg.set_input_files("#rtfile", pdf())
     svc.fail = "Only PDF files can be added"; pg.click("#rtgo"); who(pg, "Aditi"); pg.wait_for_function("!document.querySelector('#rtgo').textContent.includes('Adding')")
-    assert "Only PDF files can be added" in pg.locator("#rtmsg").inner_text()
+    assert "Only PDF files can be added" in pg.locator("#toasts").inner_text()
     svc.fail = None; svc.status = 429; pg.click("#rtgo"); who(pg, "Aditi"); pg.wait_for_function("!document.querySelector('#rtgo').textContent.includes('Adding')")
-    assert "daily limit of 60 changes" in pg.locator("#rtmsg").inner_text()
+    assert "daily limit of 60 changes" in pg.locator("#toasts").inner_text()
 
 
 def test_delete_asks_first_and_can_be_cancelled(ctx_factory, mock):

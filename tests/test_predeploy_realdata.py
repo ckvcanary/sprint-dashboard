@@ -74,7 +74,7 @@ def test_scrum_capacity_and_burndown_agree_for_every_sprint_and_person(browser, 
 
 def test_backlog_totals_add_up_for_everyone_and_each_person(browser, site):
     c, pg, errs = open_page(browser, site); bad = []
-    pg.evaluate("() => { tab = 'backlog'; show(); }"); pg.wait_for_selector("#bkwho")
+    pg.evaluate("() => { tab = 'backlog'; show(); }"); pg.wait_for_selector("#bkfb"); pg.click("#bkfb"); pg.wait_for_selector("#bkwho")      # the person drop-down lives in the Filter popover
     every = num(pg.locator("#v-backlog .pplstats .stat b").nth(1).inner_text()); s = 0
     for who in pg.evaluate("[...document.querySelectorAll('#bkwho option')].map(o => o.value).filter(v => v !== 'Everyone')"):
         pg.select_option("#bkwho", who)

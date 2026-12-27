@@ -128,10 +128,10 @@ def test_leave_day_note_shows_on_tap_and_closes_on_a_tap_outside(ctx_factory, mo
     """The note of who is away is hover-only on a laptop; on a touch screen a tap on the day shows it and a tap elsewhere closes it."""
     pg = open_all(ctx_factory, mock, 390)
     pg.evaluate("document.querySelector('.tab[data-tab=leave]').click()"); pg.wait_for_timeout(500)
-    pg.evaluate("document.querySelector('#lvcal') && document.querySelector('#lvcal').scrollIntoView()")
-    d = pg.evaluate("[...document.querySelectorAll('#lvcal [data-d]')].map(c => c.dataset.d).find(x => lvDayTip(x).length) || null")
+    pg.evaluate("document.querySelector('#lvteam') && document.querySelector('#lvteam').scrollIntoView()")
+    d = pg.evaluate("[...document.querySelectorAll('#lvteam .tmcell.has[data-d]')].map(c => c.dataset.d).find(x => lvDayTip(x).length) || null")
     if not d: pytest.skip("the fixture has no leave day in the month shown")
-    b = pg.locator(f"#lvcal [data-d='{d}']").bounding_box(); pg.touchscreen.tap(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2); pg.wait_for_timeout(250)
+    b = pg.locator(f"#lvteam .tmcell[data-d='{d}']").bounding_box(); pg.touchscreen.tap(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2); pg.wait_for_timeout(250)
     assert pg.locator(".lvtip").count() == 1 and "h" in pg.inner_text(".lvtip")
     pg.touchscreen.tap(4, 400); pg.wait_for_timeout(250)
     assert pg.locator(".lvtip").count() == 0

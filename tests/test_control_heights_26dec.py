@@ -18,13 +18,10 @@ def same(rows, tol=1):
 @pytest.mark.parametrize("width,want", [(1440, 40), (390, 44)])
 def test_leave_editor_toolbar_controls_have_one_height(ctx_factory, mock, width, want):
     pg = leave_page(ctx_factory, mock, who="Sumit", width=width)
-    pg.evaluate("document.querySelector('#lvcal .lvd:not([disabled])').click()"); pg.wait_for_timeout(200)
-    rows = pg.evaluate(JS_H, "#lvedit .lvbar .btn, #lvedit .lvbar .seg, #lvedit .lvbar .ctl, #lvedit .lvbar select, #lvedit .lvbar input:not([type=hidden])")
-    assert len(rows) >= 4, rows; same(rows)
+    pg.fill("#lvfrom", "2026-11-17"); pg.select_option("#lvmode", "custom"); pg.wait_for_timeout(200)
+    rows = pg.evaluate(JS_H, "#lvedit .lvform .ctl, #lvedit .lvfoot .btn")
+    assert len(rows) >= 6, rows; same(rows)
     assert all(abs(r[1] - want) <= 1 for r in rows), rows
-    seg = pg.evaluate("[...document.querySelectorAll('#lvedit .lvbar .seg button')].map(b => Math.round(b.getBoundingClientRect().height))")
-    sh = pg.evaluate("Math.round(document.querySelector('#lvedit .lvbar .seg').getBoundingClientRect().height)")
-    assert seg and all(abs(h - (sh - 2)) <= 4 for h in seg), (seg, sh)
 
 
 @pytest.mark.parametrize("width,want", [(1440, 40), (390, 44)])

@@ -153,9 +153,17 @@ document.querySelectorAll('table').forEach(t => { if (!vis(t) || t.closest('svg,
     if (dy > 1.5) bad.push(nm + ' "' + th.textContent.trim().slice(0, 18) + '" (i) is ' + dy.toFixed(1) + 'px off the label centre'); if (Math.abs(br.width - 16) > 0.6) bad.push(nm + ' (i) is ' + br.width.toFixed(1) + 'px wide, not 16'); }); });
 return { n, bad: [...new Set(bad)].slice(0, 8) };"""
 
+
+JS["inline_error_text"] = COMMON + """
+/* 27 Dec 2026: an error is a toast, never text beside a control. Allowed homes: #toasts, the two page-level banners, the failed step list of the retrospective generator. */
+const allowed = e => e.closest('#toasts, #loaderr, #datawarn, .rtgsteps, .rtgp'); const bad = []; let n = document.getElementById('toasts') ? 1 : 0;
+document.querySelectorAll('[role=alert], [class~=err], [class~=error], [class~=gerr], .rtmsg.bad').forEach(e => { n++; if (allowed(e) || !vis(e)) return; const t = (e.innerText || '').trim(); if (t) bad.push(name(e) + ' :: "' + t.slice(0, 40) + '"'); });
+return { n, bad: bad.slice(0, 6) };"""
+
 # (id, bug class from the owner's list, js key or python function name, minimum elements across a whole run, applies to widths)
 AUDITS = [
     dict(id="role_height", cls="role-size-mismatch", js="role_height", min_total=8),
+    dict(id="inline_error_text", cls="inline-error", js="inline_error_text", min_total=1),
     dict(id="repeated_label", cls="repeated-label", js="repeated_label", min_total=1),
     dict(id="clipped_by_ancestor", cls="clipped-by-ancestor", js="clipped_by_ancestor", min_total=5),
     dict(id="tap_target_44", cls="tap-target", js="tap_target_44", min_total=30, phone_only=True),
@@ -430,6 +438,7 @@ def _page(body, css=""): return f"<!doctype html><meta name=viewport content='wi
 BTN = "<div class=row><button style='height:44px'>A</button><button style='height:44px'>B</button><button style='height:%s'>C</button></div>"
 TEXT = "".join("<p>word</p>" for _ in range(3))
 SYNTH = {   # audit id -> (good html, bad html, viewport width)
+    "inline_error_text": (_page("<div id=toasts><div class=tst role=alert>Not saved</div></div><button>Save</button>"), _page("<div id=toasts></div><button>Save</button><span class=err role=alert>Could not save. Try again.</span>"), 1280),
     "role_height": (_page(BTN % "44px"), _page(BTN % "30px"), 1280),
     "repeated_label": (_page("<div class=mp><p>Capacity</p><p>Estimate left</p><p>Logged hours</p></div>"), _page("<div class=mp><p>Capacity left</p><p>Capacity left</p><p>Capacity left</p></div>"), 1280),
     "clipped_by_ancestor": (_page("<div style='overflow:hidden;width:200px;height:60px'><div style='height:40px;width:150px'>fits</div></div>"), _page("<div style='overflow:hidden;width:200px;height:60px'><div style='height:90px;width:150px'>cut</div></div>"), 1280),

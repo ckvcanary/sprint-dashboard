@@ -18,7 +18,7 @@ def test_wrong_password_shows_toast_top_right_and_stays_locked(ctx_factory, mock
     t = pg.locator(".tst.error"); t.wait_for(); assert "Incorrect password" in t.inner_text()
     box = t.bounding_box(); vw = pg.viewport_size["width"]
     assert box["x"] + box["width"] > vw - 40 and box["y"] < 40, "toast must sit in the top right corner"
-    assert pg.locator("#gate").is_visible() and pg.locator("#gerr").inner_text() == "Incorrect password. Try again."
+    assert pg.locator("#gate").is_visible() and "Incorrect password" in pg.locator("#toasts").inner_text() and pg.locator("#gerr").inner_text() == ""
 
 
 def test_show_and_hide_password(ctx_factory, mock):

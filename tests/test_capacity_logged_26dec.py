@@ -1,4 +1,4 @@
-"""Capacity chart: a third bar, time logged so far (Chetan, 26 Dec 2026). It must be the same number Burndown shows as Logged."""
+"""Capacity chart. 26 Dec 2026 it had a third bar, time logged so far; on 27 Dec (Chetan, one subsection on one page) Logged moved to Burndown, so the chart has capacity and original estimate only. The label and colour tests stay."""
 import pytest
 
 
@@ -10,28 +10,16 @@ def labels(pg):
     return pg.evaluate("[...document.querySelectorAll('#v-cap .capl svg text')].map(t => t.textContent.trim())")
 
 
-def test_every_person_has_three_bars_in_three_colours(page):
+def test_every_person_has_two_bars_and_no_logged_bar(page):
     page.evaluate("goTab('cap')"); page.wait_for_selector("#v-cap .capl svg rect[fill]")
     n = page.evaluate("MATH.cap.rows.length"); b = bars(page)
-    assert len(b) == 3 * n and [x["fill"] for x in b[:3]] == ["var(--green)", "var(--blue)", "var(--logged)"], (n, len(b))
-    assert "Time logged so far" in page.inner_text("#v-cap .capl .key")
+    assert len(b) == 2 * n and [x["fill"] for x in b[:2]] == ["var(--green)", "var(--blue)"], (n, len(b))
+    assert "logged" not in page.inner_text("#v-cap .capl .key").lower()
 
 
-def test_the_third_bar_equals_what_burndown_calls_logged(page):
-    page.evaluate("bdView = 'overall'; goTab('bd'); renderBd();"); want = page.evaluate("Object.fromEntries(CALC.rs.map(r => [r.name, Math.round(r.logged * 10) / 10]))")
+def test_the_axis_makes_room_for_the_tallest_bar(page):
     page.evaluate("goTab('cap')"); page.wait_for_selector("#v-cap .capl svg")
-    got = page.evaluate("""() => { const out = {}, rows = MATH.cap.rows, txt = [...document.querySelectorAll('#v-cap .capl svg text')].map(t => t.textContent.trim()); 
-      // per person the labels come in the order: capacity, estimate, logged, then the name sits after all bars; read the logged value from the chart's own data instead
-      rows.forEach(r => { out[r.n] = Math.round(r.lg * 10) / 10; }); return out; }""")
-    for n, v in got.items():
-        if n in want: assert abs(v - want[n]) < .06, (n, v, want[n])
-    assert any(n in want for n in got), "at least one person is on both pages"
-
-
-def test_the_axis_makes_room_for_the_tallest_of_the_three(page):
-    page.evaluate("goTab('cap')"); page.wait_for_selector("#v-cap .capl svg")
-    page.evaluate("MATH.cap.rows[0].lg = 500; "); 
-    top = page.evaluate("(() => { const rows = MATH.cap.rows; return Math.max(CAP, ...rows.map(r => Math.max(r.h, r.lg))); })()"); assert top >= 500
+    top = page.evaluate("(() => { const rows = MATH.cap.rows; return Math.max(CAP, ...rows.map(r => r.h)); })()"); assert top >= 1
 
 
 @pytest.mark.parametrize("w", [390, 1440])

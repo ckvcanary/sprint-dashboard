@@ -40,7 +40,7 @@ def go(pg, name):
         pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.click('[data-pv="%s"]' % {"people-all-levels": "tree", "people-tasks": "task", "people-epics": "epic"}[name])
         if name == "people-all-levels": pg.click('[data-fold="open"]'); pg.wait_for_timeout(150)      # a phone starts with the epics closed: open them so every level is checked
     elif name == "leave-selected":
-        pg.click('[data-tab="leave"]'); pg.select_option("#lvme", "Sumit"); pg.click('#lvcal .lvd[data-d]:not([disabled]) >> nth=3'); pg.click('[data-lvmode="custom"]')
+        pg.click('[data-tab="leave"]'); pg.select_option("#lvme", "Sumit"); pg.fill('#lvfrom', '2026-11-18'); pg.select_option('#lvmode', 'custom')
     elif name == "log": pg.click('[data-tab="log"]')
     elif name == "how": pg.click('[data-tab="how"]')
     pg.wait_for_timeout(250)

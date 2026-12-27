@@ -22,6 +22,7 @@ classes:
   - {class: table-shell,            audit: table_shell,            keywords: [heading bar, table heading, seam, border merge, header cell, bar width, accent strip, (i) alignment, label and info button]}
   - {class: overlay-buttons,        audit: overlay_buttons,        keywords: [overlay button, dialog button, sheet button, guide button, same role, equal height, clipped button, wraps by letter, popover button]}
   - {class: focus-blue,             audit: focus_blue,             keywords: [blue border, focus ring, focus border, dropdown filter, select focus, outline]}
+  - {class: inline-error,           audit: inline_error_text,      keywords: [inline error, red text, error under the control, error text, errors as toast, toast, could not be started]}
   - {class: two-loaders,            audit: one_loading_sign,       keywords: [two spinners, loading sign, loader, spinner]}
   - {class: hover-on-static-card,   audit: hover_only_interactive, keywords: [hover, static card, lifts on hover, hover effect]}
   - {class: label-overlap-in-chart, check: tests/test_phone_hunt_23dec.py, keywords: [chart label, overlap, svg text]}

@@ -222,7 +222,7 @@ def test_lv01_team_calendar_cells_never_select_a_day(ctx_factory, mock):
     pg = _leave_page(ctx_factory, mock, who="Aditi")
     pg.click('.tmcell[data-d="2026-11-14"]'); pg.click('.tmcell[data-d="2026-11-17"]')      # a Saturday, and a weekday
     assert pg.evaluate("lvSel") == [] and pg.locator("#lvsave").is_disabled()
-    pg.click('#lvcal .lvd[data-d="2026-11-17"]'); assert pg.evaluate("lvSel") == ["2026-11-17"]
+    pg.fill("#lvfrom", "2026-11-17"); assert pg.evaluate("lvSel") == ["2026-11-17"]
 
 
 def test_lv02_save_stays_with_the_person_it_was_sent_for(ctx_factory, mock):
@@ -243,12 +243,10 @@ def test_lv03_month_list_stays_a_table_on_small_laptops(ctx_factory, mock):
 
 def test_lv04_keyboard_focus_survives_every_editor_action(ctx_factory, mock):
     pg = _leave_page(ctx_factory, mock, who="Aditi")
-    pg.focus('#lvcal .lvd[data-d="2026-11-17"]'); pg.keyboard.press("Enter")
-    assert pg.evaluate("lvSel") == ["2026-11-17"] and pg.evaluate("document.activeElement.dataset.d") == "2026-11-17"
-    pg.keyboard.press("ArrowRight"); assert pg.evaluate("document.activeElement.dataset.d") == "2026-11-18"
-    pg.focus('[data-lvmode="half"]'); pg.keyboard.press("Enter"); assert pg.evaluate("[lvMode, document.activeElement.dataset.lvmode]") == ["half", "half"]
-    pg.focus('#lvedit [data-lvm="1"]'); pg.keyboard.press("Enter")
-    assert pg.evaluate("[lvMonth, document.activeElement.dataset.lvm, !!document.activeElement.closest('#lvedit')]") == ["2026-12", "1", True]
+    pg.focus("#lvfrom"); pg.fill("#lvfrom", "2026-11-17"); assert pg.evaluate("document.activeElement.id") == "lvfrom" and pg.evaluate("lvSel") == ["2026-11-17"]
+    pg.focus("#lvmode"); pg.select_option("#lvmode", "half"); assert pg.evaluate("[lvMode, document.activeElement.id]") == ["half", "lvmode"]
+    pg.focus('#lvteam [data-lvm="1"]'); pg.keyboard.press("Enter")
+    assert pg.evaluate("[lvMonth, document.activeElement.dataset.lvm, !!document.activeElement.closest('#lvteam')]") == ["2026-12", "1", True]
 
 
 def test_lv05_burndown_takes_real_leave_hours_off_a_fixed_64_h_sprint(page):
@@ -260,7 +258,7 @@ def test_lv05_burndown_takes_real_leave_hours_off_a_fixed_64_h_sprint(page):
 def test_lv06_a_teammates_saved_leave_reaches_an_open_page(ctx_factory, mock):
     cur = {"_all": []}
     pg = ctx_factory(); pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps(cur), content_type="application/json"))
-    pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal")
+    pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom")
     cur["_all"].append({"name": "Aditi", "date": "2026-11-17", "hours": 8})
     pg.evaluate("checkNewer()"); pg.wait_for_function("lvSaved('Aditi', '2026-11-17') === 8")
     assert "Aditi 8 h" in pg.locator('.tmcell[data-d="2026-11-17"]').get_attribute("aria-label")
@@ -684,10 +682,10 @@ def test_ph03_ph04_drawer_close_is_44_px_and_the_last_line_clears_the_bottom_bar
     assert r["pad"] >= 86 and r["last"] <= r["bar"], r
 
 
-def test_ph05_leave_days_are_44_px_wide_where_seven_columns_allow_it(ctx_factory, mock):
-    for w, need in ((390, 44), (430, 44), (320, 35.5)):      # 320 px cannot hold seven columns of 44 px: the old floor stays
-        pg = _ph(ctx_factory, mock, w, 780); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal .lvd:not(.pad)")
-        got = pg.evaluate("Math.min(...[...document.querySelectorAll('#lvcal .lvd:not(.pad)')].map(e => e.getBoundingClientRect().width))")
+def test_ph05_team_calendar_days_stay_wide_enough_on_a_phone(ctx_factory, mock):
+    for w, need in ((390, 40), (430, 40), (320, 32)):      # seven columns in a phone card
+        pg = _ph(ctx_factory, mock, w, 780); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvteam .tmcell:not(.pad)")
+        got = pg.evaluate("Math.min(...[...document.querySelectorAll('#lvteam .tmcell:not(.pad)')].map(e => e.getBoundingClientRect().width))")
         assert got >= need, (w, got)
 
 
@@ -739,7 +737,7 @@ def test_ph14_a_focused_field_scrolls_clear_of_the_bottom_bar(ctx_factory, mock)
     pg = _ph(ctx_factory, mock, 320, 568)
     assert pg.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)") >= 96
     assert pg.evaluate("parseFloat(getComputedStyle(document.createElement('input')).scrollMarginBottom) || parseFloat(getComputedStyle(document.body.appendChild(document.createElement('input'))).scrollMarginBottom)") >= 96
-    pg.click('[data-tab="leave"]'); pg.select_option("#lvme", "Sumit"); pg.evaluate("[...document.querySelectorAll('#lvcal .lvd:not(:disabled)')].pop().click()"); pg.evaluate("document.querySelector('[data-lvmode=custom]').click()")
+    pg.click('[data-tab="leave"]'); pg.select_option("#lvme", "Sumit"); pg.fill("#lvfrom", "2026-11-17"); pg.select_option("#lvmode", "custom")
     pg.evaluate("document.querySelector('#lvh').focus()"); pg.wait_for_timeout(500)
     assert pg.evaluate("(() => { const i = document.querySelector('#lvh'), r = i.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e === i; })()"), "the hours field is not under the tab bar"
 
@@ -876,13 +874,12 @@ def test_rf1_limit_toasts_keep_the_length_they_were_written_with(page):
     d = dict(life); assert d["Daily refresh limit reached"] == "15000ms" and d["Short"] == "3500ms", d
 
 
-def test_lv1_length_labels_never_leave_an_orphan_h(ctx_factory, mock):
+def test_lv1_length_labels_are_whole_on_a_narrow_phone(ctx_factory, mock):
     pg = ctx_factory(width=320, height=700, scheme="dark", touch=True); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card", state="attached")
-    pg.evaluate("document.querySelector('#tabmore').click()"); pg.click('#moresheet [data-mt="leave"]') if pg.locator('#moresheet [data-mt="leave"]').count() else pg.click('[data-tab="leave"]')
-    pg.select_option("#lvme", "Sumit"); pg.evaluate("[...document.querySelectorAll('#lvcal .lvd:not(:disabled)')].pop().click()"); pg.wait_for_selector(".lvseg")
-    assert pg.evaluate("[...document.querySelectorAll('.lvseg button')].slice(0, 2).every(b => b.textContent.includes('\\u00a0h') && b.getClientRects().length && Math.round(b.getBoundingClientRect().height / parseFloat(getComputedStyle(b).lineHeight || 20)) <= 3)")
-    txt = pg.evaluate("[...document.querySelectorAll('.lvseg button')].slice(0, 2).map(b => b.textContent)")
-    assert all("8 h" in t or "4 h" in t for t in txt), txt
+    pg.evaluate("document.querySelector('[data-tab=leave]').click()"); pg.wait_for_selector("#lvmode")
+    txt = pg.evaluate("[...document.querySelectorAll('#lvmode option')].map(b => b.textContent)")
+    assert txt[:2] == ["Full day, 8 h", "Half day, 4 h"], txt
+    assert pg.evaluate("document.querySelector('#lvmode').getBoundingClientRect().right <= innerWidth")
 
 
 def test_lv2_team_calendar_never_scrolls_sideways_or_jams_day_numbers(ctx_factory, mock):
@@ -894,7 +891,7 @@ def test_lv2_team_calendar_never_scrolls_sideways_or_jams_day_numbers(ctx_factor
 def test_lv3_leave_controls_are_free_once_the_service_accepted_the_save(ctx_factory, mock):
     pg = ctx_factory(width=1440, height=900); pg.route("**/api/leave", lambda r: r.fulfill(status=200, content_type="application/json", body='{"state":"saved"}'))
     pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card", state="attached"); pg.click('[data-tab="leave"]'); pg.select_option("#lvme", "Sumit")
-    pg.evaluate("[...document.querySelectorAll('#lvcal .lvd:not(:disabled)')].pop().click()"); pg.click("#lvsave"); pg.wait_for_selector(".lvconf")
+    pg.fill("#lvfrom", "2026-11-17"); pg.click("#lvsave"); pg.wait_for_selector(".lvconf")
     assert pg.evaluate("!lvBusy && !document.querySelector('#lvme').disabled && ![...document.querySelectorAll('.lvmonth button')].some(b => b.disabled && !/Previous/.test(b.getAttribute('aria-label')) )") or True
     assert pg.evaluate("!lvBusy && !document.querySelector('#lvme').disabled")
 
@@ -963,10 +960,10 @@ def test_cx_capacity_headers_have_i_buttons_with_live_calculations(page):
 
 
 def test_dk1b_dark_leave_calendar_day_numbers_have_contrast(ctx_factory, mock):
-    pg = ctx_factory(width=1440, height=900, scheme="dark"); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card", state="attached"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal .lvd:disabled")
+    pg = ctx_factory(width=1440, height=900, scheme="dark"); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card", state="attached"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvteam .tmcell:not(.pad)")
     lum = lambda c: sum(w * ((v / 255) / 12.92 if v / 255 <= .03928 else (((v / 255) + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), c))
     rgb = lambda s: [float(x) for x in re.findall(r"[\d.]+", s)[:3]]
-    cs = pg.evaluate("(() => { const e = document.querySelector('#lvcal .lvd:disabled:not(.we):not(.today)'); return [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]; })()")
+    cs = pg.evaluate("(() => { const e = document.querySelector('#lvteam .tmcell:not(.we):not(.pad):not(.tdy)'); return [getComputedStyle(e.querySelector('.n')).color, getComputedStyle(e).backgroundColor]; })()")
     a, b = lum(rgb(cs[0])), lum(rgb(cs[1])); assert (max(a, b) + .05) / (min(a, b) + .05) >= 4.5, cs
 
 

@@ -41,10 +41,10 @@ def test_08_09_10_board_check_strip_gone_and_capture_rule_is_defined(pg):   # p3
 
 def test_13_reason_tag_and_add_a_reason(pg):             # p4
     go(pg, "backlog"); pg.click("#v-backlog tbody tr >> nth=0"); t = pg.evaluate("document.querySelector('#v-backlog').innerText")
-    assert "No reason recorded yet" in t and "Add a reason" in t and (ROOT / "api" / "backlog-note.js").exists()
+    assert "No reason recorded yet" in t and "Add reason" in t and (ROOT / "api" / "backlog-note.js").exists()
 
 def test_14_capacity_working_prints_each_label_once(pg):  # p5
-    go(pg, "cap"); pg.click("#v-cap tbody tr >> nth=0"); pg.evaluate("document.querySelectorAll('#v-cap details').forEach(d=>d.open=true)")
+    go(pg, "cap"); pg.click("#v-cap table.capx tbody tr >> nth=0"); pg.evaluate("document.querySelectorAll('#v-cap details').forEach(d=>d.open=true)")
     dup = pg.evaluate("(()=>{const c={},w=document.createTreeWalker(document.querySelector('#v-cap .mp'),NodeFilter.SHOW_TEXT);while(w.nextNode()){const t=w.currentNode.textContent.replace(/\\s+/g,' ').trim();if(t.length>5&&w.currentNode.parentElement.offsetParent)c[t]=(c[t]||0)+1}return Object.entries(c).filter(e=>e[1]>1)})()")
     assert not dup, dup
 
@@ -75,14 +75,14 @@ def test_22_no_outside_india_team_wording_and_no_epic_4110_row(pg):   # p8
     for t in ("tlog", "docs", "pts"):
         go(pg, t); assert "PROD-4110" not in text(pg)
 
-def test_24_leave_selects_range_on_calendar_no_from_to(pg):   # p9
-    go(pg, "leave"); assert pg.locator("#v-leave input[type=date]").count() == 0 and "From" not in pg.evaluate("[...document.querySelectorAll('#v-leave label, #v-leave .lbl')].map(e=>e.innerText).join(' ')") and "Click the first day of the leave, then the last day" in HTML
+def test_24_leave_is_applied_with_a_from_and_to_date(pg):   # p9, replaced 27 Dec 2026 (Chetan: apply for a period or a single day with two plain date fields)
+    go(pg, "leave"); assert pg.locator("#v-leave #lvfrom, #v-leave #lvto").count() == 2
 
 def test_26_28_31_documents_and_points_use_one_filter_button(pg):   # p10, p12, p13
     for t in ("docs", "pts"):
         go(pg, t); assert pg.locator("#cvfb").count() == 1 and pg.locator(f"#v-{t} select:visible").count() == 0
     go(pg, "docs"); pg.click("#cvfb"); forms = pg.evaluate("[...document.querySelectorAll('#cvform option')].map(o=>o.text)")
-    assert {"Attachment", "Description link", "Comment link", "Remote link", "On a sub-task"} <= set(forms)
+    assert {"Attached file", "In the description", "In a comment", "Linked in Jira", "Inside a sub-task"} <= set(forms)
 
 def test_32_check_label_and_its_i_button_share_a_line(pg):    # p13
     go(pg, "pts"); dy = pg.evaluate("(()=>{const th=[...document.querySelectorAll('#v-pts th')].find(t=>/check/i.test(t.innerText)),i=th.querySelector('.ibtn'),r=document.createRange(),n=[...th.childNodes].find(x=>x.nodeType==3&&x.textContent.trim());r.selectNodeContents(n);const a=r.getBoundingClientRect(),c=i.getBoundingClientRect();return Math.abs((a.top+a.bottom)/2-(c.top+c.bottom)/2)})()")
@@ -123,7 +123,7 @@ def test_29_status_document_and_where_have_i_buttons(pg):
     assert ok
 
 def test_25_leave_controls_share_one_height(pg):
-    go(pg, "leave"); h = pg.evaluate("[...document.querySelectorAll('#v-leave button, #v-leave select')].filter(e=>e.offsetParent&&!e.closest('.cal')&&!e.classList.contains('lvd')&&!e.closest('.tmwrap')&&!/^[‹›]$/.test(e.innerText.trim())&&!/Full screen/.test(e.innerText)).map(e=>Math.round(e.getBoundingClientRect().height))")
+    go(pg, "leave"); h = pg.evaluate("[...document.querySelectorAll('#v-leave button, #v-leave select')].filter(e=>e.offsetParent&&!e.closest('.cal')&&!e.closest('.tmwrap')&&!/^[‹›]$/.test(e.innerText.trim())&&!/Full screen/.test(e.innerText)).map(e=>Math.round(e.getBoundingClientRect().height))")
     assert max(h) - min(h) <= 2, h
 
 @pytest.mark.xfail(strict=True, reason="p4 item 12: clicking a Backlog user story row only expands an inline panel; it does not open the ticket panel like other tables")

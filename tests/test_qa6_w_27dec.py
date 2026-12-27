@@ -29,7 +29,7 @@ def test_w2_the_guide_describes_the_final_pages(page):
     for n in ("Story has a document", "Epic has a document", "Not required", "No document"): assert n in docs
     assert "asks your name" in by["#rtup"]["x"] and "name" not in by["#rtgen"]["x"].lower()
     assert "maximize" in by[".pdet"]["x"].lower() and "headings stay in view" in by[".pplbar2"]["x"]
-    assert "Initials" in by["#lvteam"]["x"] and "JB" in by[".cxhero"]["x"] and "#sfun" in by
+    assert "Initials" in by["#lvteam"]["x"] and "Seven short steps" in by[".cxhero"]["x"] and "#sfun" in by
     assert not re.search(r"\b(upload|board check|pause)\b", txt, re.I)
 
 

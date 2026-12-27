@@ -18,7 +18,7 @@ def test_documents_has_a_status_column_and_two_new_info_buttons(cov):
     assert dict(heads)["Status"] and dict(heads)["Where"] and dict(heads)["Document"]
     r = {x[0]: x for x in rows(cov, "User stories")}; assert r["PROD-8101"][3] == "Backlog"
     assert cov.locator("#v-docs tbody tr >> nth=0 >> .bst").count() == 1
-    h, vals = tip_rows(cov, "covwhere"); assert h == "Where" and {"Attachment", "Description link", "Comment link", "Remote link", "Sub-task"} <= set(vals)
+    h, vals = tip_rows(cov, "covwhere"); assert h == "Where" and {"Attached file", "In the description", "In a comment", "Linked in Jira", "Inside a sub-task"} <= set(vals)
 
 
 @pytest.mark.parametrize("tab", ["docs", "pts", "tlog"])

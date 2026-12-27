@@ -259,20 +259,20 @@ def test_before_the_sprint_starts_nothing_is_used(ctx_factory, mock):
 
 
 def test_leave_changes_capacity_expected_log_and_time_left(ctx_factory, mock):
-    pg, M, info = load(ctx_factory, mock, "leave"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#leavep")
+    pg, M, info = load(ctx_factory, mock, "leave"); pg.evaluate("goTab('cap')"); pg.wait_for_selector("#leavep")      # 27 Dec: the days-on-leave table sits on Capacity
     t = pg.locator("#leavep").inner_text()
     for who, date in (("Sumit", "Thu 12 Nov"), ("Sumit", "Fri 13 Nov"), ("Aditi", "Wed 11 Nov – Fri 13 Nov")): assert who in t and date in t, t      # Aditi's three full days are one period; Sumit's two days have different hours, so two rows
-    cap = {r[0]: r[1:] for r in cells(pg, "#leavecap")}; assert cap == {"Sumit": ["64", "2", "10", "54"], "Aditi": ["64", "3", "24", "40"]}, cap
-    pg.select_option("#bdwho", "Sumit"); b = bars(pg, "#capper")
+    cap = pg.evaluate("() => Object.fromEntries([...document.querySelectorAll('#v-cap table.capx tbody tr')].map(r => [r.cells[0].innerText.trim(), [...r.cells].slice(1).map(c => c.innerText.trim())]))"); assert cap["Sumit"][1:3] == ["10", "54"] and cap["Aditi"][1:3] == ["24", "40"], cap
+    pg.evaluate("goTab('bd')"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tlog"); pg.select_option("#bdwho", "Sumit"); b = bars(pg, "#capper")
     assert near(b["Capacity used"][1], 54) and "(64 hours) − (10 hours of leave) = 54 hours" in pg.locator("#capper .calc").inner_text()
     pg.select_option("#bdwho", "Aditi"); log = cells(pg, "#tlog")[0]
     assert near(num(log[3]), 0) and near(num(log[5]), 24)         # three full days off, so no log is expected from the days that have passed
 
 
 def test_empty_or_missing_leave_file_is_fine(ctx_factory, mock):
-    pg, M, info = load(ctx_factory, mock, "baseline"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#leavep")
+    pg, M, info = load(ctx_factory, mock, "baseline"); pg.evaluate("goTab('cap')"); pg.wait_for_selector("#leavep")
     assert "No leave in Sprint 24" in pg.locator("#leavep").inner_text() and not pg.errors
-    pg2 = ctx_factory(); pg2.route("**/data/leave.json*", lambda r: r.fulfill(status=404, body="")); pg2.goto(mock.url + "/index.html"); pg2.wait_for_selector("#map .card"); pg2.click('[data-tab="bd"]'); pg2.click('[data-bdview="person"]')
+    pg2 = ctx_factory(); pg2.route("**/data/leave.json*", lambda r: r.fulfill(status=404, body="")); pg2.goto(mock.url + "/index.html"); pg2.wait_for_selector("#map .card"); pg2.click('[data-tab="cap"]')
     pg2.wait_for_selector("#leavep"); assert "No leave in Sprint 24" in pg2.locator("#leavep").inner_text() and not [e for e in pg2.errors if "404" not in e]
 
 

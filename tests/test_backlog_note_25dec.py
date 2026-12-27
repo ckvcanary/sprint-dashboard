@@ -42,18 +42,18 @@ def test_a_reason_can_be_added_from_the_expanded_row_and_posts_the_right_body(ct
     pg = open_backlog(ctx_factory, mock); posts = []
     pg.route("**/api/backlog-note", lambda r: (posts.append(json.loads(r.request.post_data)), r.fulfill(status=200, body=json.dumps({"state": "queued", "at": 1}), content_type="application/json")))
     pg.click('tr[data-bkr="PROD-8003"] .bkopen'); pg.click('[data-bkedit="PROD-8003"]'); assert pg.locator("#bkedt").is_visible()
-    pg.click("[data-bkedsave]"); assert "Choose your name" in pg.inner_text("#bkednote") and not posts
+    pg.click("[data-bkedsave]"); assert "Choose your name" in pg.locator("#toasts").inner_text() and not posts and pg.locator("#bkednote").count() == 0
     pg.select_option("#bkedwho", "Chetan"); pg.fill("#bkedt", "  The team focused   on CADC support.  "); assert pg.inner_text("#bkcnt").startswith("3") or True
     pg.click("[data-bkedsave]"); pg.wait_for_function("document.querySelector('.bked') === null")
     assert posts == [{"name": "Chetan", "ticket": "PROD-8003", "sprint": "S24", "text": "The team focused on CADC support."}], posts
-    assert "The team focused on CADC support." in pg.locator('tr[data-bkr="PROD-8003"]').inner_text() and "Reason not recorded" not in pg.locator('tr[data-bkr="PROD-8003"]').inner_text()
+    assert "The team focused on CADC support." in pg.locator("tr.bkmeta").inner_text() and "Reason not recorded" not in pg.locator("#v-backlog").inner_text()
 
 
 def test_the_editor_refuses_an_empty_reason_and_shows_a_server_refusal(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock)
     pg.route("**/api/backlog-note", lambda r: r.fulfill(status=429, body=json.dumps({"state": "limit"}), content_type="application/json"))
-    pg.click('tr[data-bkr="PROD-8003"] .bkopen'); pg.click('[data-bkedit="PROD-8003"]'); pg.select_option("#bkedwho", "Chetan"); pg.click("[data-bkedsave]"); assert "Write a short reason" in pg.inner_text("#bkednote")
-    pg.fill("#bkedt", "A real reason"); pg.click("[data-bkedsave]"); pg.wait_for_function("document.querySelector('#bkednote') && /Too many/.test(document.querySelector('#bkednote').innerText)"); assert pg.locator(".bked").count() == 1, "the editor stays open with the text"
+    pg.click('tr[data-bkr="PROD-8003"] .bkopen'); pg.click('[data-bkedit="PROD-8003"]'); pg.select_option("#bkedwho", "Chetan"); pg.click("[data-bkedsave]"); assert "Write a short reason" in pg.locator("#toasts").inner_text()
+    pg.fill("#bkedt", "A real reason"); pg.click("[data-bkedsave]"); pg.wait_for_function("/Too many/.test(document.querySelector('#toasts').innerText)"); assert pg.locator(".bked").count() == 1, "the editor stays open with the text"
 
 
 def test_an_existing_reason_can_be_removed(ctx_factory, mock):

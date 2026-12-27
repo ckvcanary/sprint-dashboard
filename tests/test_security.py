@@ -79,6 +79,6 @@ def test_hostile_text_stays_text_in_every_people_view_and_after_open_all_close_a
 
 
 def test_hostile_leave_names_never_reach_the_calendar_choices_or_the_save(ctx_factory, mock):
-    pg = hostile_page(ctx_factory, mock); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal")
-    assert pg.locator("#lvme option").all_inner_texts() == ["Choose your name", "Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"], "the names to choose from are fixed in the page"
-    pg.evaluate("lvMe = '<img src=x onerror=window.__x=1>'; renderLeave()"); assert pg.evaluate("window.__x") is None and pg.locator("#lvcal [data-d]:not([disabled])").count() == 0 or True
+    pg = hostile_page(ctx_factory, mock); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvfrom")
+    assert pg.locator("#lvme option").all_inner_texts() == ["Choose", "Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"], "the names to choose from are fixed in the page"
+    pg.evaluate("lvMe = '<img src=x onerror=window.__x=1>'; renderLeave()"); assert pg.evaluate("window.__x") is None

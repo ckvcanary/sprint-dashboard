@@ -27,7 +27,7 @@ def test_the_list_groups_consecutive_days_into_periods_and_follows_month_and_per
     assert pg.locator("#lvlist .stat b").all_inner_texts() == ["5", "2", "34 h"], "5 leave days, 2 people, 34 hours"
     pg.select_option("#lvwho", "Sumit"); assert {x[0] for x in rows(pg, "#lvlist")} == {"Sumit"} and pg.locator("#lvlist .stat b").all_inner_texts()[:2] == ["2", "1"]
     pg.select_option("#lvwho", "Nikita"); assert "No leave in November 2026" in pg.locator("#lvlist").inner_text()
-    pg.select_option("#lvwho", "Team"); pg.click('#lvedit [data-lvm="1"]'); assert "No leave in December 2026" in pg.locator("#lvlist").inner_text()
+    pg.select_option("#lvwho", "Team"); pg.click('#lvteam [data-lvm="1"]'); assert "No leave in December 2026" in pg.locator("#lvlist").inner_text()
     assert pg.locator("#lvlist .stat b").all_inner_texts() == ["0", "0", "0 h"]
 
 
@@ -60,11 +60,11 @@ def test_team_calendar_shows_each_person_on_each_day(ctx_factory, mock):
     t = pg.locator("#lvteam"); assert t.locator("h3").inner_text() == "Team calendar" and t.locator(".lvmonth b").inner_text() == "November 2026"
     cell = lambda d: t.locator(f'.tmcell[data-d="2026-11-{d:02d}"]')
     chips = lambda d: [" ".join(x.split()) for x in cell(d).locator(".tmchip:not(.more)").all_inner_texts()]
-    assert chips(11) == ["AD"] and chips(12) == ["AD", "SU 4 h"] and chips(13) == ["AD", "SU 6 h"] and chips(10) == [], "Aditi 11 to 13 Nov, Sumit part days 12 and 13 Nov"
+    assert chips(11) == ["Aditi"] and chips(12) == ["Aditi", "Sumit 4 h"] and chips(13) == ["Aditi", "Sumit 6 h"] and chips(10) == [], "Aditi 11 to 13 Nov, Sumit part days 12 and 13 Nov"
     assert "we" in cell(14).get_attribute("class").split() and "we" in cell(15).get_attribute("class").split()
     assert "Sumit 4 h" in cell(12).get_attribute("aria-label") and cell(12).get_attribute("title") is None
     cell(12).scroll_into_view_if_needed(); pg.wait_for_timeout(150); cell(12).hover(); assert "Sumit" in pg.locator("#lvtip").inner_text() and "4 h" in pg.locator("#lvtip").inner_text()
-    pg.select_option("#lvwho", "Sumit"); assert chips(11) == [] and chips(12) == ["SU 4 h"]
+    pg.select_option("#lvwho", "Sumit"); assert chips(11) == [] and chips(12) == ["Sumit 4 h"]
 
 
 def test_team_calendar_cells_are_all_the_same_size_including_today(ctx_factory, mock):
@@ -83,14 +83,14 @@ def test_the_burndown_page_still_applies_leave_to_the_sprint(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock)
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Sumit"); pg.wait_for_selector("#tlog")
     assert num(cells(pg, "#tlog")[0][5]) == 10
-    assert rows(pg, "#leavecap")[0] == ["Sumit", "64", "2", "10", "54"]
+    pg.evaluate("goTab('cap')"); pg.wait_for_selector("#v-cap table.capx"); r = pg.evaluate("[...document.querySelectorAll('#v-cap table.capx tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim())).find(r => r[0] === 'Sumit')")
+    assert r[2] == "10" and r[3] == "54", r      # the Capacity table shows the same leave and capacity
 
 
 def test_burndown_leave_card_is_two_formatted_tables_and_a_button(ctx_factory, mock):
-    pg, M, info = load(ctx_factory, mock, "leave"); pg.click('[data-bdview="person"]'); pg.wait_for_selector("#leavep")
+    pg, M, info = load(ctx_factory, mock, "leave"); pg.evaluate("goTab('cap')"); pg.wait_for_selector("#leavep")
     b = pg.locator("#leavep .cardhead button[data-gotab='leave']"); assert b.count() == 1 and b.inner_text() == "Open Leave page" and pg.locator("#leavep a").count() == 0, "a button, never a link"
-    assert [x.upper() for x in pg.locator("#leavecap thead th").all_inner_texts()] == ["PERSON", "CAPACITY (H)", "DAYS WITH LEAVE", "LEAVE (H)", "CAPACITY AFTER LEAVE (H)"]
-    assert sorted(rows(pg, "#leavecap")) == [["Aditi", "64", "3", "24", "40"], ["Sumit", "64", "2", "10", "54"]]
+    assert pg.locator("#leavecap").count() == 0, "27 Dec: no copy of the Capacity table inside the leave card"
     b.click(); pg.wait_for_selector("#lvwho"); assert pg.locator('[data-tab="leave"]').get_attribute("aria-selected") == "true"
 
 
@@ -105,7 +105,7 @@ def test_team_calendar_has_its_own_month_buttons_and_full_screen_button(ctx_fact
     pg, M, info = open_leave(ctx_factory, mock); t = pg.locator("#lvteam")
     assert t.locator(".tmcell").first.bounding_box()["height"] >= 70
     assert t.locator("#lvfs").inner_text().strip() == "Full screen" and t.locator("#lvfs svg").count() == 1 and t.locator("[data-lvm]").count() == 2 and not t.locator("#lvwho2").is_visible(), "the person filter inside the panel only shows in full screen"
-    pg.click('#lvteam [data-lvm="1"]'); assert t.locator(".lvmonth b").inner_text() == "December 2026" and pg.locator("#lvmt").inner_text() == "December 2026", "both calendars move together"
+    pg.click('#lvteam [data-lvm="1"]'); assert t.locator(".lvmonth b").inner_text() == "December 2026", "the month moves"
 
 
 def test_full_screen_fills_the_window_has_bigger_cells_and_a_working_filter_and_month_buttons(ctx_factory, mock):
@@ -115,7 +115,7 @@ def test_full_screen_fills_the_window_has_bigger_cells_and_a_working_filter_and_
     assert pg.locator("#lvfs").inner_text().strip() == "Exit full screen" and pg.locator("#lvfs").get_attribute("aria-pressed") == "true" and pg.evaluate("document.body.classList.contains('lvs') && getComputedStyle(document.body).overflow === 'hidden'")
     big = pg.locator("#lvteam .tmcell").first.bounding_box()["height"]; assert big >= small + 5 and big >= 90, (small, big)
     assert t.locator("#lvwho2").is_visible()
-    pg.select_option("#lvwho2", "Sumit"); assert "lvfull" in pg.locator("#lvteam").get_attribute("class") and pg.locator("#lvteam .tmchip:not(.more)", has_text="AD").count() == 0 and pg.locator("#lvteam .tmchip", has_text="SU").count() >= 2, "the filter works and stays in full screen"
+    pg.select_option("#lvwho2", "Sumit"); assert "lvfull" in pg.locator("#lvteam").get_attribute("class") and pg.locator("#lvteam .tmchip:not(.more)", has_text="Aditi").count() == 0 and pg.locator("#lvteam .tmchip", has_text="Sumit").count() >= 2, "the filter works and stays in full screen"
     pg.click('#lvteam [data-lvm="1"]'); assert pg.locator("#lvteam .lvmonth b").inner_text() == "December 2026" and "lvfull" in pg.locator("#lvteam").get_attribute("class")
     pg.click("#lvfs"); assert "lvfull" not in pg.locator("#lvteam").get_attribute("class") and pg.evaluate("!document.body.classList.contains('lvs')") and pg.locator("#lvfs").inner_text().strip() == "Full screen"
 

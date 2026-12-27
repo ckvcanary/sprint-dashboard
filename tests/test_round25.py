@@ -157,7 +157,7 @@ def test_t3_tap_on_the_refresh_text_opens_pull_log_on_a_phone(ctx_factory, mock)
 @pytest.mark.parametrize("w", [1280, 1440])
 def test_d08_leave_header_info_inside_cell(ctx_factory, mock, w):
     pg = ctx_factory(width=w, height=900); pg.goto(mock.url + "/index.html"); pg.wait_for_function("LOADED && D.stories.length > 0")
-    pg.evaluate("(() => { const wd = workDays(BD.S24.win); setLeave({ _all: [{ name: 'Sumit', date: wd[2], hours: 8 }] }); selOne = 'S24'; tab = 'bd'; bdView = 'overall'; show(); })()")
+    pg.evaluate("(() => { const wd = workDays(BD.S24.win); setLeave({ _all: [{ name: 'Sumit', date: wd[2], hours: 8 }] }); selOne = 'S24'; tab = 'cap'; show(); })()")
     r = pg.evaluate("(() => { const th = document.querySelector('#leavep table.lvg th:last-child'), b = th.querySelector('.ibtn'); b.scrollIntoView({ block: 'center' }); const a = th.getBoundingClientRect(), c = b.getBoundingClientRect(); return [c.left >= a.left - .5 && c.right <= a.right + .5, document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2) === b]; })()")
     assert r == [True, True], r
 
@@ -234,7 +234,7 @@ def test_d36_level_bar_gap(browser, real, w):
 
 # F11: every leave day is listed, after the sprint too, under a plain heading
 def test_f11_leave_after_the_sprint_listed_in_full(page):
-    page.evaluate("(() => { const w = BD.S24.win, wd = workDays(w), a = nextWD(w[1]), b = nextWD(a), c = nextWD(b); window.__after = [a, b, c]; setLeave({ _all: [{ name: 'Nikita', date: wd[1], hours: 8 }].concat([a, b, c].map(d => ({ name: 'Nikita', date: d, hours: 8 }))) }); selOne = 'S24'; tab = 'bd'; bdView = 'overall'; show(); })()")
+    page.evaluate("(() => { const w = BD.S24.win, wd = workDays(w), a = nextWD(w[1]), b = nextWD(a), c = nextWD(b); window.__after = [a, b, c]; setLeave({ _all: [{ name: 'Nikita', date: wd[1], hours: 8 }].concat([a, b, c].map(d => ({ name: 'Nikita', date: d, hours: 8 }))) }); selOne = 'S24'; tab = 'cap'; show(); })()")
     assert page.inner_text("#lvafter").lower() == "leave after the sprint ends"
     rows = page.locator("#leavep table.lva tbody tr"); assert rows.count() == 1
     cells = [x.strip() for x in rows.first.locator("td").all_inner_texts()]

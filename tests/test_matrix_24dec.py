@@ -155,7 +155,7 @@ def test_f05_missing_burndown_is_named(ctx_factory, mock):
 # F04 and D27: every backlog row says why it is here
 def test_f04_every_backlog_row_has_a_reason(page):
     page.click('[data-tab="backlog"]'); page.wait_for_selector("#v-backlog .bkrow")
-    t = page.inner_text("#v-backlog .bkt2"); assert "Moved out on" in t and "Not finished in Sprint" not in t and "Reason not recorded" not in t      # the group heading names the sprint; the row says only the date
+    t = page.inner_text("#v-backlog .bkt2"); assert "Moved out " in t and "Not finished in Sprint" not in t and "Reason not recorded" not in t      # the group heading names the sprint; the row says only the date
     assert "Care Advantage" not in (ROOT / "data" / "backlog_notes.json").read_text()
     assert not page.locator("#datawarn").is_visible()      # no empty warning strip when the data is fine
 
@@ -210,11 +210,11 @@ def test_ph11_info_buttons_have_a_44px_touch_area(ctx_factory, mock):
 # PH-12, PH-13, D22, D23: date range rules on the Leave page
 def test_ph12_leave_range_rules(page):
     page.evaluate("lvMe = 'Nikita'; tab = 'leave'; show();"); page.wait_for_selector("#lvedit")
-    assert page.locator("#lvfrom, #lvto, #lvaddr").count() == 0      # 25 Dec 2026: no From and To fields; two clicks select the range
-    page.click('#lvcal [data-d="2026-11-16"]'); page.click('#lvcal [data-d="2026-11-20"]')
-    assert page.evaluate("lvSel.length") == 5 and "Mon 16 Nov" in page.inner_text("#lvedit")
-    page.click('#lvcal [data-d="2026-11-23"]'); page.click('#lvcal [data-d="2026-11-24"]')
+    page.fill("#lvfrom", "2026-11-16"); page.fill("#lvto", "2026-11-20")      # 27 Dec 2026: From and To fields again
+    assert page.evaluate("lvSel.length") == 5 and page.inner_text("#lvsum") == "5 working days, 40 h"
+    page.fill("#lvfrom", "2026-11-23"); page.fill("#lvto", "2026-11-24")
     assert page.evaluate("lvSel.length") == 2      # a new range replaces the selection
+    page.fill("#lvfrom", "2026-11-25"); page.fill("#lvto", "2026-11-23"); assert page.inner_text("#lvsum") == "To is before From"
 
 
 # PH-14: open epic and story headers stay on screen while scrolling

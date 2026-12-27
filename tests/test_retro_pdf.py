@@ -426,8 +426,8 @@ def test_one_list_shows_generated_and_uploaded_files_with_a_tag_each(ctx_factory
 
 def test_a_refused_generation_says_why_and_frees_the_button(ctx_factory, mock):
     pg, rl = open_gen(ctx_factory, mock, Relay(status=429)); pg.click("#rtgengo")
-    pg.wait_for_function("document.querySelector('#rtgmsg').textContent.includes('limit of 10')"); assert pg.locator("#rtgengo").is_enabled()
-    rl.status = 404; pg.click("#rtgengo"); pg.wait_for_function("document.querySelector('#rtgmsg').textContent.includes('not switched on')")
+    pg.wait_for_function("document.querySelector('#toasts').textContent.includes('limit of 10')"); assert pg.locator("#rtgengo").is_enabled()
+    rl.status = 404; pg.click("#rtgengo"); pg.wait_for_function("document.querySelector('#toasts').textContent.includes('not switched on')")
 
 
 def test_the_page_still_works_when_there_are_no_generated_files(ctx_factory, mock):
@@ -628,7 +628,7 @@ def test_the_layout_check_catches_a_number_broken_across_two_lines():
 def test_a_second_file_with_the_same_name_is_blocked_with_a_clear_message(ctx_factory, mock):
     rl = Relay(); pg, _ = open_gen(ctx_factory, mock, rl, [F("S23", "Sumit", "Sprint23_by_hand", "2026-11-12T10:00:00.000Z")])
     pg.wait_for_selector("#rtt-S23"); pg.evaluate("rtFile = new File([new Uint8Array(10)], 'Sprint23_by_hand.pdf', { type: 'application/pdf' }); rtBy = 'Chetan'; rtUpSprint = 'S23'; renderRetro();")
-    pg.click("#rtgo"); assert "already in the list" in pg.inner_text("#rtmsg") and not pg.evaluate("RT.busy")
+    pg.click("#rtgo"); assert "already in the list" in pg.inner_text("#toasts") and not pg.evaluate("RT.busy")
     pg.evaluate("rtFile = new File([new Uint8Array(10)], 'another.pdf', { type: 'application/pdf' }); renderRetro();"); assert pg.locator("#rtgo").is_enabled()
 
 
