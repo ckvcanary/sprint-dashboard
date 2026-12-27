@@ -135,18 +135,21 @@ def test_26_story_without_subtasks_gets_points_from_its_own_hours(pgd):
 # ---- Page 4 and 5 ----
 def test_10_backlog_rows_have_hover_and_pointer(pgd):
     tab(pgd, "backlog"); r = pgd.locator("tr[data-bkr]").first; td = r.locator("td").first
-    a = td.evaluate("e=>getComputedStyle(e).backgroundColor"); r.hover(); pgd.wait_for_timeout(250)
-    assert td.evaluate("e=>getComputedStyle(e).backgroundColor") != a and r.evaluate("e=>getComputedStyle(e).cursor") == "pointer"
+    look = "e=>{const c=getComputedStyle(e);return c.backgroundColor+'|'+c.backgroundImage}"      # 27 Dec: the row is a level-coloured glass gradient, so the hover changes the image, not the colour
+    a = r.evaluate(look); r.hover(); pgd.wait_for_timeout(250)
+    assert r.evaluate(look) != a and r.evaluate("e=>getComputedStyle(e).cursor") == "pointer"
     assert r.locator("button.bkid").count() == 1
 
 
 def test_08_backlog_shows_tasks_moved_in_under_another_story(pgd):
-    tab(pgd, "backlog"); pgd.locator("tr[data-bkr] td").nth(1).click(position={"x": 200, "y": 6}); pgd.wait_for_timeout(400)
-    for i in range(1, 6):
+    tab(pgd, "backlog"); t = ""
+    keys = pgd.evaluate("BK.items.filter(i=>(i.tasks||[]).some(t=>t.mv)).map(i=>i.k)"); assert keys, "the data has no moved-in task"
+    for k in keys:      # a story opens with its title button; open the ones that hold moved-in tasks
+        b = pgd.locator(f'tr[data-bkr="{k}"] button.bkopen')
+        if b.count() and b.first.get_attribute("aria-expanded") != "true": b.first.click(); pgd.wait_for_timeout(250)
         t = pgd.evaluate("document.querySelector('#v-backlog').innerText")
         if "Moved here from PROD-" in t: break
-        pgd.locator("tr[data-bkr]").nth(i).locator("td").nth(1).click(position={"x": 200, "y": 6}); pgd.wait_for_timeout(300)
-    assert "Moved here from PROD-" in t and "tasks were moved in from another story" in t
+    assert "Moved here from PROD-" in t and "tasks were moved in from another story" in pgd.evaluate("document.querySelector('#bchk').textContent")
 
 
 def test_11_12_retrospectives_page_can_generate_and_add(pgd):

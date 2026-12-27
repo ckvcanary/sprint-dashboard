@@ -74,10 +74,10 @@ def test_qa6_u3_chips_use_two_letter_initials_never_names_and_a_part_day_shows_i
     for d, v in BY_DAY.items():
         txt = pg.locator(f'#lvteam .tmcell[data-d="{d}"] .tmchip:not(.more)').all_inner_texts()
         for t in [" ".join(x.split()) for x in txt]:
-            seen.add(t.split()[0]); assert t.split()[0] in INI.values() and len(t.split()[0]) == 2, t
+            seen.add(t.split()[0]); assert t.split()[0] in INI, t      # 27 Dec wave 2: the chips show first names with a dot, not initials
             if " " in t: parts += 1; assert t.split()[1:] in (["4", "h"], ["3", "h"], ["6", "h"], ["2", "h"]), t      # 27 Dec 2026: the unit is spaced like everywhere else (4 h)
-    assert seen <= set(INI.values()) and parts >= 5
-    n = [e for e in LEAVE if e["hours"] < 8]; assert n and all(pg.locator(f'#lvteam .tmcell[data-d="{e["date"]}"] .tmchip', has_text=f'{INI[e["name"]]} {e["hours"]} h').count() == 1 for e in n[:6])
+    assert seen <= set(INI) and parts >= 5
+    n = [e for e in LEAVE if e["hours"] < 8]; assert n and all(pg.locator(f'#lvteam .tmcell[data-d="{e["date"]}"] .tmchip', has_text=f'{e["name"]} {e["hours"]} h').count() == 1 for e in n[:6])
 
 
 def test_qa6_u4_the_phone_chip_is_a_count_and_the_popover_names_everyone_with_hours(ctx_factory, mock):
@@ -110,7 +110,7 @@ def test_qa6_u6_keyboard_reaches_days_with_leave_and_opens_the_popover(ctx_facto
 
 def test_qa6_u7_one_person_filter_shows_only_that_persons_chips_and_a_short_month_has_no_empty_row(ctx_factory, mock):
     pg = cal(ctx_factory, mock, 1440, "light"); pg.select_option("#lvwho", "Sumit")
-    chips = pg.locator("#lvteam .tmchip:not(.more)").all_inner_texts(); assert chips and all(t.startswith("SU") for t in chips)
+    chips = pg.locator("#lvteam .tmchip:not(.more)").all_inner_texts(); assert chips and all(t.startswith("Sumit") for t in chips)
     assert len(chips) == len([e for e in LEAVE if e["name"] == "Sumit"])
     pg.evaluate("lvMonth = '2027-02'; renderLeave()"); n = pg.locator("#lvteam .tmcell").count(); assert n == 28 and n % 7 == 0, "February 2027 starts on a Monday and fills exactly four rows"
     pg.evaluate("lvMonth = '2026-11'; renderLeave()"); assert pg.locator("#lvteam .tmcell").count() == 42, "November 2026 starts on a Sunday and needs six rows"
@@ -121,6 +121,6 @@ def test_qa6_u8_the_calendar_is_neutral_weekends_are_a_quiet_tint_and_amber_is_t
     r = pg.evaluate("""() => { const q = s => [...document.querySelectorAll(s)], g = e => getComputedStyle(e);
       const we = q('#lvteam .tmcell.we'), wd = q('#lvteam .tmcell:not(.we):not(.pad)');
       const p = document.createElement('i'); p.style.borderColor = 'var(--amber)'; document.body.appendChild(p); const amber = g(p).borderTopColor; p.remove();
-      return { we: we.length, hatched: we.some(e => g(e).backgroundImage !== 'none'), tint: g(we[0]).backgroundColor !== g(wd[0]).backgroundColor, chipBorder: [...new Set(q('#lvteam .tmchip:not(.more)').map(e => g(e).borderTopColor))], amber, legend: q('#lvteam .lvleg').length, bars: q('#lvteam .tmb, #lvteam .tmr, #lvteam .tmwrap').length, text: document.querySelector('#lvteam').innerText }; }""")
+      return { we: we.length, hatched: we.some(e => g(e).backgroundImage !== 'none'), tint: g(we[0]).backgroundColor !== g(wd[0]).backgroundColor, chipBorder: [...new Set(q('#lvteam .tmchip:not(.more):not(.count) .dot').map(e => g(e).backgroundColor))], amber, legend: q('#lvteam .lvleg').length, bars: q('#lvteam .tmb, #lvteam .tmr, #lvteam .tmwrap').length, text: document.querySelector('#lvteam').innerText }; }""")
     assert r["we"] >= 8 and not r["hatched"] and r["tint"] and r["chipBorder"] == [r["amber"]] and r["legend"] == 0 and r["bars"] == 0
     assert "Scroll sideways" not in r["text"] and "Team total" not in r["text"]

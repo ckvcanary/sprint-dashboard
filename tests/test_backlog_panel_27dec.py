@@ -32,8 +32,8 @@ def test_number_and_details_open_the_panel_for_a_story_outside_the_scrum_map(pg)
     pg.locator('button.bkid[data-bki="PROD-9001"]').click(); pg.wait_for_selector(".drawer.on")
     t = pg.inner_text(".drawer.on"); assert "Backlog only story" in t and "PROD-9002" in t
     pg.click(".drawer.on [data-close]"); pg.wait_for_timeout(300)
-    pg.locator('tr[data-bkr="PROD-9001"] td').nth(1).click(position={"x": 300, "y": 6}); pg.wait_for_timeout(300)
-    pg.locator('[data-bki="PROD-9001"].bkdet2').click(); pg.wait_for_selector(".drawer.on"); assert "PROD-9001" in pg.inner_text(".drawer.on")
+    pg.locator('tr[data-bkr="PROD-9001"] button.bkopen').click(); pg.wait_for_timeout(300)      # 27 Dec: the story opens with its title and the Open details button sits in its property list
+    pg.locator('tr.bkmeta [data-bki="PROD-9001"]').click(); pg.wait_for_selector(".drawer.on"); assert "PROD-9001" in pg.inner_text(".drawer.on")
     pg.click(".drawer.on [data-close]")
 
 

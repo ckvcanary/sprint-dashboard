@@ -297,8 +297,9 @@ def test_leave_written_by_the_form_is_read_even_outside_a_sprint(ctx_factory, mo
     pg = leave_page(ctx_factory, mock, saved={"_all": [{"name": "Aditi", "date": "2026-11-17", "hours": 8}, {"name": "Aditi", "date": "2026-11-26", "hours": 3}]}, who="Aditi")
     assert on(pg, "2026-11-17") and on(pg, "2026-11-26") and "2" == pg.locator("#lvlist .stat b").first.inner_text()
     assert pg.evaluate("Object.keys(LEAVE)") == ["S24"], "17 Nov sits in Sprint 24; 26 Nov is between sprints and only shows in the calendar"
-    pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Aditi"); pg.wait_for_selector("#leavecap")
-    assert any(r.startswith("Aditi 64 1 8 56") for r in texts(pg, "#leavecap tbody tr"))
+    pg.evaluate("selOne = 'S24'"); pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx")      # 27 Dec: the capacity after leave lives on Capacity, not in a copy on Burndown
+    row = pg.evaluate("[...document.querySelectorAll('.capx tbody tr')].find(r => r.cells[0].innerText.trim() === 'Aditi')"+".cells.length && [...[...document.querySelectorAll('.capx tbody tr')].find(r => r.cells[0].innerText.trim() === 'Aditi').cells].map(c => c.innerText.trim())")
+    assert row[2] == "8" and row[3] == "56", row
 
 
 def test_old_sprint_lists_and_new_entries_for_the_same_day_are_one_leave(ctx_factory, mock):
@@ -575,11 +576,10 @@ def test_saved_leave_reaches_capacity_people_and_burndown_for_its_sprint(live):
     assert after[1] == est and float(after[2]) == 16 and float(after[3]) == 56, ("capacity page: 16 h of leave on capacity days, the planning day does not count", before, after)
     assert float(row()["Team"][2]) >= 16
     pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); card = " ".join(pg.locator("#v-people .pplstats .stat:last-child").inner_text().split()); assert "of 56 h capacity after leave" in card and card.split("h")[0] == " ".join(card0.split()).split("h")[0], (card0, card)
-    pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Aditi"); pg.wait_for_selector("#leavecap")
+    pg.click('[data-tab="bd"]'); pg.click('[data-bdview="person"]'); pg.select_option("#bdwho", "Aditi"); pg.wait_for_selector("#tplan")
     plan1 = [c for c in pg.evaluate("[...document.querySelectorAll('#tplan tbody tr')].map(r => [...r.cells].map(c => c.innerText.replace(/\\s+/g, ' ').trim()))") if c[0] == "Aditi"][0]
     assert plan1[2] == plan0[2] and plan1[3] == plan0[3], "original and remaining estimate do not change with leave"
-    cap_row = pg.evaluate("[...document.querySelectorAll('#leavecap tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
-    assert cap_row == [["Aditi", "72", "2", "16", "56"]], cap_row
+    pg.click('[data-tab="cap"]'); pg.wait_for_selector("#leavep")
     days = pg.evaluate("[...document.querySelectorAll('#leavep table:first-of-type tbody tr')].map(r => [...r.cells].map(c => c.innerText.trim()))")
     assert [d[1] for d in days] == ["Mon 30 Nov", "Mon 7 Dec – Tue 8 Dec"] and days[0][4] == "No, Sprint Planning day" and days[1][4] == "Yes" and days[1][3] == "16" and days[1][2] == "2"      # the two full days are one period
     pg.click('[data-tab="bd"]'); pg.click('[data-bdview="overall"]'); assert pg.locator("#capov").inner_text()

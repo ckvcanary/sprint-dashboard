@@ -168,7 +168,9 @@ def check_widgets(pg, sc):
     probs = []; sp = sc["sp"]; wd = sp["wd"]; sd = mm.sprint_days(sp["start"], wd[0]); ad = sc["at"][:10]; end = sp["end"]
     sdn = len([d for d in sd if d <= ad]); cdn = len([d for d in wd if d <= ad]); over = ad > sd[-1]
     want_sprint = "Not started" if not sdn else "Complete" if over else f"{sdn} of 10"
-    want_cap = "Not started" if not sdn else "Complete" if over else "Planning" if not cdn else f"{cdn} of {len(wd)}"
+    # QA3-04 (27 Dec): Sprints 20 to 23 hold a fixed 64 h = 8 capacity days, so the widget never says 10 of 10 next to 64 h; later sprints use their own working days
+    nm = 8 if int("".join(c for c in str(sp.get("id", "S99")) if c.isdigit()) or 99) <= 23 else len(wd); cdn = min(cdn, nm)
+    want_cap = "Not started" if not sdn else "Complete" if over else "Planning" if not cdn else f"{cdn} of {nm}"
     # Sprint success is worked out once in Python (retro_pdf.success_of, written into burndown.json; F01, 24 Dec 2026): the page shows the file's numbers.
     # The made-up sprints carry the model's count in that field (mathdriver.bd_scenario); real data from a pull before the change has none, and the page then says so.
     fs = pg.evaluate("BD[selOne] && BD[selOne].success || null")

@@ -7,7 +7,12 @@ import re
 
 
 def hover(page, loc):
-    loc.scroll_into_view_if_needed(); page.mouse.move(2, 2); page.wait_for_timeout(120); loc.hover(); tip = page.locator("#gtip"); tip.wait_for(); return tip
+    loc.scroll_into_view_if_needed(); page.mouse.move(2, 2); page.wait_for_timeout(500)      # 27 Dec: the How it works page reveals sections as they scroll in; hover after they settle
+    loc.hover(); tip = page.locator("#gtip")
+    try: tip.wait_for(timeout=2500)
+    except Exception:      # a scroll event from the section reveal can land just after the first hover and close the card: move away and hover again once
+        page.mouse.move(2, 2); page.wait_for_timeout(600); loc.hover(); tip.wait_for()
+    return tip
 
 
 def arith_ok(text):

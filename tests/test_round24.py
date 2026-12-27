@@ -26,7 +26,8 @@ def test_level_accents_on_coverage_rows(page):
         go(page, t)
         acc = page.evaluate("() => [...document.querySelectorAll('.cvt tr[data-kind] > td:first-child')].slice(0, 30).map(td => [td.parentElement.dataset.kind, getComputedStyle(td).boxShadow])")
         ink = page.evaluate("() => ({ e: getComputedStyle(document.documentElement).getPropertyValue('--epicInk'), s: getComputedStyle(document.documentElement).getPropertyValue('--storyInk') })")
-        assert acc and all("inset" in b for _, b in acc), (t, acc[:3])
+        bar = page.evaluate("() => [...document.querySelectorAll('.cvt tr[data-kind] > td:first-child')].slice(0, 30).map(td => { const c = getComputedStyle(td, '::before'); return c.content !== 'none' && parseFloat(c.width) >= 3 && c.backgroundColor !== 'rgba(0, 0, 0, 0)'; })")      # 27 Dec: desktop draws the level bar as a 3 px ::before (same look as the phone), older code used an inset shadow
+        assert acc and all("inset" in b or ok for (_, b), ok in zip(acc, bar)), (t, acc[:3], bar[:3])
         assert len({b for k, b in acc if k == "e"} | {b for k, b in acc if k == "s"}) >= 1
 
 

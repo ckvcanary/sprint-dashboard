@@ -29,7 +29,7 @@ def test_w2_the_guide_describes_the_final_pages(page):
     for n in ("Story has a document", "Epic has a document", "Not required", "No document"): assert n in docs
     assert "asks your name" in by["#rtup"]["x"] and "name" not in by["#rtgen"]["x"].lower()
     assert "maximize" in by[".pdet"]["x"].lower() and "headings stay in view" in by[".pplbar2"]["x"]
-    assert "Initials" in by["#lvteam"]["x"] and "Seven short steps" in by[".cxhero"]["x"] and "#sfun" in by
+    assert "Names" in by["#lvteam"]["x"] and "Seven short steps" in by[".cxhero"]["x"] and "#sfun" in by
     assert not re.search(r"\b(upload|board check|pause)\b", txt, re.I)
 
 
@@ -85,10 +85,11 @@ def test_w6_a_maximized_ticket_panel_starts_where_the_content_starts(site, width
 
 
 @pytest.mark.parametrize("width", [1440, 1024])
-def test_w7_the_plus_chip_ends_the_chip_row_and_never_sits_alone_under_it(ctx_factory, mock, width):
+def test_w7_the_plus_line_ends_the_name_list_and_never_sits_alone(ctx_factory, mock, width):
     pg = cal(ctx_factory, mock, width, "light")
-    bad = pg.evaluate("""() => [...document.querySelectorAll('#lvteam .tmcell.has')].map(c => { const m = c.querySelector('.tmchip.more'); if (!m) return null; const p = m.previousElementSibling; if (!p) return null;
-      return Math.abs(m.getBoundingClientRect().top - p.getBoundingClientRect().top) < 2 ? null : c.dataset.d; }).filter(Boolean)""")
+    bad = pg.evaluate("""() => [...document.querySelectorAll('#lvteam .tmcell.has')].map(c => { const m = c.querySelector('.tmchip.more'); if (!m) return null; const p = m.previousElementSibling; if (!p) return c.dataset.d;
+      const pr = p.getBoundingClientRect(), mr = m.getBoundingClientRect();      // 27 Dec: the names are a stacked list, so the +N line ends the list directly under the last name, never first, never apart
+      return m === m.parentElement.lastElementChild && mr.top >= pr.bottom - 1 && mr.top - pr.bottom <= 6 ? null : c.dataset.d; }).filter(Boolean)""")
     assert bad == [], bad
     r = pg.evaluate(MEASURE); assert r["bad"] == [] and not r["over"]
 

@@ -110,3 +110,14 @@ def test_there_is_no_pause_button_anywhere(ctx_factory, mock):
     pg = ctx_factory(); pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); open_how(pg)
     assert pg.locator("#hxpause, .hxpause").count() == 0
     pad = pg.evaluate("(() => { const s = getComputedStyle(document.querySelector('#hxm')); return [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft]; })()"); assert len(set(pad)) == 1, pad
+
+
+def test_hero_has_one_tease_line_and_no_fact_pills(ctx_factory, mock):
+    assert "cxfacts" not in SRC
+    for sch in ("light", "dark"):
+        pg = ctx_factory(scheme=sch); pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); open_how(pg)
+        t = pg.locator(".cxhero .cxtease").inner_text(); assert len(t) < 60 and "\u2014" not in t and not BANNED.search(t), t
+        assert pg.locator(".cxhero .cxtease").count() == 1 and "REFRESHES A DAY" not in pg.locator(".cxhero").inner_text().upper()
+        assert "95" in pg.locator("#v-how").inner_text() and "Read-only" in pg.locator("#v-how").inner_text(), "the facts stay on the page"
+        c = pg.evaluate("(() => { const h = document.querySelector('.cxhero').getBoundingClientRect(), t = document.querySelector('.cxtease').getBoundingClientRect(); return [h.bottom - t.bottom, t.top - document.querySelector('.cxcore').getBoundingClientRect().bottom, Math.abs((t.left + t.right) / 2 - (h.left + h.right) / 2)]; })()")
+        assert c[2] <= 1 and c[0] <= 40, c

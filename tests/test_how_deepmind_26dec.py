@@ -56,4 +56,5 @@ def test_seven_steps_in_order(page):
     titles = [t.lower() for t in page.locator(".cxp .cxt").all_inner_texts()]
     for want, got in zip(["journey", "refreshes", "kept", "backlog", "rules", "account", "links"], titles): assert want in got, (want, got)
     for i in ("hwdata", "hwfiles", "hwbacklog", "hwrules", "hwleave", "hxm"): assert page.locator("#" + i).count() == 1, i
-    assert [t.upper() for t in page.locator(".cxfacts span").all_inner_texts()] and page.locator(".cxtag").count() == 0
+    assert page.locator(".cxfacts").count() == 0 and page.locator(".cxtag").count() == 0
+    tease = page.locator(".cxhero .cxtease").inner_text(); assert 0 < len(tease) < 60 and "\u2014" not in tease and "Jira" in tease
