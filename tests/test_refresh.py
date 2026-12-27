@@ -75,7 +75,10 @@ def test_files_from_different_pulls_are_not_accepted(ctx_factory, mock):
 def test_relay_errors_are_explained(ctx_factory, mock):
     for mode, word in (("error502", "502"), ("forbidden", "403")):
         pg = start(ctx_factory, mock, mode); pg.click("#rfbtn"); t = pg.locator(".tst.error"); t.wait_for()
-        assert "Could not start the refresh" in t.inner_text() and word in t.inner_text() and pg.is_enabled("#rfbtn") and not pg.locator("#rfprog").is_visible()
+        txt = t.inner_text()
+        if mode == "forbidden": assert "The refresh was refused" in txt and "try again" not in txt.lower().replace("trying again will not help", "") and "403" not in txt      # 28 Dec 2026: a denied request is permanent, so the toast says what it means
+        else: assert "Could not start the refresh" in txt and word in txt
+        assert pg.is_enabled("#rfbtn") and not pg.locator("#rfprog").is_visible()
 
 
 def test_double_click_sends_one_request(ctx_factory, mock):

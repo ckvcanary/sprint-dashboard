@@ -108,11 +108,17 @@ def test_epics_are_pink_user_stories_green_and_tasks_blue_in_every_view(page):
     epic, story, taskInk = col("--epic"), col("--story"), col("--taskInk", "color")
     open_people(page, view="tree")
     bg = lambda sel: page.evaluate("s => getComputedStyle(document.querySelector(s)).backgroundColor", sel)
-    assert bg(".pe") == epic and bg(".ps") == story and bg(".kb.e") == epic and bg(".kb.s") == story
+    # 28 Dec 2026 (wave 3): epic and story rows are the glass gradient (--gE, --gS) built from --epic and --story, so list rows are read as background-image, compared with a probe that uses the same token
+    img = lambda sel: page.evaluate("s => getComputedStyle(document.querySelector(s)).backgroundImage", sel)
+    tok = lambda t: page.evaluate("(t) => { const e = document.createElement('i'); e.style.background = 'var(' + t + ')'; document.body.appendChild(e); const v = getComputedStyle(e).backgroundImage; e.remove(); return v; }", t)
+    gE, gS = tok("--gE"), tok("--gS")
+    assert gE.startswith("linear-gradient") and gE != gS
+    # the open sticky heading must be opaque (content scrolls under it), so the summary keeps the solid level colour; the list rows carry the gradient
+    assert bg(".pe > summary") == epic and bg(".ps > summary") == story and bg(".kb.e") == epic and bg(".kb.s") == story
     assert page.evaluate("getComputedStyle(document.querySelector('.ptasks .ptr .k')).color") == taskInk
-    page.click('[data-pv="epic"]'); assert bg(".plist .ptr:not(.hd)") == epic
-    page.click('[data-pv="story"]'); assert bg(".plist .ptr:not(.hd)") == story
-    page.click('[data-pv="task"]'); assert page.evaluate("getComputedStyle(document.querySelector('.plist .ptr:not(.hd) .k')).color") == taskInk and bg(".plist .ptr:not(.hd)") != epic and bg(".plist .ptr:not(.hd)") != story
+    page.click('[data-pv="epic"]'); assert img(".plist .ptr:not(.hd)") == gE
+    page.click('[data-pv="story"]'); assert img(".plist .ptr:not(.hd)") == gS
+    page.click('[data-pv="task"]'); assert page.evaluate("getComputedStyle(document.querySelector('.plist .ptr:not(.hd) .k')).color") == taskInk and img(".plist .ptr:not(.hd)") not in (gE, gS)
 
 
 def test_epic_and_user_story_text_has_the_same_font_size_and_weight(page):
@@ -230,13 +236,13 @@ def test_a_name_and_a_first_day_enable_save_and_a_period_counts_working_days(ctx
 def test_moving_from_past_to_pulls_to_along_and_to_before_from_is_a_toast_on_save(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock); pick(pg, "2026-12-28", "2026-12-30"); pg.fill("#lvfrom", "2026-12-31")
     assert pg.locator("#lvto").input_value() == "2026-12-31", "From past To moves To along"
-    pg.fill("#lvto", "2026-12-29"); assert "before" in pg.locator("#lvsum").inner_text() and pg.locator("#lvsave").is_enabled()
-    pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "before" in toast(pg) and not pg.evaluate("lvBusy")
+    pg.fill("#lvto", "2026-12-29"); assert "before" in pg.locator("#lvsum").inner_text() and pg.locator("#lvsave").is_disabled() and pg.locator("#lvremove").is_disabled()      # 28 Dec 2026: a backwards period cannot be saved; the reason is in the line and in the toast of a forced check
+    pg.evaluate("lvCheck(false)"); pg.wait_for_selector(".tst.error"); assert "before" in toast(pg) and not pg.evaluate("lvBusy")
 
 
 def test_a_weekend_only_period_and_a_too_long_period_are_refused_with_a_toast(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock); pick(pg, "2026-12-26", "2026-12-27"); assert "No working days" in pg.locator("#lvsum").inner_text()
-    pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "weekend" in toast(pg).lower()
+    assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvremove").is_disabled(); pg.evaluate("lvCheck(false)"); pg.wait_for_selector(".tst.error"); assert "weekend" in toast(pg).lower()
     pick(pg, "2026-12-28", "2027-04-30"); pg.click("#lvsave"); pg.wait_for_function("[...document.querySelectorAll('.tst.error')].some(e => e.innerText.includes('62'))")
 
 

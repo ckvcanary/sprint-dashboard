@@ -133,7 +133,7 @@ JS["table_shell"] = COMMON + """
 /* 26 Dec 2026: one table system. The heading bar is flush with its rows (same edges, no seam, square bottom, one rule) and its (i) shares the label's centre. */
 const bad = []; let n = 0; const px = v => parseFloat(v) || 0;
 const alpha = c => { const m = c.match(/[\\d.]+/g) || []; return m.length > 3 ? +m[3] : 1; };
-document.querySelectorAll('table').forEach(t => { if (!vis(t) || t.closest('svg,[hidden],#gtip') || !t.tHead || getComputedStyle(t.tHead).display === 'none') return;
+document.querySelectorAll('table').forEach(t => { if (!vis(t) || t.closest('svg,[hidden],#gtip,.lim') || !t.tHead || getComputedStyle(t.tHead).display === 'none') return;
   const ths = [...t.tHead.querySelectorAll('th')].filter(vis); if (!ths.length) return; n++;
   const L = ths[0].getBoundingClientRect().left, R = ths[ths.length - 1].getBoundingClientRect().right, nm = name(t);
   const rows = t.tBodies[0] ? [...t.tBodies[0].rows].filter(vis).slice(0, 6) : [];

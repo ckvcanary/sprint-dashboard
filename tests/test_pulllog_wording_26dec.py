@@ -38,7 +38,10 @@ def test_the_vocabulary_functions_are_exact(page):
 
 
 def test_legend_states_the_real_behaviour(page):
-    page.click('[data-tab="log"]'); page.wait_for_selector(".sched3"); t = page.locator("#v-log .pllegend").inner_text()
+    """28 Dec 2026: the blurb under the title is gone (minimal copy); the same facts sit in the (i) of the Runs under tile."""
+    page.click('[data-tab="log"]'); page.wait_for_selector(".sched3")
+    assert page.locator("#v-log .pllegend").count() == 0
+    t = page.evaluate("TT.cron.p + ' ' + TT.cron.rows.map(r => r.join(' ')).join(' ')")
     assert "cron-job.org" in t and "10:50 AM and 6:50 PM IST" in t and "11:20 AM and 7:20 PM" in t and "Vercel" in t and "GitHub Actions" in t
     assert "Whichever fires first" not in t      # wrong: cron-job.org is the main timer and always starts a run; GitHub's timer is the backup
 

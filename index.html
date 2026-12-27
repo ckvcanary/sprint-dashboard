@@ -246,8 +246,6 @@ html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-conte
 .tk{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center}
 .tv{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
 .tv b{font-weight:700}
-.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 16px 16px}
-.meter i{display:block;height:100%;background:var(--blue)}
 .cw{position:relative}.cw svg.chart:focus{outline:none}.cw svg.chart:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 .tip{position:absolute;z-index:6;pointer-events:none;width:372px;background:var(--bg);border:1px solid var(--lineStrong);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;font-size:12px}
 .tip[hidden]{display:none}
@@ -279,7 +277,7 @@ html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-conte
 .ttr{margin:9px 0}.ttn{display:flex;align-items:center;gap:7px;font-weight:600}.ttd{display:block;margin:2px 0 0 0;opacity:.8;line-height:1.45}
 .td{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:currentColor;opacity:.5}.td.ok{background:var(--green);opacity:1}.td.warn{background:var(--amber);opacity:1}.td.bad{background:var(--red);opacity:1}.td.blue{background:var(--blue);opacity:1}.td.up{background:transparent;border:1.5px dashed currentColor;opacity:.8}
 .ttg{margin-top:10px;padding-top:9px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}.ttgl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:6px}.ttnote{margin:10px 0 0;font-size:11.5px;opacity:.75;line-height:1.45}
-.glance{margin-bottom:0}.gloss{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;margin:0;padding:6px 0 12px;font-size:13.5px}.gloss dt{font-weight:600}.gloss dd{margin:0;color:var(--muted)}
+.glance{margin-bottom:0}
 .tf{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--faint);font-size:11px}
 .ibtn{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--faint);background:none;color:var(--muted);font:700 10px var(--sans);cursor:pointer;margin-left:6px;padding:0;vertical-align:1px;text-transform:none;letter-spacing:0}
 .ibtn:hover,.ibtn:focus-visible{color:var(--ink);border-color:var(--ink)}
@@ -369,9 +367,7 @@ body.fsopen{overflow:hidden}
 .bnd span{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--muted)}
 .bnd .new{border-color:var(--hxb);color:var(--ink);background:var(--hxt);font-weight:600}
 .bnd .gone{text-decoration:line-through;border-style:dashed;background:none}
-.chipc.trg{display:flex;flex-direction:column;gap:2px}.chipc.trg .nh{justify-content:flex-start;gap:10px;margin-bottom:4px}.chipc.trg .nh .ibtn{margin-left:auto}
 .bm{position:relative;height:10px;border-radius:999px;background:var(--track);margin-top:6px}.bm i{display:block;height:100%;border-radius:999px;background:var(--blue);min-width:2px}
-.bm .m95{position:absolute;top:-4px;width:2px;height:18px;margin-left:-1px;background:var(--ink);border-radius:1px}
 .pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
 .stp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;font-size:11.5px;padding:5px 8px;border-radius:7px;background:var(--soft);border:1px solid var(--line);color:var(--muted);min-width:0}
 .stp>span{display:inline-flex;align-items:center;gap:6px;min-width:0}.stp em{font-style:normal;color:var(--green);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -382,15 +378,15 @@ body.fsopen{overflow:hidden}
 .pc em{font-style:normal;font-size:11px;color:var(--muted)}
 .pc:nth-child(1) i{height:12%}.pc:nth-child(2) i{height:22%}.pc:nth-child(3) i{height:32%}.pc:nth-child(4) i{height:42%}.pc:nth-child(5) i{height:52%}.pc:nth-child(6) i{height:62%}.pc:nth-child(7) i{height:72%}.pc:nth-child(8) i{height:82%}.pc:nth-child(9) i{height:92%}
 .pc i{align-self:end}
-@media (max-width:1100px){.pf{grid-template-columns:repeat(2,minmax(0,1fr))}.hxvs{grid-template-columns:1fr}}
-@media (max-width:900px){.hxin,.sc3{grid-template-columns:1fr}}
+@media (max-width:1100px){.pf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.sc3{grid-template-columns:1fr}}
 @media (max-width:860px){.hxflow{flex-direction:column}.hxcn{flex:0 0 26px}.hxcn svg{transform:rotate(90deg)}.hxcn i{left:50%;top:0;width:6px;height:12px;margin:0 0 0 -3px}.hxflow.hxmain.play .hxcn i{animation-name:hxrunv}
-  .stn{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic tx ib";column-gap:12px;align-items:center}.stn>.ibtn{margin:0}.hxflow.mini .hxcn{flex-basis:22px}}
+  .stn{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic tx ib";column-gap:12px;align-items:center}.stn>.ibtn{margin:0}}
 @keyframes hxrunv{0%{opacity:0;top:0}20%,80%{opacity:1}100%{opacity:0;top:calc(100% - 10px)}}
-@media (max-width:560px){.pf{grid-template-columns:1fr}.kp{grid-template-columns:1fr}.hxrs{grid-template-columns:1fr}.hw .hxs{margin-top:32px}.hxh .hxplay{margin-left:0}}
-@media (max-width:380px){.lad>div{grid-template-columns:1fr}.hxlvl{padding-top:0}.spl{grid-template-columns:1fr}.spl .pa{transform:rotate(90deg);width:28px;height:28px;justify-self:center}}
-@media (max-width:720px){.hxplay{min-height:44px}}
-@media (prefers-reduced-motion:reduce){.hxplay{display:none}.hxflow.hxmain .hxcn i{display:none}}
+@media (max-width:560px){.pf{grid-template-columns:1fr}.kp{grid-template-columns:1fr}.hw .hxs{margin-top:32px}}
+@media (max-width:380px){.lad>div{grid-template-columns:1fr}.spl{grid-template-columns:1fr}.spl .pa{transform:rotate(90deg);width:28px;height:28px;justify-self:center}}
+@media (max-width:720px){}
+@media (prefers-reduced-motion:reduce){.hxflow.hxmain .hxcn i{display:none}}
 .hw td:nth-child(n+2),.hw th:nth-child(n+2){text-align:left}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px;padding-bottom:12px}.links a{color:var(--blue);text-decoration:none;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--line)}
 .gk{margin:18px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
@@ -851,7 +847,7 @@ html.locked #gate{background:radial-gradient(900px 620px at 88% 100%,rgba(10,132
 
 .key .ln.g{background:var(--green)}
 @media (max-width:900px){.tl4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.tlstats{gap:8px}.tlstats:not(.tl4){grid-template-columns:repeat(3,minmax(0,1fr))}.tl4{grid-template-columns:repeat(2,minmax(0,1fr))}.tls{padding:12px}.tls b{font-size:24px}.tlstats:not(.tl4) .tls small{display:none}.tls .fl{white-space:normal;line-height:1.3}.tlev li span{width:78px}}
+@media (max-width:720px){.tl4{grid-template-columns:repeat(2,minmax(0,1fr))}.tls{padding:12px}.tls b{font-size:24px}.tls .fl{white-space:normal;line-height:1.3}.tlev li span{width:78px}}
 .key i.ln.g{background:var(--green)!important}
 
 /* ---------- 18 Nov: info boxes use the graph hover card format ---------- */
@@ -969,7 +965,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .pst{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--sans);padding:3px 10px;border-radius:999px;justify-self:start;max-width:100%;white-space:nowrap}
 .pst i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
 .pst.ok{background:var(--greenBg);color:var(--storyInk)}.pst.wk{background:var(--task);color:var(--taskInk)}.pst.pl{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
-@media (max-width:720px){.pplstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pdepth{margin-left:0}.pplbar2 .seg{width:100%;overflow-x:auto}.pplbar2 .seg button{flex:1;padding:8px 10px;white-space:nowrap}
+@media (max-width:720px){.pplstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pplbar2 .seg{width:100%;overflow-x:auto}.pplbar2 .seg button{flex:1;padding:8px 10px;white-space:nowrap}
   .pe>summary,.ps>summary{grid-template-columns:14px 1fr auto;grid-template-areas:"c b d" ". t t" ". m m"}.pdet{grid-area:d}.pe>summary::before,.ps>summary::before{grid-area:c}.pe>summary .kb,.ps>summary .kb{grid-area:b}.pe>summary .tt,.ps>summary .tt{grid-area:t}.pm{grid-area:m;text-align:left}
 }
 /* sprint strip on Burndown */
@@ -986,7 +982,6 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .panel.term{padding:18px 20px}
 @media (max-width:720px){#lvlist .pplstats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}#lvlist .pplstats .stat{min-width:0;padding:10px}#lvlist .pplstats .stat b{font-size:18px}#lvlist .pplstats .fl{white-space:normal;overflow-wrap:anywhere;letter-spacing:.02em}}
 #lvedit{margin:0 0 16px}
-.lvrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin:0 0 12px}
 .lvmonth{display:flex;align-items:center;gap:6px}.lvmonth b{min-width:140px;text-align:center;font:600 15px var(--sans)}
 .lvmonth button{width:36px;height:36px;border-radius:9px;border:1px solid var(--lineStrong);background:var(--bg);color:var(--ink);font:600 18px var(--sans);cursor:pointer}.lvmonth button:disabled{opacity:.35;cursor:default}
 #lvfs{height:36px;border-radius:9px;padding:0 14px 0 11px;border-color:var(--lineStrong);background:var(--bg);font-weight:600}#lvfs svg{width:16px;height:16px}
@@ -1007,12 +1002,11 @@ body{padding:0}.wrap{max-width:none;margin:0}
 
 .lvd.on,.lvd.oth{background:var(--orBg);border-color:var(--amber);color:var(--orInk)}.lvd.on .o,.lvd.oth .o{background:var(--amber);border-color:var(--amber);color:var(--bg)}
 .lvleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:12px 0 0}.lvleg span{display:inline-flex;align-items:center;gap:6px}.lvleg i{width:12px;height:12px;border-radius:4px;border:1px solid var(--lineStrong)}
-.lvleg i.on{background:var(--orBg);border-color:var(--amber)}.lvleg i.td,.lvleg i.tdy{width:8px;height:8px;margin:0 2px;border:0;border-radius:50%;background:var(--blue)}.lvleg i.wk,.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine)}.lvleg i.sel{border:2px solid var(--ink)}
-.lvdet{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.lvsum{font:500 14px var(--sans);margin:0 0 12px}.lvctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.lvctl .seg{margin:0}.lvhrs{display:block}.lvhrs input{min-width:0;width:120px}
+.lvleg i.on{background:var(--orBg);border-color:var(--amber)}.lvleg i.td,.lvleg i.tdy{width:8px;height:8px;margin:0 2px;border:0;border-radius:50%;background:var(--blue)}.lvleg i.wk,.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine)}.lvleg i.sel{border:2px solid var(--ink)}.lvsum{font:500 14px var(--sans);margin:0 0 12px}
 .lvwarn{color:var(--red);font-size:13px}.lvconf{color:var(--muted);font-size:13px}
 #lvedit .ctl:focus,#lvedit .ctl:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .lvfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
-@media (max-width:720px){.lvctl .seg{display:flex;width:100%}.lvctl .seg button{flex:1 1 0;min-width:0;min-height:44px;white-space:normal;padding:8px 4px;font-size:13px;line-height:1.25}.lvfoot .btn{flex:1 1 40%}.lvd{min-height:48px;padding:5px 6px}.lvmonth b{min-width:110px}.lvrow .field{width:100%}}
+@media (max-width:720px){.lvfoot .btn{flex:1 1 40%}.lvd{min-height:48px;padding:5px 6px}.lvmonth b{min-width:110px}}
 
 .lvpick{margin:16px 0 0}.lvteam{margin-top:12px}.lvteam .cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
 /* Team calendar as a calm month view (27 Dec 2026): 7 equal columns Monday to Sunday, every cell the same size, a neutral amber chip of 2-letter initials per person away. Nothing is positioned by a fraction of a width, so nothing can run into the next day. */
@@ -1199,7 +1193,6 @@ body.rtvopen{overflow:hidden}
   details.pfd[open]>summary::after{transform:rotate(-90deg)}
   details.pfd>.pfdb{padding:0 14px 14px}
   .dgs{--cell:26px}
-  body.phoneok .stat b{font-size:20px}
 }
 
 @media (max-width:1100px){
@@ -1281,7 +1274,7 @@ td.lvc .lvlk{border-bottom:1px dotted var(--muted)}
   .fit tr.mrow td:first-child{display:flex!important;align-items:center;gap:8px}
   .fit tr.mrow .mbtn{order:2;margin:0 0 0 auto;width:auto;height:28px;padding:0 10px 0 12px;gap:6px;border:1px solid var(--lineStrong);border-radius:999px;position:relative;color:var(--muted);display:inline-flex;align-items:center}
   .fit tr.mrow .mbtn::before{content:"Math";font:600 12px var(--sans)}
-  .fit tr.mrow .mbtn::after{content:"";position:absolute;inset:-10px -5px}      /* the pill has a 1 px border, so this reaches 8 px beyond it: 28 + 16 = 44 px to touch */
+  .fit tr.mrow .mbtn::after{content:"";position:absolute;inset:-13px -8px}      /* the pill has a 1 px border, so this reaches 8 px beyond it: 28 + 16 = 44 px to touch */
   .fit tr.mathrow{border:0!important;padding:0!important;margin:-4px 0 12px!important;background:transparent!important}
   .fit tr.mathrow>td.mathcell{display:block!important;padding:0!important;border:0!important;margin:0!important;font-size:14px}
   .fit tr.mathrow>td::before{content:none!important}
@@ -1317,7 +1310,7 @@ mark.bkm{background:color-mix(in srgb,var(--amber) 34%,transparent);color:inheri
   .drawer .x{min-height:44px;min-width:44px}
   .drawer{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}      /* the bottom bar is 66 px tall and paints over a full-height drawer: keep the last lines clear of it */
   .ddsearch{height:44px;font-size:16px}
-  .lvhrs input,.bkq input,input[type=text],input[type=search],input[type=number],select,textarea{font-size:16px}
+  .bkq input,input[type=text],input[type=search],input[type=number],select,textarea{font-size:16px}
   .lgrp a{display:flex;align-items:center;min-height:44px}
   .rtdrop{min-height:44px}
   .rtdel{min-height:44px}.rtt .bkopen{display:block;width:100%;min-height:44px;padding:11px 0}.rtbtns{flex-wrap:wrap}
@@ -1326,7 +1319,7 @@ mark.bkm{background:color-mix(in srgb,var(--amber) 34%,transparent);color:inheri
   input,select,textarea,button{scroll-margin-bottom:96px}      /* a focused field scrolls clear of the bottom bar */
   .pplbar2 .seg button{padding:8px 6px}
 }
-@media (max-width:420px){#lvedit.panel,#lvedit{padding-left:10px;padding-right:10px}#lvcal .lvgrid,.lvgrid{gap:2px}}      /* seven columns of at least 44 px where the width allows */
+@media (max-width:420px){#lvedit.panel,#lvedit{padding-left:10px;padding-right:10px}#lvcal .lvgrid,.lvgrid,.tmgrid{gap:2px;margin-left:-4px;margin-right:-4px}}      /* 28 Dec 2026: with the grid 4 px wider each side, a day is at least 44 px wide at 390 px */      /* seven columns of at least 44 px where the width allows */
 html.locked #gate{align-items:flex-start}#gate .gwrap{margin-block:auto}@media (max-height:760px) and (min-width:901px){#gate .gwrap{padding-top:88px}}      /* a short screen, wide or narrow, scrolls from the top instead of pushing the headline above the page or over the logo */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mmn{color:var(--bg)}:root:not([data-theme="light"]) .sched3 .s2 .fl,:root:not([data-theme="light"]) .sched3 .s2 small,:root:not([data-theme="light"]) .sched3 .s2 b,:root:not([data-theme="light"]) .sched3 .s2 .ibtn{color:var(--bg)}:root:not([data-theme="light"]) .sched3 .s2 .ibtn{border-color:var(--bg)}}
 :root[data-theme="dark"] .mmn{color:var(--bg)}:root[data-theme="dark"] .sched3 .s2 .fl,:root[data-theme="dark"] .sched3 .s2 small,:root[data-theme="dark"] .sched3 .s2 b,:root[data-theme="dark"] .sched3 .s2 .ibtn{color:var(--bg)}:root[data-theme="dark"] .sched3 .s2 .ibtn{border-color:var(--bg)}      /* dark theme: dark ink on the pastel fills (step badges, next scheduled pull) */
@@ -1383,7 +1376,6 @@ html.locked #gate{align-items:flex-start}#gate .gwrap{margin-block:auto}@media (
 /* coverage pages: Technical documents, Story points, Time logging */
 #v-docs{--ac:#7c3aed}#v-pts{--ac:#d97706}#v-tlog{--ac:#059669}
 .cvhead{display:flex;align-items:center;gap:10px;margin:0 0 4px}.cvhead h2{margin:0}.cvhead i{width:10px;height:10px;border-radius:50%;background:var(--ac)}
-.cvsub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
 .pplstats.c4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.pplstats.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cvtile{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-top:3px solid var(--ac)}.cvtile.static{cursor:default}
 .cvtile .fl{white-space:normal}.cvtile b{font-size:26px;font-variant-numeric:tabular-nums}.cvtile small{color:var(--muted);font-size:12.5px}
@@ -1409,7 +1401,7 @@ html.locked #gate{align-items:flex-start}#gate .gwrap{margin-block:auto}@media (
 .tmk{font-size:11px!important}
 .drawer{overscroll-behavior:contain}body.dlock{overflow:hidden}
 @media (max-width:720px){.drawer.on{z-index:70}}
-@media (max-width:900px){#v-log table.plt{display:block;max-width:100%;overflow-x:auto}}
+@media (max-width:900px){#v-log table.plt{display:block;max-width:100%;overflow-x:auto}#v-log{overflow-x:clip}#v-log .chipg{max-width:100%}}      /* 28 Dec 2026: the Pull log page never scrolls sideways at tablet width (a run link reached 3 px past the edge at 768 px); the table scrolls inside its own box */
 @media (min-width:721px) and (max-width:900px){.dgh .wf{display:none}.dgh .wl{display:inline}.dgh .mn{display:none}.dgr{gap:2px}.dgc{font-size:10px;letter-spacing:-.02em;padding-left:0!important;padding-right:0!important;min-width:0;overflow:hidden}}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 @media (pointer:coarse) and (max-height:500px){.side .tab{height:44px!important;min-height:44px}.side .tabs{max-height:none}.mbtn{width:44px;height:44px}.btn,details>summary{min-height:44px}.ibtn{position:relative}.ibtn::after{content:"";position:absolute;inset:-14px}}
@@ -1575,7 +1567,7 @@ table.cvt{table-layout:fixed;width:100%}
 /* Leave: pick single days or a range */
 .lvpick{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:4px 0 16px}.lvpick .seg{margin:0}
 .lvd.anchor::after{content:"";position:absolute;inset:3px;border:1px dashed var(--ink);border-radius:6px;pointer-events:none}      /* N4-01: the first-clicked day is marked in the neutral ink, never blue */
-@media (max-width:720px){.lvpick .seg{width:100%}.lvpick .seg button{flex:1}.lvft{width:100%}.lvft .field{flex:1 1 40%;min-width:0}.lvft .ctl{width:100%}.lvft .btn{flex:1 1 100%;justify-content:center;min-height:44px}}
+@media (max-width:720px){.lvpick .seg{width:100%}.lvpick .seg button{flex:1}}
 /* Retrospective generation: stepper and bar */
 .rtgp{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .rtgbar{position:relative;height:8px;border-radius:99px;background:var(--track);overflow:hidden}
@@ -1667,7 +1659,7 @@ body.fresh section[id^="v-"]:not([hidden]) :is(.cvbarf i,.trk i,.bm i,.cb .bar i
 /* PH-09: the retrospective progress steps stack on a phone, so every step reads in full */
 @media (max-width:900px){.rtgsteps{grid-template-columns:1fr!important;gap:8px}}
 /* PH-11: every (i) has an invisible 44 px touch area at every phone size and orientation */
-@media (max-width:720px),(pointer:coarse){.ibtn{position:relative}.ibtn::after{content:"";position:absolute;inset:-15px;border-radius:50%}}
+@media (max-width:720px),(pointer:coarse){.ibtn{position:relative}.ibtn::after{content:"";position:absolute;inset:-18px;border-radius:50%}}      /* 28 Dec 2026: 16 + 36 = 52 px, so a tap 21 px from the centre still lands on it, also beside text and in a stacked card */
 /* F02: a long title with no spaces (a pasted link) wraps instead of widening the page */
 .card .t,.mmb b,.mmb small,.ptr .t,.pe>summary,.ps>summary,#drtitle,.drawer h2,.dtab td.ttl,.bkt2 td,.cvt td[data-l="Title"],.item .t,.hint,.note,.empty,.tst p{overflow-wrap:anywhere}
 .mm,.mmc,.mme,.mms,.mmh,.mmb,.ptr,.pe,.ps{min-width:0;max-width:100%}
@@ -1675,23 +1667,22 @@ body.fresh section[id^="v-"]:not([hidden]) :is(.cvbarf i,.trk i,.bm i,.cb .bar i
 body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 /* PH-05: on a phone the refresh progress is a slim line inside the header card, not a card over the page */
 @media (max-width:720px){#stack .rfprog{display:none!important}}
-@media (min-width:1121px){table.bkt2 th.n,table.bkt2 td.n{padding-right:30px!important}}      /* D01: numeric columns keep 30 px on the right, so the header (i) hangs inside its own cell and the text still ends where the numbers end */
+@media (min-width:1121px){table.bkt2 th.n,table.bkt2 td.n{padding-right:30px!important}}
 .pe>summary .kk,.ps>summary .kk{font-family:var(--sans)!important;font-variant-numeric:tabular-nums}      /* D20: one ticket key style */
 .pe>summary .pm,.ps>summary .pm{min-width:0;overflow-wrap:anywhere}      /* D21: the row facts wrap before the Details button */
 @media (max-width:720px){.hdr{margin-bottom:6px!important;gap:8px!important}.brandbar{margin-bottom:2px!important}.rfcard{padding-top:6px;padding-bottom:6px}#bar{margin-bottom:6px}}      /* PH-24: a shorter header on a phone */
 .mtl b{font-family:var(--sans)!important;font-variant-numeric:tabular-nums}      /* D28: one normal space between the number and h */
 @media (max-width:1120px){.capx tr.pcc::after{content:none!important}}      /* PH-25: a Capacity card has one control, the Math pill; every number is on its face */
 @media (max-width:720px){.lvd{height:44px;min-height:44px;overflow:hidden}.lvd .h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lvd .o{top:3px!important;bottom:auto!important;right:3px!important}}      /* PH-18: the count badge never covers the On leave label */
-.trg .nh .nhl{display:inline;line-height:1.35}.trg .nh .nhl .ibtn{margin-left:7px!important;vertical-align:middle;position:relative;top:-1px}      /* D07: the (i) sits right after its label */
+      /* D07: the (i) sits right after its label */
 .chip.unv{background:var(--st-plan-bg)!important;color:var(--st-plan-ink)!important;border-color:var(--st-plan-ln)!important}.chip.unv i{background:var(--st-plan-ink)!important}      /* D25: unverified is not a warning */
-.rtfoot{flex-wrap:wrap}.rtmsg.why{color:var(--muted);font-style:normal}.rtname{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}.rtname .field{min-width:220px}
+.rtfoot{flex-wrap:wrap}.rtmsg.why{color:var(--muted);font-style:normal}
 /* PH-14: while an epic or a user story is open, its header stays at the top of the screen as you scroll its list */
 #v-people .pe,#v-people .ps{overflow:visible}
 #capper .bdhero{box-shadow:none;margin:0 0 14px;padding:4px 0 14px;border:0;border-bottom:1px solid var(--line);border-radius:0}
 #v-people .pe[open]>summary{position:sticky;top:0;z-index:4;background:var(--epic);border-radius:14px 14px 0 0}
 #v-people .ps[open]>summary{position:sticky;top:var(--peh,50px);z-index:3;background:var(--story);border-radius:12px 12px 0 0}
 @media (max-width:720px){#v-people .pplstats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#v-people .pplstats .stat{padding:8px 8px}#v-people .pplstats .stat b{font-size:17px}#v-people .pplstats .stat .fl{font-size:11px;white-space:normal;line-height:1.2}#v-people .pplstats .stat small,#v-people .pplstats .stat .vsm{display:none}}
-.lvrerr{color:var(--red);font-size:13px;font-weight:600;flex-basis:100%}.lvrerr:empty{display:none}
 .bdhero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:18px 22px;margin:0 0 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--cardShadow)}
 .bdh1{display:flex;flex-direction:column;gap:2px;min-width:0}.bdh1 b{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}.bdh1 b small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}.bdh1 em{font-style:normal;color:var(--muted);font-size:13px}
 .bdh2{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.bdh2 .tag{font-size:13px;padding:4px 12px}.bdh2 small{color:var(--muted);font-size:12.5px;text-align:right}
@@ -1713,14 +1704,14 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 @media (max-width:1120px){.bkt2 tr td:first-child{padding-left:10px}.fit.bkt2 tr.bkrow>td:first-child{padding-left:12px!important}}      /* 25 Dec retest: at 721 to 1120 px a card rule set it to 0; 3 px bar + 9 px gap */
 /* QA2-09: the statement lines on the Backlog are separated by a middle dot on one row; on a phone they stack, so no dot there */
 /* F04: a row without a recorded reason shows the fact from Jira and a quiet tag */
-.bkwhy.auto{color:var(--muted)}.bknr{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;border:1px solid var(--line);font-size:11px;color:var(--muted);white-space:nowrap}
+.bkwhy.auto{color:var(--muted)}
 /* D27: tiles carry no warning colour; orange means a warning everywhere else */
 #v-backlog .pplstats .stat{border-left-color:var(--line)!important}
 /* PH-06: phone Backlog, search on top, filters behind one button, the list first */
-.bkfrow{display:flex;gap:8px;align-items:center;margin-top:8px}.bkfp{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0 4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.bkfp[hidden]{display:none}
+
 @media (max-width:720px){#v-backlog .pplstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#v-backlog .pplstats .stat{padding:10px 12px}#v-backlog .pplstats .stat b{font-size:19px}}
 /* PH-07: the bottom bar steps aside while the phone keyboard is up */
-@media (max-width:720px){body.kbd .tabs{display:none!important}body.kbd #v-backlog .bkfrow,body.kbd #v-backlog .bkfp{display:none!important}body.kbd #v-backlog,#v-backlog{min-height:calc(100dvh - 40px)}}
+@media (max-width:720px){body.kbd .tabs{display:none!important}body.kbd #v-backlog,#v-backlog{min-height:calc(100dvh - 40px)}}
 /* D15: the Remaining estimate bar uses the agreed palette: amber when it fits, red when it does not */
 .meter3 .a{background:var(--amber)!important}
 @media (max-width:720px){.stripkey{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}}      /* N4-12: the day key wraps in two even columns, never one word alone on a third row */
@@ -1739,7 +1730,7 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 .gdn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* PH-28: one short label for the Scrum expand button */
 .pfold button{white-space:nowrap}
-@media (max-width:720px){body.rfrun .rfmini{display:block;position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:0 0 14px 14px;overflow:hidden;background:color-mix(in srgb,var(--blue) 18%,transparent)}body.rfrun .rfmini i{display:block;height:100%;width:var(--rfp,5%);background:var(--blue);transition:width .4s linear}.rfcard{position:relative}}
+@media (max-width:720px){.rfcard{position:relative}}
 /* R25-N3, D10, C2: By person on Burndown Overall: a Behind pace callout, then one compact row per person */
 .bdpp{margin:0 0 16px}.bdpp .cardhead{margin-bottom:10px}
 .bdbh{border:1px solid var(--st-hold-ln,#e3b26f);background:var(--amberBg);border-radius:12px;padding:10px 12px;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}
@@ -1768,7 +1759,6 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 /* NEW-03: the "check this log" cells carry a small ! in their corner, explained by one line under the grid */
 .dgc.chk{position:relative}.dgc.chk::after{content:"!";position:absolute;top:0;right:0;bottom:0;left:0;display:flex;justify-content:flex-end;align-items:flex-start;padding:1px 3px 0 0;font:700 11px/1 var(--sans);color:var(--amber)}@media (pointer:coarse){.dgc.chk::after{top:-12px;right:-12px;bottom:-12px;left:-12px;padding:13px 15px 0 0}}      /* R25-G2 (25 Dec 2026): the 11 px mark sits in the top right corner of the cell and its box reaches 12 px past the cell, a 44 px touch area */
 .dgchk{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:12.5px;color:var(--muted)}.dgchk .dgk{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-height:0;flex:none;font-weight:700;color:var(--amber);padding:0}.dgchk .dgk::after{content:none}
-.stat .scnow{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
 /* T2: the last two finished sprints under Sprint success */
 /* D35 (25 Dec 2026): on a wide screen (1600 px and more) the Map columns grow to use the width; the lines are drawn from the cards' real places */
 @media (min-width:1600px){.map{grid-template-columns:minmax(var(--cw,190px),1fr) repeat(var(--n,3),minmax(var(--cw,190px),1.35fr))}}
@@ -1873,12 +1863,8 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 @media (prefers-reduced-motion:no-preference){.cvpop{animation:cvin .14s ease-out}@keyframes cvin{from{opacity:0;transform:translateY(-4px)}}}
 
 /* ===== Leave editor: one toolbar of equal-height controls (Chetan, 25 Dec 2026) ===== */
-.lvbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:10px}
-.lvbar .lvctl,.lvbar .lvfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0}.lvbar .lvfoot{margin-left:auto}
-.lvbar .seg,.lvbar .btn,.lvbar .ctl{height:40px;min-height:40px;box-sizing:border-box}.lvbar .seg{display:inline-flex;align-items:stretch}.lvbar .seg button{height:100%;padding:0 14px}
-.lvbar .btn{display:inline-flex;align-items:center;justify-content:center;padding:0 18px}
-.lvbar .seg{padding:0;gap:0;margin:0;border-radius:10px;overflow:hidden}.lvbar .seg button{border-radius:0;min-height:0}   /* the inner buttons fill the full control height (QA round 1, 26 Dec) */
-.lvbar .ctl,.lvbar .btn,.lvbar .seg{border-radius:10px}
+   /* the inner buttons fill the full control height (QA round 1, 26 Dec) */
+
 /* the Leave page: month arrows, Full screen, the Show select and the name select are one height and one radius, on one centre line */
 #v-leave .lvmonth button,#v-leave .fsbtn{width:auto;height:40px;min-height:40px;box-sizing:border-box;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
 /* 27 Dec 2026 leave redesign: one row of equal fields, names with dots in the Team calendar, today as a filled number plus a ring */
@@ -1898,7 +1884,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 #v-leave .lvmonth button{width:40px;padding:0}#v-leave .fsbtn{padding:0 14px 0 12px}#v-leave .ctl{height:40px;min-height:40px;box-sizing:border-box;border-radius:10px}
 #v-leave .tmtools,#v-leave .lvpick{align-items:flex-end}#v-leave .lvmonth{align-items:center}
 @media (max-width:720px){#v-leave .lvmonth button,#v-leave .fsbtn,#v-leave .ctl{height:44px;min-height:44px}#v-leave .lvmonth button{width:44px}}
-@media (max-width:720px){.lvbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.lvbar .lvfoot{margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.lvbar .lvfoot #lvsave{grid-column:1/-1}.lvbar .seg,.lvbar .btn,.lvbar .ctl{height:44px;min-height:44px}.lvbar .seg{width:100%}.lvbar .seg button{flex:1}}
+@media (max-width:720px){}
 
 /* ===== Retrospectives (25 Dec 2026): equal-height controls, a quiet tag, a calm progress bar ===== */
 .rtup .ctl,.rtup .rtdrop,.rtup .btn{height:40px;min-height:40px;box-sizing:border-box}.rtup .rtdrop{padding:0 14px}
@@ -1941,7 +1927,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 
 /* ===== Backlog flowchart (26 Dec 2026): soft cards, thin arrows, level colours only ===== */
 .bkar{display:grid;place-items:center;height:16px;color:var(--muted)}.bkar svg{width:12px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.bkf{width:min(400px,100%)}@media (max-width:420px){.bkbr{grid-template-columns:1fr}}
+.bkf{width:min(400px,100%)}@media (max-width:420px){}
 
 /* ===== How it works, launch-page finish (26 Dec 2026, Chetan: calm, cinematic, premium). One ring of light, hairlines, quiet cards ===== */
 .cxpaper{--cx-ink:#14110f;--cx-paper:var(--soft);--cx-card:rgba(20,17,15,.03);--cx-hair:var(--line);--cx-em:var(--blue);--cx-r1:color-mix(in srgb,var(--blue) 14%,transparent);--cx-r2:color-mix(in srgb,var(--blue) 26%,transparent);--cx-g:color-mix(in srgb,var(--blue) 10%,transparent);--cx-pill:#fff;
@@ -2048,10 +2034,10 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 @media (min-width:721px){
   table.fit.rtt{table-layout:fixed;width:100%}      /* must out-rank "table.fit{table-layout:auto}" above, or the long file name stretches the table past the page */
   .rtt th:nth-child(1){width:auto}.rtt th:nth-child(2){width:116px}.rtt th:nth-child(3){width:204px}.rtt th:nth-child(4){width:84px}.rtt th:nth-child(5){width:272px}
-  .rtt th,.rtt td{padding-right:14px!important}
+  .rtt th,.rtt td{padding-right:14px!important}.rtt th:first-child,.rtt td:first-child{padding-right:8px!important}
   .rtt td:nth-child(n+2){white-space:nowrap}.rtt td:nth-child(2),.rtt td:nth-child(3),.rtt th:nth-child(2),.rtt th:nth-child(3){text-align:left!important}
   .rtt td.rtn{min-width:0;overflow:hidden}.rtf{display:flex;align-items:center;gap:10px;min-width:0}.rtt .rtf .bkopen{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .rtt .rtf .rttag{flex:none;margin:0}
+  .rtt .rtf{gap:6px}.rtt .rtf .rttag{flex:none;margin:0;padding:2px 7px;letter-spacing:.04em}      /* 28 Dec 2026: the file name is never cut: the tag takes only the room it needs */
   .rtt td.rtn>.v{display:block;min-width:0;max-width:100%;margin-left:0;text-align:left}      /* the shared cell wrapper is inline-block, so on a tablet (rows stacked as cards) it was as wide as the whole file name and pushed the row past the page */
 }
 @media (max-width:720px){.rtf{display:block}}
@@ -2105,7 +2091,6 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkm1{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:4px 0 0 20px;font-size:13px;line-height:1.45;color:var(--muted)}
 #v-backlog .bkm1 .bkwhy{margin:0;font-size:13px;font-weight:400}#v-backlog .bkm1 .bkep{margin:0;font-size:13px}
 #v-backlog .bkm1 .bkwhy:not(.auto){flex-basis:100%}
-#v-backlog .bkm1 .bkwhy .bknr{margin-left:4px}
 #v-backlog .bkt2 .bkother{margin:4px 0 0 20px;font-size:13px;font-weight:400}
 #v-backlog .bkt2 td.n .vsm{margin-left:auto;font-size:12px}
 #v-backlog .bkt2 tr.bktask td{font-size:14px;color:var(--ink)}
@@ -2114,18 +2099,16 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkt2 tr.bktask td:first-child{font-size:13px;color:var(--muted)}
 #v-backlog .bkt2 tr.bktask .bst{margin-left:8px;font-size:11px;padding:1px 8px;vertical-align:1px}
 #v-backlog .bkt2 .bkmv{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
-#v-backlog .bkdet{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 #v-backlog .bkdl{display:grid;gap:8px;margin:0}#v-backlog .bkdl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center}
 #v-backlog .bkdl dt{letter-spacing:.06em}#v-backlog .bkdl dd{font-size:14px}
 #v-backlog .bkrs{margin-top:0;gap:6px}#v-backlog .bkrs>.fl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-#v-backlog .bkrs .bkwhy{font-size:14px;color:var(--ink);line-height:1.5}#v-backlog .bkrs .bknr{margin-left:0}
+#v-backlog .bkrs .bkwhy{font-size:14px;color:var(--ink);line-height:1.5}
 @media (min-width:1121px){
   #v-backlog .bkt2 tr.bkrow{cursor:pointer}
   #v-backlog .bkt2 tbody td{padding-top:14px;padding-bottom:14px;vertical-align:top}
   #v-backlog .bkt2 tr.bktask td{padding-top:10px;padding-bottom:10px}
   #v-backlog .bkt2 tr.bktask td.bkt{padding-left:30px}
   #v-backlog .bkt2 tr.bkmeta>td{padding:16px 12px 18px 139px!important}
-  #v-backlog .bkdet{grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:14px 48px}
 }
 @media (max-width:1120px){
   #v-backlog .bkt2 tr.bkmeta>td{padding:12px 12px 14px!important}
@@ -2164,10 +2147,8 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 @media (max-width:720px){      /* phone sweep: captions wrap instead of cutting, strip facts stay inside their tile, the leave control keeps three equal segments */
   .dwc em{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
   .sfc{min-width:0;overflow:hidden}.sfc .fl{display:block;white-space:normal;overflow-wrap:anywhere;letter-spacing:.04em}.sfc b{white-space:normal;overflow-wrap:anywhere;font-size:20px;line-height:1.15}
-  .seg.lvseg button{flex:1 1 auto;white-space:nowrap;font-size:13px;padding-left:6px;padding-right:6px}
-}
-.rtname .rtmsg{align-self:flex-end;display:flex;align-items:center;min-height:40px}      /* QA1-09: the helper text shares the select's centre line */
-@media (max-width:720px){.rtname .rtmsg{min-height:44px}}
+}      /* QA1-09: the helper text shares the select's centre line */
+@media (max-width:720px){}
 /* ---------- QA round 1, fixer F (26 Dec 2026, desktop visuals) ---------- */
 /* QA1-03: the four Burndown widget tiles use the same flat tile as every other page (1 px border all round, no coloured left edge, no shadow) */
 .dwc,.dwc.cp,.dwc.sp,.dwc.tl,.dwc.su{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:none}
@@ -2180,7 +2161,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 .drawer:focus,.drawer:focus-visible{outline:none}.drawer a.link,.drawer a.link:visited{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 /* QA1-12: the team calendar always scrolls inside its own frame (nothing is cut), and the columns shrink on a laptop so it fits at 1024 */
 /* QA2-05 (27 Dec 2026): the Full day / Half day / Choose hours segments on a phone are 44 px inside their 1 px border (it was 42), so each is a real 44 px tap target */
-@media (max-width:720px){.lvbar .seg{box-sizing:border-box;height:46px;min-height:46px}.lvbar .seg button{min-height:44px}}
+@media (max-width:720px){}
 /* QA1-24: the Filter badge shows only when a filter is applied */
 .cvfn[hidden]{display:none!important}
 /* QA1-10: Map cards use the strong ink of their level on a clear tint, a visible 1 px edge and a solid avatar chip, in both themes */
@@ -2269,10 +2250,8 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkdl dd{margin:0;font-size:14px;line-height:24px;color:var(--ink)}
 #v-backlog .bkdl dd.bkrs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;line-height:1.5}
 #v-backlog .bkrs .bkwhy{display:block;margin:0;font-size:14px;color:var(--ink);line-height:1.5}
-#v-backlog .bkrs .bksrc{font-size:12px;color:var(--muted);line-height:1.4}
 #v-backlog .bkrs .bkempty{font-size:14px;color:var(--muted)}
 #v-backlog .bkrs .bkedb{margin-top:2px}
-#v-backlog .bkdet2{margin-top:12px;justify-self:start;width:auto}
 #v-backlog .bkdl dd .bked{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
 #v-backlog .bkdl dd .bkedr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;grid-template-columns:none;min-height:0}
 #v-backlog .bkdl dd .bkednote{display:block;min-height:0}
@@ -2280,10 +2259,10 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkdl dd .bkedr .bkas,#v-backlog .bkdl dd .bkedr .bkcnt{align-self:center}
 #v-backlog .bked{gap:10px;width:min(620px,100%)}#v-backlog .bked .fl{font-size:13px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
 #v-backlog .bked textarea{border:1px solid var(--line);border-radius:8px;background:var(--card,var(--bg));color:var(--ink);font:14px/1.5 var(--sans)}
-@media (min-width:721px){#v-backlog .bkdet{grid-template-columns:minmax(0,1fr);gap:0}}
+@media (min-width:721px){}
 @media (max-width:720px){#v-backlog .bkdl>div{grid-template-columns:96px minmax(0,1fr)}}
 .tpf{display:block;font:500 12.5px/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;background:var(--soft);border:1px solid var(--line);border-radius:6px!important;padding:8px 10px!important}
-.tpf .ftk{background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:4px;padding:0 6px;color:var(--ink)}.tpf .fop{color:var(--muted)}.tpf .fop:only-child{color:var(--ink)}
+.tpf .ftk{background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:4px;padding:0 6px;color:var(--ink)}
 .gtip.pop .tpf{font-size:13px!important}
 
 /* 27 Dec 2026 (Chetan): Backlog bone structure. One meta line (epic, moved out), reason only in the opened properties, one action column, level colours with a soft glass gradient */
@@ -2294,7 +2273,6 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkm1{display:flex;flex-wrap:nowrap;align-items:baseline;gap:0 10px;margin:4px 0 0 20px;font-size:13px;line-height:1.45;min-width:0}
 #v-backlog .bkm1 .bkep{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;font-weight:500;color:var(--epicInk)}
 #v-backlog .bkm1 .bkep.none,#v-backlog .bkdl .bkmuted{color:var(--muted);font-weight:400}
-#v-backlog .bkm1 .bkmo{flex:none;white-space:nowrap;color:var(--muted)}
 #v-backlog .bkdl{max-width:none;gap:8px;margin:0}
 #v-backlog .bkdl>div{grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:start}
 #v-backlog .bkdl .bkact{display:flex;justify-content:flex-end;align-items:flex-start;min-width:132px;margin:0}
@@ -2374,7 +2352,7 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 /* 28 Dec 2026: one left and right edge in Refresh limits and the Pull log budget card. Title and count share one size and baseline, the count has tabular figures, the bar and the table run edge to edge, and the table text starts where the title starts */
 .capt b,.capt span{font-size:14px;line-height:20px}.capt span{font-variant-numeric:tabular-nums;white-space:nowrap}
 .lim{background:transparent!important}.lim .capb{padding:12px 0 8px!important}
-:root:root:root .lim table thead th{background:transparent;border-radius:0;padding-left:0;padding-right:0}:root:root:root .lim table th:not(:first-child),:root:root:root .lim table td:not(:first-child){padding-left:0}
+:root:root:root .lim table thead th{background:transparent;border-radius:0;padding-left:0;padding-right:0;box-shadow:none}:root:root:root .lim table th:not(:first-child),:root:root:root .lim table td:not(:first-child){padding-left:0}
 .lim table th:first-child,.lim table td:first-child{padding-left:0!important;padding-right:16px;width:30%}.lim table td:last-child,.lim table th:last-child{padding-right:0!important}
 .lim .scroll{border:0;border-radius:0;background:transparent;margin-top:4px}
 .budget .capt{margin-bottom:10px}
@@ -2382,7 +2360,31 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 .xlbtn{margin-left:auto;flex:none}.xlbtn svg{width:16px;height:16px}
 .xlbtn[aria-disabled=true]{color:var(--muted);cursor:not-allowed}.xlbtn[aria-busy=true]{pointer-events:none}
 .xlbar{display:flex;justify-content:flex-end;margin:0 0 14px}#v-backlog .bkbar .xlbtn{order:2}
-@media (max-width:720px){.cvbar .xlbtn,.bkbar .xlbtn,.pplbar2 .xlbtn,.rtpick .xlbtn{grid-column:1/-1;width:100%!important;margin-left:0}.xlbar{justify-content:stretch}.xlbar .xlbtn{width:100%!important}}
+/* QA6 fixes (28 Dec 2026): the Download Excel button sits in the page title row; epics wrap at spaces; numbers right aligned; one dash for nothing */
+.xlhead{position:relative}.xlhead>h2.pgtitle{min-height:40px;line-height:40px}.xlhead>.xlbar{position:absolute;right:0;top:0;margin:0;z-index:2}
+.qdash{color:var(--faint,var(--muted));font-weight:400}
+.bhead{align-items:baseline;margin-bottom:10px}.bhead b{line-height:1}.budget .cardhead{margin-bottom:6px}
+.stripkey .sk.past{background:color-mix(in srgb,var(--ink) 16%,var(--bg));border-color:var(--lineStrong);opacity:1}
+@media (min-width:761px) and (max-width:1100px){.fnwrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"svg" "leg" "info";column-gap:0}.fninfo:not(.on){display:none}.fnit{display:none}.fnit.on{display:block}}
+#v-bd .fnt{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal}
+#v-backlog .bkt2 .bkep{display:block;white-space:normal;overflow:visible;overflow-wrap:break-word;word-break:normal;hyphens:none;font-size:13px;line-height:1.4}
+#v-backlog .bkt2 .bkep .bkek{display:block;font-weight:600;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}#v-backlog .bkt2 .bkep .bket{display:block;font-weight:500}
+#v-backlog .bkt2:not(.bkout) tr.bkrow>td:nth-child(2){overflow-wrap:break-word;word-break:normal;hyphens:none}#v-backlog .bkt2:not(.bkout) tr.bktask>td.bkt{overflow-wrap:anywhere}
+@media (min-width:1101px) and (max-width:1360px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:108px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:0!important}
+#v-backlog .bkt2:not(.bkout) th:nth-child(6),#v-backlog .bkt2:not(.bkout) td:nth-child(6){width:0;max-width:0;padding:0!important;border:0;font-size:0;line-height:0;overflow:hidden;visibility:hidden}
+#v-backlog .bkt2:not(.bkout) td:nth-child(4),#v-backlog .bkt2:not(.bkout) th:nth-child(4){white-space:normal;width:80px}#v-backlog .bkt2:not(.bkout) col:nth-child(4){width:84px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(5){width:84px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(7){width:56px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:128px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:148px!important}}
+@media (min-width:1361px){#v-backlog table.bkt2:not(.bkout){table-layout:fixed;width:100%}#v-backlog .bkt2:not(.bkout) td:nth-child(2){min-width:0;width:auto}}
+@media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:176px!important}}
+@media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:144px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:132px!important}}
+@media (min-width:1101px){#v-backlog .bkt2 td.n,#v-backlog .bkt2 th.n{text-align:right!important;font-variant-numeric:tabular-nums}#v-backlog .bkt2 td.n .bknoe{display:inline;font-size:inherit;text-align:right}#v-backlog .bkt2 td:nth-child(3){white-space:normal;min-width:0}}
+@media (min-width:721px) and (max-width:900px){#v-log .plt thead{display:none}#v-log table.plt,#v-log .plt tbody,#v-log .plt tr,#v-log .plt td{display:block;width:100%;overflow:visible}#v-log .plt tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:var(--soft)}
+#v-log .plt td{display:flex;justify-content:flex-start;align-items:baseline;gap:14px;border:0;padding:6px 0;text-align:left!important;width:auto!important;white-space:normal}#v-log .plt td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:none;min-width:64px}
+#v-log .plt td:first-child{display:block;font-size:15px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line)}#v-log .plt td:first-child::before{content:none}}
+#v-leave input[type=date]{font-variant-numeric:tabular-nums}#v-leave input[type=date]::-webkit-calendar-picker-indicator{opacity:.5}
+#rtlist>.empty{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:24px 18px;text-align:center;font-size:14px;color:var(--muted)}
+.rtup .rtdrop{font-size:14px}
+@media (max-width:380px){#v-bd .dwc.tl b{white-space:nowrap;font-size:20px;line-height:1.2}.stripkey{gap:6px 10px}}
+@media (max-width:720px){.cvbar .xlbtn,.bkbar .xlbtn,.pplbar2 .xlbtn,.rtpick .xlbtn{grid-column:1/-1;width:100%!important;margin-left:0}.xlhead>h2.pgtitle{min-height:44px;line-height:44px;padding-right:56px}.xlhead>.xlbar .xlbtn{width:44px!important;min-width:44px;padding:0;justify-content:center}.xlhead>.xlbar .xlbtn span{display:none}}
 </style>
 
 <script>
@@ -2511,6 +2513,7 @@ const f1 = v => { const r = Math.round(v * 10) / 10; return Math.abs(r) >= 1000 
 const cst = d => d > 0.05 ? 'more work than time' : d < -0.05 ? 'time to spare' : 'at capacity';      /* PH-25: plain words, not over and under */
 const sg = d => d > 0.05 ? '+' + f1(d) : d < -0.05 ? '−' + f1(-d) : '0';
 /* QA2-05: the Capacity table says the unit and the direction in words: '12.5 h to spare', '10 h over capacity', '0 h at capacity' */
+const QDASH = '<span class="qdash" aria-label="none">–</span>';      /* 28 Dec 2026: zero leave is a quiet dash, never a printed 0 */
 const capGap = (d, cap) => cap !== undefined && cap < .05 && d > .05 ? `<b>${f1(d)} h</b> <span class="cst">not counted in team capacity</span>` : `<b>${f1(Math.abs(d) < .05 ? 0 : Math.abs(d))} h</b> <span class="cst${d > .05 ? ' ov' : ''}">${d > .05 ? 'over capacity' : d < -.05 ? 'to spare' : 'at capacity'}</span>`;
 const ini = n => n && n !== 'Unassigned' ? n.slice(0, 2).toUpperCase() : '–';
 let SP = [], IDX = {}, E = {}, S = {}, T = {}, TK = {};
@@ -2864,7 +2867,7 @@ function mdSummary(page, who) {
   const c = MATH.cap; if (!c) return ''; const team = who === 'Team', R = team ? c.rows.filter(x => x.n !== 'Unassigned') : c.rows.filter(x => x.n === who); if (!R.length) return '';
   const h = R.reduce((a, x) => a + x.h, 0), lv = R.reduce((a, x) => a + x.lv, 0), cap = R.reduce((a, x) => a + x.cap, 0), d = h - cap, nm = team ? 'The team' : esc(who);
   const ans = d > .05 ? say('bad', `${nm} has ${mdH(h)} of work for ${mdH(cap)} of time: ${mdH(d)} too much.`) : d < -.05 ? say('ok', `${nm} has ${mdH(h)} of work for ${mdH(cap)} of time: room for ${mdH(-d)} more.`) : say('ok', `${nm} has exactly as much work as time.`);
-  return ans + `<div class="mtiles">${tile('Work planned', mdH(h), 'original estimate')}${tile('Leave', lv > .05 ? mdH(lv) : 'None', lv > .05 ? 'taken off capacity' : 'full sprint available')}${tile('Time available', mdH(cap), 'after leave')}${tile('Over or under', sg(d) + ' h', d > .05 ? 'more work than time' : d < -.05 ? 'time to spare' : 'fits exactly', d > .05 ? 'bad' : '')}</div>`;
+  return ans + `<div class="mtiles">${tile('Work planned', mdH(h), 'original estimate')}${tile('Leave', lv > .05 ? mdH(lv) : 'None', lv > .05 ? 'taken off capacity' : 'full sprint available')}${tile('Time available', mdH(cap), 'after leave')}${tile(d > .05 ? 'Over capacity' : d < -.05 ? 'Time to spare' : 'At capacity', f1(Math.abs(d) < .05 ? 0 : Math.abs(d)) + ' h', d > .05 ? 'more work than time' : d < -.05 ? 'room for more work' : 'fits exactly', d > .05 ? 'bad' : '')}</div>`;
 }
 const mdWrap = (key, head, sum, blocks) => `${head}${sum}<details class="mwork" data-wk="${esc(key)}"${MATH.work.has(key) || MATH.hot[key] ? ' open' : ''}><summary>Show the working</summary><div class="mwgrid">${blocks}<p class="mwnote">Sprint Planning days are not capacity. They are pure planning time.</p></div></details>`;
 const mathHtml = key => { const [page, sp, who] = mkeyParts(key); if (sp !== selOne) return ''; const h = page === 'bd' ? bdMathHtml(who) : capMathHtml(who); if (!h) return ''; const cut = h.indexOf('</div>') + 6; return mdWrap(key, h.slice(0, cut), mdSummary(page, who), h.slice(cut)); };
@@ -2917,7 +2920,7 @@ function renderCap() {
   if (!rows.length) { $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="empty">No estimated team work recorded for ${esc(spName(selOne))}.</div>`; return; }
   const lost = Object.entries(by).filter(([n, h]) => !names.includes(n) && !['null', 'undefined', ''].includes(n) && h > .05).map(([n, h]) => ({ n: n === 'null' || n === 'undefined' || n === '' ? 'no assignee' : n, h }));      // estimated work that belongs to nobody in the table
   MATH.cap = { sp: selOne, rows, cnt, noE, nst, wdn: BD[selOne] && BD[selOne].win ? workDays(BD[selOne].win).length : 0 };      // the numbers the math panels explain
-  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(760, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = W < 560 ? 44 : 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
+  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(1200, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = W < 560 ? 44 : 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
   const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(W < 560 ? 22 : 26, gw * .22);
   let g = ''; for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${f1(Math.round(v))}</text>`;      /* Q4-03: the axis uses the same number format as the bars */
   g += `<text x="2" y="${Tp - 10}" text-anchor="start" font-size="11" font-weight="600" letter-spacing=".06em" fill="var(--muted)">HOURS</text>`;      // the unit of the axis, a title at the left edge
@@ -2939,8 +2942,8 @@ function renderCap() {
     <div class="key keytop"><span><i style="background:var(--green)"></i>${lab('Capacity after leave', 'capleg')}</span><span><i style="background:var(--blue)"></i>Original estimate</span></div>
     <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;margin-left:auto;margin-right:auto" role="img" aria-label="Capacity and original estimate per person, in hours">${g}</svg></div>
     <div class="panel capr"><span class="mhint mh2">Open a row to see the math</span><div><table class="fit capx"><thead><tr><th>Name</th><th>${lab('Original estimate (h)', 'cxOE')}</th><th>${lab('Leave (h)', 'cxLV')}</th><th>${lab('Capacity (h)', 'cxCP')}</th><th>${lab('Estimate against capacity (h)', 'cxOU')}</th></tr></thead><tbody>
-    ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : f1(r.lv)}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap, r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
-    ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : f1(tl)}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)">${capGap(tot - tc)}</td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${unRow && unRow.h > .05 ? `<p class="hint capnote" id="capunnote">${f1(unRow.h)} h of work has no owner. It is listed in its own row and is not counted in the Team row or in team capacity, as on Scrum and Burndown.</p>` : ''}${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
+    ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : QDASH}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap, r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
+    ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : QDASH}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)">${capGap(tot - tc)}</td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${unRow && unRow.h > .05 ? `<p class="hint capnote" id="capunnote">${f1(unRow.h)} h of work has no owner. It is listed in its own row and is not counted in the Team row or in team capacity, as on Scrum and Burndown.</p>` : ''}${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
   const en = endedNote([selOne]); if (en) { const h2 = $('#v-cap .pgtitle'); (h2 ? h2 : $('#v-cap')).insertAdjacentHTML(h2 ? 'afterend' : 'afterbegin', `<p class="note" id="capnote">${en}</p>`); }
   $('#v-cap').insertAdjacentHTML('beforeend', leavePanel(prow.map(r => ({ name: r.n, leaveH: r.lv }))));      /* 27 Dec 2026 (Chetan, one subsection on one page): the days-on-leave table sits on Capacity, where leave changes the numbers; Burndown no longer repeats it */
   phoneChartText($('#v-cap'));
@@ -3375,7 +3378,7 @@ function renderBd() {
       return `<div class="sdc ${isPlan ? 'plan' : 'cap'} ${st}" title="${esc(dayName(d) + ' ' + fmtD(d) + (isPlan ? ', Sprint Planning, no capacity' : ''))}"><span class="w">${wkd[new Date(dUTC(d)).getUTCDay()]}</span><span class="n">${+d.slice(8)}</span><span class="l"><i class="lf">${lab}</i><i class="ls">${({ Planning: 'Plan', Today: 'Now' })[lab] || lab}</i></span></div>`; }).join('');
     const tiles = [['Capacity per person', CAP + ' h', wd.length * DH === CAP ? `${wd.length} days × ${DH} h` : 'Fixed for Sprint 24 and earlier'], ['Working time', '11:00 – 19:00', 'IST, every working day'], ['Capacity days', String(wd.length * DH === CAP ? wd.length : Math.round(CAP / DH)), wd.length * DH !== CAP ? `${wd.length} working days, 64 h fixed (${Math.round(CAP / DH)} × ${DH} h)` : plan ? `Days ${plan + 1} to ${plan + wd.length}` : `Days 1 to ${wd.length}`], ['Sprint Planning', plan ? plan + (plan > 1 ? ' days' : ' day') : 'None', plan ? `${plan > 1 ? 'Days 1 to ' + plan : 'Day 1'}, no capacity` : 'Capacity from day 1']]
       .map(([k, v, sub]) => `<div class="sfc"><span class="fl">${k}</span><b>${v}</b><small>${sub}</small></div>`).join('');
-    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>${esc(s.name)}</h3><span>${esc(fmtRng(first, last))} · ${sd.length} working days</span></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="key stripkey" aria-label="How to read the days"><span><i class="sk plan"></i>Sprint Planning, no capacity</span><span><i class="sk past"></i>Past day</span>${sd.some(d => d === ad) ? '<span><i class="sk now"></i>Today</span>' : ''}<span><i class="sk cap"></i>Coming day</span></div><div class="sfacts">${tiles}</div></div>
+    body = dayWidgets(sd, wd, plan, ad, Object.assign({ id: selOne }, s)) + `<div class="panel term"><div class="sph"><h3>Working days</h3></div><div class="strip" role="img" aria-label="The ${sd.length} working days of the sprint">${cells}</div><div class="key stripkey" aria-label="How to read the days"><span><i class="sk plan"></i>Planning</span><span><i class="sk past"></i>Past</span>${sd.some(d => d === ad) ? '<span><i class="sk now"></i>Today</span>' : ''}<span><i class="sk cap"></i>Upcoming</span></div><div class="sfacts">${tiles}</div></div>
       <div class="panel" id="capov">${capBars('Whole team', rs.length + ' people', aggOf(rs), wd.length)}</div>${funnelPanel(selOne)}
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Hours by person</h3></div>${isNarrow() ? groupBarsM(rs) : groupBars(rs)}</div>`;
@@ -3393,7 +3396,8 @@ function renderBd() {
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Can the work be finished?</h3><span class="mhint">Open a row to see the math</span></div><table class="fit" id="tplan"><thead><tr><th>Name</th><th>${lab('Capacity (h)', 'capcol')}</th><th>Original estimate (h)</th><th>${lab('Remaining estimate (h)', 'remcol')}</th><th>${lab('Time left in the sprint (h)', 'left')}</th><th>${lab('Verdict', 'verdict')}</th></tr></thead><tbody>
     ${sel.map(r => `${mrowOpen('bd', r.name, `<b>${esc(r.name)}</b>`)}${cl('Capacity (h)', 'capcol', f1(r.capP))}${cl('Original estimate (h)', '', f1(r.E))}${cl('Remaining estimate (h)', 'remcol', f1(r.remain))}${cl('Time left in the sprint (h)', 'left', f1(r.left))}${cl('Verdict', 'verdict', vcell(r), 'vd')}${mrowClose('bd', r.name, 6)}`).join('')}
     ${tot_ ? `${mrowOpen('bd', 'Everyone', 'Everyone', 'tot')}${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remcol', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const sh = shortOf(sel), g = sh.reduce((a, r) => a + r.gap, 0), work = sel.filter(r => r.remain > .05), op = sum('openN'), dn = sum('doneN'), left = work.reduce((a, r) => a + r.left - r.remain, 0), rem = sum('remain');
-      const hrs = !work.length ? 'No work left' : late ? f1(rem) + ' h not finished' : sh.length ? 'Short by ' + f1(g) + ' h' : f1(left) + ' h to spare', ok = late ? !work.length : !sh.length, word = late ? (work.length ? 'Not completed' : 'Completed') : sh.length ? 'Not achievable' : 'Achievable';
+      const nc = late ? sel.filter(r => r.vc === 'bad') : [];      /* 28 Dec 2026: Everyone is Not completed when any one person's row is (a person can have 0 h left yet an open task), so the total row never contradicts a person row */
+      const hrs = late && nc.length && !work.length ? 'All hours logged' : !work.length ? 'No work left' : late ? f1(rem) + ' h not finished' : sh.length ? 'Short by ' + f1(g) + ' h' : f1(left) + ' h to spare', ok = late ? !work.length && !nc.length : !sh.length, word = late ? (work.length || nc.length ? 'Not completed' : 'Completed') : sh.length ? 'Not achievable' : 'Achievable';
       return `<span class="tag ${ok ? 'ok' : 'bad'}">${word}</span>${vSlot(hrs, op, dn, !late && sh.length ? (sh.length === 1 ? '1 person is' : sh.length + ' people are') + ' short of time' : '')}`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table></div>
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Logging pace</h3></div><table class="fit" id="tlog"><thead><tr><th>Name</th><th>${lab('Logged (h)', 'logcol')}</th><th>${lab('Over estimate (h)', 'over')}</th><th>${lab('Pace target by now (h)', 'expected')}</th><th>${lab('Pace gap (h)', 'missing')}</th><th>${lab('Leave (h)', 'leave')}</th><th>${lab('Flag', 'flag')}</th></tr></thead><tbody>
     ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Logged (h)', '', f1(r.logged) + (r.moved > .05 ? `<small class="vsm">incl. ${f1(r.moved)} h on tickets that moved on</small>` : ''))}${cl('Over estimate (h)', 'over', r.over > .05 ? f1(r.over) : '0')}${cl('Pace target by now (h)', 'expected', f1(r.exp))}${cl('Pace gap (h)', 'missing', r.miss > .05 ? f1(r.miss) : '0', r.cl)}${cl('Leave (h)', 'leave', r.leaveH > .05 ? f1(r.leaveH) : '0')}${cl('Flag', 'flag', `<span class="tag ${r.cl === 'ok' && r.st === 'Not started' ? 'nil' : r.cl}">${esc(r.st)}</span>`, 'fg')}</tr>`).join('')}
@@ -3580,7 +3584,7 @@ function renderLog() {
   const inM = ms => { const x = Math.max(0, Math.round((ms - m.now) / 60000)); return x < 1 ? 'less than a minute' : x < 60 ? x + ' min' : Math.floor(x / 60) + ' h' + (x % 60 ? ' ' + (x % 60) + ' min' : ''); };
   const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
   const picker = `<div class="pick" style="margin-bottom:14px"><label class="field"><span class="fl">Sprint</span><select id="plsel" class="ctl" aria-label="Sprint">${SP.map(x => x.id).reverse().map(id => `<option value="${esc(id)}" ${id === selOne ? 'selected' : ''}>${esc(spName(id))}</option>`).join('')}</select></label></div>`;
-  $('#v-log').innerHTML = pageTitle('Pull log') + `<p class="pllegend">The cron-job.org timer starts a pull at 10:50 AM and 6:50 PM IST, and it runs on GitHub Actions. GitHub's own timer is a backup at 11:20 AM and 7:20 PM and stands down when the slot already has a pull. The Refresh button runs on Vercel, or on GitHub Actions if Vercel cannot.</p>` + picker + `<div class="sched3">
+  $('#v-log').innerHTML = pageTitle('Pull log') + picker + `<div class="sched3">
       <div class="stat s1"><span class="fl">Timers</span><b>Twice a day, every day</b><small>10:50 AM and 6:50 PM IST</small></div>
       <div class="stat s2"><span class="fl">${lab('Next scheduled pull', 'next')}</span><b>${m.next ? esc(tfmt(m.next.t)) : '–'}</b><small>${m.next ? 'in ' + inM(m.next.t) : ''}</small></div>
       <div class="stat s3"><span class="fl">${lab('Latest scheduled pull', 'latest')}</span><b>${m.lastOk ? esc(tfmt(m.lastOk.ms)) : 'None yet'}</b><small>${m.lastOk ? Number(m.lastOk.issues).toLocaleString('en-US') + ' tickets read from Jira' : ''}</small></div>
@@ -3642,7 +3646,7 @@ function scTiles(eps, sts, flat, hours, capH, lvH, pc, cap) {
   const sc0 = succOf(BD[selOne]), bdT = sc0 ? sc0.nT : null;
   if (pplWho === 'Everyone' && bdT != null && bdT !== lv.scTask.n) SCR.scTask = SCR.scTask.concat([['Burndown counts', `${sc0.nC} of ${bdT} tasks committed at the sprint end, also tasks that moved out later`]]);
   const nOpen = k => SCL[k].length;
-  const tile = (k, label) => `<div class="stat"><span class="fl">${lab(label + ' closed', k)}</span><b>${lv[k].c} of ${lv[k].n}</b>${k === 'scTask' ? `<small class="scnow">${pplWho === 'Everyone' ? 'tasks now in ' + esc(spName(selOne)) : 'tasks of ' + esc(pplWho) + ' now in ' + esc(spName(selOne))}</small>` : ''}<button type="button" class="stbtn${scOpenK === k ? ' on' : ''}" data-scopen="${k}" aria-expanded="${scOpenK === k}"${nOpen(k) ? '' : ' disabled'}>${nOpen(k)} open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`;
+  const tile = (k, label) => `<div class="stat"><span class="fl">${lab(label + ' closed', k)}</span><b>${lv[k].c} of ${lv[k].n}</b><button type="button" class="stbtn${scOpenK === k ? ' on' : ''}" data-scopen="${k}" aria-expanded="${scOpenK === k}"${nOpen(k) ? '' : ' disabled'}>${nOpen(k)} open<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`;
   SCLG = SCL;
   const panel = () => { if (!scOpenK || !SCL[scOpenK] || !SCL[scOpenK].length) return ''; const L = SCL[scOpenK], nm = { scEpic: 'epics', scStory: 'user stories', scTask: 'tasks', scAll: 'items' }[scOpenK];
     const opt = (id, all, key) => { const vs = [...new Set(L.map(x => x[key] || 'Unassigned'))].sort(); return `<select id="${id}" class="ctl scf" aria-label="${all}"><option value="All">${all}</option>${vs.map(v => `<option value="${esc(v)}"${scF[id] === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`; };
@@ -3798,8 +3802,8 @@ function renderBacklog(onlyResults) {
     const why = bkWhy(i), mm = mt.get(i.k), open = bkOpen.has(i.k) || (!!mm && mm.auto && !bkShut.has(i.k)), cols = 9;
     const remCell = (() => { const n = (i.tasks.length ? i.tasks.filter(t => !(t.h > 0)).length : (i.eo > 0 ? 0 : 1)); return n === allT(i) ? neTag : f1(i.rem) + (n ? `<span class="vsm nw">${n} without estimate</span>` : ''); })();
     const tr = `<tr data-bkr="${esc(i.k)}" class="bkrow${open ? ' open' : ''}">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(i.k)}" title="Open the ticket panel">${hl(i.k)}</button>`)}<td data-l="User story" class="bkt"><button type="button" class="bkopen" data-bko="${esc(i.k)}" aria-expanded="${open}"><svg class="bkchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>${hl(i.t)}</span></button>${one && (i.a || 'Unassigned') !== bkWho ? `<span class="bkother">Owned by ${esc(i.a || 'nobody')}. ${esc(bkWho)} has ${myT(i)} open ${myT(i) === 1 ? 'task' : 'tasks'} here (${f1(bkPeople(i)[bkWho] || 0)} h).</span>` : ''}</td>
-      ${cl('Epic', '', i.epT ? `<span class="bkep">${hl(i.ep + ' (' + i.epT + ')')}</span>` : bkDash)}${cl('Moved out', '', i.leftOn ? hl(repD(String(i.leftOn))) : bkDash)}${cl('Owner', '', hl(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(allT(i)), 'n')}${cl('Remaining (h)', 'bkrem', remCell, 'n')}${cl('Where now', '', (i.now || []).length ? `<span class="bst pl">${hl(i.now.map(n => 'Sprint ' + n).join(', '))}</span>` : `<span class="bst">${hl('Backlog')}</span>`)}</tr>`;
-    const epicTxt = i.epT ? hl(i.ep + ' (' + i.epT + ')') : 'No epic', movedTxt = (i.left != null && i.left !== '' ? 'Sprint ' + i.left : 'A sprint') + (i.leftOn ? ' · ' + esc(repD(String(i.leftOn))) : '');
+      ${cl('Epic', '', i.epT ? `<span class="bkep"><b class="bkek">${hl(i.ep)}</b> <span class="bket">${hl(i.epT)}</span></span>` : bkDash)}${cl('Moved out', '', i.leftOn ? hl(repD(String(i.leftOn))) : bkDash)}${cl('Owner', '', hl(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(allT(i)), 'n')}${cl('Remaining (h)', 'bkrem', remCell, 'n')}${cl('Where now', '', (i.now || []).length ? `<span class="bst pl">${hl(i.now.map(n => 'Sprint ' + n).join(', '))}</span>` : `<span class="bst">${hl('Backlog')}</span>`)}</tr>`;
+    const epicTxt = i.epT ? hl(i.ep + ' ' + i.epT) : 'No epic', movedTxt = (i.left != null && i.left !== '' ? 'Sprint ' + i.left : 'A sprint') + (i.leftOn ? ' · ' + esc(repD(String(i.leftOn))) : '');
     const meta = `<tr class="bkmeta"><td colspan="${cols}"><dl class="bkdl"><div><dt>Ticket</dt><dd>${esc(i.k)}</dd><dd class="bkact"><button type="button" class="btn ghost sm" data-bki="${esc(i.k)}">Open details</button></dd></div><div><dt>Status</dt><dd><span class="bst ${stTone(i.s)}">${hl(i.s)}</span></dd><dd class="bkact"></dd></div><div><dt>Story points</dt><dd>${i.sp != null ? String(i.sp) : '–'}</dd><dd class="bkact"></dd></div><div><dt>Epic</dt><dd class="${i.epT ? 'bkepv' : 'bkmuted'}">${epicTxt}</dd><dd class="bkact"></dd></div><div><dt>Moved out</dt><dd>${movedTxt}</dd><dd class="bkact"></dd></div><div class="bkrsn"><dt>Reason</dt>${bkEdit === i.k ? `<dd class="bkrs bked-wrap">${bkEditor(i)}</dd><dd class="bkact"></dd>` : `<dd class="bkrs">${bkWhy(i) ? `<span class="bkwhy">${hl(bkWhy(i))}</span>` : '<span class="bkempty">No reason recorded yet</span>'}</dd><dd class="bkact"><button type="button" class="btn ghost sm bkedb" data-bkedit="${esc(i.k)}">${bkWhy(i) ? 'Edit reason' : 'Add reason'}</button></dd>`}</div></dl></td></tr>`;
     const tasks = open ? meta + (i.tasks.length ? i.tasks.map((t, ti) => `<tr class="bkx bktask bktclk${mm && mm.tasks[ti] ? ' hit' : ''}" data-bkt="${esc(t.k)}" data-bkp="${esc(i.k)}" tabindex="0" role="button" aria-label="Open ${esc(t.k)}">${cl('Task', '', hl(t.k))}<td data-l="Title" class="bkt">${hl(t.t)}${t.mv ? `<small class="bkmv">Moved here from ${esc(t.mv.from)} on ${esc(repD(t.mv.on))}</small>` : ''}</td><td class="bke" data-l="Epic"></td><td class="bke" data-l="Moved out"></td>${cl('Owner', '', hl(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}${cl('Status', '', `<span class="bst ${stTone(t.s)}">${hl(t.s)}</span>`)}</tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no sub-tasks, so it counts as one open task. ${i.eo > 0 ? `Its own estimate is ${f1(i.eo)} h.` : 'It has no estimate yet.'}</span></td></tr>`) : '';
     return tr + tasks;
@@ -3916,7 +3920,7 @@ function rtGenPanel(sel) {
     ${sel('rtgsp', 'Sprint', list, rtGSp)}
     <div><button type="button" class="btn${RTG.busy ? ' busy' : ''}" id="rtgengo" ${ok ? '' : 'disabled'} ${RTG.busy ? 'aria-busy="true"' : ''}>${RTG.busy ? '<span class="rtspin" aria-hidden="true"></span>Generating' : 'Generate retrospective PDF'}</button></div></div>
     ${RTG.busy || RTG.failed ? `<div class="rtgp" id="rtgprog">${rtgProgHtml()}</div>` : ''}
-    <div class="rtfoot">${status}</div></div>`;
+    ${RTG.busy || RTG.msg ? `<div class="rtfoot">${status}</div>` : ''}</div>`;
 }
 /* Generating a retrospective: a stepper with the real stages GitHub reports (GET /api/retro-generate?id=), and a bar that moves within each stage */
 /* 26 Dec 2026: one smoothing helper for every progress bar. The value only ever goes up, chases its target at a limited speed (so a change of stage or of the expected time never makes it jump), and eases to 100 at the end. Drawn with transform (scaleX) every frame; with Reduce Motion it advances in small steps four times a second. */
@@ -3979,7 +3983,7 @@ async function rtDeleteGen(id) {
 const rtSprints = () => { const st = (BK && BK.sprints) || {}, today = todayIST(); return (D.sprints || []).map(x => x.id).filter(isShown).filter(id => st[id.slice(1)] ? st[id.slice(1)] !== 'future' : !!(BD[id] && BD[id].win && BD[id].win[0] <= today)).sort((a, b) => +b.slice(1) - +a.slice(1)); };      /* F18: only sprints that have started can have a retrospective */
 function renderRetro() {
   const box = $('#v-retro');
-  if (!rtUpSprint) rtUpSprint = /^S\d+$/.test(selOne) ? selOne : (rtSprints()[0] || '');
+  if (!rtUpSprint) rtUpSprint = rtGenDefault() || (/^S\d+$/.test(selOne) ? selOne : (rtSprints()[0] || ''));
   const sprints = rtSprints(); if (rtUpSprint && !sprints.includes(rtUpSprint)) sprints.unshift(rtUpSprint);
   const sel = (id, label, opts, cur) => `<label class="field"><span class="fl">${label}</span><select id="${id}" class="ctl" aria-label="${label}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   const msg = RT.msg ? `<span class="rtmsg ${RT.msgKind}" id="rtmsg" role="status">${esc(RT.msg)}</span>` : '<span class="rtmsg" id="rtmsg" role="status"></span>';
@@ -4194,9 +4198,17 @@ const lvOkD = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(dUTC(d));
 const LV_MAXD = 62;      // the relay and scripts/apply_leave.py refuse more than 62 days in one update
 function lvDerive() { lvSel = []; if (!lvOkD(lvFrom)) return lvSel; const to = lvOkD(lvTo) && lvTo >= lvFrom ? lvTo : lvFrom; lvSel = lvRange(lvFrom, to); return lvSel; }
 function lvPreset() { const hs = [...new Set(lvSel.map(d => lvSaved(lvMe, d)))]; if (hs.length === 1 && hs[0] > 0) { lvMode = hs[0] === 8 ? 'full' : hs[0] === 4 ? 'half' : 'custom'; if (lvMode === 'custom') lvHours = hs[0]; } }
+const lvLimits = () => { const t = todayIST(); return [dStr(dUTC(t) - 60 * 864e5), dStr(dUTC(t) + 400 * 864e5)]; };      /* the dates a person may apply for: 60 days back, 400 days ahead */
+const lvRangeText = () => { const [lo, hi] = lvLimits(); return 'Choose days from ' + repD(lo) + ' ' + lo.slice(0, 4) + ' to ' + repD(hi) + ' ' + hi.slice(0, 4); };
+function lvProblem() {      /* one plain reason a selection cannot be saved or removed, or '' when it can (28 Dec 2026) */
+  if (!lvMe || !lvOkD(lvFrom)) return '';
+  const to = lvOkD(lvTo) ? lvTo : lvFrom; if (to < lvFrom) return 'To is before From';
+  const [lo, hi] = lvLimits(); if (lvFrom < lo || to > hi) return lvRangeText();
+  lvDerive(); return lvSel.length ? '' : 'No working days in these dates';
+}
 function lvSummary() {
   if (!lvMe || !lvOkD(lvFrom)) return '';
-  const n = lvDerive().length; if (lvOkD(lvTo) && lvTo < lvFrom) return 'To is before From';
+  const n = lvDerive().length, pr = lvProblem(); if (pr) return pr;
   if (!n) return 'No working days in these dates';
   const h = lvH(), saved = lvSel.filter(d => lvSaved(lvMe, d) > 0).length;
   return `${n} working ${n === 1 ? 'day' : 'days'}${lvValid() ? ', ' + f1(n * h) + ' h' : ''}${saved ? ', ' + saved + ' already saved' : ''}`;
@@ -4208,20 +4220,21 @@ function lvEditor() {
   const dt = (id, lab, v) => `<label class="field"><span class="fl">${lab}</span><input id="${id}" class="ctl" type="date" min="${lo}" max="${hi}" value="${esc(v)}" ${lvBusy ? 'disabled' : ''}></label>`;
   const hrs = `<label class="field"><span class="fl">Hours per day</span><select id="lvmode" class="ctl" ${lvBusy ? 'disabled' : ''}>${[['full', 'Full day, 8 h'], ['half', 'Half day, 4 h'], ['custom', 'Custom']].map(([k, l]) => `<option value="${k}" ${lvMode === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
   const cus = `<label class="field" id="lvhf" ${lvMode === 'custom' ? '' : 'hidden'}><span class="fl">Hours</span><input id="lvh" class="ctl" type="number" min="0.5" max="8" step="0.5" value="${esc(lvHours)}" inputmode="decimal" ${lvBusy ? 'disabled' : ''}></label>`;
-  const can = !!lvMe && lvOkD(lvFrom) && !lvBusy;
+  const can = !!lvMe && lvOkD(lvFrom) && !lvBusy && !lvProblem();
   return `<div class="panel acc-blue" id="lvedit"><div class="cardhead"><h3>Apply for leave</h3></div>
     <div class="lvform">${sel}${dt('lvfrom', 'From', lvFrom)}${dt('lvto', 'To', lvTo)}${hrs}${cus}</div>
     <div class="lvfoot"><button type="button" class="btn" id="lvsave" ${can ? '' : 'disabled'}>${lvBusy ? 'Saving' : 'Save leave'}</button><button type="button" class="btn ghost" id="lvremove" ${can ? '' : 'disabled'}>Remove leave</button><span class="lvsum" id="lvsum" role="status">${esc(lvSummary())}</span>${lvConfirm ? '<span class="lvconf" role="status">Confirming</span>' : ''}</div></div>`;
 }
 /* The fields update only the summary line and the buttons, so an open date picker is never rebuilt under the finger. */
 function lvBits() {
-  lvDerive(); const can = !!lvMe && lvOkD(lvFrom) && !lvBusy;
+  lvDerive(); const can = !!lvMe && lvOkD(lvFrom) && !lvBusy && !lvProblem();
   const s = $('#lvsum'); if (s) s.textContent = lvSummary(); const a = $('#lvsave'), b = $('#lvremove'); if (a) a.disabled = !can; if (b) b.disabled = !can;
 }
 function lvCheck(remove) {      // a refused save is always a toast
   const bad = t => { notify({ kind: 'error', title: 'Leave was not saved', text: t }); return false; };
   if (!lvMe) return bad('Choose your name first.'); if (!lvOkD(lvFrom)) return bad('Choose the first day.');
   if (lvOkD(lvTo) && lvTo < lvFrom) return bad('The last day is before the first day.');
+  { const [lo, hi] = lvLimits(), t2 = lvOkD(lvTo) ? lvTo : lvFrom; if (lvFrom < lo || t2 > hi) return bad(lvRangeText() + '.'); }
   const to = lvOkD(lvTo) ? lvTo : lvFrom; if (dUTC(to) - dUTC(lvFrom) > 120 * 864e5) return bad('Choose a period of up to ' + LV_MAXD + ' working days.');
   lvDerive(); if (!lvSel.length) return bad('Those dates are a weekend. Choose working days.');
   if (lvSel.length > LV_MAXD) return bad('Choose a period of up to ' + LV_MAXD + ' working days.');
@@ -4565,7 +4578,7 @@ function typeRows(kind) {
 const TT = {   // every (i): one short line, then a formula and a worked example laid out as rows
   dgrid: { h: 'Time logged each day', mk: 'tag', p: 'Each cell is the hours a person logged that day, by log date, on the tickets of this sprint only.', rows: [['ok', 'On pace', 'At or above the daily pace target'], ['warn', 'Behind pace', 'Some time logged, under the daily pace target'], ['bad', 'Nothing logged', 'No time logged on a working day'], ['na', 'Grey', 'Sprint Planning, leave, or a day that has not come yet'], ['now', 'Outline', 'Today, still in progress']], math: [{ h: 'Example', rows: [['Original estimate', '54 h'], ['Capacity days', '9'], ['Daily pace target', '(54 h) / (9) = 6 h']] }] },
   flag: { h: 'Flag', mk: 'tag', p: 'The pace target is a prediction from the original estimates, not a count of missed work.', rows: [['nil', 'Not started', 'Work has not begun'], ['ok', 'On pace', 'Logged is at or above the pace target'], ['warn', 'Behind pace', 'Up to 8 h under the pace target'], ['bad', 'Well behind pace', 'More than 8 h under the pace target']] },
-  verdict: { h: 'Verdict', mk: 'tag', p: 'Can the remaining work fit in the time left?', rows: [['blue', 'Formula', '(remaining estimate) − (time left)'], ['ok', 'Achievable', 'Result is 0 or less'], ['bad', 'Not achievable', 'Result is above 0'], ['ok', 'Completed', 'Remaining estimate is 0 and every task is closed'], ['bad', 'Not completed', 'Sprint over, work left'], ['nil', 'No work planned', 'No estimate for this person']], math: [{ h: 'Example', rows: [['Remaining estimate', '36 h'], ['Time left', '33.5 h'], ['Short by', '(36 h) − (33.5 h) = 2.5 h']] }] },
+  verdict: { h: 'Verdict', mk: 'tag', p: 'Can the remaining work fit in the time left?', rows: [['blue', 'Formula', '(remaining estimate) − (time left)'], ['ok', 'Achievable', 'Result is 0 or less'], ['bad', 'Not achievable', 'Result is above 0'], ['ok', 'Completed', 'Remaining estimate is 0 and every task is closed'], ['bad', 'Not completed', 'Sprint over, work left'], ['nil', 'No work planned', 'No estimate for this person'], ['blue', 'Everyone row', 'Not achievable or Not completed when any one person is. Spare time of one person does not cover another person']], math: [{ h: 'Example', rows: [['Remaining estimate', '36 h'], ['Time left', '33.5 h'], ['Short by', '(36 h) − (33.5 h) = 2.5 h']] }] },
   left: { h: 'Time left in the sprint (h)', p: 'Working hours still to come, after leave.', rows: [['blue', 'Formula', '(capacity) − (hours passed)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Hours passed', '40 h'], ['Time left', '(72 h) − (40 h) = 32 h']] }], note: 'Sprint Planning days are not capacity. They are pure planning time.' },
   leave: { h: 'Leave (h)', p: 'Hours away. Lowers capacity only.', rows: [['blue', 'Formula', '(capacity) − (leave)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Leave', '6 h'], ['After leave', '(72 h) − (6 h) = 66 h']] }], note: 'Sprint Planning days are not capacity. They are pure planning time.' },
   missing: { h: 'Pace gap (h)', p: 'How far logged time is under the pace target. The target is a prediction from the original estimates.', mk: 'tag', rows: [['blue', 'Formula', '(pace target) − (logged)'], ['warn', 'Up to 8 h', 'Behind pace'], ['bad', 'More than 8 h', 'Well behind pace']], math: [{ h: 'Example', rows: [['Pace target', '24 h'], ['Logged', '18 h'], ['Pace gap', '(24 h) − (18 h) = 6 h']] }] },
@@ -4646,7 +4659,7 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   c3: { h: 'cron-job.org timer', rows: [['blue', 'When', 'Every day, 10:50 AM and 6:50 PM IST'], ['ok', 'Role', 'The main timer, outside GitHub'], ['nil', 'Catch-up', 'At 11:05 AM and 7:05 PM it pulls only if no pull worked in the last 2 hours']] },
   c2: { h: 'Refresh button', rows: [['blue', 'Does', 'Starts a pull now'], ['ok', 'No waiting', 'Every click starts a new pull'], ['warn', 'Ignored while', 'Your own refresh is still running']] },
   budget: { h: 'Refresh button', p: 'Up to 100 pulls in 24 hours. A pull no longer rebuilds the site: it writes 2 files to the Blob store, which allows 2,000 writes a month.', rows: [['blue', 'Button stops at', '95, so timers always have 5'], ['blue', 'Formula', '(95) − (pulls in 24 hours)'], ['blue', 'Also stops at', '800 pulls in 30 days: 1,600 of the 2,000 writes a month']], math: [{ h: 'Example', rows: [['Pulls in 24 hours', '3'], ['Refreshes left', '(95) − (3) = 92']] }] },
-  cron: { h: 'Who runs the timers', p: 'Each pull is written to the pull log with who started it and where it ran. cron-job.org calls the refresh relay, which starts a GitHub Actions run: the arrow opens that run. A Refresh button pull that ran on Vercel has no GitHub run and no arrow.', rows: [['blue', 'GitHub account', 'ckvcanary'], ['ok', 'cron-job.org account', 'Dashboard owner'], ['ok', 'Owner email', 'chetan@canaryai.com'], ['warn', 'Claude', 'No Claude job runs the timers']] }
+  cron: { h: 'Who runs the timers', p: 'Each pull is written to the pull log with who started it and where it ran. cron-job.org calls the refresh relay, which starts a GitHub Actions run: the arrow opens that run. A Refresh button pull that ran on Vercel has no GitHub run and no arrow.', rows: [['blue', 'cron-job.org timer', '10:50 AM and 6:50 PM IST'], ['ok', 'GitHub backup timer', '11:20 AM and 7:20 PM IST, stands down when the slot already has a pull'], ['ok', 'Refresh button', 'Runs on Vercel, or on GitHub Actions if Vercel cannot'], ['blue', 'GitHub account', 'ckvcanary'], ['ok', 'cron-job.org account', 'Dashboard owner'], ['ok', 'Owner email', 'chetan@canaryai.com'], ['warn', 'Claude', 'No Claude job runs the timers']] }
 };
 /* 28 Dec 2026: on How it works a box is a plain explanation, so it has no "What each one means" heading (that section is for terms and formulas) */
 ['n1', 'n2', 'n3', 'n4', 'n5', 'dblob', 'dgit', 'dpages', 'dquick', 'dfull', 'r1', 'r2', 'r3', 'r4', 'g1', 'g2', 'g3', 'g4', 'l1', 'l2', 'l3', 'l4', 'c1', 'c2', 'c3', 'kblob', 'krepo', 'ksec', 'budget', 'late', 'renew'].forEach(k => { if (TT[k]) TT[k].rt = ''; });
@@ -4858,6 +4871,7 @@ const XH = 'http:' + '//';      /* namespace names of the file format, written i
 const xlEsc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const xlColL = c => { let s = '', n = c + 1; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
 const xlRef = (c, r) => xlColL(c) + r;
+const xlCap = v => { v = String(v); return v.length > 32000 ? v.slice(0, 31999) + '…' : v; };      /* Excel refuses a cell over 32,767 characters and offers to repair the file */
 const xlCrcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const xlCrc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = xlCrcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
 function xlZip(files) {
@@ -4875,19 +4889,19 @@ function xlZip(files) {
 }
 /* model: { page, title, sprint, asof, filters, note, heads: [text], rows: [[text|number|null]], total: {label, cols: [index], rows?: fn(row)->bool} | null, totRows: [index of rows to style as totals] } */
 function xlBuild(m) {
-  const num = v => typeof v === 'number', nc = m.heads.length;
-  const kind = m.heads.map((h, c) => { const v = m.rows.map(r => r[c]).filter(x => x !== null && x !== '' && x !== undefined); return v.length && v.every(num) ? (v.some(x => Math.abs(x - Math.round(x)) > 1e-9) ? 'd' : 'i') : 't'; });
+  const num = v => typeof v === 'number', isD = v => v && typeof v === 'object' && typeof v.d === 'number', nc = m.heads.length;
+  const kind = m.heads.map((h, c) => { const v = m.rows.map(r => r[c]).filter(x => x !== null && x !== '' && x !== undefined); if (v.length && v.every(isD)) return 'D'; return v.length && v.every(num) ? (v.some(x => Math.abs(x - Math.round(x)) > 1e-9) ? 'd' : 'i') : 't'; });
   const wid = m.heads.map((h, c) => { let w = String(h).length * 1.15 + 4; m.rows.forEach(r => { const s = r[c] == null ? '' : num(r[c]) ? r[c].toFixed(1) : String(r[c]); s.split('\n').forEach(l => { w = Math.max(w, l.length * 1.05 + 2); }); }); return Math.round(Math.min(56, Math.max(8, w)) * 10) / 10; });
   const sum = m.total ? m.total.cols.map(c => m.rows.filter(r => !m.total.rows || m.total.rows(r)).reduce((a, r) => a + (num(r[c]) ? r[c] : 0), 0)) : null;
-  const H = 5, first = H + 1, cell = (c, r, s, v) => v === null || v === undefined || v === '' ? `<c r="${xlRef(c, r)}" s="${s}"/>` : num(v) ? `<c r="${xlRef(c, r)}" s="${s}"><v>${+v.toFixed(6)}</v></c>` : `<c r="${xlRef(c, r)}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xlEsc(v)}</t></is></c>`;
+  const H = 5, first = H + 1, cell = (c, r, s, v) => v === null || v === undefined || v === '' ? `<c r="${xlRef(c, r)}" s="${s}"/>` : num(v) ? `<c r="${xlRef(c, r)}" s="${s}"><v>${+v.toFixed(6)}</v></c>` : isD(v) ? `<c r="${xlRef(c, r)}" s="${s}"><v>${v.d}</v></c>` : `<c r="${xlRef(c, r)}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xlEsc(xlCap(v))}</t></is></c>`;
   const rows = [];
   rows.push(`<row r="1" ht="24" customHeight="1">${cell(0, 1, 1, m.title)}</row>`);
   rows.push(`<row r="2">${cell(0, 2, 2, [m.sprint, m.asof].filter(Boolean).join('  ·  '))}</row>`);
   rows.push(`<row r="3">${cell(0, 3, 2, 'Filters: ' + m.filters + '  ·  ' + m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' exported, as the page shows them')}</row>`);
   if (m.note) rows.push(`<row r="4">${cell(0, 4, 13, m.note)}</row>`);
-  rows.push(`<row r="${H}" ht="28" customHeight="1">${m.heads.map((h, c) => cell(c, H, kind[c] === 't' ? 3 : 14, h)).join('')}</row>`);
+  rows.push(`<row r="${H}" ht="28" customHeight="1">${m.heads.map((h, c) => cell(c, H, kind[c] === 't' || kind[c] === 'D' ? 3 : 14, h)).join('')}</row>`);
   const tr = new Set(m.totRows || []);
-  m.rows.forEach((r, i) => { const rr = first + i, z = i % 2 ? 1 : 0, t = tr.has(i); rows.push(`<row r="${rr}">${m.heads.map((h, c) => cell(c, rr, t ? [10, 11, 12][kind[c] === 't' ? 0 : kind[c] === 'i' ? 1 : 2] : [4, 6, 8][kind[c] === 't' ? 0 : kind[c] === 'i' ? 1 : 2] + z, r[c])).join('')}</row>`); });
+  m.rows.forEach((r, i) => { const rr = first + i, z = i % 2 ? 1 : 0, t = tr.has(i); rows.push(`<row r="${rr}">${m.heads.map((h, c) => cell(c, rr, t ? [10, 11, 12][kind[c] === 't' || kind[c] === 'D' ? 0 : kind[c] === 'i' ? 1 : 2] : ({ t: 4, i: 6, d: 8, D: 15 })[kind[c]] + z, r[c])).join('')}</row>`); });
   let last = first + m.rows.length - 1;
   if (sum) { const rr = last + 1; rows.push(`<row r="${rr}">${m.heads.map((h, c) => cell(c, rr, [10, 11, 12][kind[c] === 't' ? 0 : kind[c] === 'i' ? 1 : 2], c === 0 ? m.total.label : m.total.cols.includes(c) ? (kind[c] === 'd' ? Math.round(sum[m.total.cols.indexOf(c)] * 1e6) / 1e6 : sum[m.total.cols.indexOf(c)]) : null)).join('')}</row>`); last = rr; }
   const dataEnd = first + m.rows.length - 1, nm = String(m.page).replace(/[\[\]:*?\/\\']/g, ' ').slice(0, 31), q = "'" + nm + "'!";
@@ -4895,7 +4909,7 @@ function xlBuild(m) {
   const grey = '<color rgb="FFBFC7D2"/>', side = t => `<${t} style="thin">${grey}</${t}>`, bd = (top) => `<border>${side('left')}${side('right')}${top ? '<top style="thin"><color rgb="FF1F4E78"/></top>' : side('top')}${side('bottom')}<diagonal/></border>`;
   const xf = (f, fl, b, n, al) => `<xf numFmtId="${n}" fontId="${f}" fillId="${fl}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment ${al}/></xf>`;
   const T = 'vertical="top" wrapText="1"', N = 'horizontal="right" vertical="top"', HD = 'vertical="center" wrapText="1"';
-  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XH}schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.0"/><numFmt numFmtId="165" formatCode="#,##0"/></numFmts><fonts count="6"><font><sz val="10"/><color rgb="FF1F2E3D"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="14"/><color rgb="FF051C2C"/><name val="Arial"/><family val="2"/></font><font><sz val="9"/><color rgb="FF4A5B6C"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FF051C2C"/><name val="Arial"/><family val="2"/></font><font><i/><sz val="9"/><color rgb="FF4A5B6C"/><name val="Arial"/><family val="2"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F4E78"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F7FE"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F0FC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${bd(false)}${bd(true)}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="15">${[xf(0, 0, 0, 0, 'vertical="top"'), xf(2, 0, 0, 0, 'vertical="center"'), xf(3, 0, 0, 0, 'vertical="top"'), xf(1, 2, 1, 0, HD), xf(0, 0, 1, 0, T), xf(0, 3, 1, 0, T), xf(0, 0, 1, 165, N), xf(0, 3, 1, 165, N), xf(0, 0, 1, 164, N), xf(0, 3, 1, 164, N), xf(4, 4, 2, 0, T), xf(4, 4, 2, 165, N), xf(4, 4, 2, 164, N), xf(5, 0, 0, 0, T), xf(1, 2, 1, 0, 'horizontal="right" vertical="center" wrapText="1"')].join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XH}schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0.0"/><numFmt numFmtId="165" formatCode="#,##0"/><numFmt numFmtId="166" formatCode="ddd d mmm yyyy"/></numFmts><fonts count="6"><font><sz val="10"/><color rgb="FF1F2E3D"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="14"/><color rgb="FF051C2C"/><name val="Arial"/><family val="2"/></font><font><sz val="9"/><color rgb="FF4A5B6C"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FF051C2C"/><name val="Arial"/><family val="2"/></font><font><i/><sz val="9"/><color rgb="FF4A5B6C"/><name val="Arial"/><family val="2"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F4E78"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F7FE"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F0FC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${bd(false)}${bd(true)}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="17">${[xf(0, 0, 0, 0, 'vertical="top"'), xf(2, 0, 0, 0, 'vertical="center"'), xf(3, 0, 0, 0, 'vertical="top"'), xf(1, 2, 1, 0, HD), xf(0, 0, 1, 0, T), xf(0, 3, 1, 0, T), xf(0, 0, 1, 165, N), xf(0, 3, 1, 165, N), xf(0, 0, 1, 164, N), xf(0, 3, 1, 164, N), xf(4, 4, 2, 0, T), xf(4, 4, 2, 165, N), xf(4, 4, 2, 164, N), xf(5, 0, 0, 0, T), xf(1, 2, 1, 0, 'horizontal="right" vertical="center" wrapText="1"'), xf(0, 0, 1, 166, 'horizontal="left" vertical="top"'), xf(0, 3, 1, 166, 'horizontal="left" vertical="top"')].join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
   const NS = `xmlns="${XH}schemas.openxmlformats.org/spreadsheetml/2006/main"`, RN = `${XH}schemas.openxmlformats.org/officeDocument/2006/relationships`, HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const wb = `${HEAD}<workbook ${NS} xmlns:r="${RN}"><bookViews><workbookView/></bookViews><sheets><sheet name="${xlEsc(nm)}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">${xlEsc(q)}$A$${H}:$${xlColL(nc - 1)}$${dataEnd}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">${xlEsc(q)}$${H}:$${H}</definedName></definedNames></workbook>`;
   const core = `${HEAD}<cp:coreProperties xmlns:cp="${XH}schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="${XH}purl.org/dc/elements/1.1/" xmlns:dcterms="${XH}purl.org/dc/terms/" xmlns:xsi="${XH}www.w3.org/2001/XMLSchema-instance"><dc:title>${xlEsc(m.title)}</dc:title><dc:creator>Canary sprint dashboard</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`;
@@ -4908,20 +4922,31 @@ function xlBuild(m) {
 }
 /* reading what a page shows */
 const xlClean = s => String(s).replace(/\s+/g, ' ').replace(/(\s*·\s*)+$/, '').replace(/^(\s*·\s*)+/, '').replace(/\s*·\s*·\s*/g, ' · ').trim();
-const xlTxt = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); k.querySelectorAll('br,div,p,small').forEach(e => e.after(' · ')); return xlClean(k.textContent); };
+const xlTxt = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); k.querySelectorAll('br,div,p,small').forEach(e => e.after(' · ')); k.querySelectorAll('small').forEach(e => e.before(' · ')); return xlClean(k.textContent); };      /* a note beside a value is set off by a dot on both sides, so "Pulled · 10:46 AM" and "Started by ..." never run together */
+/* a cell split in two: the value and the small note beside it (Full days, 2 without estimate, No estimate) */
+const xlParts = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); const nn = [...k.querySelectorAll('small,.vsm,.bknoe')], note = xlClean(nn.map(e => e.textContent).join(' · ')); nn.forEach(e => e.remove()); k.querySelectorAll('br,div,p').forEach(e => e.after(' · ')); return [xlClean(k.textContent), note]; };
+const XL_HOURCOL = /\(h\)$|^(Hours|Days|Tasks)$/;
 const xlNum = s => { s = String(s).trim().replace(/ h$/, ''); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; };
 const xlOff = r => !!(r.hidden || r.style.display === 'none' || (r.closest && r.closest('[hidden]')));
 function xlTable(tb, lead) {
   if (!tb || !tb.tHead || !tb.tBodies[0]) return null;
-  const heads = [...tb.tHead.rows[0].cells].map(xlTxt), rows = [...tb.tBodies[0].rows].filter(r => !xlOff(r) && ![...r.cells].some(c => c.colSpan > 1) && r.cells.length === heads.length).map(r => ({ v: [...r.cells].map(xlTxt), tot: r.classList.contains('tot') }));
+  const h0 = [...tb.tHead.rows[0].cells].map(xlTxt), hc = h0.map(h => XL_HOURCOL.test(h)), heads = h0.flatMap((h, c) => hc[c] ? [h, h.replace(/\s*\(h\)$/, '') + ' note'] : [h]);      /* an hours, days or tasks column holds numbers only; what sits beside a number goes in a note column that is dropped when empty */
+  const rows = [...tb.tBodies[0].rows].filter(r => !xlOff(r) && ![...r.cells].some(c => c.colSpan > 1) && r.cells.length === h0.length).map(r => ({ v: [...r.cells].flatMap((c, i) => { if (!hc[i]) return [xlTxt(c)]; const [a, n] = xlParts(c); return [a, n]; }), tot: r.classList.contains('tot') }));
   return { heads, rows, lead: lead || [] };
+}
+const XL_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], XL_WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function xlDateSerial(s) {      /* "Thu 17 Dec", "9 Nov" or "Tue 27 Oct 2025" to an Excel date number; with a weekday the year is the one that fits it, with none it is this year (or last year for a date more than 60 days ahead) */
+  const m = /^(?:(Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?$/.exec(String(s).trim()); if (!m) return null;
+  const mo = XL_MON.indexOf(m[3]), d = +m[2], now = Date.now(), Y = new Date(now).getUTCFullYear();
+  for (const y of m[4] ? [+m[4]] : [Y, Y - 1, Y + 1, Y - 2]) { const ms = Date.UTC(y, mo, d), dt = new Date(ms); if (dt.getUTCMonth() !== mo || dt.getUTCDate() !== d) continue; if (m[1] && XL_WD[dt.getUTCDay()] !== m[1]) continue; if (!m[4] && !m[1] && ms - now > 60 * 864e5) continue; return Math.round(ms / 864e5) + 25569; }
+  return null;
 }
 /* tables become one sheet: columns with no heading or no text (the Open button, bars) are left out, a dash is an empty cell, numbers are numbers */
 function xlMerge(tabs, extra) {
   if (!tabs.length) return null; const heads = tabs[0].heads, keep = heads.map((h, c) => h && !/^open$/i.test(h) && tabs.some(t => t.rows.some(r => r.v[c] !== ''))); const out = [], totRows = [];
   tabs.forEach(t => t.rows.forEach(r => { const row = t.lead.concat(r.v.filter((x, c) => keep[c]).map(x => /^[–—-]$/.test(x) ? null : x === '' ? null : x)); if (r.tot) totRows.push(out.length); out.push(row); }));
   const hs = (extra || []).concat(heads.filter((h, c) => keep[c])), cols = hs.length;
-  for (let c = 0; c < cols; c++) { const v = out.map(r => r[c]).filter(x => x !== null && x !== undefined); if (v.length && v.every(x => typeof x === 'number' || xlNum(x) !== null)) out.forEach(r => { if (typeof r[c] === 'string') r[c] = xlNum(r[c]); }); }
+  for (let c = 0; c < cols; c++) { const v = out.map(r => r[c]).filter(x => x !== null && x !== undefined); if (v.length && v.every(x => typeof x === 'number' || xlNum(x) !== null)) out.forEach(r => { if (typeof r[c] === 'string') r[c] = xlNum(r[c]); }); else if (v.length && v.every(x => typeof x === 'string' && xlDateSerial(x) !== null)) out.forEach(r => { if (typeof r[c] === 'string') r[c] = { d: xlDateSerial(r[c]) }; }); }      /* a column of days such as Thu 17 Dec becomes real Excel dates, so it sorts and filters by date */
   return { heads: hs, rows: out, totRows };
 }
 function xlFilters(sec) {
@@ -4943,7 +4968,7 @@ const XL_PAGES = {
   pts: { name: 'Story points', get: () => xlCov('pts', 'Story points') },
   tlog: { name: 'Time logging', get: () => xlCov('tlog', 'Time logging') },
   backlog: { name: 'Backlog', get: () => { const sec = $('#v-backlog'), tabs = [...sec.querySelectorAll('#bkres table')].map(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3,h4,.bkh')) h = h.previousElementSibling; if (!h && tb.parentElement) h = tb.parentElement.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small,.ibtn').forEach(e => e.remove()); return xlTable(tb, [c ? xlClean(c.textContent).replace(/^Moved out of\s*/i, '') : '']); }).filter(Boolean), g = xlMerge(tabs, ['Left sprint']); if (!g) return null;
-    const ix = n => g.heads.findIndex(h => h.toLowerCase().startsWith(n)), cols = [ix('tasks'), ix('remaining')].filter(c => c > 0); return Object.assign(g, { page: 'Backlog', filters: xlFilters(sec), total: cols.length ? { label: 'Total', cols } : null }); } },
+    const ix = n => g.heads.findIndex(h => h.toLowerCase().startsWith(n)), cols = [ix('tasks'), ix('remaining')].filter(c => c > 0); return Object.assign(g, { page: 'Backlog', scope: 'All sprints a story left', fname: 'Canary_Backlog_All', filters: xlFilters(sec), total: cols.length ? { label: 'Total', cols } : null }); } },
   people: { name: 'Scrum', get: () => { const sec = $('#v-people'), pnl = $('#pplpanel'); if (!pnl) return null; const stp = {}, epk = {}; (D.stories || []).forEach(s => { stp[s.key] = s; (s.tasks || []).forEach(t => { stp[t.key] = Object.assign({}, t, { parent: s }); }); }); (D.epics || []).forEach(e => { epk[e.key] = e; });
     const els = [...pnl.querySelectorAll('summary, .ptr[data-pk]')].filter(e => !xlOff(e) && !e.classList.contains('hd')), rows = [];
     els.forEach(e => { const pd = e.querySelector('.pdet'), solo = e.classList.contains('ct') && e.dataset.pk === 's', lvl = solo ? 't' : pd ? pd.dataset.pk : e.dataset.pk, kk = e.querySelector('.kk, .k'), key = kk ? kk.textContent.trim() : ''; if (!lvl || !/^[A-Z]+-\d+$/.test(key)) return;
@@ -4953,20 +4978,26 @@ const XL_PAGES = {
       let ow = o.a || ''; if (who) { const c = who.cloneNode(true); c.querySelectorAll('.av').forEach(x => x.remove()); ow = xlClean(c.textContent); }
       rows.push([lvl === 'e' ? 'Epic' : lvl === 's' ? 'User story' : 'Task', key, title, ty || null, lvl === 'e' ? null : ep.key ? ep.key + ' ' + (ep.title || '') : null, lvl === 't' ? par.key ? par.key + ' ' + (par.title || '') : null : null, ow || null, st ? xlClean(st.textContent) : null, xlNum(hh), lvl === 's' && o.sp != null ? o.sp : null]); });
     if (!rows.length) return null; const seg = sec.querySelector('.seg [aria-selected="true"]'); return { page: 'Scrum', heads: ['Level', 'Ticket', 'Title', 'Type', 'Epic', 'User story', 'Owner', 'Status', 'Hours', 'Story points'], rows, filters: [xlFilters(sec), seg ? 'View: ' + seg.textContent.trim() : ''].filter(x => x && !/^none/.test(x)).join('  ·  ') || 'none, every row is included', note: 'Rows folded shut on the page are included. Hours of an epic or user story include its tasks, so no total is shown.' }; } },
-  cap: { name: 'Capacity', get: () => { const sec = $('#v-cap'), g = xlMerge([xlTable(sec.querySelector('table.capx'))].filter(Boolean)); return g ? Object.assign(g, { page: 'Capacity', filters: xlFilters(sec) }) : null; } },
-  leave: { name: 'Leave', get: () => { const sec = $('#v-leave'), tb = sec.querySelector('#lvlist table.lvl'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const hd = sec.querySelector('#lvlist h3'), ix = n => g.heads.indexOf(n); return Object.assign(g, { page: 'Leave', title: hd ? xlClean(hd.textContent) : null, filters: $('#lvwho') && $('#lvwho').selectedIndex > 0 ? 'Show: ' + $('#lvwho').selectedOptions[0].textContent : 'none, everyone is included', total: { label: 'Total', cols: [ix('Days'), ix('Hours')].filter(c => c > 0) } }); } },
-  log: { name: 'Pull log', get: () => { const sec = $('#v-log'), tb = sec.querySelector('table.plt'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const s = $('#plsel'); return Object.assign(g, { page: 'Pull log', sprintId: s ? s.value : '', filters: 'none, every scheduled pull of the sprint is included' }); } },
+  cap: { name: 'Capacity', get: () => { const sec = $('#v-cap'), g = xlMerge([xlTable(sec.querySelector('table.capx'))].filter(Boolean)); if (!g) return null;
+    const oi = g.heads.indexOf('Estimate against capacity (h)'), un = sec.querySelector('#capunnote');      /* "9 h over capacity" and "25 h to spare" become one signed number (over is plus, under is minus) with the words kept in their own column */
+    if (oi > 0) { const words = g.rows.map(r => r[oi]); g.heads[oi] = 'Over (+) or under (−) capacity (h)'; g.rows.forEach(r => { const mm = /^([\d.]+) h (over capacity|to spare|at capacity)$/.exec(r[oi] || ''); r[oi] = mm ? (mm[2] === 'over capacity' ? 1 : mm[2] === 'to spare' ? -1 : 0) * parseFloat(mm[1]) : null; }); g.heads.push('Result'); g.rows.forEach((r, i) => r.push(words[i] || null)); }
+    return Object.assign(g, { page: 'Capacity', filters: xlFilters(sec), note: un ? xlClean(un.textContent) : '' }); } },
+  leave: { name: 'Leave', get: () => { const sec = $('#v-leave'), tb = sec.querySelector('#lvlist table.lvl'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const hd = sec.querySelector('#lvlist h3'), ix = n => g.heads.indexOf(n); const [ly, lmo] = /^\d{4}-\d{2}$/.test(lvMonth) ? lvMonth.split('-').map(Number) : [0, 0], lm = lmo ? MONTHS[lmo - 1] + ' ' + ly : '';
+    return Object.assign(g, { page: 'Leave', scope: lm || 'One month', fname: 'Canary_Leave_' + (lm ? lm.slice(0, 3) + '_' + ly : 'month'), title: hd ? xlClean(hd.textContent) : null, filters: $('#lvwho') && $('#lvwho').selectedIndex > 0 ? 'Show: ' + $('#lvwho').selectedOptions[0].textContent : 'none, everyone is included', total: { label: 'Total', cols: [ix('Days'), ix('Hours')].filter(c => c > 0) } }); } },
+  log: { name: 'Pull log', get: () => { const sec = $('#v-log'), tb = sec.querySelector('table.plt'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const s = $('#plsel'); return Object.assign(g, { page: 'Pull log', sprintId: s ? s.value : '', scope: xlSpr(s ? s.value : '') || 'One sprint', filters: 'none, every scheduled pull of the sprint is included' }); } },
   retro: { name: 'Retrospectives', get: () => { const sec = $('#v-retro'), rows = []; sec.querySelectorAll('#rtlist table.rtt').forEach(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3')) h = h.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small').forEach(e => e.remove()); const sp = c ? xlClean(c.textContent) : ''; [...tb.tBodies[0].rows].filter(r => !xlOff(r)).forEach(r => { const f = r.querySelector('.bkopen'), tg = r.querySelector('.rttag'); rows.push([sp, f ? xlClean(f.textContent) : '', tg ? xlClean(tg.textContent) : null, xlTxt(r.cells[1]) || null, xlTxt(r.cells[2]) || null, xlTxt(r.cells[3]) || null]); }); });
-    return rows.length ? { page: 'Retrospectives', heads: ['Sprint', 'File', 'Source', 'Added by', 'Added', 'Size'], rows, filters: xlFilters(sec.querySelector('#rtlist') || sec) } : null; } },
+    return rows.length ? { page: 'Retrospectives', scope: 'All sprints', fname: 'Canary_Retrospectives_All', heads: ['Sprint', 'File', 'Source', 'Added by', 'Added', 'Size'], rows, filters: xlFilters(sec.querySelector('#rtlist') || sec) } : null; } },
   map: { name: 'Map', get: () => { let M; try { M = rowsModel(); } catch (e) { return null; } const rows = []; M.out.forEach(r => { if (r.e) rows.push(['Epic', r.e.key, r.e.title, null, r.e.a || null, null, r.st.reduce((a, s) => a + (+s.sp || 0), 0) || null]); r.st.forEach(s => rows.push(['User story', s.key, s.title, r.e ? r.e.key + ' ' + r.e.title : null, s.a || null, spName(s.sprint), s.sp != null ? +s.sp : null])); });
-    return rows.length ? { page: 'Map', heads: ['Level', 'Ticket', 'Title', 'Epic', 'Owner', 'Sprint', 'Story points'], rows, filters: 'Sprints: ' + (M.win.map(w => w.name).join(', ') || 'none'), note: 'The points of an epic are the sum of its user stories, so the total counts user stories only.', total: { label: 'Total, user stories', cols: [6], rows: r => r[0] === 'User story' } } : null; } }
+    const nums = M.win.map(w => +(/\d+/.exec(w.name) || [])[0]).filter(n => n > 0).sort((a, b) => a - b), run = nums.length > 1 && nums.every((n, i) => !i || n === nums[i - 1] + 1), many = M.win.length > 1,
+      lab = !many ? (M.win[0] ? M.win[0].name : '') : run ? 'Sprints ' + nums[0] + ' to ' + nums[nums.length - 1] : nums.length === M.win.length ? 'Sprints ' + nums.join(', ') : M.win.length + ' sprints';      /* several sprints are named by their range (Sprints 20 to 27), never by one of them */
+    return rows.length ? { page: 'Map', scope: lab, fname: 'Canary_' + (lab || 'Sprint').replace(/[\s,]+/g, '_') + '_Map', heads: ['Level', 'Ticket', 'Title', 'Epic', 'Owner', 'Sprint', 'Story points'], rows, filters: 'Sprints: ' + (M.win.map(w => w.name).join(', ') || 'none'), note: 'The points of an epic are the sum of its user stories, so the total counts user stories only.', total: { label: 'Total, user stories', cols: [6], rows: r => r[0] === 'User story' } } : null; } }
 };
 const xlDate = () => istDay(Date.now());
 function xlModel(t) {
   const P = XL_PAGES[t]; if (!P) return null; let m = null; try { m = P.get(); } catch (e) { m = null; }
   if (!m || !m.rows.length) { let f = m && m.filters || ''; if (!f) { try { f = xlFilters($('#v-' + t)); } catch (e) {} } return { empty: true, reason: 'Nothing to download. ' + (f && !/^none/.test(f) ? 'No rows match the filters, so clear a filter first.' : 'This page lists no rows right now.') }; }
-  const sp = xlSpr(m.sprintId);
-  m.title = 'Canary sprint dashboard  ·  ' + (m.title || P.name); m.sprint = sp; m.asof = xlAsOf(); m.file = 'Canary_' + (sp || 'Sprint').replace(/\s+/g, '_') + '_' + P.name.replace(/\s+/g, '_') + '_' + xlDate() + '.xlsx'; m.totRows = m.totRows || []; return m;
+  const sp = m.scope != null ? m.scope : xlSpr(m.sprintId);      /* a page that is not about the selected sprint names its own scope (Backlog, one month of Leave, all Retrospectives) */
+  m.title = 'Canary sprint dashboard  ·  ' + (m.title || P.name); m.sprint = sp; m.asof = xlAsOf(); m.file = (m.fname || 'Canary_' + (sp || 'Sprint').replace(/\s+/g, '_') + '_' + P.name.replace(/\s+/g, '_')) + '_' + xlDate() + '.xlsx'; m.totRows = m.totRows || []; return m;
 }
 const XL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>';
 function xlSave(bytes, name) { const u = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), a = document.createElement('a'); a.href = u; a.download = name; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
@@ -4981,14 +5012,15 @@ const XL_AT = { docs: '.cvbar', pts: '.cvbar', tlog: '.cvbar', backlog: '.bkbar'
 function xlMount() {
   const sec = $('#v-' + tab); if (!sec || sec.hidden || !XL_PAGES[tab]) return;
   let host = XL_AT[tab] && sec.querySelector(XL_AT[tab]), bar = sec.querySelector(':scope > .xlbar');
-  if (!host) { const h = sec.querySelector('h2.pgtitle'); if (!h) return; if (!bar) { bar = document.createElement('div'); bar.className = 'xlbar'; h.after(bar); } host = bar; } else if (bar) bar.remove();
+  if (!host) { const h = sec.querySelector('h2.pgtitle'); if (!h) return; if (!bar) { bar = document.createElement('div'); bar.className = 'xlbar'; h.after(bar); } host = bar; sec.classList.add('xlhead'); } else { if (bar) bar.remove(); sec.classList.remove('xlhead'); }
   let b = document.querySelector('.xlbtn'); if (b && (b.parentElement !== host || b.closest('section') !== sec)) { b.remove(); b = null; }
-  if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'ctl cvfbtn xlbtn'; b.innerHTML = XL_ICON + '<span>Download Excel</span>'; host.append(b); }
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'ctl cvfbtn xlbtn'; b.innerHTML = XL_ICON + '<span>Download Excel</span>'; b.setAttribute('aria-label', 'Download Excel'); host.append(b); }
+  if (bar && host === bar) { const h = sec.querySelector('h2.pgtitle'); if (h) bar.style.top = h.offsetTop + 'px'; }      /* 28 Dec 2026: the button sits in the title row at the right edge, so no empty band is left under the title */
   const m = xlModel(tab), off = !m || m.empty; b.setAttribute('aria-disabled', off ? 'true' : 'false'); b.title = off ? (m ? m.reason : 'Nothing to download.') : 'Download these ' + m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' as an Excel file';
   b.dataset.xl = tab;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.xlbtn'); if (b) { e.preventDefault(); xlGo(b); } });
-{ let xlT = 0; const xlSoon = () => { clearTimeout(xlT); xlT = setTimeout(() => { try { xlMount(); } catch (e) {} }, 90); }; const mo = new MutationObserver(xlSoon); document.querySelectorAll('section[id^="v-"]').forEach(s => mo.observe(s, { childList: true, subtree: true })); window.addEventListener('hashchange', xlSoon); window.xlMount = xlMount; xlSoon(); }
+{ let xlT = 0; const xlSoon = () => { clearTimeout(xlT); xlT = setTimeout(() => { try { xlMount(); } catch (e) {} }, 90); }; const mo = new MutationObserver(xlSoon); document.querySelectorAll('section[id^="v-"]').forEach(s => mo.observe(s, { childList: true, subtree: true })); window.addEventListener('hashchange', xlSoon); window.addEventListener('resize', xlSoon); window.xlMount = xlMount; xlSoon(); }
 /* ---------- refresh ---------- */
 const rfb = $('#rfbtn');
 const ago = ms => { const m = Math.round(ms / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
@@ -5165,7 +5197,7 @@ function renderCov(t) {
   ['docs', 'pts', 'tlog'].forEach(x => { if (x !== t) $('#v-' + x).innerHTML = ''; });      // one coverage page in the document at a time, so its ids are unique
   const box = $('#v-' + t), cfg = CV_CFG[t];
   if (covSt.lastT !== t) { covSt.pop = false; covSt.lastT = t; }      // the Filter closes when the page changes
-  const head = `<div class="cvhead"><h2 class="pgtitle">${cfg.title}</h2></div><p class="cvsub">${cfg.sub}</p>`;
+  const head = `<div class="cvhead"><h2 class="pgtitle">${cfg.title}</h2></div>`;
   if (!COV) { box.innerHTML = head + '<div class="empty">This page is not in the data yet. Press Refresh to read it from Jira.</div>'; return; }
   const R = covRows(t); if (!R) { box.innerHTML = head + `<div class="empty">No user stories are recorded for ${esc(spName(selOne))}.</div>`; return; }
   const owners = [...new Set(R.all.stories.concat(R.all.epics).map(r => r.a || 'Unassigned'))].filter(a => isMember(a) || a === 'Unassigned').sort();      /* India team only in the picker */ if (covSt.who !== 'Everyone' && !owners.includes(covSt.who)) covSt.who = 'Everyone';
@@ -5297,8 +5329,8 @@ async function startRefresh() {
     const st = joined ? 'Another refresh is already running. Waiting for it to finish.' : s > EXP ? 'Still reading Jira. This can take a little longer.' : ''; if (ps.textContent !== st) ps.textContent = st; };
   placeStack(); prog.hidden = false; paint(); sb.start(); tick = setInterval(paint, 250);
   let info = {}, since = 0;
-  try { const r = await fetch(REFRESH_CALL, { method: 'POST' }); info = await r.json().catch(() => ({})); if (info.state === 'limit') { end(); return notify(info.reason === 'month' ? { kind: 'error', title: 'Monthly refresh limit reached', text: info.used + ' pulls ran in the last 30 days. Each pull writes 2 or 3 files to the free Vercel data store, which allows 2,000 writes a month, so the button stops at ' + info.limit + '.', meta: 'The scheduled pulls at 10:50 AM and 6:50 PM IST still run.', ms: 15000 } : limitToast(info.used, usage().resetAt)); } if (!r.ok) throw new Error('The refresh service answered ' + r.status); }
-  catch (e) { end(); return notify({ kind: 'error', title: 'Could not start the refresh', text: String(e.message || e) + '. Try again in a minute.', meta: 'Still showing data from ' + was }); }
+  try { const r = await fetch(REFRESH_CALL, { method: 'POST' }); info = await r.json().catch(() => ({})); if (info.state === 'limit') { end(); return notify(info.reason === 'month' ? { kind: 'error', title: 'Monthly refresh limit reached', text: info.used + ' pulls ran in the last 30 days. Each pull writes 2 or 3 files to the free Vercel data store, which allows 2,000 writes a month, so the button stops at ' + info.limit + '.', meta: 'The scheduled pulls at 10:50 AM and 6:50 PM IST still run.', ms: 15000 } : limitToast(info.used, usage().resetAt)); } if (!r.ok) { const er = new Error('The refresh service answered ' + r.status); er.status = r.status; throw er; } }
+  catch (e) { end(); return notify({ kind: 'error', title: e.status === 403 ? 'The refresh was refused' : 'Could not start the refresh', text: e.status === 403 ? 'The refresh service does not accept requests from this address, so trying again will not help. Open the dashboard from its usual team link, or ask Chetan.' : String(e.message || e) + '. Try again in a minute.', meta: 'Still showing data from ' + was }); }
   since = Number(info.since) || 0;      // server time of the click: only a pull that started after it can contain what was logged before it
   joined = info.state === 'running' || info.joined === true; if (!(window.RF_TEST && window.RF_TEST.expect)) EXP = info.via === 'github' ? 45 : 30; paint();      /* 25 Dec 2026: the Vercel pull answers when it is done (about 15 s); a GitHub fallback takes about 35 s */
   let first = info.state === 'done';      /* the pull already finished: check at once, no first wait */
@@ -5482,7 +5514,7 @@ function guidePlace(st, again) {
     else bottom = Math.max(top + 24, Math.min(bottom, cardTop - 12));
   }
   h.style.cssText = `left:${left}px;top:${top}px;width:${right - left}px;height:${Math.max(24, bottom - top)}px`;
-  if (!again) { clearTimeout(GD.rp); const t0 = r.top; GD.rp = setTimeout(() => { const e2 = GD && !GD.menu && GUIDE[GD.list[GD.i]] === st && st.sel ? document.querySelector(phone && st.sn ? st.sn : st.sel) : null; if (e2 && Math.abs(e2.getBoundingClientRect().top - t0) > 2) guidePlace(st, true); }, 260); }      // the page settled after the first measure (phone cards fold): place the highlight again once
+  if (!again) { clearTimeout(GD.rp); const t0 = r.top, b0 = r.bottom; GD.rp = setTimeout(() => { const e2 = GD && !GD.menu && GUIDE[GD.list[GD.i]] === st && st.sel ? document.querySelector(phone && st.sn ? st.sn : st.sel) : null; if (e2 && (Math.abs(e2.getBoundingClientRect().top - t0) > 2 || Math.abs(e2.getBoundingClientRect().bottom - b0) > 2)) guidePlace(st, true); }, 260); }      // the page settled after the first measure (phone cards fold): place the highlight again once
   if (!phone) {   // dock the card where it does not cover the highlighted part
     const ph = p.offsetHeight, pw = p.offsetWidth, below = innerHeight - bottom - 18, spot = { l: left, r: right, t: top, b: bottom };
     const overlaps = (t) => !(t + ph < spot.t || t > spot.b);
@@ -5493,6 +5525,14 @@ function guidePlace(st, again) {
     else { p.style.top = Math.max(12, innerHeight - ph - 24) + 'px'; if (overlaps(innerHeight - ph - 24) && spot.t > 40) p.style.top = '12px';
       /* QA3-07: a target as tall as the page (Map, Backlog stories, Capacity) leaves no room above or below, so the highlight stops short of the card on the left and the card never covers what it points at */
       const cl = innerWidth - 24 - pw, cT = parseFloat(p.style.top) || 0; if (right > cl - 12 && left < cl - 12 - 280 && !(cT + ph < top || cT > bottom)) h.style.width = (cl - 14 - left) + 'px'; }
+  }
+  if (!phone) {      /* 28 Dec 2026: last check on the laptop. Whatever the layout did, the card never sits on the highlight: it goes below it, else above it, else the highlight is narrowed to stop beside the card */
+    const hb = h.getBoundingClientRect(), pb = p.getBoundingClientRect();
+    if (hb.width && pb.left < hb.right && pb.right > hb.left && pb.top < hb.bottom && pb.bottom > hb.top) {
+      if (hb.bottom + 14 + pb.height <= innerHeight - 8) p.style.top = (hb.bottom + 14) + 'px';
+      else if (hb.top - 14 - pb.height >= 8) p.style.top = (hb.top - 14 - pb.height) + 'px';
+      else { const nw = pb.left - 14 - hb.left; if (nw >= 240) h.style.width = nw + 'px'; }
+    }
   }
   $('#gdp [data-gd=next]').focus({ preventScroll: true });
 }

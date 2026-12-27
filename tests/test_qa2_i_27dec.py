@@ -113,7 +113,7 @@ def test_sprint_strip_has_a_legend_and_future_days_are_not_blue(page):
     open_tab(page, "bd", "overall")
     if not page.locator(".strip").count(): pytest.skip("no sprint strip")
     assert page.locator(".stripkey").count() == 1
-    assert "Sprint Planning, no capacity" in page.locator(".stripkey").inner_text()
+    assert "Planning" in page.locator(".stripkey").inner_text()
     assert ".sdc.cap{background:var(--bg);border-color:var(--line)}" in SRC
 
 

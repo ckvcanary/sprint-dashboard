@@ -26,7 +26,7 @@ def test_chart_and_table_panels_have_equal_height(ctx_factory, mock):
 
 def test_table_totals(page):
     open_cap(page); rows = {r.locator("td").nth(0).inner_text(): r.locator("td").all_inner_texts() for r in page.locator("#v-cap table.capx tbody tr").all()}
-    assert rows["Nikita"][1] == "18" and rows["Sumit"][1] == "16" and rows["Team"][1] == "50" and rows["Team"][2] == "0" and rows["Team"][3] == "384"
+    assert rows["Nikita"][1] == "18" and rows["Sumit"][1] == "16" and rows["Team"][1] == "50" and rows["Team"][2] == "–" and rows["Team"][3] == "384"
     assert [x.upper().rstrip("I").strip() for x in page.locator("#v-cap thead th").all_inner_texts()] == ["NAME", "ORIGINAL ESTIMATE (H)", "LEAVE (H)", "CAPACITY (H)", "ESTIMATE AGAINST CAPACITY (H)"]      # plain words (PH-25, 24 Dec 2026)
 
 
@@ -36,8 +36,8 @@ def test_leave_lowers_capacity_and_the_over_under_uses_it(ctx_factory, mock):
     pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card"); open_cap(pg)
     rows = {r.locator("td").nth(0).inner_text(): r.locator("td").all_inner_texts() for r in pg.locator("#v-cap table.capx tbody tr").all()}
     assert rows["Sumit"][2] == "9" and rows["Sumit"][3] == "55" and rows["Sumit"][4] == "39 h to spare", rows["Sumit"]          # 64 h minus 9 h of leave; 16 h of work against 55 h of capacity
-    assert rows["Nikita"][2] == "0" and rows["Nikita"][3] == "64", "leave on a planning day is not capacity leave"
-    assert rows["Aditi"][2] == "0" and rows["Team"][2] == "9" and rows["Team"][3] == "375"
+    assert rows["Nikita"][2] == "–" and rows["Nikita"][3] == "64", "leave on a planning day is not capacity leave"
+    assert rows["Aditi"][2] == "–" and rows["Team"][2] == "9" and rows["Team"][3] == "375"
     labels = pg.evaluate("[...document.querySelectorAll('#v-cap svg text')].map(t => t.textContent)"); assert "55" in labels and labels.count("64") >= 5
 
 

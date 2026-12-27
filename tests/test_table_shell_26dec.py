@@ -70,8 +70,9 @@ def test_a_heading_bar_is_one_surface_with_no_seam_pixel(ctx_factory, mock, sche
 
 def test_the_mouse_never_leaves_a_blue_border_on_the_filter_dropdowns(ctx_factory, mock):
     pg = rich_page(ctx_factory, mock, 1440, "light"); go(pg, "docs"); pg.click("#cvfb"); pg.wait_for_selector("#cvpop:not([hidden])")
-    sel = pg.locator("#cvpop select").first; sel.click(); pg.keyboard.press("Escape"); pg.wait_for_timeout(80)
-    st = pg.evaluate("() => { const s = document.querySelector('#cvpop select'), c = getComputedStyle(s); return { os: c.outlineStyle, ow: c.outlineWidth, bc: c.borderTopColor, mouse: document.documentElement.dataset.input }; }")
+    # 28 Dec 2026: the real <select> is hidden behind an inline list button (.lbb); the mouse opens the button, and the button must keep no blue border or ring
+    sel = pg.locator("#cvpop .lbb").first; sel.click(); pg.keyboard.press("Escape"); pg.wait_for_timeout(80)
+    st = pg.evaluate("() => { const s = document.querySelector('#cvpop .lbb'), c = getComputedStyle(s); return { os: c.outlineStyle, ow: c.outlineWidth, bc: c.borderTopColor, mouse: document.documentElement.dataset.input }; }")
     assert st["mouse"] == "mouse" and (st["os"] == "none" or st["ow"] == "0px"), st
     m = [int(v) for v in st["bc"].replace("rgb(", "").replace(")", "").replace("rgba(", "").split(",")[:3]]
     assert not (m[2] >= m[0] + 50 and m[2] >= m[1] + 20), st

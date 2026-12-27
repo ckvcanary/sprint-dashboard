@@ -49,7 +49,8 @@ def test_qa2_04_team_calendar_days_keep_room_and_never_scroll(browser, rsite, wi
 def test_qa2_05_leave_segments_are_44_px_on_a_phone(browser, rsite):
     c, pg = ropen(browser, rsite, 390, "light"); go(pg, "leave"); pg.wait_for_timeout(300)
     pg.select_option("#lvme", index=1) if pg.locator("#lvme").count() else None
-    h = pg.evaluate("() => [...document.querySelectorAll('.lvctl .seg button')].map(b => Math.round(b.getBoundingClientRect().height * 10) / 10)")
+    # 28 Dec 2026: the Leave editor is a form (name and hours lists, From and To dates, Save and Remove buttons); every visible control on a phone is at least 44 px
+    h = pg.evaluate("() => [...document.querySelectorAll('#lvedit .lbb, #lvedit input:not([hidden]), #lvedit .lvfoot .btn')].filter(b => b.offsetParent).map(b => Math.round(b.getBoundingClientRect().height * 10) / 10)")
     c.close(); assert h and min(h) >= 44, h
 
 

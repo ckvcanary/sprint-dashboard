@@ -16,7 +16,7 @@ def test_n3_03_a_separator_trails_its_item_and_only_on_one_line_strips():
 
 def test_qa2_08_the_strip_legend_has_a_visible_swatch_per_tile_kind_and_today_only_when_there_is_one():
     i = SRC.index('<div class="key stripkey"'); legend = SRC[i:SRC.index("</div>", i)]
-    for word in ("Sprint Planning, no capacity", "Past day", "Coming day"): assert word in legend
+    for word in ("Planning", "Past", "Upcoming"): assert word in legend
     assert "sd.some(d => d === ad)" in legend and "Capacity day</span>" not in legend
     assert ".stripkey .sk{border-color:var(--lineStrong)" in SRC
 

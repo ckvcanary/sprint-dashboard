@@ -57,9 +57,11 @@ def body(rows):
 def test_every_page_exports_a_valid_workbook_of_the_rows_it_shows(ctx_factory, mock, t):
     pg = rich(ctx_factory, mock); visit(pg, t)
     name, data = download(pg)
-    assert re.fullmatch(r"Canary_Sprint_\d+_%s_\d{4}-\d{2}-\d{2}\.xlsx" % NAME[t], name), name
+    pat = {"backlog": r"Canary_Backlog_All", "leave": r"Canary_Leave_[A-Z][a-z]{2}_\d{4}", "retro": r"Canary_Retrospectives_All", "map": r"Canary_Sprints?_\d+(_to_\d+)?_Map"}.get(t, r"Canary_Sprint_\d+_%s" % NAME[t])      # 28 Dec 2026: a page that is not about the selected sprint names its own scope
+    assert re.fullmatch(pat + r"_\d{4}-\d{2}-\d{2}\.xlsx", name), name
     rows, sh, z = read_xlsx(data); heads, rest = body(rows)
-    assert rows[1][0].startswith("Canary sprint dashboard") and "Sprint" in (rows[2][0] or "") and rows[3][0].startswith("Filters: ")
+    assert rows[1][0].startswith("Canary sprint dashboard") and rows[2][0] and rows[3][0].startswith("Filters: ")
+    if t in ("backlog", "leave", "retro"): assert "Sprint 24" not in rows[2][0], rows[2][0]
     assert sh.find("m:sheetViews/m:sheetView", NS).get("showGridLines") == "0"
     pane = sh.find("m:sheetViews/m:sheetView/m:pane", NS); assert pane.get("state") == "frozen" and pane.get("ySplit") == "5"
     af = sh.find("m:autoFilter", NS); assert af is not None and af.get("ref").startswith("A5:")
@@ -192,7 +194,7 @@ def test_button_sits_at_the_right_end_with_the_height_of_its_neighbours(ctx_fact
         visit(pg, t)
         r = pg.evaluate("""() => { const b = document.querySelector('.xlbtn'), h = b.parentElement, bb = b.getBoundingClientRect(), hr = h.getBoundingClientRect(), vp = innerWidth, cs = getComputedStyle(b);
           const nb = [...h.querySelectorAll('.ctl, .btn')].filter(x => x !== b && x.getBoundingClientRect().height > 0 && !x.closest('[hidden]')).map(x => Math.round(x.getBoundingClientRect().height));
-          return { h: Math.round(bb.height), right: Math.round(bb.right), hostRight: Math.round(hr.right), nb, vp, label: b.innerText.trim(), svg: !!b.querySelector('svg'), over: document.documentElement.scrollWidth > vp, shown: bb.width > 0 && cs.visibility !== 'hidden' }; }""")
+          return { h: Math.round(bb.height), right: Math.round(bb.right), hostRight: Math.round(hr.right), nb, vp, label: (b.innerText.trim() || b.getAttribute('aria-label') || ''), svg: !!b.querySelector('svg'), over: document.documentElement.scrollWidth > vp, shown: bb.width > 0 && cs.visibility !== 'hidden' }; }""")
         if r["label"] != "Download Excel" or not r["svg"] or not r["shown"] or r["over"]: bad.append((t, "look", r))
         if width > 720 and r["h"] != 40: bad.append((t, "height", r))
         if width <= 720 and r["h"] < 44: bad.append((t, "tap", r))

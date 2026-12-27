@@ -392,7 +392,7 @@ def test_everyone_and_the_capacity_page_have_the_same_kind_of_summary(bd):
     assert panels(bd).first.locator(".mans").inner_text().replace("\n", " ").startswith("NO 1 person is short of time (Nikita): 8.9 h too much work in total.")
     cap_page(bd, LEAVE, ["Sumit"]); p = panels(bd).first
     assert p.locator(".mans").inner_text().replace("\n", " ") == "YES Sumit has 40 h of work for 60 h of time: room for 20 h more."
-    assert [t.split("\n")[0] for t in p.locator(".mtl").all_inner_texts()] == ["WORK PLANNED", "LEAVE", "TIME AVAILABLE", "OVER OR UNDER"]
+    assert [t.split("\n")[0] for t in p.locator(".mtl").all_inner_texts()] == ["WORK PLANNED", "LEAVE", "TIME AVAILABLE", "TIME TO SPARE"]
     cap_page(bd, LEAVE, []); row(bd, "Sumit", "table.capx").locator("td.lvc .lvlk").click(); assert panels(bd).first.locator("details.mwork").get_attribute("open") is not None, "the Leave number opens the working at the leave block"
 
 
