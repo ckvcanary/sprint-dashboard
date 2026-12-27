@@ -18,7 +18,7 @@ def test_funnel_numbers_legend_and_hover(ctx_factory, mock, width, scheme):
     c, st, cl = (int(items[i]["v"]) for i in range(3)); assert c >= st >= cl >= 0
     assert pg.locator("#sfun .fnli").count() == 3 and pg.locator("#sfun .fdisc").count() == 3
     for i, it in enumerate(items):
-        txt = pg.inner_text(f'#sfun .fnli[data-fi="{i}"]'); assert it["t"] in txt and str(it["v"]) in txt and it["s"][:12] in txt, txt      # always visible, no hover needed
+        txt = pg.inner_text(f'#sfun .fnli[data-fi="{i}"]'); assert it["t"] in txt and str(it["v"]) in txt and it["p"] in txt, txt      # always visible, no hover needed
     w = pg.evaluate("[...document.querySelectorAll('#sfun .fdisc .fs')].reverse().map(e => e.getBoundingClientRect().width)")
     assert w[0] >= w[1] >= w[2], w
     for i in range(3):

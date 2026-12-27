@@ -14,18 +14,17 @@ def open_tab(page, tab, view=None):
 
 
 # ---- QA2-06 the funnel is flat, calm and never touches
-def test_funnel_discs_are_flat_ellipses_with_no_gradient_or_bevel():
+def test_funnel_discs_are_back_with_a_side_a_shade_and_a_top():
     i = SRC.index("function funnelPanel"); j = SRC.index("function funnelShow")
     body = SRC[i:j]
-    assert "linearGradient" not in body and "fshade" not in body and 'class="ft"' not in body, "no gradient and no second (top) ellipse"
-    assert body.count("<ellipse") == 1, "one plain ellipse per disc"
-    assert "GAP = 16" in body, "a fixed clear gap between two discs"
+    assert 'class="fs"' in body and 'class="fsh"' in body and 'class="ft"' in body, "each disc has a side, a soft shade and a lighter top (27 Dec: the owner wanted the discs back)"
+    assert "GAP = 14" in body and "ryOf" in body, "a fixed clear gap measured from the lowest point of the disc above"
 
 
 def test_funnel_discs_never_touch_and_use_the_task_colour(page):
     open_tab(page, "bd", "overall")
     if not page.locator("#sfun").count(): pytest.skip("the fixture sprint has no committed tasks, so no funnel")
-    boxes = page.evaluate("[...document.querySelectorAll('#sfun .fdisc .fs')].map(e => { const b = e.getBoundingClientRect(); return [b.top, b.bottom]; })")
+    boxes = page.evaluate("[...document.querySelectorAll('#sfun .fdisc')].map(e => { const b = e.getBoundingClientRect(); return [b.top, b.bottom]; })")
     assert len(boxes) == 3
     boxes.sort()
     for a, b in zip(boxes, boxes[1:]): assert b[0] - a[1] >= 10, f"discs touch: {boxes}"
@@ -44,12 +43,12 @@ def test_time_logged_uses_one_colour_everywhere():
 # ---- QA2-09 Backlog statement strip
 def test_backlog_statement_uses_the_refresh_card_date_and_has_separators():
     assert "Updated ${esc(tfmt(ms))}" in SRC
-    assert re.search(r"\.bchk \.bch>span:not\(:last-child\)::after\{content:\"·\"", SRC)      # QA3-M N3-03: the separator trails its item, so it never starts a wrapped line
+    assert 'class="bchk"' not in SRC and 'class="bkfacts" id="bchk"' in SRC      # 27 Dec 2026: the strip is gone; its facts are a quiet note inside the Filter popover, one sentence per line, so no separators are needed
 
 
 def test_backlog_updated_text_matches_the_refresh_card_format(page):
     open_tab(page, "backlog")
-    t = page.locator("#bchk").inner_text() if page.locator("#bchk").count() else ""
+    t = page.locator("#bchk").text_content() if page.locator("#bchk").count() else ""
     if "Updated" in t: assert re.search(r"Updated \d{1,2} [A-Z][a-z]{2}, \d{1,2}:\d{2} (AM|PM) IST", t), t
 
 

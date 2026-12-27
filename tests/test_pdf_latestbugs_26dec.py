@@ -41,7 +41,7 @@ def test_08_09_10_board_check_strip_gone_and_capture_rule_is_defined(pg):   # p3
 
 def test_13_reason_tag_and_add_a_reason(pg):             # p4
     go(pg, "backlog"); pg.click("#v-backlog tbody tr >> nth=0"); t = pg.evaluate("document.querySelector('#v-backlog').innerText")
-    assert "Reason not recorded" in t and "Add a reason" in t and (ROOT / "api" / "backlog-note.js").exists()
+    assert "No reason recorded yet" in t and "Add a reason" in t and (ROOT / "api" / "backlog-note.js").exists()
 
 def test_14_capacity_working_prints_each_label_once(pg):  # p5
     go(pg, "cap"); pg.click("#v-cap tbody tr >> nth=0"); pg.evaluate("document.querySelectorAll('#v-cap details').forEach(d=>d.open=true)")

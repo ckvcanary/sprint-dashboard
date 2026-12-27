@@ -11,8 +11,7 @@ PDF = (ROOT / "scripts" / "retro_pdf.py").read_text()
 
 
 def test_n3_03_a_separator_trails_its_item_and_only_on_one_line_strips():
-    assert '.bchk .bch>span:not(:last-child)::after{content:"·"' in SRC and "min-width:1280px" in SRC[SRC.index('.bchk .bch>span:not(:last-child)::after') - 40:SRC.index('.bchk .bch>span:not(:last-child)::after')]
-    assert ".bchk .bch>span+span::before" not in SRC
+    assert 'class="bchk"' not in SRC and ".bchk .bch>span+span::before" not in SRC      # 27 Dec 2026: no statement strip, so no separator to start a wrapped line (the facts are one sentence per line in the Filter popover)
 
 
 def test_qa2_08_the_strip_legend_has_a_visible_swatch_per_tile_kind_and_today_only_when_there_is_one():
@@ -39,7 +38,7 @@ def test_n3_02_the_phone_refresh_card_keeps_its_label():
 
 
 def test_qa2_20_the_how_it_works_hero_uses_the_app_palette_and_says_the_title_once():
-    css = SRC[SRC.index(".cxpaper{--cx-ink"):SRC.index(".cxhero{position")]
+    css = SRC[SRC.index(".cxpaper{--cx-ink"):SRC.index(".cxhero{--rg-a")]
     assert "#faf8f3" not in css and "#a85a00" not in css and "rgba(240,176,60" not in css and "#ffd27a" not in css
     assert "--cx-em:var(--blue)" in css and "--cx-paper:var(--soft)" in css
     assert '<span class="cxtag">' not in SRC

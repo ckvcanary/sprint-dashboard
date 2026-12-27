@@ -120,7 +120,7 @@ def test_22_to_25_documents_points_timelog_pages_have_filter_and_person(pgd, t, 
 
 def test_23_docs_distinguishes_four_states_including_not_required(pgd):
     tab(pgd, "docs"); t = pgd.evaluate("document.querySelector('#v-docs').innerText")
-    for w in ("OWN DOCUMENT", "NOT REQUIRED", "NO DOCUMENT", "EPIC'S DOCUMENT"): assert w in t.upper(), w
+    for w in ("STORY HAS A DOCUMENT", "NOT REQUIRED", "NO DOCUMENT", "EPIC HAS A DOCUMENT"): assert w in t.upper(), w
 
 
 def test_26_story_without_subtasks_gets_points_from_its_own_hours(pgd):

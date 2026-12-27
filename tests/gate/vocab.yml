@@ -12,3 +12,5 @@ terms:
   - {prefer: "Open",              banned: ['\bOpen up\b', '\bOpen out\b'], note: "plain verbs"}
   - {prefer: "tap on a phone",    banned: ['(?i)\b(click|hover)\b(?!.*\btap\b)'], phone_only: true, note: "a phone has no click or hover: say tap (or 'click or tap')"}
   - {prefer: "Started by / Ran on", banned: ['(?i)\btriggered by\b', '(?i)\bran on github\b(?! Actions)', 'cron-job\.org · ran'], note: "Pull log: who started a pull (timer or button) and where it ran (Vercel or GitHub Actions) are two separate facts (26 Dec 2026)"}
+  - {prefer: "Story has a document", banned: ['\bOwn document\b', "\\bEpic's document\\b", '\bEpic.s document\b'], note: "Technical documents: the user story holds the document (Chetan, 27 Dec 2026); an epic row, or a story covered by its epic, says Epic has a document"}
+  - {prefer: "Add asks the name in a dialog", banned: ['(?i)name is used when you generate'], note: "Retrospectives: generating asks no name (27 Dec 2026)"}

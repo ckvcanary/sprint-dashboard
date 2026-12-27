@@ -155,7 +155,7 @@ def test_f05_missing_burndown_is_named(ctx_factory, mock):
 # F04 and D27: every backlog row says why it is here
 def test_f04_every_backlog_row_has_a_reason(page):
     page.click('[data-tab="backlog"]'); page.wait_for_selector("#v-backlog .bkrow")
-    t = page.inner_text("#v-backlog .bkt2"); assert "Moved out on" in t and "Not finished in Sprint" not in t and "Reason not recorded" in t      # the group heading names the sprint; the row says only the date
+    t = page.inner_text("#v-backlog .bkt2"); assert "Moved out on" in t and "Not finished in Sprint" not in t and "Reason not recorded" not in t      # the group heading names the sprint; the row says only the date
     assert "Care Advantage" not in (ROOT / "data" / "backlog_notes.json").read_text()
     assert not page.locator("#datawarn").is_visible()      # no empty warning strip when the data is fine
 
@@ -176,7 +176,7 @@ def test_d01_backlog_header_info_inside_its_cell(ctx_factory, mock, w):
 # PH-08 and PH-06: a phone Backlog card shows Where now, and the list starts on the first screen
 def test_ph08_backlog_card_shows_where_now(ctx_factory, mock):
     pg = ctx_factory(width=390, height=844, touch=True); pg.goto(mock.url + "/index.html#/backlog"); pg.wait_for_selector("#v-backlog .bkrow")
-    r = pg.evaluate("(() => { const row = document.querySelector('#v-backlog .bkrow'), w = row.querySelector('td[data-l=\"Where now\"]'); return [getComputedStyle(w).display !== 'none', row.getBoundingClientRect().top < innerHeight, !!document.querySelector('#v-backlog [data-bkf]')]; })()")
+    r = pg.evaluate("(() => { const row = document.querySelector('#v-backlog .bkrow'), w = row.querySelector('td[data-l=\"Where now\"]'); return [getComputedStyle(w).display !== 'none', row.getBoundingClientRect().top < innerHeight, !!document.querySelector('#bkfb')]; })()")
     assert r == [True, True, True], r
 
 
@@ -291,8 +291,8 @@ def test_d07_how_info_next_to_label(page):
 # D24, PH-26, F17, F18: Retrospectives ask the name once, say why a button is off, list started sprints only
 def test_d24_retro_name_once_and_reasons(page):
     page.evaluate("goTab('retro')"); page.wait_for_selector("#rtgen")
-    assert page.locator("#rtby").count() == 1 and page.locator("#rtgby").count() == 0
-    assert "Choose your name above" in page.inner_text("#v-retro") and "not switched on yet" not in page.inner_text("#rtlist")
+    assert page.locator("#rtby").count() == 0 and page.locator("#rtgby").count() == 0
+    assert "Your name" not in page.inner_text("#v-retro") and "not switched on yet" not in page.inner_text("#rtlist")
     assert all(page.evaluate("rtSprints()")[i] != "S25" for i in range(len(page.evaluate("rtSprints()"))))
 
 
@@ -315,7 +315,7 @@ def test_phone_polish(ctx_factory, mock):
     assert pg.evaluate("(() => { const e = document.createElement('ol'); e.className = 'rtgsteps'; document.body.appendChild(e); const g = getComputedStyle(e).gridTemplateColumns; e.remove(); return g.trim().split(/\\s+/).length; })()") == 1
     pg.evaluate("goTab('how')"); assert pg.locator("#hxm").count() == 1
     pg.evaluate("goTab('people')"); assert pg.locator(".pfold button").first.inner_text() == "Expand all"
-    assert "Have an estimate, no hours logged" in pg.evaluate("covTiles.toString()")
+    ct = pg.evaluate("covTiles.toString()"); assert "Stories with no time logged" in ct and "Epics with no time logged" in ct      # 27 Dec 2026: the tiles name what they count
     pg.evaluate("startGuide(); guideStart(['nav'], false)"); pg.wait_for_function("/^Step 1 of/i.test(document.querySelector('#gdp .gdn').textContent)")
 
 
@@ -329,7 +329,7 @@ def test_ph20_day_panel_table_once(ctx_factory, mock):
 # 25 Dec 2026: a Refresh button pull read by the Vercel function is proven by its pull id; only GitHub runs get the run link
 def test_vercel_pull_rows_are_proven_without_a_run_link(page):
     v = {"ok": True, "ev": "vercel", "src": "button-vercel", "pull": "vp" + "a1" * 9, "req": "r1", "at": "2026-11-13T05:16:00Z", "trigger": "schedule"}
-    assert page.evaluate("r => [proven(r), ghRun(r), SRCN['button-vercel']]", v) == [True, False, "Refresh button (Vercel)"]
+    assert page.evaluate("r => [proven(r), ghRun(r), SRCN['button-vercel']]", v) == [True, False, "Refresh button"]      # 26 Dec 2026: who started it is the Refresh button; where it ran (Vercel) is its own column
     assert page.evaluate("r => proven(r)", dict(v, pull="vp123")) is False
     assert "Reads Jira in a Vercel function (about 8 to 12 s)" in page.evaluate("JSON.stringify(TT.relay)") and "(1 s) + (6 s) + (1 s) = 8 s" in page.evaluate("JSON.stringify(TT.dquick)")
 

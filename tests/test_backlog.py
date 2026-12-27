@@ -26,7 +26,7 @@ def open_backlog(ctx_factory, mock, width=1440, data=DATA):
     pg.route("**/data/backlog.json*", lambda r: r.fulfill(body=json.dumps(data), content_type="application/json"))
     pg.route("**/data/backlog_notes.json*", lambda r: r.fulfill(body=json.dumps(NOTES), content_type="application/json"))
     pg.reload(); pg.wait_for_selector('[data-tab="backlog"]'); pg.evaluate("tab = 'backlog'; show()"); pg.wait_for_selector("#bksp", state="attached")
-    if pg.locator("#v-backlog [data-bkf]").count(): pg.click("#v-backlog [data-bkf]"); pg.wait_for_selector("#bksp")      # on a phone the filters sit behind the Filters button (PH-06, 24 Dec 2026)
+    # the filters sit behind the Filter button on every screen (27 Dec 2026): tests that choose one go through pg.select_option, which opens it as a person does
     return pg
 
 

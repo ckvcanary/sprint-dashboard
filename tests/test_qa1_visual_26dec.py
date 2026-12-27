@@ -119,10 +119,9 @@ def test_phone_tiles_in_one_row_share_one_value_baseline(site):
     assert not bad, bad
 
 
-def test_helper_text_beside_a_select_shares_its_centre(site):
-    pg = site(1440); go(pg, "retro")
-    d = pg.evaluate("""() => { const s = document.querySelector('#rtby'); const n = [...s.parentElement.parentElement.querySelectorAll('*')].find(e => /name is used/i.test(e.textContent) && !e.children.length); if (!n) return 99; const a = s.getBoundingClientRect(), b = n.getBoundingClientRect(); return Math.abs((a.top + a.height / 2) - (b.top + b.height / 2)); }""")
-    assert d <= 2, d
+def test_retro_page_has_no_name_field_or_helper_sentence(site):
+    pg = site(1440); go(pg, "retro")      # 27 Dec 2026: the name is asked in a dialog when Add is pressed, so no select carries a helper line beside it
+    t = pg.inner_text("#v-retro"); assert pg.locator("#rtby").count() == 0 and "name is used" not in t.lower() and "Built from the latest Jira pull" not in t
 
 
 def test_hover_card_table_has_right_padding(site):
@@ -167,11 +166,11 @@ def test_map_cards_have_strong_ink_and_no_unused_task_legend(site, scheme):
 
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
-def test_funnel_discs_are_flat_solid_levels_with_solid_legend_swatches(site, scheme):
-    """QA1-11: no gradient or glossy shading on the discs; one solid fill per level; legend swatches use the same fill as their disc; each disc edge is at least 3:1 on the card."""
+def test_funnel_discs_have_one_solid_fill_per_level_with_solid_legend_swatches(site, scheme):
+    """QA1-11 (27 Dec: the owner wanted the 3D discs back): the disc body fill is one solid colour per level (the soft shade is a separate overlay);  legend swatches use the same fill as their disc; each disc edge is at least 3:1 on the card."""
     pg = site(1440, scheme); go(pg, "bd", "overall")
     r = pg.evaluate("""() => { const o = { grad: 0, fills: [], sw: [], edge: [] }; const card = getComputedStyle(document.querySelector('#sfun')).backgroundColor;
-      document.querySelectorAll('#sfun .fdisc').forEach(d => { const fs = getComputedStyle(d.querySelector('.fs')), fsh = d.querySelector('.fsh'); if (fsh && getComputedStyle(fsh).display !== 'none') o.grad++; if (/gradient/.test(fs.fill)) o.grad++; o.fills.push(fs.fill); o.edge.push(fs.stroke); });
+      document.querySelectorAll('#sfun .fdisc').forEach(d => { const fs = getComputedStyle(d.querySelector('.fs')), fsh = d.querySelector('.fsh'); if (/gradient/.test(fs.fill)) o.grad++; o.fills.push(fs.fill); o.edge.push(fs.stroke); });
       document.querySelectorAll('#sfun .fnk').forEach(k => o.sw.push(getComputedStyle(k).backgroundColor)); o.card = card; return o }""")
     assert r["grad"] == 0 and len(r["fills"]) == 3 and len(set(r["fills"])) == 3, r
     parse = lambda s: [float(x) for x in s[s.index('(') + 1:s.index(')')].replace('/', ',').split(',')[:3]]
@@ -186,8 +185,7 @@ def test_team_calendar_wrapper_never_hides_its_content(site, width):
     """QA1-12: nothing is cut by the calendar frame: it scrolls (overflow auto) or fits; the gate audit finds no clipping."""
     pg = site(width); go(pg, "leave")
     assert A.run_page(pg, only=["clipped_by_ancestor"])["clipped_by_ancestor"][1] == []
-    ox = pg.evaluate("getComputedStyle(document.querySelector('.tmwrap')).overflowX")
-    assert ox in ("auto", "scroll", "visible"), ox
+    assert pg.evaluate("(() => { const g = document.querySelector('.tmgrid'); return g.scrollWidth <= g.clientWidth; })()"), "27 Dec 2026: a month grid has nothing to scroll"
 
 
 def test_filter_badge_hidden_with_no_filter(site):

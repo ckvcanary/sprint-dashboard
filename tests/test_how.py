@@ -142,7 +142,7 @@ def test_no_overflow_small_text_or_clipped_pictures(ctx_factory, mock, w, scheme
       const out = { page: document.documentElement.scrollWidth - innerWidth, wide: [], small: [], clip: [] };
       const root = document.querySelector('#v-how'), rb = root.getBoundingClientRect();
       for (const e of root.querySelectorAll('*')) {
-        const b = e.getBoundingClientRect(); if (!b.width || e.closest('svg') || e.closest('.scroll')) continue;
+        const b = e.getBoundingClientRect(); if (!b.width || e.closest('svg') || e.closest('.scroll') || e.closest('.cxring')) continue;      // the rotating light inside the ring is clipped by the ring itself
         if (b.right > rb.right + 1 || b.left < rb.left - 1) out.wide.push(e.className || e.tagName);
         const t = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
         if (t && !e.classList.contains('ibtn') && parseFloat(getComputedStyle(e).fontSize) < 11) out.small.push((e.className || e.tagName) + ':' + e.textContent.trim().slice(0, 20));
@@ -164,10 +164,13 @@ def test_the_dots_start_on_their_lines_never_in_a_corner(page):
     assert page.evaluate("[...document.querySelectorAll('#hxlines animateMotion')].every(a => parseFloat(a.getAttribute('begin')) <= 0)"), "negative begin: every dot is already on its line when the page opens"
 
 
-def test_pause_stops_the_dots_and_play_starts_them_again(page):
-    open_how(page); b = page.locator("#hxpause"); assert b.get_attribute("aria-pressed") == "false" and b.inner_text().strip() == "Pause"
-    b.click(); assert b.get_attribute("aria-pressed") == "true" and b.inner_text().strip() == "Play" and page.evaluate("document.getElementById('hxlines').animationsPaused()")
-    b.click(); assert not page.evaluate("document.getElementById('hxlines').animationsPaused()")
+def test_there_is_no_pause_button_and_the_dots_rest_off_screen_or_in_a_hidden_tab(page):
+    open_how(page); assert page.locator("#hxpause, .hxpause").count() == 0 and "Pause" not in page.inner_text("#hxm")
+    assert not page.evaluate("document.getElementById('hxlines').animationsPaused()")
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight); document.querySelector('.hw').scrollIntoView(false)"); page.evaluate("(() => { const m = document.getElementById('hxm'); window.scrollTo(0, m.getBoundingClientRect().bottom + scrollY + 900); })()"); page.wait_for_timeout(300)
+    assert page.evaluate("document.getElementById('hxlines').animationsPaused()"), "off screen: the dots rest"
+    page.evaluate("document.getElementById('hxm').scrollIntoView({block: 'center'})"); page.wait_for_timeout(300)
+    assert not page.evaluate("document.getElementById('hxlines').animationsPaused()"), "back on screen: they run again"
 
 
 def test_reduced_motion_never_moves_the_dots(browser, mock):

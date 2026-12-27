@@ -62,6 +62,8 @@ def ctx_factory(browser, mock):
         def sel_in_filter(selector, *a, **k):
             if isinstance(selector, str) and selector in ("#cvwho", "#cvf", "#cvlvl", "#cvst", "#cvform") and pg.evaluate("(() => { const p = document.getElementById('cvpop'); return !!p && p.hidden; })()"):
                 pg.evaluate("document.getElementById('cvfb').click()")
+            if isinstance(selector, str) and selector in ("#bksp", "#bkwho", "#bkwh", "#bkwhat") and pg.evaluate("(() => { const p = document.getElementById('bkpop'); return !!p && p.hidden; })()"):
+                pg.evaluate("document.getElementById('bkfb').click()")      # the Backlog Filter popover (27 Dec 2026)
             return _sel(selector, *a, **k)
         pg.select_option = sel_in_filter
         made.append(c); return pg

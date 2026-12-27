@@ -46,6 +46,10 @@ def open_retro(ctx_factory, mock, svc=None, width=1440):
     pg.evaluate("tab = 'retro'; show()"); pg.wait_for_selector("#rtup"); pg.wait_for_timeout(250); return pg, svc
 
 
+def who(pg, name):
+    pg.select_option("#rtaskn", name); pg.click("[data-rtaskok]")
+
+
 def pdf(name="Sprint25_Retro.pdf", data=PDF): return {"name": name, "mimeType": "application/pdf", "buffer": data}
 
 
@@ -55,11 +59,11 @@ def test_tab_sits_after_backlog_and_an_empty_list_says_so(ctx_factory, mock):
     assert "No retrospectives yet" in pg.locator("#rtlist").inner_text() and pg.locator("#rtgo").is_disabled()
 
 
-def test_adding_needs_a_file_and_a_name_then_everyone_sees_it(ctx_factory, mock):
+def test_adding_needs_a_file_then_asks_the_name_then_everyone_sees_it(ctx_factory, mock):
     pg, svc = open_retro(ctx_factory, mock)
-    pg.set_input_files("#rtfile", pdf()); assert pg.locator("#rtgo").is_disabled(), "no name yet"
-    pg.select_option("#rtby", "Aditi"); pg.select_option("#rtsp", "S24"); assert pg.locator("#rtgo").is_enabled()
-    pg.click("#rtgo"); pg.wait_for_function("document.querySelector('#rtlist table')"); t = pg.locator("#rtt-S24").inner_text()
+    assert pg.locator("#rtby").count() == 0 and "Your name" not in pg.inner_text("#v-retro"), "the page has no name field"; assert pg.locator("#rtgo").is_disabled(), "no file yet"; pg.set_input_files("#rtfile", pdf())
+    pg.select_option("#rtsp", "S24"); assert pg.locator("#rtgo").is_enabled()
+    pg.click("#rtgo"); who(pg, "Aditi"); pg.wait_for_function("document.querySelector('#rtlist table')"); t = pg.locator("#rtt-S24").inner_text()
     assert "Sprint25_Retro.pdf" in t and "Aditi" in t and "5 KB" in t and "IST" in t, t
     assert "Retrospective added" in pg.locator("#toasts").inner_text() and pg.locator("#rtmsg").inner_text() == "" and pg.locator("#rtgo").is_disabled(), "the file is cleared after upload"
     post = [c for c in svc.calls if c[0] == "POST"]; assert len(post) == 1 and "sprint=S24" in post[0][1] and "by=Aditi" in post[0][1] and "name=Sprint25_Retro.pdf" in post[0][1]
@@ -78,7 +82,7 @@ def test_the_list_follows_changes_made_by_someone_else(ctx_factory, mock):
 
 
 def test_bad_files_are_refused_before_anything_is_sent(ctx_factory, mock):
-    pg, svc = open_retro(ctx_factory, mock); pg.select_option("#rtby", "Aditi")
+    pg, svc = open_retro(ctx_factory, mock)
     pg.set_input_files("#rtfile", {"name": "notes.txt", "mimeType": "text/plain", "buffer": b"hello"}); assert "Only PDF files" in pg.locator("#rtmsg").inner_text() and pg.locator("#rtgo").is_disabled()
     pg.set_input_files("#rtfile", {"name": "fake.pdf", "mimeType": "application/pdf", "buffer": b"<html>not a pdf</html>"}); assert "does not look like a PDF" in pg.locator("#rtmsg").inner_text() and pg.locator("#rtgo").is_disabled()
     pg.set_input_files("#rtfile", pdf("big.pdf", b"%PDF-" + b"0" * 5_100_000)); assert "limit is 5.0 MB" in pg.locator("#rtmsg").inner_text() and pg.locator("#rtgo").is_disabled()
@@ -86,26 +90,27 @@ def test_bad_files_are_refused_before_anything_is_sent(ctx_factory, mock):
 
 
 def test_service_refusals_are_shown_in_plain_words(ctx_factory, mock):
-    pg, svc = open_retro(ctx_factory, mock); pg.select_option("#rtby", "Aditi"); pg.set_input_files("#rtfile", pdf())
-    svc.fail = "Only PDF files can be added"; pg.click("#rtgo"); pg.wait_for_function("!document.querySelector('#rtgo').textContent.includes('Adding')")
+    pg, svc = open_retro(ctx_factory, mock); pg.set_input_files("#rtfile", pdf())
+    svc.fail = "Only PDF files can be added"; pg.click("#rtgo"); who(pg, "Aditi"); pg.wait_for_function("!document.querySelector('#rtgo').textContent.includes('Adding')")
     assert "Only PDF files can be added" in pg.locator("#rtmsg").inner_text()
-    svc.fail = None; svc.status = 429; pg.click("#rtgo"); pg.wait_for_function("!document.querySelector('#rtgo').textContent.includes('Adding')")
+    svc.fail = None; svc.status = 429; pg.click("#rtgo"); who(pg, "Aditi"); pg.wait_for_function("!document.querySelector('#rtgo').textContent.includes('Adding')")
     assert "daily limit of 60 changes" in pg.locator("#rtmsg").inner_text()
 
 
 def test_delete_asks_first_and_can_be_cancelled(ctx_factory, mock):
     svc = Service([F("S24", "Sumit", "Sprint24_Retro", "2026-11-24T10:00:00.000Z"), F("S23", "Nikita", "Sprint23_Retro", "2026-11-11T10:00:00.000Z")])
-    pg, svc = open_retro(ctx_factory, mock, svc); pg.select_option("#rtby", "Chetan")
+    pg, svc = open_retro(ctx_factory, mock, svc)
     pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); assert "Delete this file?" in pg.locator("#rtt-S24").inner_text()
     pg.click("[data-rtno]"); assert "Delete this file?" not in pg.locator("#rtlist").inner_text() and len(svc.files) == 2
-    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); pg.wait_for_function("!document.querySelector('#rtt-S24')")
+    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); who(pg, "Chetan"); pg.wait_for_function("!document.querySelector('#rtt-S24')")
     assert [f["name"] for f in svc.files] == ["Sprint23_Retro"] and "Retrospective deleted" in pg.locator("#toasts").inner_text() and pg.locator("#rtmsg").inner_text() == "" and "Sprint23_Retro.pdf" in pg.locator("#rtlist").inner_text()
     d = [c for c in svc.calls if c[0] == "DELETE"]; assert len(d) == 1 and "by=Chetan" in d[0][1]
 
 
-def test_delete_needs_your_name(ctx_factory, mock):
+def test_delete_asks_the_name_and_cancel_deletes_nothing(ctx_factory, mock):
     svc = Service([F("S24", "Sumit", "Sprint24_Retro", "2026-11-24T10:00:00.000Z")]); pg, svc = open_retro(ctx_factory, mock, svc)
-    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); assert "Choose your name first" in pg.locator("#toasts").inner_text() and len(svc.files) == 1 and not [c for c in svc.calls if c[0] == "DELETE"]
+    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); assert "Who is deleting this?" in pg.locator(".rtask").inner_text()
+    pg.keyboard.press("Escape"); assert pg.locator(".rtask").count() == 0 and len(svc.files) == 1 and not [c for c in svc.calls if c[0] == "DELETE"]
 
 
 def test_files_are_grouped_by_sprint_newest_first_filterable_and_open_in_a_new_tab(ctx_factory, mock):
@@ -133,12 +138,14 @@ def test_a_file_opens_inside_the_dashboard_and_can_still_be_downloaded(ctx_facto
 
 
 def test_not_switched_on_and_error_states(ctx_factory, mock):
-    svc = Service(); svc.status = 404; pg, svc = open_retro(ctx_factory, mock, svc); assert "cannot be listed on this copy of the site" in pg.locator("#rtlist").inner_text()      # F17: never says the whole feature is off above a working generator
+    svc = Service(); svc.status = 404; pg, svc = open_retro(ctx_factory, mock, svc); assert "cannot be listed" not in pg.locator("#rtlist").inner_text() and "No retrospectives yet" in pg.locator("#rtlist").inner_text()      # F17: never says the whole feature is off above a working generator
 
 
-def test_your_name_is_remembered_in_this_browser(ctx_factory, mock):
-    pg, svc = open_retro(ctx_factory, mock); pg.select_option("#rtby", "Rushikesh"); pg.reload(); pg.wait_for_selector('[data-tab="retro"]', state="attached"); pg.evaluate("tab = 'retro'; show()"); pg.wait_for_selector("#rtby")
-    assert pg.locator("#rtby").input_value() == "Rushikesh"
+def test_the_last_name_is_preselected_in_the_dialog_but_still_confirmed(ctx_factory, mock):
+    pg, svc = open_retro(ctx_factory, mock); pg.set_input_files("#rtfile", pdf()); pg.click("#rtgo"); who(pg, "Rushikesh"); pg.wait_for_function("document.querySelector('#rtlist table')")
+    pg.reload(); pg.wait_for_selector('[data-tab="retro"]', state="attached"); pg.evaluate("tab = 'retro'; show()"); pg.wait_for_selector("#rtfile", state="attached")
+    pg.set_input_files("#rtfile", pdf("Another_Retro.pdf")); pg.click("#rtgo"); pg.wait_for_selector("#rtaskn")
+    assert pg.locator("#rtaskn").input_value() == "Rushikesh" and pg.locator("[data-rtaskok]").is_enabled() and not [c for c in svc.calls if c[0] == "POST" and "Another" in c[1]], "pre-selected, nothing sent until confirmed"
 
 
 @pytest.mark.parametrize("w", [1440, 1100, 768, 390, 320])
@@ -242,22 +249,22 @@ def test_api_opens_a_pdf_for_the_team_only(page):
 def test_the_page_is_for_reading_earlier_retrospectives_and_adding_is_secondary(ctx_factory, mock):
     svc = Service([F("S24", "Sumit", "Sprint24_Retro", "2026-11-24T10:00:00.000Z")]); pg, svc = open_retro(ctx_factory, mock, svc)
     t = pg.locator("#v-retro").inner_text().lower()
-    assert "read the retrospectives of earlier sprints" in t and "add a retrospective" in t
+    assert "read the retrospectives of earlier sprints" not in t and "add a retrospective" in t      # 27 Dec 2026: the intro sentence is cut
     assert "upload" not in t and "product manager" not in t and " pm feature" not in t, "the wording never calls it an upload feature or a feature for one person"
     assert pg.locator("#rtlist").bounding_box()["y"] < pg.locator("#rtup").bounding_box()["y"], "the files come first, the add form after them"
     pg.evaluate("tab = 'retro'; show()"); assert [g for g in pg.evaluate("GUIDE.filter(g => g.tab === 'retro').map(g => g.t + ' ' + g.x)")] and "upload" not in " ".join(pg.evaluate("GUIDE.filter(g => g.tab === 'retro').map(g => g.t + ' ' + g.x)")).lower()
 
 
 def test_a_file_over_3_mb_is_sent_in_parts_and_added_as_one_file(ctx_factory, mock):
-    pg, svc = open_retro(ctx_factory, mock); pg.select_option("#rtby", "Aditi"); pg.select_option("#rtsp", "S24")
+    pg, svc = open_retro(ctx_factory, mock); pg.select_option("#rtsp", "S24")
     pg.set_input_files("#rtfile", pdf("Big_Retro.pdf", b"%PDF-" + b"0" * 4_200_000)); pg.wait_for_selector("#rtgo:enabled", timeout=6000)
-    pg.click("#rtgo"); pg.wait_for_function("document.querySelector('#rtlist table')")
+    pg.click("#rtgo"); who(pg, "Aditi"); pg.wait_for_function("document.querySelector('#rtlist table')")
     assert [(p[1], p[2], p[3]) for p in svc.parts] == [(1, 2, 3_000_000), (2, 2, 1_200_005)] and len({p[0] for p in svc.parts}) == 1, svc.parts
     assert "Big_Retro.pdf" in pg.locator("#rtt-S24").inner_text() and "4.2 MB" in pg.locator("#rtt-S24").inner_text() and "Retrospective added" in pg.locator("#toasts").inner_text() and pg.locator("#rtmsg").inner_text() == ""
 
 
 def test_a_small_file_is_sent_in_one_request(ctx_factory, mock):
-    pg, svc = open_retro(ctx_factory, mock); pg.select_option("#rtby", "Aditi"); pg.set_input_files("#rtfile", pdf()); pg.click("#rtgo"); pg.wait_for_function("document.querySelector('#rtlist table')")
+    pg, svc = open_retro(ctx_factory, mock); pg.set_input_files("#rtfile", pdf()); pg.click("#rtgo"); who(pg, "Aditi"); pg.wait_for_function("document.querySelector('#rtlist table')")
     assert svc.parts == [] and len([c for c in svc.calls if c[0] == "POST"]) == 1
 
 

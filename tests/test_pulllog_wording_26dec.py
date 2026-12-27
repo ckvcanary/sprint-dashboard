@@ -29,7 +29,10 @@ def test_the_vocabulary_functions_are_exact(page):
     page.click('[data-tab="log"]'); page.wait_for_selector(".sched3")
     f = lambda r: page.evaluate("r => [srcOf(r), ranOf(r)]", r)
     assert f(ROWS[0]) == ["cron-job.org timer", "GitHub Actions"]
-    assert f(ROWS[1]) == ["GitHub backup timer", "GitHub Actions"]
+    early = {"at": "2026-12-26T13:21:00Z", "trigger": "schedule", "ok": True, "ev": "schedule", "src": "github-schedule", "run": "51953534494"}      # 6:51 PM IST: before the 7:15 PM backup window, so it came from the earlier GitHub schedule
+    backup = dict(early, at="2026-12-26T06:00:00Z")      # 11:30 AM IST: inside the backup window (11:15 to 2:30 PM or 7:15 to 10:30 PM IST)
+    assert f(early) == ["GitHub timer (earlier schedule)", "GitHub Actions"] and f(backup) == ["GitHub backup timer", "GitHub Actions"]
+    assert f(dict(early, at="2026-12-26T14:30:00Z")) == ["GitHub backup timer", "GitHub Actions"] and f(dict(early, at="2026-12-26T17:10:00Z")) == ["GitHub timer (earlier schedule)", "GitHub Actions"]      # 8:00 PM IST in, 10:40 PM IST out
     assert f({"trigger": "manual", "src": "catch-up", "run": "51953534495", "ok": True}) == ["cron-job.org catch-up timer", "GitHub Actions"]
     assert f({"trigger": "manual", "ev": "vercel", "src": "button-vercel", "pull": "vp12261435153162d5d0", "req": "bom1::x", "ok": True}) == ["Refresh button", "Vercel"]
 

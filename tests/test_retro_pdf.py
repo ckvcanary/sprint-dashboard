@@ -396,25 +396,25 @@ def test_the_panel_offers_closed_sprints_and_the_running_one_so_far(ctx_factory,
     opts = pg.evaluate("[...document.querySelectorAll('#rtgsp option')].map(o => [o.value, o.textContent])")
     assert opts[0] == ["S24", "Sprint 24 (so far)"] and ["S23", "Sprint 23"] in opts and not any(v == "S25" for v, _ in opts)
     assert pg.input_value("#rtgsp") == "S23", "the default is the last closed sprint"
-    assert pg.locator("#rtgengo").inner_text() == "Generate retrospective PDF" and pg.locator("#rtgengo").is_disabled(), "a name is needed first"
+    assert pg.locator("#rtgengo").inner_text() == "Generate retrospective PDF" and pg.locator("#rtgengo").is_enabled(), "no name is needed to generate"
 
 
 def test_generating_shows_progress_then_the_file_with_view_download_delete(ctx_factory, mock):
     pg, rl = open_gen(ctx_factory, mock, Relay(pdf_after=2))
-    pg.select_option("#rtby", "Chetan"); assert pg.locator("#rtgengo").is_enabled(); pg.select_option("#rtgsp", "S24")
+    assert pg.locator("#rtgengo").is_enabled(); pg.select_option("#rtgsp", "S24")
     pg.click("#rtgengo")
-    assert rl.posts == [{"by": "Chetan", "sprint": "S24"}]
+    assert rl.posts == [{"by": "Dashboard", "sprint": "S24"}]
     pg.wait_for_selector("#rtgengo[aria-busy=true]"); assert pg.locator("#rtgengo").is_disabled() and "About 1 minute" in pg.locator("#rtgmsg").inner_text()
     pg.wait_for_selector("#rtgengo:not([aria-busy])", timeout=8000); pg.wait_for_selector("#rtt-S24")
     assert "Retrospective ready" in pg.locator("#toasts").inner_text()
     pg.wait_for_selector("#rtv"); assert "data/retrospectives/Sprint25_Retrospective_20261223.pdf" in pg.locator("#rtv iframe").get_attribute("src"), "the new report opens in the app first"
     assert pg.locator("#rtv a[download], #rtv [download]").count() >= 1, "and it can be downloaded from the viewer"
     pg.click("#rtvx"); pg.wait_for_selector("#rtv", state="detached")
-    row = pg.locator("#rtt-S24 tbody tr"); assert "Sprint25_Retrospective_20261223.pdf" in row.inner_text() and "generated" in row.inner_text().lower() and "Chetan" in row.inner_text()
+    row = pg.locator("#rtt-S24 tbody tr"); assert "Sprint25_Retrospective_20261223.pdf" in row.inner_text() and "generated" in row.inner_text().lower()
     assert pg.locator('#rtt-S24 a[download]').get_attribute("href") == "data/retrospectives/Sprint25_Retrospective_20261223.pdf"
     pg.click('#rtt-S24 button[data-rtv]'); pg.wait_for_selector("#rtv"); assert "data/retrospectives/Sprint25_Retrospective_20261223.pdf" in pg.locator("#rtv iframe").get_attribute("src"); pg.click("#rtvx")
     pg.click("[data-rtd]"); pg.click("[data-rtyes]"); pg.wait_for_function("document.querySelector('#rtt-S24') === null")
-    assert rl.posts[-1] == {"by": "Chetan", "delete": "Sprint25_Retrospective_20261223.pdf"}
+    assert rl.posts[-1] == {"by": "Dashboard", "delete": "Sprint25_Retrospective_20261223.pdf"}
 
 
 def test_one_list_shows_generated_and_uploaded_files_with_a_tag_each(ctx_factory, mock):
@@ -425,7 +425,7 @@ def test_one_list_shows_generated_and_uploaded_files_with_a_tag_each(ctx_factory
 
 
 def test_a_refused_generation_says_why_and_frees_the_button(ctx_factory, mock):
-    pg, rl = open_gen(ctx_factory, mock, Relay(status=429)); pg.select_option("#rtby", "Chetan"); pg.click("#rtgengo")
+    pg, rl = open_gen(ctx_factory, mock, Relay(status=429)); pg.click("#rtgengo")
     pg.wait_for_function("document.querySelector('#rtgmsg').textContent.includes('limit of 10')"); assert pg.locator("#rtgengo").is_enabled()
     rl.status = 404; pg.click("#rtgengo"); pg.wait_for_function("document.querySelector('#rtgmsg').textContent.includes('not switched on')")
 

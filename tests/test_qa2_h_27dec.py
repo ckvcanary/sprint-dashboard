@@ -39,11 +39,11 @@ def test_qa2_03_card_titles_are_left_like_the_labels(browser, rsite, width, page
 
 
 @pytest.mark.parametrize("width", [1024, 768])
-def test_qa2_04_team_calendar_days_keep_room_and_scroll(browser, rsite, width):
+def test_qa2_04_team_calendar_days_keep_room_and_never_scroll(browser, rsite, width):
+    """27 Dec 2026: the Gantt was replaced by a month grid, so QA2-04 now means: seven equal columns, each at least a 44 px tap target, nothing scrolls sideways."""
     c, pg = ropen(browser, rsite, width, "light"); go(pg, "leave"); pg.wait_for_timeout(400)
-    r = pg.evaluate("""() => { const d = [...document.querySelectorAll('.tmh .tmd')], w = document.querySelector('.tmwrap'); const a = d[0].getBoundingClientRect(), b = d[1].getBoundingClientRect(); const nums = d.map(x => x.querySelector('b').getBoundingClientRect()); let gap = 99; for (let i = 1; i < nums.length; i++) gap = Math.min(gap, nums[i].left - nums[i - 1].right); return [a.width, gap, w.scrollWidth, w.clientWidth, getComputedStyle(w).overflowX, d.length]; }""")
-    c.close(); assert r[0] >= 25.5 and r[1] >= 2, r      # a 26 px column: two digits never touch the next day
-    assert r[2] > r[3] and r[4] in ("auto", "scroll"), "the frame scrolls sideways when 31 days do not fit"
+    r = pg.evaluate("""() => { const g = document.querySelector('.tmgrid'), d = [...g.querySelectorAll('.tmcell')].map(x => x.getBoundingClientRect().width); return [Math.min(...d), Math.max(...d), g.scrollWidth, g.clientWidth, d.length % 7]; }""")
+    c.close(); assert r[0] >= 44 and r[1] - r[0] <= .2 and r[2] <= r[3] and r[4] == 0, r
 
 
 def test_qa2_05_leave_segments_are_44_px_on_a_phone(browser, rsite):

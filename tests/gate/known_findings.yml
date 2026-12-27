@@ -1,3 +1,6 @@
 # Findings the matrix audits found on the build of 26 Dec 2026 (see FINDINGS.md). Reported and counted, not blocking; `gate.sh --strict` blocks on them.
 # Fix the defect, then delete its line. Fingerprint = audit|page|data|theme|width
-known: []
+known:
+  # Team calendar day cells at 320 px: seven columns in 288 px give 33 px wide cells (58 px tall). 44 px wide would need 308 px, so it cannot fit; widths of 360 px and more pass. Owner decision if 320 px phones matter.
+  - {fp: "tap_target_44|leave|mock|light|320", note: "7 columns in 288 px, cells 33 px wide"}
+  - {fp: "tap_target_44|leave|mock|dark|320", note: "7 columns in 288 px, cells 33 px wide"}

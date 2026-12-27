@@ -57,29 +57,26 @@ def test_fifty_leave_days_stay_a_short_list_and_a_grid_that_fits(ctx_factory, mo
 
 def test_team_calendar_shows_each_person_on_each_day(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock)
-    t = pg.locator("#lvteam"); assert "Team calendar · November 2026" in t.locator("h3").inner_text()
-    assert [x.strip() for x in t.locator(".tmr:not(.tmh) .tmn").all_inner_texts()] == ["Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"]
-    cell = lambda n, d: t.locator(f".tmr:has(.tmn:text-is('{n}')) .tmc").nth(d - 1)
-    cls = lambda n, d: cell(n, d).get_attribute("class").split()
-    assert all("on" in cls("Aditi", d) for d in (11, 12, 13)) and "on" not in cls("Aditi", 10)
-    assert "part" in cls("Sumit", 12) and "part" in cls("Sumit", 13) and "on" not in cls("Sumit", 12)
-    assert "we" in cls("Aditi", 14) and "we" in cls("Aditi", 15) and "aria-label" in cell("Aditi", 11).evaluate("e => Object.fromEntries([...e.attributes].map(a => [a.name, 1]))") and cell("Aditi", 11).get_attribute("title") is None
-    assert "Sumit, Thu 12 Nov: 4 h" in cell("Sumit", 12).get_attribute("aria-label")
-    cell("Sumit", 12).scroll_into_view_if_needed(); pg.wait_for_timeout(150); cell("Sumit", 12).hover(); assert "Sumit" in pg.locator("#lvtip").inner_text() and "4 h" in pg.locator("#lvtip").inner_text()
-    pg.select_option("#lvwho", "Sumit"); assert [x.strip() for x in t.locator(".tmr:not(.tmh) .tmn").all_inner_texts()] == ["Sumit"]
-    on = lambda: pg.evaluate("[...document.querySelectorAll('#lvteam .tmc.on, #lvteam .tmc.part')].map(e => getComputedStyle(e).backgroundImage + getComputedStyle(e).backgroundColor)")
-    assert all("rgb" in x for x in on())
+    t = pg.locator("#lvteam"); assert t.locator("h3").inner_text() == "Team calendar" and t.locator(".lvmonth b").inner_text() == "November 2026"
+    cell = lambda d: t.locator(f'.tmcell[data-d="2026-11-{d:02d}"]')
+    chips = lambda d: [" ".join(x.split()) for x in cell(d).locator(".tmchip:not(.more)").all_inner_texts()]
+    assert chips(11) == ["AD"] and chips(12) == ["AD", "SU 4 h"] and chips(13) == ["AD", "SU 6 h"] and chips(10) == [], "Aditi 11 to 13 Nov, Sumit part days 12 and 13 Nov"
+    assert "we" in cell(14).get_attribute("class").split() and "we" in cell(15).get_attribute("class").split()
+    assert "Sumit 4 h" in cell(12).get_attribute("aria-label") and cell(12).get_attribute("title") is None
+    cell(12).scroll_into_view_if_needed(); pg.wait_for_timeout(150); cell(12).hover(); assert "Sumit" in pg.locator("#lvtip").inner_text() and "4 h" in pg.locator("#lvtip").inner_text()
+    pg.select_option("#lvwho", "Sumit"); assert chips(11) == [] and chips(12) == ["SU 4 h"]
 
 
-def test_team_calendar_columns_are_all_the_same_width_including_today(ctx_factory, mock):
+def test_team_calendar_cells_are_all_the_same_size_including_today(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock)
-    w = pg.evaluate("[...document.querySelectorAll('#lvteam .tmr.tmh .tmd')].map(e => Math.round(e.getBoundingClientRect().width * 10) / 10)")
-    assert len(w) == 30 and max(w) - min(w) <= .2, w
+    w = pg.evaluate("[...document.querySelectorAll('#lvteam .tmcell')].map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.width * 10) / 10, Math.round(b.height * 10) / 10]; })")
+    assert len(w) == 42 and max(x[0] for x in w) - min(x[0] for x in w) <= .2 and max(x[1] for x in w) - min(x[1] for x in w) <= .2, w
 
 
-def test_team_calendar_is_hidden_on_a_phone_where_the_list_becomes_cards(ctx_factory, mock):
+def test_team_calendar_on_a_phone_is_a_month_of_44px_cells_with_no_sideways_scroll(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock, width=390)
-    assert not pg.locator("#lvteam").is_visible() and pg.locator("#lvlist").is_visible()
+    assert pg.locator("#lvteam").is_visible() and pg.locator("#lvlist").is_visible() and not pg.locator("#lvfs").is_visible()
+    assert pg.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth") and pg.locator("#lvteam .tmcell").first.bounding_box()["height"] >= 44
 
 
 def test_the_burndown_page_still_applies_leave_to_the_sprint(ctx_factory, mock):
@@ -104,23 +101,22 @@ def test_leave_page_on_a_phone_is_cards_without_sideways_scroll(ctx_factory, moc
 
 
 # ---------------- team calendar: roomier, with a full screen ----------------
-def test_team_calendar_is_roomier_than_before_and_has_its_own_month_buttons_and_full_screen_button(ctx_factory, mock):
+def test_team_calendar_has_its_own_month_buttons_and_full_screen_button(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock); t = pg.locator("#lvteam")
-    assert t.locator(".tmc").first.bounding_box()["height"] >= 33 and pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#lvteam .tmn')).fontSize)") >= 14
+    assert t.locator(".tmcell").first.bounding_box()["height"] >= 70
     assert t.locator("#lvfs").inner_text().strip() == "Full screen" and t.locator("#lvfs svg").count() == 1 and t.locator("[data-lvm]").count() == 2 and not t.locator("#lvwho2").is_visible(), "the person filter inside the panel only shows in full screen"
-    pg.click('#lvteam [data-lvm="1"]'); assert "December 2026" in t.locator("h3").inner_text() and pg.locator("#lvmt").inner_text() == "December 2026", "both calendars move together"
+    pg.click('#lvteam [data-lvm="1"]'); assert t.locator(".lvmonth b").inner_text() == "December 2026" and pg.locator("#lvmt").inner_text() == "December 2026", "both calendars move together"
 
 
 def test_full_screen_fills_the_window_has_bigger_cells_and_a_working_filter_and_month_buttons(ctx_factory, mock):
-    pg, M, info = open_leave(ctx_factory, mock); small = pg.locator("#lvteam .tmc").first.bounding_box()["height"]
+    pg, M, info = open_leave(ctx_factory, mock); small = pg.locator("#lvteam .tmcell").first.bounding_box()["height"]
     pg.click("#lvfs"); pg.wait_for_timeout(150); t = pg.locator("#lvteam"); b = t.bounding_box()
     assert "lvfull" in t.get_attribute("class") and b["x"] == 0 and b["y"] == 0 and b["width"] >= 1439 and b["height"] >= 899, b
     assert pg.locator("#lvfs").inner_text().strip() == "Exit full screen" and pg.locator("#lvfs").get_attribute("aria-pressed") == "true" and pg.evaluate("document.body.classList.contains('lvs') && getComputedStyle(document.body).overflow === 'hidden'")
-    big = pg.locator("#lvteam .tmc").first.bounding_box()["height"]; assert big >= small + 5 and big >= 40, (small, big)
-    assert t.locator("#lvwho2").is_visible() and pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#lvteam .tmn')).fontSize)") >= 16
-    widths = pg.evaluate("[...document.querySelectorAll('#lvteam .tmr.tmh .tmd')].map(e => Math.round(e.getBoundingClientRect().width * 10) / 10)"); assert max(widths) - min(widths) <= .2 and sum(widths) > 950, "the grid uses the whole width"
-    pg.select_option("#lvwho2", "Sumit"); assert "lvfull" in pg.locator("#lvteam").get_attribute("class") and [x.strip() for x in pg.locator("#lvteam .tmr:not(.tmh) .tmn").all_inner_texts()] == ["Sumit"], "the filter works and stays in full screen"
-    pg.click('#lvteam [data-lvm="1"]'); assert "December 2026" in pg.locator("#lvteam h3").inner_text() and "lvfull" in pg.locator("#lvteam").get_attribute("class")
+    big = pg.locator("#lvteam .tmcell").first.bounding_box()["height"]; assert big >= small + 5 and big >= 90, (small, big)
+    assert t.locator("#lvwho2").is_visible()
+    pg.select_option("#lvwho2", "Sumit"); assert "lvfull" in pg.locator("#lvteam").get_attribute("class") and pg.locator("#lvteam .tmchip:not(.more)", has_text="AD").count() == 0 and pg.locator("#lvteam .tmchip", has_text="SU").count() >= 2, "the filter works and stays in full screen"
+    pg.click('#lvteam [data-lvm="1"]'); assert pg.locator("#lvteam .lvmonth b").inner_text() == "December 2026" and "lvfull" in pg.locator("#lvteam").get_attribute("class")
     pg.click("#lvfs"); assert "lvfull" not in pg.locator("#lvteam").get_attribute("class") and pg.evaluate("!document.body.classList.contains('lvs')") and pg.locator("#lvfs").inner_text().strip() == "Full screen"
 
 
@@ -131,16 +127,16 @@ def test_escape_closes_the_full_screen_and_leaving_the_page_releases_the_scroll_
     pg.evaluate("tab = 'leave'; show()"); assert "lvfull" in pg.locator("#lvteam").get_attribute("class"), "coming back it is still open until it is closed"; pg.keyboard.press("Escape")
 
 
-def test_full_screen_shows_the_leave_and_the_weekend_and_today_colours(ctx_factory, mock):
+def test_full_screen_shows_the_leave_and_the_weekend_cells_and_no_legend(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock); pg.click("#lvfs"); t = pg.locator("#lvteam")
-    assert t.locator(".tmc.on").count() >= 3 and t.locator(".tmc.part").count() >= 2 and t.locator(".tmc.we").count() >= 8
-    assert [x.strip() for x in t.locator(".lvleg span:has(i)").all_inner_texts()] == ["Full day", "Part day", "Weekend", "Today"] and "Scroll sideways for every day" in t.locator(".lvleg").inner_text() and t.locator(".lvleg").is_visible()
+    assert t.locator(".tmcell.has").count() == 3 and t.locator(".tmcell.we").count() >= 8
+    assert t.locator(".lvleg").count() == 0 and "Scroll sideways" not in t.inner_text()
     pg.keyboard.press("Escape")
 
 
 def test_full_screen_does_not_exist_on_a_phone(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock, width=390)
-    assert not pg.locator("#lvteam").is_visible() and pg.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+    assert not pg.locator("#lvfs").is_visible() and pg.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     pg.evaluate("lvFull = true; renderLeave()"); assert not pg.locator("#lvteam").is_visible() and pg.evaluate("getComputedStyle(document.body).overflow") != "hidden", "never trapped without a way out"
 
 

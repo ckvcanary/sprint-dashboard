@@ -234,15 +234,19 @@ def _held_delete(ctx_factory, mock):
         if route.request.method == "DELETE": svc.calls.append(("DELETE", route.request.url)); return held.append(route)       # the answer comes later: the test decides when
         orig(route)
     pg.unroute("**/api/retro*"); pg.route("**/api/retro*", handle)
-    pg.select_option("#rtby", "Chetan") if pg.locator("#rtby").count() else pg.evaluate("rtBy = 'Chetan'; renderRetro()")
     pg.evaluate("rtBy = 'Chetan'; renderRetro()")
     return pg, svc, held
+
+
+def _ask(pg, name="Chetan"):
+    """27 Dec 2026: deleting asks who is deleting, in a small dialog, after the Delete confirmation"""
+    pg.wait_for_selector(".rtask"); pg.select_option("#rtaskn", name); pg.click("[data-rtaskok]"); pg.wait_for_selector(".rtask", state="detached")
 
 
 def test_delete_button_shows_a_spinner_while_the_server_works_and_the_row_leaves_at_once(ctx_factory, mock):
     import json as _j
     pg, svc, held = _held_delete(ctx_factory, mock)
-    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]")
+    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); _ask(pg)
     b = pg.locator("#rtt-S24 .rtdel.yes")
     assert b.count() == 1 and b.is_disabled() and "Deleting" in b.inner_text() and b.locator(".rtspin").count() == 1 and b.get_attribute("aria-busy") == "true", "the button shows the wait the moment it is pressed"
     assert pg.evaluate("getComputedStyle(document.querySelector('#rtt-S24 .rtdel.yes .rtspin')).animationName") == "rtsp"
@@ -257,7 +261,7 @@ def test_delete_button_shows_a_spinner_while_the_server_works_and_the_row_leaves
 def test_a_failed_delete_stops_the_spinner_and_says_why(ctx_factory, mock):
     import json as _j
     pg, svc, held = _held_delete(ctx_factory, mock)
-    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]")
+    pg.click('[aria-label="Delete Sprint24_Retro.pdf"]'); pg.click("[data-rtyes]"); _ask(pg)
     held[0].fulfill(status=429, body=_j.dumps({"state": "limit"}), content_type="application/json")
     pg.wait_for_function("!document.querySelector('.rtdel.busy')")
     assert pg.locator("#rtt-S24").count() == 1 and "daily limit of 60" in pg.locator("#toasts").inner_text() and pg.locator("#rtt-S24 .rtdel[data-rtd]").count() == 1

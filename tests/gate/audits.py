@@ -43,7 +43,7 @@ return { n, bad: [...new Set(bad)].slice(0, 6) };"""
 JS["tap_target_44"] = COMMON + """
 const bad = []; let n = 0; if (innerWidth > 720) return { n: -1, bad: [] };
 document.querySelectorAll('button, a[href], select, input:not([type=hidden]):not([type=checkbox]):not([type=radio]), [role=button], [role=tab]').forEach(e => {
-  if (!vis(e) || e.closest('svg') || e.disabled) return; if (e.matches('a') && e.closest('p, li, td') && e.parentElement.childNodes.length > 1) return;
+  if (!vis(e) || e.closest('svg,[inert]') || e.disabled) return; if (e.matches('a') && e.closest('p, li, td') && e.parentElement.childNodes.length > 1) return;
   const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; n++;
   const a = getComputedStyle(e, '::after'), aw = parseFloat(a.width) || 0, ah = parseFloat(a.height) || 0;
   const okSize = (r.width >= 43 && r.height >= 43) || (aw >= 44 && ah >= 44 && a.content !== 'none');
@@ -97,7 +97,7 @@ JS["font_scale"] = COMMON + """
 /* 26 Dec 2026: the funnel's new `.fit{font-size:20px;font-weight:700}` collided with the existing `table.fit` class and made every table cell on six pages 20 px bold. Cells and list rows have a ceiling. */
 const bad = [], sizes = new Set(); let n = 0;
 document.querySelectorAll('section[id^=v-]:not([hidden]) :is(td, li, [role=row]) *, section[id^=v-]:not([hidden]) td').forEach(e => {
-  if (e.closest('svg,[hidden],#gtip,th,thead,h1,h2,h3,h4,.kpi,.big') || !vis(e)) return;
+  if (e.closest('svg,[hidden],#gtip,th,thead,h1,h2,h3,h4,.kpi,.big,.mtl')      /* the four number tiles of the math panel are hero numbers by design */ || !vis(e)) return;
   const own = [...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()); if (!own) return;
   const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), fw = parseInt(cs.fontWeight, 10); n++; sizes.add(fs);
   if (fs > 16.01 || fw > 700) bad.push(name(e) + ' ' + fs + 'px/' + fw + ' "' + e.textContent.trim().slice(0, 16) + '"'); });
@@ -181,6 +181,7 @@ AUDITS = [
     dict(id="copy_dangling_key", cls="copy-dangling-key", py="copy_dangling_key", min_total=3),
     dict(id="copy_empty_label", cls="copy-empty-label", py="copy_empty_label", min_total=50),
     dict(id="copy_stops", cls="copy-stops", py="copy_stops", min_total=5),
+    dict(id="overlay_buttons", cls="overlay-buttons", py="overlay_buttons", min_total=40),
 ]
 BY_ID = {a["id"]: a for a in AUDITS}
 
@@ -278,6 +279,71 @@ def popover_size_and_place(pg):
         pg.wait_for_timeout(80)
     return tested, bad[:6]
 
+
+
+# ---------------------------------------------------------------- overlay buttons (27 Dec 2026): buttons that sit side by side in a dialog, sheet, popover or card are one role and one height; none is clipped or wraps by letter
+OV_MEASURE = """root => { const r0 = document.querySelector(root); if (!r0) return null;
+  const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden'; };
+  const rr = r0.getBoundingClientRect(); if (!(rr.width > 0 && rr.height > 0)) return null;
+  const nm = e => ((e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\\s+/)[0] : '') || e.tagName).slice(0, 30);
+  const btns = [...r0.querySelectorAll('button, .btn, [role=button]')].filter(e => vis(e) && !e.closest('svg') && !e.matches('.ibtn, .gdsec, .mmc, [data-gdsec]') && !e.querySelector('select'));
+  const bad = [], groups = new Map();
+  btns.forEach(e => { const k = e.parentElement; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e);
+    const r = e.getBoundingClientRect(), label = (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 16);
+    if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { if (!/^(hidden|clip)$/.test(getComputedStyle(e).overflowX) || e.scrollWidth > e.clientWidth + 1) bad.push(nm(e) + ' "' + label + '" is clipped'); }
+    if (r.right > rr.right + 1 || r.left < rr.left - 1) bad.push(nm(e) + ' "' + label + '" runs past the overlay edge');
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let lines = 0, words = 0;
+    while (w.nextNode()) { const t = w.currentNode.textContent.trim(); if (!t) continue; words += t.split(/\\s+/).length; const rg = document.createRange(); rg.selectNodeContents(w.currentNode); const tops = new Set([...rg.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top / 4))); lines += tops.size; }
+    if (words && lines > words) bad.push(nm(e) + ' "' + label + '" wraps by letter (' + lines + ' lines, ' + words + ' words)'); });
+  groups.forEach((g, k) => { if (g.length < 2) return; const hs = g.map(e => Math.round(e.getBoundingClientRect().height));
+    if (Math.max(...hs) - Math.min(...hs) > 1) bad.push(nm(k) + ' buttons differ in height: ' + g.map((e, i) => (e.innerText || e.getAttribute('aria-label') || '?').trim().slice(0, 12) + '=' + hs[i]).join(', ')); });
+  return { n: btns.length, bad }; }"""
+
+
+def overlay_buttons(pg):
+    """open every overlay this page has (Guide menu and card, More sheet, Filter popover, ticket panel, Retrospectives name dialog) and measure its buttons; the Leave editor and any toast on screen are measured in place"""
+    n = 0; bad = []; phone = pg.evaluate("innerWidth") <= 720
+
+    def measure(label, root):
+        nonlocal n
+        try: m = pg.evaluate(OV_MEASURE, root)
+        except Exception as e: bad.append(label + ": measure crashed " + str(e)[:60]); return
+        if not m: return
+        n += m["n"] + 1; bad.extend(label + ": " + b for b in m["bad"][:3])
+
+    def esc(): pg.keyboard.press("Escape"); pg.wait_for_timeout(120)
+    pg.mouse.move(1, 1)
+    # Guide: the start menu, then one tour card
+    if pg.evaluate("typeof startGuide === 'function' && !!document.getElementById('guidebtn') && typeof GD !== 'undefined' && !GD"):
+        try:
+            pg.evaluate("startGuide()"); pg.wait_for_selector("#gdp .gdsecs", timeout=2000); pg.wait_for_timeout(120); measure("Guide menu", "#gdp")
+            pg.evaluate("document.querySelector('[data-gdsec]').click()"); pg.wait_for_timeout(420); measure("Guide card", "#gdp")
+        except Exception as e: bad.append("Guide did not open: " + str(e)[:60])
+        finally: pg.evaluate("if (typeof GD !== 'undefined' && GD) endGuide()"); pg.wait_for_timeout(120)
+    # More sheet (phone)
+    if phone and pg.evaluate("!!document.getElementById('tabmore') && !!document.getElementById('moresheet')"):
+        pg.evaluate("document.getElementById('tabmore').click()"); pg.wait_for_timeout(260); measure("More sheet", "#moresheet.on"); esc()
+        if pg.evaluate("document.getElementById('moresheet').classList.contains('on')"): pg.evaluate("document.getElementById('tabmore').click()"); pg.wait_for_timeout(200)
+    # Filter popover
+    for btn, pop, nm in (("cvfb", "#cvpop", "Filter popover"), ("bkfb", "#bkpop", "Backlog filter")):
+        if pg.evaluate("id => { const e = document.getElementById(id); return !!e && e.getBoundingClientRect().width > 0; }", btn):
+            pg.evaluate("id => document.getElementById(id).click()", btn); pg.wait_for_timeout(260); measure(nm, pop + ":not([hidden])")
+            if not phone:      # a popover opens right under its own button, flush with its right edge (27 Dec 2026: the Backlog one opened 700 px below it)
+                g = pg.evaluate("([b, p]) => { const a = document.getElementById(b).getBoundingClientRect(), q = document.querySelector(p + ':not([hidden])'); if (!q) return null; const r = q.getBoundingClientRect(); return [Math.round(r.top - a.bottom), Math.round(r.right - a.right)]; }", [btn, pop])
+                if g and (g[0] < 0 or g[0] > 24 or abs(g[1]) > 2): bad.append("%s opens %dpx below and %dpx off its button" % (nm, g[0], g[1]))
+            if pg.evaluate("p => { const e = document.querySelector(p); return !!e && !e.hidden; }", pop): pg.evaluate("id => document.getElementById(id).click()", btn); pg.wait_for_timeout(160)
+    # ticket panel
+    if pg.evaluate("!!document.querySelector('section[id^=v-]:not([hidden]) .pdet')"):
+        pg.evaluate("document.querySelector('section[id^=v-]:not([hidden]) .pdet').click()"); pg.wait_for_timeout(420); measure("Ticket panel", "#drawer.on"); esc()
+        pg.evaluate("if (typeof closeD === 'function') closeD(); document.getElementById('drawer').innerHTML = ''"); pg.wait_for_timeout(120)      # the audit leaves the page as it found it
+    # Retrospectives: the name dialog
+    if pg.evaluate("typeof rtAsk === 'function' && !!document.getElementById('rtlist')"):
+        pg.evaluate("void rtAsk('Who is adding this?', 'Add')")      # the dialog answers with a promise that settles only when it closes: never wait for it; pg.wait_for_timeout(200); measure("Name dialog", ".rtask"); esc()
+        pg.evaluate("document.querySelectorAll('.rtask').forEach(e => e.remove())")
+    # in place: the Leave editor, toasts
+    if pg.evaluate("!!document.getElementById('lvedit')"): measure("Leave editor", "#lvedit")
+    if pg.evaluate("!!document.querySelector('#stack .toast')"): measure("Toast", "#stack")
+    return n, bad[:8]
 
 
 # ---------------------------------------------------------------- copy audits (text only; rules live in copyrules.py, vocabulary in vocab.yml)
@@ -388,6 +454,11 @@ SYNTH = {   # audit id -> (good html, bad html, viewport width)
 }
 
 _CP = lambda *t: _page("".join(t))
+SYNTH.update({
+    "overlay_buttons": (
+        _page("<div id=lvedit style='width:300px'><div><button style='height:44px;width:120px'>Save leave</button> <button style='height:44px;width:120px'>Remove leave</button></div></div>"),
+        _page("<div id=lvedit style='width:300px'><div><button style='height:44px;width:120px'>Save leave</button> <button style='height:30px;width:40px;overflow:hidden;white-space:nowrap'>Remove leave</button></div></div>"), 1280),
+})
 SYNTH.update({
     "copy_plural": (_CP("<p>1 task open</p><p>3 tasks open</p><p>1 of 3 tasks</p>"), _CP("<p>1 tasks open</p><p>3 tasks open</p>"), 1280),
     "copy_leak_tokens": (_CP("<p>Logged 8 h today</p>"), _CP("<p>Logged undefined h today</p>"), 1280),

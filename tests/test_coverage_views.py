@@ -38,7 +38,7 @@ def tiles(pg):
 
 def test_documents_counts_every_state_and_filters(cov):
     go(cov, "docs")
-    assert [(a.lower(), b) for a, b in tiles(cov)] == [("own document", "2"), ("epic's document", "1"), ("not required", "1"), ("no document", "2")]
+    assert [(a.lower(), b) for a, b in tiles(cov)] == [("story has a document", "1"), ("epic has a document", "2"), ("not required", "1"), ("no document", "2")]
     cov.click('#covtiles [data-covf="missing"]'); assert [r[0] for r in rows(cov, "User stories")] == [cov.keys[1]] and [r[0] for r in rows(cov, "Epics")] == ["PROD-9002"]
     cov.click('#covtiles [data-covf="missing"]'); assert len(rows(cov, "User stories")) == 4      # a second press clears the filter
     cov.select_option("#cvf", "exists"); assert sorted(r[0] for r in rows(cov, "User stories")) == sorted([cov.keys[0]])
@@ -50,7 +50,7 @@ def test_documents_counts_every_state_and_filters(cov):
 
 def test_a_story_marked_not_required_but_with_a_link_is_shown_as_it_arrives(cov):
     go(cov, "docs"); r = {x[0]: x for x in rows(cov, "User stories")}
-    assert r["PROD-8101"][4] == "Not required" and r["PROD-8102"][4] == "Epic's document" and "Description link" in r["PROD-8102"][5] and r["PROD-8102"][3] == "Backlog"      # sentence case (D30) and r[cov.keys[0]][3] == "Exists"
+    assert r["PROD-8101"][4] == "Not required" and r["PROD-8102"][4] == "Epic has a document" and "Description link" in r["PROD-8102"][5] and r["PROD-8102"][3] == "Backlog"      # sentence case (D30) and r[cov.keys[0]][3] == "Exists"
 
 
 def test_story_points_checks_each_gap_and_adds_the_epic_up(cov):
@@ -106,7 +106,7 @@ def test_backlog_board_check_states_what_this_pull_read_and_compares_nothing(ctx
     bk = {"asOf": "2026-12-25T08:25:00Z", "from": 20, "sprints": {"26": "active"}, "items": [{"k": "PROD-1", "t": "S", "ty": "Story", "ep": None, "epT": "", "a": "Nikita", "sp": None, "s": "Backlog", "cr": "2026-12-20", "lab": [], "left": 26, "leftOn": "2026-12-20", "now": [], "nt": 2, "eo": 4, "lg": 0, "rem": 4,
           "tasks": [{"k": "PROD-2", "t": "T", "a": "Nikita", "s": "Backlog", "h": 2, "l": 0, "r": 2, "mv": {"from": "PROD-9", "on": "2026-12-20"}}, {"k": "PROD-3", "t": "T2", "a": "Nikita", "s": "Backlog", "h": 2, "l": 0, "r": 2}]}]}
     pg.evaluate("b => { BK = b; tab = 'backlog'; show(); }", bk)
-    t = pg.inner_text("#bchk"); assert "left a sprint unfinished" in t and "1 task was moved in from another story" in t and "Updated" in t and "difference" not in t.lower() and "remembered" not in t.lower(), t
+    t = pg.text_content("#bchk"); assert "left a sprint unfinished" in t and "1 task was moved in from another story" in t and "Updated" in t and "difference" not in t.lower() and "remembered" not in t.lower(), t
     pg.evaluate("document.querySelector('[data-bko=\"PROD-1\"]').click()"); assert "Moved here from PROD-9 on Sun 20 Dec" in pg.inner_text("#v-backlog")
 
 

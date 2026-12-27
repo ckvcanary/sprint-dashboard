@@ -1,4 +1,5 @@
-"""Leave page, Team calendar as a timeline (26 Dec 2026): rows per person, one bar per run of leave, weekend bands, one today line."""
+"""Leave page, Team calendar. It was a timeline on 26 Dec 2026; on 27 Dec 2026 (Chetan: "very complex, simplify it") it became a calm month view:
+7 equal columns Monday to Sunday, one cell per day, a small initials chip for each person away (a part day carries its hours). The who-is-away checks of the timeline are kept here."""
 import json
 from test_people_leave import leave_page
 
@@ -6,14 +7,10 @@ LEAVE = [{"name": n, "date": d, "hours": h} for n, ds, h in [
     ("Sumit", ["2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22"], 8), ("Aditi", ["2026-12-23"], 4),
     ("Abhishek", ["2026-12-28", "2026-12-29"], 8)] for d in ds]
 
-JS = """() => { const r = e => e.getBoundingClientRect(), W = document.querySelector('#lvteam .tmwrap');
-  const ruler = [...document.querySelectorAll('#lvteam .tmh .tmd')].map(r);
-  const bars = [...document.querySelectorAll('#lvteam .tmb')].map(b => { const x = r(b), row = b.closest('.tmr').querySelector('.tmn').textContent.trim(), a = +b.dataset.from.slice(8) - 1, z = +b.dataset.to.slice(8) - 1;
-    return { row, days: +b.dataset.days, part: b.classList.contains('part'), dx: Math.abs(x.left - ruler[a].left), dw: Math.abs(x.width - (ruler[z].right - ruler[a].left)), text: b.textContent }; });
-  const card = r(document.querySelector('#lvteam')), wide = [...document.querySelectorAll('#lvteam *')].filter(e => !e.closest('.tmwrap') && r(e).right > card.right + .5).length;
-  const t = document.querySelector('#lvteam .tmtl'), td = document.querySelector('#lvteam .tmh .tmd.tdy');
-  return { rows: [...document.querySelectorAll('#lvteam .tmr:not(.tmh):not(.tmf) .tmn')].map(e => e.textContent.trim()), bars, wide, wkBoxes: document.querySelectorAll('#lvteam .tmwk').length,
-    today: t && td ? Math.abs(r(t).left + r(t).width / 2 - (r(td).left + r(td).width / 2)) : null, over: document.documentElement.scrollWidth > document.documentElement.clientWidth }; }"""
+JS = """() => { const r = e => e.getBoundingClientRect(), g = document.querySelector('#lvteam .tmgrid');
+  const cells = [...g.querySelectorAll('.tmcell[data-d]')].map(c => ({ d: c.dataset.d, chips: [...c.querySelectorAll('.tmchip:not(.more)')].map(x => x.textContent.trim()), more: (c.querySelector('.tmchip.more') || {}).textContent || '', we: c.classList.contains('we'), label: c.getAttribute('aria-label') }));
+  return { cells, cols: getComputedStyle(g).gridTemplateColumns.split(' ').length, head: [...g.querySelectorAll('.tmw')].map(e => e.textContent.trim()),
+    over: document.documentElement.scrollWidth > document.documentElement.clientWidth, sx: g.scrollWidth > g.clientWidth }; }"""
 
 
 def page(ctx_factory, mock, scheme, width=1440, saved=None):
@@ -21,33 +18,24 @@ def page(ctx_factory, mock, scheme, width=1440, saved=None):
     pg.evaluate("lvMonth = '2026-12'; renderLeave()"); pg.wait_for_timeout(200); return pg
 
 
-def test_one_row_per_person_and_a_run_of_days_is_one_bar_exactly_on_the_day_columns(ctx_factory, mock):
+def test_the_month_is_seven_equal_columns_monday_to_sunday_and_chips_name_who_is_away(ctx_factory, mock):
     for scheme in ("light", "dark"):
         r = page(ctx_factory, mock, scheme).evaluate(JS)
-        assert r["rows"] == ["Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"], r["rows"]
-        by = {b["row"]: b for b in r["bars"]}; assert len(r["bars"]) == 3, r["bars"]
-        assert by["Sumit"]["days"] == 4, "Thu 17, Fri 18, Mon 21, Tue 22 Dec is one bar, the weekend is bridged"
-        assert by["Abhishek"]["days"] == 2 and by["Aditi"]["part"] and not by["Sumit"]["part"], "a part day is a different bar"
-        assert all(b["dx"] <= .5 and b["dw"] <= .5 for b in r["bars"]), r["bars"]
-        assert r["wide"] == 0 and not r["over"] and r["wkBoxes"] >= 8, r
+        assert r["head"] == ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] and r["cols"] == 7 and len(r["cells"]) == 31, r["head"]
+        by = {c["d"]: c for c in r["cells"]}
+        assert by["2026-12-17"]["chips"] == ["SU"] and by["2026-12-21"]["chips"] == ["SU"], "a run of days is one chip on each day, the weekend between has none"
+        assert by["2026-12-23"]["chips"] == ["AD 4 h"], "a part day carries its hours"
+        assert by["2026-12-28"]["chips"] == ["AB"] and by["2026-12-29"]["chips"] == ["AB"] and by["2026-12-19"]["chips"] == []
+        assert by["2026-12-19"]["we"] and by["2026-12-20"]["we"] and not by["2026-12-18"]["we"]
+        assert not r["over"] and not r["sx"], r
 
 
-def test_weekends_are_bands_and_today_is_one_thin_line_on_the_ruler_cell(ctx_factory, mock):
-    pg = page(ctx_factory, mock, "light")
-    pg.evaluate("lvMonth = todayIST().slice(0, 7); renderLeave()")
-    if pg.evaluate("[0, 6].includes(new Date(Date.parse(todayIST())).getUTCDay())"): return
-    r = pg.evaluate(JS); assert r["today"] is not None and r["today"] <= .5, r["today"]
-    assert pg.evaluate("[...document.querySelectorAll('#lvteam .tmc.we')].every(e => getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)')"), "weekend day cells draw nothing, the band does"
-    assert pg.locator("#lvteam .tmtl").count() == pg.locator("#lvteam .tmr:not(.tmh):not(.tmf)").count()
-
-
-def test_hover_tip_and_footer_summary(ctx_factory, mock):
+def test_hover_tip_names_each_person_with_hours(ctx_factory, mock):
     pg = page(ctx_factory, mock, "dark")
-    c = pg.locator('#lvteam .tmc[data-d="2026-12-23"]').first; c.scroll_into_view_if_needed(); c.hover(); pg.wait_for_timeout(120)
-    assert "Aditi" in pg.locator("#lvtip").inner_text() and "4 h" in pg.locator("#lvtip").inner_text()
-    assert pg.locator("#lvteam .tmf .tmsum").inner_text() == "7 days · 52 h" and pg.locator('#lvteam .tmr:has(.tmn:text-is("Sumit")) .tmsum').inner_text() == "4 days · 32 h"
+    c = pg.locator('#lvteam .tmcell[data-d="2026-12-23"]'); c.scroll_into_view_if_needed(); c.hover(); pg.wait_for_timeout(120)
+    t = pg.locator("#lvtip").inner_text(); assert "Aditi" in t and "4 h" in t and "1 person on leave" in t
 
 
-def test_full_screen_keeps_bars_on_the_columns(ctx_factory, mock):
+def test_full_screen_keeps_one_column_per_weekday_and_no_sideways_scroll(ctx_factory, mock):
     pg = page(ctx_factory, mock, "light", width=1440); pg.click("#lvfs"); pg.wait_for_timeout(200); r = pg.evaluate(JS)
-    assert all(b["dx"] <= .5 and b["dw"] <= .5 for b in r["bars"]) and pg.locator("#lvteam .tmb").first.bounding_box()["height"] >= 30
+    assert r["cols"] == 7 and not r["over"] and not r["sx"] and pg.locator("#lvteam .tmcell").first.bounding_box()["height"] >= 90

@@ -60,7 +60,7 @@ def test_an_existing_reason_can_be_removed(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock); posts = []
     pg.route("**/api/backlog-note", lambda r: (posts.append(json.loads(r.request.post_data)), r.fulfill(status=200, body=json.dumps({"state": "queued"}), content_type="application/json")))
     pg.click('tr[data-bkr="PROD-8001"] .bkopen'); pg.click('[data-bkedit="PROD-8001"]'); pg.select_option("#bkedwho", "Chetan"); pg.click("[data-bkedremove]"); pg.wait_for_function("document.querySelector('.bked') === null")
-    assert posts and posts[0]["text"] == "" and posts[0]["ticket"] == "PROD-8001" and "Reason not recorded" in pg.locator('tr[data-bkr="PROD-8001"]').inner_text()
+    assert posts and posts[0]["text"] == "" and posts[0]["ticket"] == "PROD-8001" and "Reason not recorded" not in pg.locator('tr[data-bkr="PROD-8001"]').inner_text()      # 27 Dec 2026: the row states only the date; "No reason recorded yet" sits in the opened row's Reason property
 
 
 def test_the_editor_controls_share_one_height(ctx_factory, mock):

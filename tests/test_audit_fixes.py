@@ -220,7 +220,7 @@ from test_people_leave import leave_page as _leave_page
 
 def test_lv01_team_calendar_cells_never_select_a_day(ctx_factory, mock):
     pg = _leave_page(ctx_factory, mock, who="Aditi")
-    pg.click('.tmc[data-d="2026-11-14"] >> nth=0'); pg.click('.tmc[data-d="2026-11-17"] >> nth=3')      # a Saturday, and a weekday in someone else's row
+    pg.click('.tmcell[data-d="2026-11-14"]'); pg.click('.tmcell[data-d="2026-11-17"]')      # a Saturday, and a weekday
     assert pg.evaluate("lvSel") == [] and pg.locator("#lvsave").is_disabled()
     pg.click('#lvcal .lvd[data-d="2026-11-17"]'); assert pg.evaluate("lvSel") == ["2026-11-17"]
 
@@ -263,7 +263,7 @@ def test_lv06_a_teammates_saved_leave_reaches_an_open_page(ctx_factory, mock):
     pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvcal")
     cur["_all"].append({"name": "Aditi", "date": "2026-11-17", "hours": 8})
     pg.evaluate("checkNewer()"); pg.wait_for_function("lvSaved('Aditi', '2026-11-17') === 8")
-    assert "on" in pg.locator('.tmc[data-d="2026-11-17"][aria-label^="Aditi"]').get_attribute("class").split()
+    assert "Aditi 8 h" in pg.locator('.tmcell[data-d="2026-11-17"]').get_attribute("aria-label")
 
 
 # ---------- ticket panel, info boxes, burndown wording (DR01 to DR10) ----------
@@ -837,11 +837,12 @@ def test_rt6_a_file_just_over_the_limit_is_not_called_equal_to_it(page):
 def test_rt2_delete_errors_are_toasts_and_the_name_defaults_from_the_leave_page(ctx_factory, mock):
     pg = _retro(ctx_factory, mock, on_delete=lambda r: r.fulfill(status=429, content_type="application/json", body='{"state":"limit"}'))
     pg.evaluate("localStorage.setItem('sd_me','Sumit'); lvMe = 'Sumit'; rtBy = ''; renderRetro()")
-    assert pg.evaluate("rtBy") == "Sumit"
-    pg.click('[data-rtd="retro/S23/b.pdf"]'); pg.click('[data-rtyes="retro/S23/b.pdf"]'); pg.wait_for_selector(".tst.error")
+    pg.click('[data-rtd="retro/S23/b.pdf"]'); pg.click('[data-rtyes="retro/S23/b.pdf"]'); pg.wait_for_selector(".rtask"); assert pg.input_value("#rtaskn") == "Sumit"      # 27 Dec 2026: the name is asked in a dialog, pre-selected from the Leave page
+    pg.click("[data-rtaskok]"); pg.wait_for_selector(".tst.error")
     assert "daily limit" in pg.inner_text(".tst.error")
     pg.evaluate("rtBy = ''; lvMe = ''; renderRetro()"); pg.click('[data-rtd="retro/S23/b.pdf"]'); pg.click('[data-rtyes="retro/S23/b.pdf"]')
-    pg.wait_for_function("[...document.querySelectorAll('.tst.error b')].some(b => /Choose your name/.test(b.textContent))")
+    pg.wait_for_selector(".rtask"); assert pg.input_value("#rtaskn") == "" and pg.locator("[data-rtaskok]").is_disabled(), "with no name chosen, Delete stays off"
+    pg.keyboard.press("Escape"); pg.wait_for_selector(".rtask", state="detached")
 
 
 def test_rt7_a_file_dropped_outside_the_box_does_not_leave_the_page(ctx_factory, mock):
@@ -884,10 +885,10 @@ def test_lv1_length_labels_never_leave_an_orphan_h(ctx_factory, mock):
     assert all("8 h" in t or "4 h" in t for t in txt), txt
 
 
-def test_lv2_team_calendar_scrolls_instead_of_jamming_day_numbers(ctx_factory, mock):
-    pg = ctx_factory(width=740, height=700); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card", state="attached"); pg.click('[data-tab="leave"]'); pg.wait_for_selector(".tmwrap")
-    r = pg.evaluate("(() => { const w = document.querySelector('.tmwrap'), d = [...w.querySelectorAll('.tmh .tmd')], a = d[0].getBoundingClientRect(), b = d[1].getBoundingClientRect(); return [d.length, b.width, w.scrollWidth > w.clientWidth, getComputedStyle(w).overflowX]; })()")
-    assert r[1] >= 14 and r[3] == "auto", r
+def test_lv2_team_calendar_never_scrolls_sideways_or_jams_day_numbers(ctx_factory, mock):
+    pg = ctx_factory(width=740, height=700); pg.goto(mock.url + "/index.html"); pg.wait_for_selector("#map .card", state="attached"); pg.click('[data-tab="leave"]'); pg.wait_for_selector(".tmgrid")
+    r = pg.evaluate("(() => { const g = document.querySelector('.tmgrid'), c = [...g.querySelectorAll('.tmcell')]; return [c.length % 7, c[0].getBoundingClientRect().width, g.scrollWidth > g.clientWidth, document.documentElement.scrollWidth > innerWidth]; })()")
+    assert r[0] == 0 and r[1] >= 44 and not r[2] and not r[3], r
 
 
 def test_lv3_leave_controls_are_free_once_the_service_accepted_the_save(ctx_factory, mock):
@@ -917,7 +918,7 @@ def test_gd1_steps_with_no_target_on_the_screen_are_skipped(ctx_factory, mock):
         if not pg.evaluate("!!GD"): break
         seen.append(pg.evaluate("GD.list[GD.i]")); pg.evaluate("document.querySelector('[data-gd=next]').click()")
     titles = [pg.evaluate("GUIDE[%d].t" % i) for i in seen if i is not None]
-    assert "Team calendar" not in titles and "Team calendar full screen" not in titles, titles
+    assert "Team calendar full screen" not in titles, titles      # 27 Dec 2026: the month grid shows on a phone (44 px cells), so its tour step stays; only the full screen button is skipped there
 
 
 def test_sb1_side_panel_footer_stays_in_view_on_a_short_screen(ctx_factory, mock):

@@ -25,5 +25,5 @@ def test_on_a_phone_the_info_box_opens_inside_the_screen(ctx_factory, mock):
 
 
 def test_the_backlog_page_says_what_it_lists_in_one_plain_line(ctx_factory, mock):
-    pg = open_backlog(ctx_factory, mock); t = pg.inner_text("#bchk")
+    pg = open_backlog(ctx_factory, mock); t = pg.text_content("#bchk")
     assert "left a sprint unfinished" in t and "change log" not in t and "Board check" not in t, t

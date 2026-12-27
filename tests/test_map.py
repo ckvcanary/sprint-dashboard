@@ -57,7 +57,7 @@ def test_ticket_with_nothing_attached_says_so(page):
 
 def test_epic_drawer_has_highlighted_facts(page):
     page.click('#map .card.epic[data-e="PROD-9002"]'); d = page.locator("#drawer.on")
-    assert "total of its user stories" in d.inner_text().lower() and d.locator(".fact.hi").count() >= 1 and "Shared Microservices" in d.inner_text()
+    assert "total story points" in d.inner_text().lower() and d.locator(".fact.hi").count() >= 1 and "Shared Microservices" in d.inner_text()
 
 
 def test_drawer_closes_with_escape_and_close_button(page):

@@ -34,9 +34,9 @@ def test_ring_is_clipped_inside_the_hero_and_headline_is_readable(ctx_factory, m
 
 def test_breathing_stops_under_reduced_motion(ctx_factory, mock):
     pg = ctx_factory(); pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); open_how(pg)
-    assert pg.evaluate("getComputedStyle(document.querySelector('.cxhero'), '::before').animationName") == "cxb"
+    assert pg.evaluate("getComputedStyle(document.querySelector('.cxcore'), '::before').animationName") == "cxb"
     pg.emulate_media(reduced_motion="reduce")
-    assert pg.evaluate("getComputedStyle(document.querySelector('.cxhero'), '::before').animationName") == "none"
+    assert pg.evaluate("getComputedStyle(document.querySelector('.cxcore'), '::before').animationName") == "none"
 
 
 @pytest.mark.parametrize("w", [320, 390, 768, 1024, 1440])
@@ -55,5 +55,5 @@ def test_seven_steps_in_order(page):
     nums = page.locator(".cxp .cxn").all_inner_texts(); assert nums == ["01", "02", "03", "04", "05", "06", "07"]
     titles = [t.lower() for t in page.locator(".cxp .cxt").all_inner_texts()]
     for want, got in zip(["journey", "refreshes", "kept", "backlog", "rules", "account", "links"], titles): assert want in got, (want, got)
-    for i in ("hwdata", "hwfiles", "hwbacklog", "hwrules", "hwleave", "hxm", "hxpause"): assert page.locator("#" + i).count() == 1, i
+    for i in ("hwdata", "hwfiles", "hwbacklog", "hwrules", "hwleave", "hxm"): assert page.locator("#" + i).count() == 1, i
     assert [t.upper() for t in page.locator(".cxfacts span").all_inner_texts()] and page.locator(".cxtag").count() == 0

@@ -287,9 +287,8 @@ def test_weekends_share_one_neutral_hatched_style_with_the_team_calendar(ctx_fac
         assert wk != plain and wk != today, (scheme, wk, plain, today)
         assert css(day(pg, "2026-11-14"), "backgroundImage").startswith("repeating-linear-gradient"), "QA2-17: one weekend style, the neutral hatched grey of the Team calendar"
         assert css(day(pg, "2026-11-14"), "backgroundColor") == css(day(pg, "2026-11-15"), "backgroundColor") and "we" in day(pg, "2026-11-14").get_attribute("class").split()
-        t = pg.locator("#lvteam"); assert t.locator(".tmr:not(.tmh) .tmwk").count() >= 2 and t.locator(".tmr:not(.tmh) .tmwk").first.evaluate("e => getComputedStyle(e).backgroundImage").startswith("repeating-linear-gradient"), "the team calendar shows weekends as hatched bands, not boxes (26 Dec 2026)"
-        assert [x.strip() for x in t.locator(".lvleg span").all_inner_texts()][:4] == ["Full day", "Part day", "Weekend", "Today"]
-        assert t.locator(".lvleg i.we").evaluate("e => getComputedStyle(e).backgroundImage").startswith("repeating") and t.locator(".lvleg i.tdy").evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)", "the legend swatches match the cells: the weekend tint, and a dot for today (26 Dec 2026)"
+        t = pg.locator("#lvteam"); assert t.locator(".tmcell.we").count() >= 8 and t.locator(".tmcell.we").first.evaluate("e => getComputedStyle(e).backgroundImage") == "none", "the team calendar shows a weekend as a quiet tint, never hatching (27 Dec 2026)"
+        assert t.locator(".lvleg").count() == 0, "the team calendar needs no legend: the chips and the tint explain themselves"
 
 
 def test_all_leave_is_one_orange_whoever_it_belongs_to_in_light_and_dark(ctx_factory, mock):
@@ -653,7 +652,7 @@ def test_pointing_at_a_day_shows_at_once_who_is_on_leave_and_for_how_many_hours(
     txt = t.inner_text(); assert "Tue 22 Dec" in txt and "Aditi" in txt and "8 h" in txt and "Sumit" in txt and "4 h" in txt and "2 people on leave" in txt, txt
     hover_day(pg, "2026-12-23"); assert pg.locator("#lvtip").count() == 0, "a day with nobody away shows nothing"
     pg.mouse.move(5, 5); assert pg.locator("#lvtip").count() == 0, "it goes away when the pointer leaves"
-    assert pg.locator("#lvcal .lvd[title], #lvcal .o[title], #lvteam .tmc[title]").count() == 0, "no slow browser tooltips"
+    assert pg.locator("#lvcal .lvd[title], #lvcal .o[title], #lvteam .tmcell[title]").count() == 0, "no slow browser tooltips"
 
 
 def test_the_count_is_everyone_on_leave_that_day_even_for_one_person_and_for_yourself(ctx_factory, mock):
@@ -672,9 +671,9 @@ def test_the_tip_works_on_days_that_cannot_be_clicked(ctx_factory, mock):
 
 def test_the_team_calendar_cells_show_the_same_tip(ctx_factory, mock):
     pg = leave_with(ctx_factory, mock, ENTRIES, who="Chetan")
-    c = pg.locator('#lvteam .tmc[data-d="2026-12-22"]').first; c.scroll_into_view_if_needed(); pg.wait_for_timeout(150); c.hover(); txt = pg.locator("#lvtip").inner_text()
+    c = pg.locator('#lvteam .tmcell[data-d="2026-12-22"]'); c.scroll_into_view_if_needed(); pg.wait_for_timeout(150); c.hover(); txt = pg.locator("#lvtip").inner_text()
     assert "Aditi" in txt and "Sumit" in txt and "2 people on leave" in txt, txt
-    pg.locator('#lvteam .tmc[data-d="2026-12-31"]').first.hover(); pg.wait_for_timeout(150); assert "Nikita" in pg.locator("#lvtip").inner_text() and "Aditi" not in pg.locator("#lvtip").inner_text()
+    pg.locator('#lvteam .tmcell[data-d="2026-12-31"]').hover(); pg.wait_for_timeout(150); assert "Nikita" in pg.locator("#lvtip").inner_text() and "Aditi" not in pg.locator("#lvtip").inner_text()
 
 
 def test_the_tip_stays_on_screen_and_clicking_still_selects(ctx_factory, mock):

@@ -5,7 +5,7 @@
 // Runs are counted whatever their state (queued, in progress or finished), and retro.yml has a concurrency group, so a burst of requests cannot publish more than one commit at a time.
 const REPO = "ckvcanary/sprint-dashboard", WORKFLOW = "retro.yml";
 const ORIGINS = ["https://ckvcanary.github.io", "https://sprint-dashboard-umber.vercel.app"];
-const PEOPLE = ["Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit"], LIMIT = 10, DEL_LIMIT = 20, SHARED_LIMIT = 90, DAY_MS = 86400000;
+const PEOPLE = ["Abhishek", "Aditi", "Chetan", "Nikita", "Nitin", "Rushikesh", "Sumit", "Dashboard"], LIMIT = 10, DEL_LIMIT = 20, SHARED_LIMIT = 90, DAY_MS = 86400000;
 const FILE_RE = /^Sprint\d{1,3}_Retrospective_\d{8}(?:_\d{4})?\.pdf$/;
 const gh = (path, opt = {}) => fetch("https://api.github.com/repos/" + REPO + path, Object.assign({}, opt, {
   headers: { Authorization: "Bearer " + process.env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "sprint-dashboard-relay", "Content-Type": "application/json" },
@@ -13,7 +13,7 @@ const gh = (path, opt = {}) => fetch("https://api.github.com/repos/" + REPO + pa
 function check(body) {
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { return "Bad request"; } }
   if (!body || typeof body !== "object") return "Bad request";
-  if (!PEOPLE.includes(body.by)) return "Choose your name";
+  if (!PEOPLE.includes(body.by)) return "Unknown requester";      // 27 Dec 2026: the page sends the generic actor "Dashboard" (no name is asked for generating); the seven names stay accepted
   if (body.delete != null) return typeof body.delete === "string" && FILE_RE.test(body.delete) ? null : "Bad file";
   if (typeof body.sprint !== "string" || !/^S\d{1,3}$/.test(body.sprint)) return "Choose a sprint";
   const n = +body.sprint.slice(1); if (n < 16 || n > 200) return "Choose a sprint";

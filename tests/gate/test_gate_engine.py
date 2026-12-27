@@ -231,3 +231,11 @@ def test_rerun_failures_clears_flaky_and_keeps_real_failures(tmp_path, monkeypat
     assert left == ["test_real[1]"], "the flaky one is cleared, the real one stays red"
     assert (tmp_path / "state" / "flaky.jsonl").exists()
     xml.write_text('<testsuite><testcase classname="t" name="n"/></testsuite>'); assert G.rerun_failures(str(xml), {}, None) == ([], [])
+
+
+# ---------------------------------------------------------------- overlay buttons audit (27 Dec 2026)
+def test_overlay_buttons_audit_is_registered_in_the_registry_the_page_model_and_the_class_list_and_has_a_seeded_defect():
+    here = pathlib.Path(__file__).resolve().parent
+    assert "overlay_buttons" in A.BY_ID and "overlay_buttons" in A.SYNTH and A.BY_ID["overlay_buttons"]["min_total"] >= 40
+    assert "overlay_buttons" in (here / "app.yml").read_text() and any(c.get("audit") == "overlay_buttons" for c in cs.registry())
+    good, bad, _ = A.SYNTH["overlay_buttons"]; assert "height:30px" in bad and "height:30px" not in good      # the seeded page has unequal heights and a clipped button
