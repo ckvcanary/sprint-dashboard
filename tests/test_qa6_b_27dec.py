@@ -24,11 +24,14 @@ def pg(browser):
     c.close(); m.srv.shutdown()
 
 
-def test_b1_every_story_row_has_the_same_two_slots_and_no_reason_or_status(pg):
+def test_b1_every_story_row_has_epic_and_moved_out_in_their_own_columns_and_no_sentence_under_the_title(pg):
+    """28 Dec wave 3: the fixed bone is Ticket | User story | Epic | Moved out | Owner | Reported | Tasks | Remaining | Where now; nothing sits under a title."""
     n = pg.evaluate("document.querySelectorAll('#v-backlog tr.bkrow').length"); assert n >= 3
-    bad = pg.evaluate("""[...document.querySelectorAll('#v-backlog tr.bkrow')].filter(r => { const m = r.querySelector('.bkm1'); return !m || m.children.length !== 2 || !m.children[0].classList.contains('bkep') || !m.children[1].classList.contains('bkmo') || r.querySelector('.bkt .bst') || r.querySelector('.bkwhy'); }).map(r => r.dataset.bkr)""")
+    heads = pg.evaluate("[...document.querySelector('#v-backlog table.bkt2 thead tr').children].map(h => h.textContent.trim().replace(/\\s+/g, ' '))")
+    assert heads[:5] == ["Ticket", "User story", "Epic", "Moved out", "Owner"] and len(heads) == 9, heads
+    bad = pg.evaluate("""[...document.querySelectorAll('#v-backlog tr.bkrow')].filter(r => r.cells.length !== 9 || r.querySelector('.bkm1') || /No epic|Moved out/.test(r.cells[1].innerText)).map(r => r.dataset.bkr)""")
     assert not bad, bad
-    assert pg.evaluate("[...document.querySelectorAll('#v-backlog .bkm1 .bkep.none')].every(e => e.textContent === 'No epic')")
+    assert pg.evaluate("[...document.querySelectorAll('#v-backlog tr.bkrow')].every(r => !r.cells[2].querySelector('.bkep') ? r.cells[2].innerText.trim() === '–' : true)")
 
 
 def test_b2_task_rows_carry_status_in_their_own_column_not_after_the_title(pg):

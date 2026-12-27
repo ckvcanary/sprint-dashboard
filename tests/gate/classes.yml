@@ -3,7 +3,8 @@
 # A new defect-log row gets a class here; keywords feed the suggestion in classes.py.
 classes:
   - {class: role-size-mismatch,     audit: role_height,            keywords: [height, same size, button heights, select, control size]}
-  - {class: repeated-label,         audit: repeated_label,         keywords: [repeated, three times, label, twice, duplicate text]}
+  - {class: long-chart-label,       audit: short_chart_labels,     keywords: [legend, chart label, formula in a label, note in a legend, parenthesis in a label, caption too long]}
+  - {class: repeated-label,        audit: repeated_label,         keywords: [repeated, three times, label, twice, duplicate text]}
   - {class: clipped-by-ancestor,    audit: clipped_by_ancestor,    keywords: [clipped, cut off, hidden overflow, shadow, hover clipped]}
   - {class: stale-text,             check: tests/test_wording.py + test_info_consistency.py, keywords: [stale, old wording, outdated text, legend]}
   - {class: unused-status-listed,   audit: info_statuses_exist,    keywords: [status, workflow, listed, counted as open]}

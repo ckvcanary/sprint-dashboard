@@ -160,9 +160,18 @@ const allowed = e => e.closest('#toasts, #loaderr, #datawarn, .rtgsteps, .rtgp')
 document.querySelectorAll('[role=alert], [class~=err], [class~=error], [class~=gerr], .rtmsg.bad').forEach(e => { n++; if (allowed(e) || !vis(e)) return; const t = (e.innerText || '').trim(); if (t) bad.push(name(e) + ' :: "' + t.slice(0, 40) + '"'); });
 return { n, bad: bad.slice(0, 6) };"""
 
+# 28 Dec 2026 (Chetan): a legend or chart label is a short name only. A formula, a parenthesis or a note belongs under the (i) of its chart title.
+JS["short_chart_labels"] = COMMON + """
+const bad = []; let n = 0;
+const txt = e => { const c = e.cloneNode(true); c.querySelectorAll('.ibtn,button,i,.dot').forEach(x => x.remove()); return (c.textContent || '').replace(/\\s+/g, ' ').trim(); };
+document.querySelectorAll('section[id^=v-]:not([hidden]) :is(.key, .keytop, .legend, .lvleg, .stripkey, .funkey) > *, section[id^=v-]:not([hidden]) svg.chart text').forEach(e => { if (!vis(e) && !e.closest('svg')) return; if (e.closest('[hidden]')) return;
+  const t = txt(e).replace(/\\s*\\((h|%)\\)/g, ''); if (!t) return; n++; if (t.length > 28 || /[(;=]/.test(t)) bad.push(name(e) + ' :: "' + t.slice(0, 50) + '"'); });
+return { n, bad: bad.slice(0, 6) };"""
+
 # (id, bug class from the owner's list, js key or python function name, minimum elements across a whole run, applies to widths)
 AUDITS = [
     dict(id="role_height", cls="role-size-mismatch", js="role_height", min_total=8),
+    dict(id="short_chart_labels", cls="long-chart-label", js="short_chart_labels", min_total=20),
     dict(id="inline_error_text", cls="inline-error", js="inline_error_text", min_total=1),
     dict(id="repeated_label", cls="repeated-label", js="repeated_label", min_total=1),
     dict(id="clipped_by_ancestor", cls="clipped-by-ancestor", js="clipped_by_ancestor", min_total=5),
@@ -440,6 +449,7 @@ TEXT = "".join("<p>word</p>" for _ in range(3))
 SYNTH = {   # audit id -> (good html, bad html, viewport width)
     "inline_error_text": (_page("<div id=toasts><div class=tst role=alert>Not saved</div></div><button>Save</button>"), _page("<div id=toasts></div><button>Save</button><span class=err role=alert>Could not save. Try again.</span>"), 1280),
     "role_height": (_page(BTN % "44px"), _page(BTN % "30px"), 1280),
+    "short_chart_labels": (_page("<div class=key><span><i></i>Capacity after leave</span><span><i></i>Original estimate</span></div>"), _page("<div class=key><span><i></i>Capacity after leave (9 capacity days x 8 h = 72 h per person; Sprint Planning is not capacity)</span></div>"), 1280),
     "repeated_label": (_page("<div class=mp><p>Capacity</p><p>Estimate left</p><p>Logged hours</p></div>"), _page("<div class=mp><p>Capacity left</p><p>Capacity left</p><p>Capacity left</p></div>"), 1280),
     "clipped_by_ancestor": (_page("<div style='overflow:hidden;width:200px;height:60px'><div style='height:40px;width:150px'>fits</div></div>"), _page("<div style='overflow:hidden;width:200px;height:60px'><div style='height:90px;width:150px'>cut</div></div>"), 1280),
     "tap_target_44": (_page("<button style='width:48px;height:48px'>ok</button><button style='width:60px;height:46px'>ok</button>"), _page("<button style='width:30px;height:24px'>x</button><button style='width:60px;height:46px'>ok</button>"), 390),

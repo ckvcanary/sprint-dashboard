@@ -282,7 +282,7 @@ def test_all_leave_is_one_orange_whoever_it_belongs_to_in_light_and_dark(ctx_fac
         pg.route("**/data/leave.json*", lambda r: r.fulfill(body=json.dumps({"_all": [{"name": "Sumit", "date": "2026-11-17", "hours": 8}, {"name": "Aditi", "date": "2026-11-17", "hours": 8}]}), content_type="application/json"))
         pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvteam .tmcell.has")
         tok = lambda name, prop="color": pg.evaluate("(a) => { const e = document.createElement('i'); e.style[a[1]] = 'var(' + a[0] + ')'; document.body.appendChild(e); const v = getComputedStyle(e)[a[1]]; e.remove(); return v; }", [name, prop])
-        dots = pg.evaluate("[...document.querySelectorAll('#lvteam .tmchip .dot')].map(e => getComputedStyle(e).backgroundColor)")
+        dots = pg.evaluate("[...document.querySelectorAll('#lvteam .tmdot:not(.part)')].map(e => getComputedStyle(e).backgroundColor)")
         assert dots and set(dots) == {tok("--amber", "backgroundColor")}, (scheme, "every dot is the one orange")
 
 
@@ -320,9 +320,9 @@ def test_the_form_fits_every_width_with_equal_controls(ctx_factory, mock, width)
 # ---------------- Team calendar: names with dots, today always visible ----------------
 def test_team_calendar_shows_first_names_with_a_dot_and_plus_n(ctx_factory, mock):
     pg = leave_with(ctx_factory, mock, [{"name": n, "date": "2026-12-28", "hours": 8} for n in ("Abhishek", "Aditi", "Nikita", "Rushikesh", "Sumit")] + [{"name": "Sumit", "date": "2026-12-29", "hours": 4}], who=None)
-    pg.wait_for_function("document.querySelector('#lvteam .tmchip')")
-    c = cell(pg, "2026-12-28"); txt = c.inner_text(); assert "Abhishek" in txt and "+" in txt and "SU" not in txt, txt
-    assert c.locator(".tmchip .dot").count() >= 2 and "Sumit" in cell(pg, "2026-12-29").inner_text() and "4 h" in cell(pg, "2026-12-29").inner_text()
+    pg.wait_for_function("document.querySelector('#lvteam .tmdot')")
+    c = cell(pg, "2026-12-28"); txt = c.inner_text(); assert "Abhishek" not in txt and txt.strip() == "28", txt      # 28 Dec 2026: dots only, names live in the popover
+    assert c.locator(".tmdot").count() == 5 and cell(pg, "2026-12-29").locator(".tmdot.part").count() == 1 and "4 h" in cell(pg, "2026-12-29").get_attribute("aria-label")
     assert pg.evaluate("[...document.querySelectorAll('#lvteam .tmcell')].every(c => c.scrollHeight <= c.clientHeight + 1 && c.scrollWidth <= c.clientWidth + 1)"), "nothing runs out of a cell"
     assert "Rushikesh" in c.get_attribute("aria-label")
 
@@ -333,7 +333,7 @@ def test_today_stays_visible_when_it_is_a_leave_day(ctx_factory, mock):
         pg = leave_with(ctx_factory, mock, [{"name": "Chetan", "date": today, "hours": 8}], who=None, month=m); pg.emulate_media(color_scheme=scheme)
         c = cell(pg, today); n = c.locator(".n")
         assert c.evaluate("e => getComputedStyle(e).boxShadow") != "none", "a ring"
-        assert n.evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)" and "Chetan" in c.inner_text() and c.locator(".dot").count() == 1, (scheme, "number badge, ring and the leave chip all show")
+        assert n.evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)" and "Chetan" in c.get_attribute("aria-label") and c.locator(".tmdot").count() == 1, (scheme, "number badge, ring and the leave chip all show")
 
 
 # ---------------- saving, end to end against the local stand-in for the relay and the GitHub job ----------------

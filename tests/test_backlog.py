@@ -44,7 +44,7 @@ def test_groups_newest_sprint_first_and_everything_is_listed(ctx_factory, mock):
 def test_remaining_hours_is_estimate_minus_logged_per_task(ctx_factory, mock):
     pg = open_backlog(ctx_factory, mock)
     row = {c[0]: c for c in cells(pg, ".bkt2") if len(c) > 5}
-    assert num(row["PROD-8001"][5]) == 14 and num(row["PROD-8002"][5]) == 40      # (10 - 2) + (6 - 0) = 14
+    assert num(row["PROD-8001"][7]) == 14 and num(row["PROD-8002"][7]) == 40      # (10 - 2) + (6 - 0) = 14
     assert num(pg.locator(".pplstats .stat").nth(2).locator("b").inner_text()) == 54
 
 
@@ -52,9 +52,9 @@ def test_reported_column_shows_the_created_date(ctx_factory, mock):
     d = json.loads(json.dumps(DATA)); d["items"][0]["cr"] = "2026-09-16"
     pg = open_backlog(ctx_factory, mock, data=d)
     heads = [h.strip().lower() for h in pg.locator(".bkt2 thead th").first.locator("xpath=..").locator("th").all_inner_texts()]
-    assert heads[:4] == ["ticket", "user story", "owner", "reported"], heads
+    assert heads[:6] == ["ticket", "user story", "epic", "moved out", "owner", "reported"], heads
     row = {c[0]: c for c in cells(pg, ".bkt2") if len(c) > 5}
-    assert row["PROD-8001"][3] == "Wed 16 Sep" and row["PROD-8002"][3] == "–"      # no date in the data: a dash
+    assert row["PROD-8001"][5] == "Wed 16 Sep" and row["PROD-8002"][5] == "–"      # no date in the data: a dash
 
 
 def test_filters(ctx_factory, mock):

@@ -59,12 +59,14 @@ def test_team_calendar_shows_each_person_on_each_day(ctx_factory, mock):
     pg, M, info = open_leave(ctx_factory, mock)
     t = pg.locator("#lvteam"); assert t.locator("h3").inner_text() == "Team calendar" and t.locator(".lvmonth b").inner_text() == "November 2026"
     cell = lambda d: t.locator(f'.tmcell[data-d="2026-11-{d:02d}"]')
-    chips = lambda d: [" ".join(x.split()) for x in cell(d).locator(".tmchip:not(.more)").all_inner_texts()]
-    assert chips(11) == ["Aditi"] and chips(12) == ["Aditi", "Sumit 4 h"] and chips(13) == ["Aditi", "Sumit 6 h"] and chips(10) == [], "Aditi 11 to 13 Nov, Sumit part days 12 and 13 Nov"
+    chips = lambda d: [x for x in ("Aditi", "Sumit") if x in (cell(d).get_attribute("aria-label") or "")]      # 28 Dec 2026: a cell holds dots only, the names are in its label and popover
+    dots = lambda d: [cell(d).locator(".tmdot").count(), cell(d).locator(".tmdot.part").count()]
+    assert chips(11) == ["Aditi"] and chips(12) == ["Aditi", "Sumit"] and chips(13) == ["Aditi", "Sumit"] and chips(10) == [], "Aditi 11 to 13 Nov, Sumit part days 12 and 13 Nov"
+    assert dots(11) == [1, 0] and dots(12) == [2, 1] and dots(13) == [2, 1] and dots(10) == [0, 0] and "Aditi" not in cell(12).inner_text()
     assert "we" in cell(14).get_attribute("class").split() and "we" in cell(15).get_attribute("class").split()
     assert "Sumit 4 h" in cell(12).get_attribute("aria-label") and cell(12).get_attribute("title") is None
     cell(12).scroll_into_view_if_needed(); pg.wait_for_timeout(150); cell(12).hover(); assert "Sumit" in pg.locator("#lvtip").inner_text() and "4 h" in pg.locator("#lvtip").inner_text()
-    pg.select_option("#lvwho", "Sumit"); assert chips(11) == [] and chips(12) == ["Sumit 4 h"]
+    pg.select_option("#lvwho", "Sumit"); assert chips(11) == [] and chips(12) == ["Sumit"] and dots(12) == [1, 1]
 
 
 def test_team_calendar_cells_are_all_the_same_size_including_today(ctx_factory, mock):
@@ -115,7 +117,7 @@ def test_full_screen_fills_the_window_has_bigger_cells_and_a_working_filter_and_
     assert pg.locator("#lvfs").inner_text().strip() == "Exit full screen" and pg.locator("#lvfs").get_attribute("aria-pressed") == "true" and pg.evaluate("document.body.classList.contains('lvs') && getComputedStyle(document.body).overflow === 'hidden'")
     big = pg.locator("#lvteam .tmcell").first.bounding_box()["height"]; assert big >= small + 5 and big >= 90, (small, big)
     assert t.locator("#lvwho2").is_visible()
-    pg.select_option("#lvwho2", "Sumit"); assert "lvfull" in pg.locator("#lvteam").get_attribute("class") and pg.locator("#lvteam .tmchip:not(.more)", has_text="Aditi").count() == 0 and pg.locator("#lvteam .tmchip", has_text="Sumit").count() >= 2, "the filter works and stays in full screen"
+    pg.select_option("#lvwho2", "Sumit"); assert "lvfull" in pg.locator("#lvteam").get_attribute("class") and pg.locator("#lvteam .tmcell[aria-label*=Aditi]").count() == 0 and pg.locator("#lvteam .tmcell[aria-label*=Sumit]").count() >= 2, "the filter works and stays in full screen"
     pg.click('#lvteam [data-lvm="1"]'); assert pg.locator("#lvteam .lvmonth b").inner_text() == "December 2026" and "lvfull" in pg.locator("#lvteam").get_attribute("class")
     pg.click("#lvfs"); assert "lvfull" not in pg.locator("#lvteam").get_attribute("class") and pg.evaluate("!document.body.classList.contains('lvs')") and pg.locator("#lvfs").inner_text().strip() == "Full screen"
 

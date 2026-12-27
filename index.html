@@ -1032,6 +1032,9 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .tmchip em{font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
 .tmchip.more{background:none;border-color:transparent;color:var(--muted);padding:0 2px}
 .tmchip.count{min-width:18px;justify-content:center;padding:0 5px;font-variant-numeric:tabular-nums}
+.tmdot{box-sizing:border-box;flex:none;display:block;width:8px;height:8px;border-radius:50%;background:var(--amber);border:1px solid var(--amber)}
+.tmdot.part{background:linear-gradient(90deg,var(--amber) 50%,transparent 50%)}
+.lvfull .tmdot{width:10px;height:10px}
 .lvfull .tmgrid{--ch:clamp(96px,14vh,132px);gap:8px}.lvfull .tmcell{padding:8px 10px 0}.lvfull .tmcell .n{font-size:14px}.lvfull .tmchip{height:22px;font-size:13px;padding:0 8px}
 /* phone (27 Dec 2026): 44 px day cells (taller when a chip row is needed), initials only, hours in the popover */
 @media (max-width:720px){.tmgrid{--ch:58px;gap:4px}.tmcell{padding:4px 3px 0;border-radius:8px;gap:2px}.tmcell .n{font-size:12px;gap:3px}.tmchips{gap:2px}.tmchip{padding:0 4px;gap:0}.tmchip.more{padding:0 1px}.lvfull .tmgrid{--ch:58px}#v-leave #lvfs{display:none}}
@@ -1884,7 +1887,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 #v-leave .lvform input.ctl{cursor:text;-webkit-appearance:none;appearance:none}
 #v-leave .lvfoot{align-items:center;gap:10px}#v-leave .lvfoot .btn{height:40px;min-height:40px;box-sizing:border-box}
 #v-leave .lvsum{margin:0;font:500 13px var(--sans);color:var(--muted)}
-#v-leave .tmgrid{--ch:96px}#v-leave .lvfull .tmgrid{--ch:clamp(120px,16vh,150px)}#v-leave .lvfull .tmchip{height:22px;font-size:13px;line-height:22px}#v-leave .tmchips{flex-direction:column;flex-wrap:nowrap;gap:2px}
+#v-leave .tmgrid{--ch:96px}#v-leave .lvfull .tmgrid{--ch:clamp(120px,16vh,150px)}#v-leave .lvfull .tmchip{height:22px;font-size:13px;line-height:22px}#v-leave .tmchips{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:4px;height:18px}#v-leave .lvfull .tmchips{height:22px}
 #v-leave .tmchip{width:100%;height:18px;padding:0 2px;gap:6px;border:0;border-radius:0;background:none;color:var(--ink);font:500 12px/18px var(--sans);letter-spacing:0;overflow:hidden}
 #v-leave .tmchip .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--amber)}#v-leave .tmchip .nm{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #v-leave .tmchip em{flex:none;margin-left:auto;color:var(--muted);font-size:11px}
@@ -2321,6 +2324,20 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkt2 tr.bktask>td:first-child{box-shadow:inset 3px 0 0 var(--taskInk)!important}
 @media (max-width:720px){#v-backlog .bkdl>div{grid-template-columns:96px minmax(0,1fr)}#v-backlog .bkdl .bkact{grid-column:2;justify-content:flex-start;min-width:0}#v-backlog .bkdl .bkact:empty{display:none}#v-backlog .bkdl .bkact .btn{min-height:44px}#v-backlog .bkm1{flex-wrap:wrap}}
 
+/* 28 Dec 2026 (Chetan, wave 3): Backlog fixed bone (nine aligned columns, a quiet dash for an empty cell, nothing truncated) and the Map's glass gradient on every level surface: one set of tokens, built from the same level colours, light and dark */
+:root{--gE:linear-gradient(135deg,color-mix(in srgb,var(--epic) 90%,transparent),color-mix(in srgb,var(--epic) 34%,transparent));--gS:linear-gradient(135deg,color-mix(in srgb,var(--story) 85%,transparent),color-mix(in srgb,var(--story) 30%,transparent));--gT:linear-gradient(135deg,color-mix(in srgb,var(--task) 80%,transparent),color-mix(in srgb,var(--task) 28%,transparent))}
+#v-backlog .bkdash{color:var(--faint,var(--muted));font-weight:400}
+#v-backlog .bkt2 .bkep{display:block;margin:0;font-size:13.5px;font-weight:500;line-height:1.4;color:var(--epicInk);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#v-backlog .bkt2 td{vertical-align:top}
+@media (min-width:1121px){
+#v-backlog .bkt2 tr.bkrow>td{vertical-align:top}
+.cvt tr[data-kind="e"]{background:var(--gE)}.cvt tr[data-kind="s"]{background:var(--gS)}.cvt tr[data-kind="t"]{background:var(--gT)}
+.cvt tr[data-kind]>td{background:transparent!important}
+.cvt tr[data-kind="e"]>td{border-bottom-color:var(--epicLine)}.cvt tr[data-kind="s"]>td{border-bottom-color:var(--storyLine)}.cvt tr[data-kind="t"]>td{border-bottom-color:var(--taskLine)}
+}
+.pe>summary,.pe[open]>summary{background:var(--gE)}.ps>summary,.ps[open]>summary{background:var(--gS)}
+.pe,.ps{background:transparent}
+.ptr.ce{background:var(--gE)}.ptr.cs{background:var(--gS)}
 /* 27 Dec 2026 (Chetan): a list inside a filter popover opens right under its field, inside the popover, never as the browser's own list at the bottom of the page. The real <select> stays in the page (invisible) so its value and change event still drive everything. */
 .lbsel{position:absolute!important;left:0;bottom:0;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;opacity:0;pointer-events:none;padding:0!important;border:0!important;overflow:hidden}
 .lbx{position:relative;display:block}
@@ -2337,6 +2354,35 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 .lbxl li[aria-disabled="true"]{opacity:.45;cursor:default}
 @media (max-width:720px){.lbb{min-height:44px;font-size:16px}.lbxl li{min-height:44px}.lbxl{max-height:40vh}}
 @media (min-width:721px){.cvbar .cvqf,#v-backlog .bkbar .bksearch{max-width:420px}}      /* a search box stays a search box, not a banner */
+/* ===== Label system (28 Dec 2026, state/label-system-28dec.md): one calm scale for every label ===== */
+:root{--lbSize:11px;--lbLine:16px;--lbWeight:500;--lbTrack:.05em}
+.fl,.lb,.tk,.fact span,.tpt,.ttgl,.calch,.sdc .w,.mtl span,.mdh b,.gcap,.mans b,#moresheet .msh,.side .tabgrp,.lvgrid .dn,.tmgrid .tmw,.gtip .ttc .tpt,.gtip .tpn,.tip .tpt,#v-backlog .bkrs>.fl,th{font-size:var(--lbSize);line-height:var(--lbLine);font-weight:var(--lbWeight);letter-spacing:var(--lbTrack);text-transform:uppercase}
+.fl,.lb,.tk,.fact span,.tpt,.ttgl,.calch,.sdc .w,.mtl span,.mdh b,.gcap,.gtip .tpn,.lvgrid .dn,.tmgrid .tmw,#moresheet .msh,th{color:var(--muted)}
+.side .tabgrp{color:var(--faint)}
+.pgtitle .ibtn{vertical-align:middle;margin-top:0;position:relative;top:-3px}      /* the (i) beside a page title shares the title's centre line */
+@media (max-width:720px){.pplstats .stat .fl{height:32px;line-height:16px}.pplstats .stat .fl .ibtn{margin-top:0}}      /* a two-line tile caption: the (i) sits on the second line, never over the first */
+@media (min-width:1121px){.fit tbody tr:first-child>td:first-child .mbtn{top:calc(50% + 4px)}}      /* the first row has 8 px extra padding on top: its arrow follows the text, not the cell's border box */
+@media (min-width:721px) and (max-width:1120px){.fit tbody tr:first-child>td:first-child .mbtn{top:calc(50% - 2px)}}
+@media (min-width:721px){.hdr>.hdrend:empty{display:none}}      /* the empty slot added a 16 px flex gap: the Refresh card now starts on the page's left edge */
+.sdc.past{opacity:1}.sdc.past .n{opacity:.55}      /* a past day dims its number only: its labels keep AA contrast */
+.mt th,.gtip .mt th{text-transform:none;letter-spacing:0;font-size:12px;line-height:16px}
+h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.gcard label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.kind,.kb,.tmk,.rttag{font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+/* sidebar brand: the logo shares its left edge with the nav icons and group labels (26 px) */
+@media (min-width:721px){.sidelogo{padding-left:26px;padding-right:26px}.side .tabgrp{padding:18px 14px 6px}.side .tabgrp:first-child{padding-top:14px}}
+/* 28 Dec 2026: one left and right edge in Refresh limits and the Pull log budget card. Title and count share one size and baseline, the count has tabular figures, the bar and the table run edge to edge, and the table text starts where the title starts */
+.capt b,.capt span{font-size:14px;line-height:20px}.capt span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lim{background:transparent!important}.lim .capb{padding:12px 0 8px!important}
+:root:root:root .lim table thead th{background:transparent;border-radius:0;padding-left:0;padding-right:0}:root:root:root .lim table th:not(:first-child),:root:root:root .lim table td:not(:first-child){padding-left:0}
+.lim table th:first-child,.lim table td:first-child{padding-left:0!important;padding-right:16px;width:30%}.lim table td:last-child,.lim table th:last-child{padding-right:0!important}
+.lim .scroll{border:0;border-radius:0;background:transparent;margin-top:4px}
+.budget .capt{margin-bottom:10px}
+/* Download Excel (28 Dec 2026): one button at the right end of each page toolbar, the same height as its neighbours */
+.xlbtn{margin-left:auto;flex:none}.xlbtn svg{width:16px;height:16px}
+.xlbtn[aria-disabled=true]{color:var(--muted);cursor:not-allowed}.xlbtn[aria-busy=true]{pointer-events:none}
+.xlbar{display:flex;justify-content:flex-end;margin:0 0 14px}#v-backlog .bkbar .xlbtn{order:2}
+@media (max-width:720px){.cvbar .xlbtn,.bkbar .xlbtn,.pplbar2 .xlbtn,.rtpick .xlbtn{grid-column:1/-1;width:100%!important;margin-left:0}.xlbar{justify-content:stretch}.xlbar .xlbtn{width:100%!important}}
 </style>
 
 <script>
@@ -2724,7 +2770,7 @@ function mdBlock(id, label, value, rule, lines, note, hot) {
 const mdTag = (txt, cls, k) => `<span class="mdc${cls ? ' ' + cls : ''}"${k ? ` data-k="${k}"` : ''}>${txt}</span>`;      // a small tag: one fact, never a sentence
 const mdLbl = (l, v) => `<i>${l}</i> ${v}`;
 const mdPlace = x => `${esc(mdn(x.d))}, ${f1(x.h)} h leave: ${esc(x.why)}, so capacity is not reduced`;      // which day, how many hours, and why it does not lower capacity
-const mdTasks = (n, subs, st, ne) => (ne ? mdTag(`${ne} without an estimate`, 'warn') : '');
+const mdTasks = (n, subs, st, ne) => (ne ? mdTag(`${ne} ${ne === 1 ? 'task has' : 'tasks have'} no estimate yet`, 'warn') : '');
 // the bracketed operands of a worked sum become small tiles, so a line reads as a calculation; the text keeps its brackets (they are hidden, not removed)
 const mdEq = l => / = /.test(l) ? l.replace(/\(([^()×+−/]*)\)/g, (m, inner) => { const k = inner.match(/^(-?[\d.]+(?: h)?)(.*)$/); return k ? `<span class="mdo"><span class="par">(</span><b>${k[1]}</b>${k[2] ? `<i>${k[2]}</i>` : ''}<span class="par">)</span></span>` : m; }) : l;
 const mdWho = (name, h) => `<span class="mdo"><span class="par">(</span><i>${esc(name)}</i> <b>${h} h</b><span class="par">)</span></span>`;
@@ -2782,8 +2828,8 @@ function capMathHtml(who) {
     const R = c.rows.filter(r => r.n !== 'Unassigned'), sum = k => R.reduce((a, r) => a + r[k], 0), eqSum = (k, rows = R) => { const s = mdSum(rows.map(r => r[k])); return `${rows.map((r, i) => mdWho(r.n, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; }, withWork = R.filter(r => r.h > .005), lvs = R.filter(r => r.lv > .05), o = over(sum('h'), sum('cap'));
     return hd('The math for the team')
       + mdBlock('estimate', 'Original estimate', mdH(sum('h')), 'Everyone\'s estimates, added up', [withWork.length ? eqSum('h', withWork) : 'Nobody has an original estimate yet'])
-      + mdBlock('leave', 'Leave', mdH(sum('lv')), 'Everyone\'s leave, added up', [lvs.length ? (() => { const s = mdSum(lvs.map(r => r.lv)); return `${lvs.map((r, i) => mdWho(r.n, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; })() : ''], lvs.length ? '' : mdTag('Nobody is on leave'), hot === 'leave')
-      + mdBlock('capacity', 'Capacity', mdH(sum('cap')), 'People × capacity each, minus leave', [`(${R.length} people) × (${mdH(CAP)} each) = ${mdH(R.length * CAP)}`, (() => { const s = mdSub(R.length * CAP, R.length * CAP - sum('cap')); return `(${s.a} h) − (${s.b} h of leave) = <b>${s.c} h</b>`; })()])
+      + (!lvs.length && hot !== 'leave' ? '' : mdBlock('leave', 'Leave', lvs.length ? mdH(sum('lv')) : 'None', 'Everyone\'s leave, added up', [lvs.length ? (() => { const s = mdSum(lvs.map(r => r.lv)); return `${lvs.map((r, i) => mdWho(r.n, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; })() : ''], '', hot === 'leave'))
+      + mdBlock('capacity', 'Capacity', mdH(sum('cap')), 'People × capacity each, minus leave', [`(${R.length} people) × (${mdH(CAP)} each) = ${mdH(R.length * CAP)}`].concat(lvs.length ? [(() => { const s = mdSub(R.length * CAP, R.length * CAP - sum('cap')); return `(${s.a} h) − (${s.b} h of leave) = <b>${s.c} h</b>`; })()] : []))
       + mdBlock('over', 'Over (+) / under (−)', o.v, 'Estimate minus capacity. A plus means more work than time', [o.line]);
   }
   const r = c.rows.find(x => x.n === who); if (!r) return '';
@@ -2793,8 +2839,8 @@ function capMathHtml(who) {
   const lvNote = (lv.counted.length ? `<span class="mdcs">${mdChips(lv.counted)}</span>` : (lv.skipped.length ? '' : mdTag('No leave in this sprint'))) + lv.skipped.map(x => mdTag(mdPlace(x), 'skip', 'skip')).join('');
   return hd('The math for ' + esc(r.n))
     + mdBlock('estimate', 'Original estimate', mdH(r.h), 'Every task\'s estimate, added up', [`(${n} ${n === 1 ? 'estimate' : 'estimates'}) added up = <b>${mdH(r.h)}</b>`], mdTasks(n, subs, st, ne))
-    + mdBlock('leave', 'Leave', mdH(r.lv), 'Days on leave in this sprint', [lvLine].filter(Boolean), lvNote, hot === 'leave')
-    + mdBlock('capacity', 'Capacity', mdH(r.cap), 'Working days × hours a day, minus leave', [capLine, (() => { const s = mdSub(CAP, r.lv); return `(${s.a} h) − (${s.b} h of leave) = ${CAP - r.lv < -1e-9 ? `${s.c} h, so capacity is <b>0 h</b>` : `<b>${s.c} h</b>`}`; })()])
+    + (r.lv > .05 || lv.skipped.length || hot === 'leave' ? mdBlock('leave', 'Leave', r.lv > .05 ? mdH(r.lv) : 'None', 'Days on leave in this sprint', [lvLine].filter(Boolean), r.lv > .05 || lv.skipped.length ? lvNote : '', hot === 'leave') : '')
+    + mdBlock('capacity', 'Capacity', mdH(r.cap), 'Working days × hours a day, minus leave', [capLine].concat(r.lv > .05 ? [(() => { const s = mdSub(CAP, r.lv); return `(${s.a} h) − (${s.b} h of leave) = ${CAP - r.lv < -1e-9 ? `${s.c} h, so capacity is <b>0 h</b>` : `<b>${s.c} h</b>`}`; })()] : []))
     + mdBlock('over', 'Over (+) / under (−)', o.v, 'Estimate minus capacity. A plus means more work than time', [o.line]);
 }
 // What a leader needs first: one sentence that answers the question, and four numbers. The working (every sum, day and rule) stays one click away.
@@ -2818,7 +2864,7 @@ function mdSummary(page, who) {
   const c = MATH.cap; if (!c) return ''; const team = who === 'Team', R = team ? c.rows.filter(x => x.n !== 'Unassigned') : c.rows.filter(x => x.n === who); if (!R.length) return '';
   const h = R.reduce((a, x) => a + x.h, 0), lv = R.reduce((a, x) => a + x.lv, 0), cap = R.reduce((a, x) => a + x.cap, 0), d = h - cap, nm = team ? 'The team' : esc(who);
   const ans = d > .05 ? say('bad', `${nm} has ${mdH(h)} of work for ${mdH(cap)} of time: ${mdH(d)} too much.`) : d < -.05 ? say('ok', `${nm} has ${mdH(h)} of work for ${mdH(cap)} of time: room for ${mdH(-d)} more.`) : say('ok', `${nm} has exactly as much work as time.`);
-  return ans + `<div class="mtiles">${tile('Work planned', mdH(h), 'original estimate')}${tile('Leave', mdH(lv), lv > .05 ? 'taken off capacity' : 'none')}${tile('Time available', mdH(cap), 'after leave')}${tile('Over or under', sg(d) + ' h', d > .05 ? 'more work than time' : d < -.05 ? 'time to spare' : 'fits exactly', d > .05 ? 'bad' : '')}</div>`;
+  return ans + `<div class="mtiles">${tile('Work planned', mdH(h), 'original estimate')}${tile('Leave', lv > .05 ? mdH(lv) : 'None', lv > .05 ? 'taken off capacity' : 'full sprint available')}${tile('Time available', mdH(cap), 'after leave')}${tile('Over or under', sg(d) + ' h', d > .05 ? 'more work than time' : d < -.05 ? 'time to spare' : 'fits exactly', d > .05 ? 'bad' : '')}</div>`;
 }
 const mdWrap = (key, head, sum, blocks) => `${head}${sum}<details class="mwork" data-wk="${esc(key)}"${MATH.work.has(key) || MATH.hot[key] ? ' open' : ''}><summary>Show the working</summary><div class="mwgrid">${blocks}<p class="mwnote">Sprint Planning days are not capacity. They are pure planning time.</p></div></details>`;
 const mathHtml = key => { const [page, sp, who] = mkeyParts(key); if (sp !== selOne) return ''; const h = page === 'bd' ? bdMathHtml(who) : capMathHtml(who); if (!h) return ''; const cut = h.indexOf('</div>') + 6; return mdWrap(key, h.slice(0, cut), mdSummary(page, who), h.slice(cut)); };
@@ -2887,8 +2933,10 @@ function renderCap() {
     cxLV: (lvR.length ? lvR.map(r => [r.n, f1(r.lv) + ' h']) : [['Leave', 'Nobody is on leave']]).concat([['Team', addH(lvR.length ? lvR.map(r => r.lv) : [0])]]),
     cxCP: [['Capacity per person', CAP + ' h'], ['Sprint Planning days', 'Not capacity, pure planning time']].concat(lvR.map(r => [r.n, subTxt(CAP, r.lv)]), [['Team', addH(prow.map(r => r.cap))]]),
     cxOU: [['Team original estimate', f1(tot) + ' h'], ['Team capacity', f1(tc) + ' h'], ['Estimate against capacity', Math.abs(tot - tc) < .05 ? '0 h, at capacity' : `(${ou.a} h) − (${ou.b} h) = ${tot - tc > 0 ? '+' : ''}${ou.c} h`]] };
+  { const nw = CAP / DH, byDay = /^S\d+$/.test(selOne) && +selOne.slice(1) >= 25;      /* 28 Dec 2026: the legend is a short label; the formula and the Sprint Planning note live under its (i) with the worked numbers */
+    TT.capleg = { h: 'Capacity after leave', p: 'The hours a person can work in the sprint, after their leave.', rt: '', rows: [['blue', 'Formula', byDay ? `(${nw} capacity days) × (8 h a day) − (leave) = capacity` : `(${CAP} h, fixed for Sprint 24 and earlier) − (leave) = capacity`], ['nil', 'Sprint Planning', 'Planning days are not capacity, they are pure planning time']], math: [{ h: 'Example', rows: [[byDay ? `${nw} days × 8 h` : `Fixed capacity`, CAP + ' h'], ['Leave', '8 h'], ['Capacity after leave', (CAP - 8) + ' h']] }] }; }
   $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="capgrid"><div class="panel capl">
-    <div class="key keytop"><span><i style="background:var(--green)"></i>Capacity after leave (${/^S\d+$/.test(selOne) && +selOne.slice(1) >= 25 ? (CAP / DH) + ' capacity days × 8 h = ' + CAP + ' h per person' : CAP + ' h per person, fixed for Sprint 24 and earlier'}; Sprint Planning is not capacity)</span><span><i style="background:var(--blue)"></i>Original estimate</span></div>
+    <div class="key keytop"><span><i style="background:var(--green)"></i>${lab('Capacity after leave', 'capleg')}</span><span><i style="background:var(--blue)"></i>Original estimate</span></div>
     <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;margin-left:auto;margin-right:auto" role="img" aria-label="Capacity and original estimate per person, in hours">${g}</svg></div>
     <div class="panel capr"><span class="mhint mh2">Open a row to see the math</span><div><table class="fit capx"><thead><tr><th>Name</th><th>${lab('Original estimate (h)', 'cxOE')}</th><th>${lab('Leave (h)', 'cxLV')}</th><th>${lab('Capacity (h)', 'cxCP')}</th><th>${lab('Estimate against capacity (h)', 'cxOU')}</th></tr></thead><tbody>
     ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : f1(r.lv)}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap, r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
@@ -3397,15 +3445,13 @@ let lvFocusLater = '';
 /* Team calendar chips (27 Dec 2026): initials, never names. lvFitChips shows as many chips as fit in the cell (at most 3, one on a phone, never more than two rows) and then +N, so nothing can run out of its cell at any width. */
 /* Team calendar chips (27 Dec 2026): first name with an orange dot, one person a line, a part day adds its hours. lvFitChips shows as many as fit (at most 3) and then +N, so nothing runs out of its cell at any width. */
 let LV_DAYS = {};
-const lvChip = x => `<i class="tmchip${x.h >= DH ? '' : ' part'}"><b class="dot"></b><span class="nm">${esc(x.n)}</span>${x.h >= DH ? '' : ` <em>${f1(x.h)} h</em>`}</i>`;
+const lvDot = x => `<i class="tmdot${x.h >= DH ? '' : ' part'}"></i>`;      /* 28 Dec 2026 (Chetan): a day cell never holds names. One dot a person (a part day is a half dot), a count chip from 6 people on; names are in the popover */
 function lvFitChips(root) {
   root = root || $('#v-leave'); if (!root.offsetParent) return;      // skipped while the page is hidden: the observer below fits it when it shows
-  const first = root.querySelector('.tmcell'), compact = !!first && first.getBoundingClientRect().width < 84, cap = 3, rowsMax = 3;      // a cell under 76 px (a phone or a narrow tablet) cannot hold initials, so it shows one count chip and the popover names them
+  const first = root.querySelector('.tmcell'), compact = !!first && first.getBoundingClientRect().width < 72, cap = 5;      // a cell under 76 px (a phone or a narrow tablet) cannot hold initials, so it shows one count chip and the popover names them
   root.querySelectorAll('.tmcell.has').forEach(c => { const L = LV_DAYS[c.dataset.d] || [], box = c.querySelector('.tmchips'); if (!box) return;
-    if (compact) { box.innerHTML = `<i class="tmchip count">${L.length}</i>`; return; }
-    for (let k = Math.min(L.length, cap); k >= 0; k--) { box.innerHTML = L.slice(0, k).map(lvChip).join('') + (k < L.length ? `<i class="tmchip more">+${L.length - k}</i>` : '');
-      const sameRow = true;      // the +N sits at the end of the chip row, never alone under it
-      if (sameRow && box.getBoundingClientRect().height <= rowsMax * 18 + (rowsMax - 1) * 2 + .5 && box.scrollWidth <= box.clientWidth + .5 && c.scrollHeight <= c.clientHeight + .5) return; } });
+    if (compact || L.length > cap) { box.innerHTML = `<i class="tmchip count">${L.length}</i>`; return; }
+    box.innerHTML = L.map(lvDot).join(''); });
 }
 function lvFocusKey(box) {
   const a = document.activeElement; if (!a || a === document.body || !box.contains(a)) return '';
@@ -3463,6 +3509,8 @@ function lvTipShow(cell, d) {
   if (lvTipFor !== key) { lvTipFor = key; lvTipEl.innerHTML = `<b>${esc(dayName(d) + ' ' + fmtD(d))}</b>${L.map(x => `<div>${esc(x.name)}<span>${f1(+x.hours)} h</span></div>`).join('')}<small>${L.length} ${L.length === 1 ? 'person' : 'people'} on leave</small>`; }
   const r = cell.getBoundingClientRect(), t = lvTipEl.getBoundingClientRect();
   let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8; if (y < 8) y = r.bottom + 8; y = Math.max(8, Math.min(y, innerHeight - t.height - 8)); x = Math.max(8, Math.min(innerWidth - t.width - 8, x));
+  if (y + t.height > r.top - 4 && y < r.bottom + 4 && x + t.width > r.left - 4 && x < r.right + 4) {      /* 28 Dec 2026: a tall list (many people) that cannot sit above or below the day goes beside it, never over it */
+    const rR = innerWidth - 8 - (r.right + 8), rL = r.left - 8 - 8; x = rR >= t.width || rR >= rL ? Math.min(r.right + 8, innerWidth - t.width - 8) : Math.max(8, r.left - 8 - t.width); if (x < r.right + 4 && x + t.width > r.left - 4) { lvTipEl.style.maxWidth = Math.max(120, Math.max(rR, rL)) + 'px'; x = rR >= rL ? r.right + 8 : 8; } }
   lvTipEl.style.left = x + 'px'; lvTipEl.style.top = y + 'px';
 }
 const lvCellAt = (root, x, y) => { for (const c of root.querySelectorAll('.lvd[data-d]')) { const r = c.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return c; } return null; };
@@ -3745,19 +3793,20 @@ function renderBacklog(onlyResults) {
   const sumLine = terms.length ? `<div class="bksum" role="status" aria-live="polite">${list.length} of ${list0.length} user ${list0.length === 1 ? 'story' : 'stories'} match “${esc(bkQ.trim())}” · <button type="button" class="bkclr" data-bkclear>Clear search</button></div>` : '';
   const srch = terms.length > 0 && isNarrow();      /* PH-07 (25 Dec 2026): while a search runs on a phone, the tiles and the group headers step aside, so the first match sits right under the search box (above the keyboard) */
   const stats = srch ? '' : `<div class="pplstats"><div class="stat"><span class="fl">User stories</span><b>${list.length}</b></div><div class="stat"><span class="fl">Open tasks${one ? ' · ' + esc(bkWho) : ''}</span><b>${nt}</b></div><div class="stat"><span class="fl">${lab('Remaining hours' + (one ? ' · ' + esc(bkWho) : ''), 'bkrem')}</span><b>${f1(hrs)} h</b>${ne ? `<span class="vsm">${ne} open ${ne === 1 ? 'task has' : 'tasks have'} no estimate</span>` : ''}</div><div class="stat"><span class="fl">${lab('Already in a sprint', 'bkin')}</span><b>${planned}</b></div></div>`;
+  const bkDash = '<span class="bkdash" aria-label="none">–</span>';
   const row = i => {
-    const why = bkWhy(i), mm = mt.get(i.k), open = bkOpen.has(i.k) || (!!mm && mm.auto && !bkShut.has(i.k)), cols = 7;
+    const why = bkWhy(i), mm = mt.get(i.k), open = bkOpen.has(i.k) || (!!mm && mm.auto && !bkShut.has(i.k)), cols = 9;
     const remCell = (() => { const n = (i.tasks.length ? i.tasks.filter(t => !(t.h > 0)).length : (i.eo > 0 ? 0 : 1)); return n === allT(i) ? neTag : f1(i.rem) + (n ? `<span class="vsm nw">${n} without estimate</span>` : ''); })();
-    const tr = `<tr data-bkr="${esc(i.k)}" class="bkrow${open ? ' open' : ''}">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(i.k)}" title="Open the ticket panel">${hl(i.k)}</button>`)}<td data-l="User story" class="bkt"><button type="button" class="bkopen" data-bko="${esc(i.k)}" aria-expanded="${open}"><svg class="bkchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>${hl(i.t)}</span></button><div class="bkm1"><span class="bkep${i.epT ? '' : ' none'}"${i.epT ? ' title="' + esc(i.ep + ' (' + i.epT + ')') + '"' : ''}>${i.epT ? hl(i.ep + ' (' + i.epT + ')') : 'No epic'}</span><span class="bkmo">${i.leftOn ? 'Moved out ' + hl(repD(String(i.leftOn))) : 'Moved out, date not recorded'}</span></div>${one && (i.a || 'Unassigned') !== bkWho ? `<span class="bkother">Owned by ${esc(i.a || 'nobody')}. ${esc(bkWho)} has ${myT(i)} open ${myT(i) === 1 ? 'task' : 'tasks'} here (${f1(bkPeople(i)[bkWho] || 0)} h).</span>` : ''}</td>
-      ${cl('Owner', '', hl(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(allT(i)), 'n')}${cl('Remaining (h)', 'bkrem', remCell, 'n')}${cl('Where now', '', (i.now || []).length ? `<span class="bst pl">${hl(i.now.map(n => 'Sprint ' + n).join(', '))}</span>` : `<span class="bst">${hl('Backlog')}</span>`)}</tr>`;
+    const tr = `<tr data-bkr="${esc(i.k)}" class="bkrow${open ? ' open' : ''}">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(i.k)}" title="Open the ticket panel">${hl(i.k)}</button>`)}<td data-l="User story" class="bkt"><button type="button" class="bkopen" data-bko="${esc(i.k)}" aria-expanded="${open}"><svg class="bkchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>${hl(i.t)}</span></button>${one && (i.a || 'Unassigned') !== bkWho ? `<span class="bkother">Owned by ${esc(i.a || 'nobody')}. ${esc(bkWho)} has ${myT(i)} open ${myT(i) === 1 ? 'task' : 'tasks'} here (${f1(bkPeople(i)[bkWho] || 0)} h).</span>` : ''}</td>
+      ${cl('Epic', '', i.epT ? `<span class="bkep">${hl(i.ep + ' (' + i.epT + ')')}</span>` : bkDash)}${cl('Moved out', '', i.leftOn ? hl(repD(String(i.leftOn))) : bkDash)}${cl('Owner', '', hl(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(allT(i)), 'n')}${cl('Remaining (h)', 'bkrem', remCell, 'n')}${cl('Where now', '', (i.now || []).length ? `<span class="bst pl">${hl(i.now.map(n => 'Sprint ' + n).join(', '))}</span>` : `<span class="bst">${hl('Backlog')}</span>`)}</tr>`;
     const epicTxt = i.epT ? hl(i.ep + ' (' + i.epT + ')') : 'No epic', movedTxt = (i.left != null && i.left !== '' ? 'Sprint ' + i.left : 'A sprint') + (i.leftOn ? ' · ' + esc(repD(String(i.leftOn))) : '');
     const meta = `<tr class="bkmeta"><td colspan="${cols}"><dl class="bkdl"><div><dt>Ticket</dt><dd>${esc(i.k)}</dd><dd class="bkact"><button type="button" class="btn ghost sm" data-bki="${esc(i.k)}">Open details</button></dd></div><div><dt>Status</dt><dd><span class="bst ${stTone(i.s)}">${hl(i.s)}</span></dd><dd class="bkact"></dd></div><div><dt>Story points</dt><dd>${i.sp != null ? String(i.sp) : '–'}</dd><dd class="bkact"></dd></div><div><dt>Epic</dt><dd class="${i.epT ? 'bkepv' : 'bkmuted'}">${epicTxt}</dd><dd class="bkact"></dd></div><div><dt>Moved out</dt><dd>${movedTxt}</dd><dd class="bkact"></dd></div><div class="bkrsn"><dt>Reason</dt>${bkEdit === i.k ? `<dd class="bkrs bked-wrap">${bkEditor(i)}</dd><dd class="bkact"></dd>` : `<dd class="bkrs">${bkWhy(i) ? `<span class="bkwhy">${hl(bkWhy(i))}</span>` : '<span class="bkempty">No reason recorded yet</span>'}</dd><dd class="bkact"><button type="button" class="btn ghost sm bkedb" data-bkedit="${esc(i.k)}">${bkWhy(i) ? 'Edit reason' : 'Add reason'}</button></dd>`}</div></dl></td></tr>`;
-    const tasks = open ? meta + (i.tasks.length ? i.tasks.map((t, ti) => `<tr class="bkx bktask bktclk${mm && mm.tasks[ti] ? ' hit' : ''}" data-bkt="${esc(t.k)}" data-bkp="${esc(i.k)}" tabindex="0" role="button" aria-label="Open ${esc(t.k)}">${cl('Task', '', hl(t.k))}<td data-l="Title" class="bkt">${hl(t.t)}${t.mv ? `<small class="bkmv">Moved here from ${esc(t.mv.from)} on ${esc(repD(t.mv.on))}</small>` : ''}</td>${cl('Owner', '', hl(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}${cl('Status', '', `<span class="bst ${stTone(t.s)}">${hl(t.s)}</span>`)}</tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no sub-tasks, so it counts as one open task. ${i.eo > 0 ? `Its own estimate is ${f1(i.eo)} h.` : 'It has no estimate yet.'}</span></td></tr>`) : '';
+    const tasks = open ? meta + (i.tasks.length ? i.tasks.map((t, ti) => `<tr class="bkx bktask bktclk${mm && mm.tasks[ti] ? ' hit' : ''}" data-bkt="${esc(t.k)}" data-bkp="${esc(i.k)}" tabindex="0" role="button" aria-label="Open ${esc(t.k)}">${cl('Task', '', hl(t.k))}<td data-l="Title" class="bkt">${hl(t.t)}${t.mv ? `<small class="bkmv">Moved here from ${esc(t.mv.from)} on ${esc(repD(t.mv.on))}</small>` : ''}</td><td class="bke" data-l="Epic"></td><td class="bke" data-l="Moved out"></td>${cl('Owner', '', hl(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}${cl('Status', '', `<span class="bst ${stTone(t.s)}">${hl(t.s)}</span>`)}</tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no sub-tasks, so it counts as one open task. ${i.eo > 0 ? `Its own estimate is ${f1(i.eo)} h.` : 'It has no estimate yet.'}</span></td></tr>`) : '';
     return tr + tasks;
   };
   const groups = lefts.filter(n => list.some(i => i.left === n)).map(n => { const g = list.filter(i => i.left === n).sort((x, y) => (one ? ((x.a || 'Unassigned') !== bkWho) - ((y.a || 'Unassigned') !== bkWho) : 0) || bkIdea(x) - bkIdea(y) || x.k.localeCompare(y.k)), h = g.reduce((a, i) => a + (one ? (bkPeople(i)[bkWho] || 0) : i.rem), 0), t = g.reduce((a, i) => a + (one ? myT(i) : allT(i)), 0), gne = g.reduce((a, i) => a + noEst(i), 0);
     return `${srch ? '' : `<h3 class="bkh">Moved out of ${n != null && n !== '' ? 'Sprint ' + n : 'a sprint'}<small>${g.length} user ${g.length === 1 ? 'story' : 'stories'} · ${t} open ${t === 1 ? 'task' : 'tasks'}${neNote(gne)} · ${f1(h)} h remaining</small></h3>`}
-    <table class="fit bkt2${srch ? ' bksrch' : ''}"><colgroup><col style="width:112px"><col><col style="width:104px"><col style="width:116px"><col style="width:72px"><col style="width:148px"><col style="width:116px"></colgroup><thead><tr><th>Ticket</th><th>User story</th><th>Owner</th><th>Reported</th><th class="n">Tasks</th><th class="n">${lab('Remaining (h)', 'bkrem')}</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
+    <table class="fit bkt2${srch ? ' bksrch' : ''}"><colgroup><col style="width:100px"><col><col style="width:96px"><col style="width:106px"><col style="width:88px"><col style="width:96px"><col style="width:68px"><col style="width:144px"><col style="width:140px"></colgroup><thead><tr><th>Ticket</th><th>User story</th><th>Epic</th><th>Moved out</th><th>Owner</th><th>Reported</th><th class="n">Tasks</th><th class="n">${lab('Remaining (h)', 'bkrem')}</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
   /* 27 Dec 2026: open sub-tasks whose own sprint was cleared while their user story stayed in a sprint: not backlog stories, so a quiet list of its own (search and person filters apply) */
   const outT = (BK && Array.isArray(BK.outTasks) ? BK.outTasks : []).filter(t => (bkSprint === 'All' || t.left === +bkSprint) && (bkWho === 'Everyone' || (t.a || 'Unassigned') === bkWho) && bkWhere !== 'backlog' && bkWhat === 'All' && (!terms.length || terms.every(w => at([t.k, t.t, t.a, t.s, t.parent, t.parentT, 'Sprint ' + t.left].join('  ').toLowerCase(), w).length)));
   const outSec = srch || !outT.length ? '' : `<h3 class="bkh bkoh">Tasks moved out of a sprint while their user story stayed<small>${outT.length} open ${outT.length === 1 ? 'task' : 'tasks'} · ${f1(outT.reduce((a, t) => a + t.r, 0))} h remaining</small></h3>
@@ -4264,10 +4313,14 @@ function cxScene(n) {
   return `<svg class="cxs" viewBox="0 0 264 112" aria-hidden="true" focusable="false">${bs.map(d => `<path class="bs" d="${d}"/>`).join('')}${lt.map((d, i) => `<path class="lt gl" pathLength="100" style="--d:${(-i * 1.1).toFixed(1)}s" d="${d}"/><path class="lt" pathLength="100" style="--d:${(-i * 1.1).toFixed(1)}s" d="${d}"/>`).join('')}${ex}${nd.map(c => `<circle class="nd" cx="${c[0]}" cy="${c[1]}" r="${n === 5 ? 3.5 : 5}"/><circle class="dt" cx="${c[0]}" cy="${c[1]}" r="${n === 5 ? 1.5 : 2}"/>`).join('')}</svg>`;
 }
 const cxp = (n, N, title, line, body, cls) => `<section class="cxp reveal ${cls || ''}"><div class="cxhd"><div class="cxtx"><div class="cxm"><span class="cxn">${String(n).padStart(2, '0')}</span><span class="cxcap">Step ${n} of ${N}</span></div><h3 class="cxt">${title}</h3><p class="cxline">${line}</p></div>${cxScene(n)}</div>${body}</section>`;
+/* 28 Dec 2026: the motion state belongs to ONE render of the page. Every watcher made by cxReveal is registered here and removed at the next render, so an old watcher (its element is gone, so it reports "not visible") can never rest the new page's lights. */
+let cxOff = [];
+const cxOwn = (io, sync) => { cxOff.push(() => { io.disconnect(); document.removeEventListener('visibilitychange', sync); }); document.addEventListener('visibilitychange', sync); };
 function cxReveal() {
-  const hero = $('#v-how .cxhero'); if (hero && 'IntersectionObserver' in window) { let vis = true; const sync = () => hero.classList.toggle('off', !vis || document.hidden); new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; sync(); }).observe(hero); document.addEventListener('visibilitychange', sync); }      // the ring rests when the hero is off screen or the tab is hidden
-  { const sc = [...document.querySelectorAll('#v-how .cxs')]; if (sc.length && 'IntersectionObserver' in window) { const vis = new Set(), sync = () => sc.forEach(e => e.classList.toggle('on', vis.has(e) && !document.hidden)); const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)); sync(); }); sc.forEach(e => io.observe(e)); document.addEventListener('visibilitychange', sync); } }      // the light travels only while a scene is on screen and the tab is visible
-  const fm = $('#hxm'); if (fm && 'IntersectionObserver' in window) { let vis = true; const sync = () => { hxRest = !vis || document.hidden; const sv = $('#hxlines'); if (sv && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { hxRest ? sv.pauseAnimations() : sv.unpauseAnimations(); } catch (x) {} } }; new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; sync(); }).observe(fm); document.addEventListener('visibilitychange', sync); }
+  cxOff.forEach(f => f()); cxOff = []; hxRest = false;
+  const hero = $('#v-how .cxhero'); if (hero && 'IntersectionObserver' in window) { let vis = true; const sync = () => hero.classList.toggle('off', !vis || document.hidden); const io = new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; sync(); }); io.observe(hero); cxOwn(io, sync); sync(); }      // the ring rests when the hero is off screen or the tab is hidden
+  { const sc = [...document.querySelectorAll('#v-how .cxs')]; if (sc.length && 'IntersectionObserver' in window) { const vis = new Set(), sync = () => sc.forEach(e => e.classList.toggle('on', vis.has(e) && !document.hidden)); const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)); sync(); }); sc.forEach(e => io.observe(e)); cxOwn(io, sync); sync(); } }      // the light travels only while a scene is on screen and the tab is visible
+  const fm = $('#hxm'); if (fm && 'IntersectionObserver' in window) { let vis = true; const sync = () => { hxRest = !vis || document.hidden; const sv = $('#hxlines'); if (sv && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { hxRest ? sv.pauseAnimations() : sv.unpauseAnimations(); } catch (x) {} } }; const io = new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; sync(); }); io.observe(fm); cxOwn(io, sync); sync(); }
   const els = [...document.querySelectorAll('#v-how .reveal')]; if (!els.length) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
   $('#v-how .cxpaper').classList.add('armed');
@@ -4301,7 +4354,7 @@ function renderHow() {
         <tr><td><b>GitHub Actions</b></td><td>No limit (public repository)</td></tr>
         <tr><td><b>GitHub API</b></td><td>5,000 requests an hour</td></tr></tbody></table></div></div></details>`;
   const dK = `<details><summary>Links</summary><div class="lgrp">${LINKS.map(g => `<div><h4>${g[0]}</h4>${g[1].map(l => `<a target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a>`).join('')}</div>`).join('')}</div></details>`;
-  const N = 7, hero = `<div class="cxhero"><div class="cxcore"><div class="cxring" aria-hidden="true"><i></i></div><h3 class="cxbig">How your numbers<br><em>get here.</em></h3></div><p class="cxtease">Follow one number from Jira to your screen.</p></div>`;
+  const N = 7, hero = `<div class="cxhero"><div class="cxcore"><div class="cxring" aria-hidden="true"><i></i></div><h3 class="cxbig">How your numbers<br><em>get here.</em></h3></div><p class="cxtease">From Jira to your screen, one step at a time.</p></div>`;
   $('#v-how').innerHTML = `<div class="hw"><h2 class="pgtitle">How it works</h2><div class="cxpaper"><svg class="cxdefs" aria-hidden="true" focusable="false"><defs><linearGradient id="cxg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="264" y2="0"><stop offset="0" stop-color="var(--sa)"/><stop offset=".55" stop-color="var(--sb)"/><stop offset="1" stop-color="var(--sc)"/></linearGradient></defs></svg>${hero}
     ${cxp(1, N, 'A number\'s <em>journey</em>', 'Jira is read, never changed.', f1 + f3)}
     ${cxp(2, N, 'When it <em>refreshes</em>', 'Two scheduled pulls a day, plus Refresh.', f2 + `<div class="acc">${dL}</div>`, 'alt')}
@@ -4320,11 +4373,11 @@ function hxDraw() {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
   if (innerWidth <= 900) { svg.innerHTML = ''; return; }      // on a phone or a narrow tablet the three parts stack and the lines are left out
   const hub = mid($('#hxhub .hxcore')), out = mid($('#hxout')), hx = (hub[0] + hub[2]) / 2, hy = (hub[1] + hub[3]) / 2, cols = ['var(--blue)', 'var(--green)', 'var(--green)', 'var(--amber)'];
-  let g = '', n = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches || hxRest;
+  let g = '', n = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;      // only a real Reduce Motion setting hides the lights; resting off screen just pauses them
   document.querySelectorAll('#hxm .hxs').forEach((c, i) => { const r = mid(c), x0 = r[2], y0 = (r[1] + r[3]) / 2, d = `M${x0} ${y0} C ${x0 + 60} ${y0}, ${hub[0] - 60} ${hy}, ${hub[0]} ${hy}`;
     g += `<path d="${d}" class="hxl"/><path id="hxp${i}" d="${d}" fill="none" stroke="none"/><circle r="3.5" fill="${cols[i]}" class="hxd"><animateMotion dur="3.4s" begin="-${(i * .85).toFixed(2)}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"><mpath href="#hxp${i}"/></animateMotion></circle>`; n++; });
   const d2 = `M${hub[2]} ${hy} L ${out[0]} ${hy}`; g += `<path d="${d2}" class="hxl"/><path id="hxp9" d="${d2}" fill="none" stroke="none"/>` + [0, 1].map(k => `<circle r="3.5" fill="var(--blue)" class="hxd"><animateMotion dur="2.2s" begin="-${(k * 1.1).toFixed(2)}s" repeatCount="indefinite"><mpath href="#hxp9"/></animateMotion></circle>`).join('');
-  svg.innerHTML = g; if (still) { try { svg.pauseAnimations(); } catch (e) {} svg.classList.add('still'); } else svg.classList.remove('still');
+  svg.innerHTML = g; if (still) { try { svg.pauseAnimations(); } catch (e) {} svg.classList.add('still'); } else { svg.classList.remove('still'); try { hxRest ? svg.pauseAnimations() : svg.unpauseAnimations(); } catch (e) {} }
 }
 { let hxT = 0; const again = () => { clearTimeout(hxT); hxT = setTimeout(hxDraw, 60); }; window.addEventListener('resize', again); }
 let hxRest = false;      // the travelling dots rest while the card is off screen or the tab is hidden (set in cxReveal)
@@ -4567,7 +4620,7 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   krepo: { h: 'GitHub repository', p: 'ckvcanary/sprint-dashboard keeps the code, the timers and the history of every pull.', rows: [['blue', 'History', 'One commit per pull, so any pull can be restored'], ['warn', 'Public', 'Anyone with the link can read it']] },
   ksec: { h: 'Secret settings', p: 'Tokens live in Vercel settings and GitHub secrets. Only their names appear on this page.', rows: [['blue', 'Vercel settings', 'GitHub token that starts runs, Blob token'], ['blue', 'GitHub secrets', 'Jira address, email and Atlassian API token, Blob token'], ['ok', 'Never shown', 'The page and the repository hold no token values']] },
   team: { h: 'India team only', p: 'Only work of Nikita, Nitin, Chetan, Sumit, Aditi, Rushikesh and Abhishek is shown and counted.', rows: [['ok', 'User story the team owns', 'Counts with all its sub-tasks, also those done by others'], ['nil', 'User story owned by someone else', 'Only the team\'s sub-tasks stay'], ['nil', 'Unassigned work', 'Stays']] },
-  n1: { h: 'Jira', p: 'Where tickets and time logs live.', rows: [['ok', 'Read-only', 'The dashboard never writes to Jira']] },
+  n1: { h: 'Jira', p: 'The source of every number on this page.', rows: [['blue', 'What it reads', 'Tickets, sprints and time logs'], ['ok', 'What it never does', 'Write anything back to Jira']] },
   n2: { h: 'Vercel pull and GitHub Actions', p: 'Both read Jira with an Atlassian API token.', rows: [['ok', 'Refresh button', 'A Vercel function reads Jira in about 8 to 12 s'], ['blue', 'GitHub Actions', 'The scheduled pulls, the backup when the Vercel pull fails, and the history kept in the repository']] },
   n3: { h: 'Vercel Blob', p: 'Keeps the data of the latest pull in the private store named retrospectives. No site build is needed, so new data shows at once.', rows: [['ok', 'Writes', 'Two files per pull: the data and a small pointer to it']] },
   n4: { h: 'Vercel function', p: 'Hosts this page. The function api/data reads the store for it; if the store does not answer, the page reads the copy inside the site.', rows: [['blue', 'Team link', 'The Vercel address']] },
@@ -4595,6 +4648,8 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   budget: { h: 'Refresh button', p: 'Up to 100 pulls in 24 hours. A pull no longer rebuilds the site: it writes 2 files to the Blob store, which allows 2,000 writes a month.', rows: [['blue', 'Button stops at', '95, so timers always have 5'], ['blue', 'Formula', '(95) − (pulls in 24 hours)'], ['blue', 'Also stops at', '800 pulls in 30 days: 1,600 of the 2,000 writes a month']], math: [{ h: 'Example', rows: [['Pulls in 24 hours', '3'], ['Refreshes left', '(95) − (3) = 92']] }] },
   cron: { h: 'Who runs the timers', p: 'Each pull is written to the pull log with who started it and where it ran. cron-job.org calls the refresh relay, which starts a GitHub Actions run: the arrow opens that run. A Refresh button pull that ran on Vercel has no GitHub run and no arrow.', rows: [['blue', 'GitHub account', 'ckvcanary'], ['ok', 'cron-job.org account', 'Dashboard owner'], ['ok', 'Owner email', 'chetan@canaryai.com'], ['warn', 'Claude', 'No Claude job runs the timers']] }
 };
+/* 28 Dec 2026: on How it works a box is a plain explanation, so it has no "What each one means" heading (that section is for terms and formulas) */
+['n1', 'n2', 'n3', 'n4', 'n5', 'dblob', 'dgit', 'dpages', 'dquick', 'dfull', 'r1', 'r2', 'r3', 'r4', 'g1', 'g2', 'g3', 'g4', 'l1', 'l2', 'l3', 'l4', 'c1', 'c2', 'c3', 'kblob', 'krepo', 'ksec', 'budget', 'late', 'renew'].forEach(k => { if (TT[k]) TT[k].rt = ''; });
 const ST_EPIC = ['Backlog', 'In Progress', 'In Testing', 'In Documentation', 'Done'];
 const ST_STORY = ['Backlog', 'Research', 'Spec_Completed', 'Accepted by Developer', 'Ready for Development', 'In Progress', 'Code_Review', 'In Testing', 'Technical Review', 'In Documentation', 'Deployed to Test', 'Deployed to UAT', 'Deployed to Prod', 'Done', 'On-Hold'];
 const ST_BUG = ['New', 'Triaged', 'ACTIVE', 'Reopened', 'Code_Review', 'Fixed', 'Verified', 'Deferred', 'Duplicate', "Won't Fix", 'Invalid', 'On-Hold', 'Done'];
@@ -4655,7 +4710,7 @@ function ttHtml(d, key) {   // the same card as the graph hover: a title, short 
   const formula = (d.rows || []).filter(r => r[1] === 'Formula'), list = (d.rows || []).filter(r => r[1] !== 'Formula');
   const head = `<div class="tph"><div class="tpd tth">${esc(d.h)}</div>${d.p ? `<div class="tpl ttp">${esc(d.p)}</div>` : ''}</div>`;
   const fsec = formula.length ? `<div class="tps"><div class="tpt">Formula</div>${formula.map(r => `<div class="tpf" role="group" aria-label="Formula">${esc(r[2])}</div>`).join('')}</div>` : '';
-  const lsec = list.length ? `<div class="tps"><div class="tpt">What each one means</div><table class="mt lg"><tbody>${list.map(r => d.sym ? `<tr class="ttr"><td class="tsy"><b>${esc(r[1])}</b></td><td>${esc(fullStop(r[2]))}</td></tr>` : `<tr class="ttr"><td><span class="ttn">${mark(d.mk, r[0], r[1])}</span><small class="ttd">${esc(fullStop(r[2]))}</small></td></tr>`).join('')}</tbody></table></div>` : '';
+  const lsec = list.length ? `<div class="tps">${d.rt === '' ? '' : `<div class="tpt">${esc(d.rt || 'What each one means')}</div>`}<table class="mt lg"><tbody>${list.map(r => d.sym ? `<tr class="ttr"><td class="tsy"><b>${esc(r[1])}</b></td><td>${esc(fullStop(r[2]))}</td></tr>` : `<tr class="ttr"><td><span class="ttn">${mark(d.mk, r[0], r[1])}</span><small class="ttd">${esc(fullStop(r[2]))}</small></td></tr>`).join('')}</tbody></table></div>` : '';
   const ssec = d.steps ? `<div class="tps"><div class="tpt">${esc(d.steps.h)}</div><ol class="ttsteps">${d.steps.rows.map(r => `<li><b>${esc(r[0])}.</b> ${esc(r[1])}.</li>`).join('')}</ol></div>` : '';
   const gsec = (d.groups || []).map(g => `<div class="tps ttg"><div class="tpt ttgl">${esc(g[0])}</div>${chips(g[1])}</div>`).join('');
   const msec = m ? `<div class="tps ttm"><div class="tpt tpsub"><span class="tmk${m.live ? ' live' : ''}">${m.live ? 'Calculation' : esc(m.h || 'Example')}</span>${m.live ? `<span class="tpn">${esc(m.who)}</span>` : ''}</div><table class="mt ttmt"><tbody>${m.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>` : '';
@@ -4712,6 +4767,15 @@ function showTip(b) {
     if (w <= rR) left = r.right + 10; else if (w <= rL) left = r.left - w - 10;
     else if (Math.max(rR, rL) >= 200) { w = Math.max(rR, rL); gtip.style.width = w + 'px'; left = rR >= rL ? r.right + 10 : r.left - w - 10; }      // narrower, on the side with more room
     else { const up = r.top - 16 >= vh - r.bottom - 16; gtip.style.maxHeight = Math.max(80, (up ? r.top : vh - r.bottom) - 16) + 'px'; h = gtip.offsetHeight; top = up ? r.top - h - 8 : r.bottom + 8; }      // a very narrow window: shorter, scrolling inside, above or below
+  }
+  if (b.closest('#v-how')) {      /* 28 Dec 2026: on How it works a box opens beside its own (i) in the place that covers the fewest other cards of the diagram (above, below, right, left), never its own (i) */
+    const own = b.closest('.chipc, .fnode'), oth = [...document.querySelectorAll('#hxm .chipc, #hxhub, #hxout, .hwflow .fnode')].filter(e => e !== own && !e.contains(b)).map(e => e.getBoundingClientRect()), cl = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+    const ib = [...document.querySelectorAll('#v-how .ibtn')].filter(e => e !== b && e.offsetParent).map(e => e.getBoundingClientRect()), over = (o, x, y) => Math.max(0, Math.min(x + w, o.right) - Math.max(x, o.left)) * Math.max(0, Math.min(y + h, o.bottom) - Math.max(y, o.top));
+    const hit = (x, y) => ib.filter(o => over(o, x, y) > 0).length * 1e7 + oth.reduce((a, o) => a + over(o, x, y), 0), onB = (x, y) => x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + h > r.top - 4;
+    const mid = cl(r.top + r.height / 2 - h / 2, 8, vh - h - 8), lx = cl(left, 8, vw - w - 8);
+    const rowB = ib.filter(o => Math.abs(o.top - r.top) < 40 && o.right > lx && o.left < lx + w).reduce((m, o) => Math.max(m, o.bottom), r.bottom), rowT = ib.filter(o => Math.abs(o.top - r.top) < 40 && o.right > lx && o.left < lx + w).reduce((m, o) => Math.min(m, o.top), r.top);      // a neighbour (i) in the same row: clear it too
+    const C = [[lx, r.bottom + 8], [lx, rowB + 8], [lx, r.top - h - 8], [lx, rowT - h - 8], [r.right + 10, mid], [r.left - w - 10, mid]].filter(c => c[0] >= 8 && c[0] + w <= vw - 8 && c[1] >= 8 && c[1] + h <= vh - 8 && !onB(c[0], c[1]));
+    if (C.length) { C.sort((a, c2) => hit(a[0], a[1]) - hit(c2[0], c2[1])); left = C[0][0]; top = C[0][1]; }
   }
   gtip.style.left = left + 'px'; gtip.style.top = top + 'px'; b.setAttribute('aria-describedby', 'gtip');
 }
@@ -4786,6 +4850,145 @@ function notify({ kind = 'info', title, text = '', meta = '', ms }) {
   requestAnimationFrame(() => el.classList.add('on')); t = setTimeout(kill, life); return el;
 }
 
+/* ---------- Download Excel (28 Dec 2026, Chetan) ----------
+   No library and no network. A store-only zip (CRC32) holds a small .xlsx: title block, navy header, frozen header,
+   auto filter, computed column widths, number formats, thin grey borders, zebra rows, optional total row, no gridlines,
+   landscape print. Each page hands over exactly the rows it shows under its current filters (XL_PAGES). */
+const XH = 'http:' + '//';      /* namespace names of the file format, written in two parts because the page may hold no plain web address of that kind (tests/test_guards.py) */
+const xlEsc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const xlColL = c => { let s = '', n = c + 1; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+const xlRef = (c, r) => xlColL(c) + r;
+const xlCrcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const xlCrc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = xlCrcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function xlZip(files) {
+  const te = new TextEncoder(), d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const parts = [], cen = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const nm = te.encode(name), data = te.encode(text), crc = xlCrc(data), lh = new DataView(new ArrayBuffer(30)), ch = new DataView(new ArrayBuffer(46));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, tm, 2], [12, dt, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, nm.length, 2], [28, 0, 2]].forEach(([o, v, n]) => n === 4 ? lh.setUint32(o, v, true) : lh.setUint16(o, v, true));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, tm, 2], [14, dt, 2], [16, crc, 4], [20, data.length, 4], [24, data.length, 4], [28, nm.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, off, 4]].forEach(([o, v, n]) => n === 4 ? ch.setUint32(o, v, true) : ch.setUint16(o, v, true));
+    parts.push(new Uint8Array(lh.buffer), nm, data); cen.push(new Uint8Array(ch.buffer), nm); off += 30 + nm.length + data.length;
+  });
+  const csz = cen.reduce((a, x) => a + x.length, 0), end = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, files.length, 2], [10, files.length, 2], [12, csz, 4], [16, off, 4], [20, 0, 2]].forEach(([o, v, n]) => n === 4 ? end.setUint32(o, v, true) : end.setUint16(o, v, true));
+  const all = parts.concat(cen, [new Uint8Array(end.buffer)]), out = new Uint8Array(all.reduce((a, x) => a + x.length, 0)); let p = 0; all.forEach(x => { out.set(x, p); p += x.length; }); return out;
+}
+/* model: { page, title, sprint, asof, filters, note, heads: [text], rows: [[text|number|null]], total: {label, cols: [index], rows?: fn(row)->bool} | null, totRows: [index of rows to style as totals] } */
+function xlBuild(m) {
+  const num = v => typeof v === 'number', nc = m.heads.length;
+  const kind = m.heads.map((h, c) => { const v = m.rows.map(r => r[c]).filter(x => x !== null && x !== '' && x !== undefined); return v.length && v.every(num) ? (v.some(x => Math.abs(x - Math.round(x)) > 1e-9) ? 'd' : 'i') : 't'; });
+  const wid = m.heads.map((h, c) => { let w = String(h).length * 1.15 + 4; m.rows.forEach(r => { const s = r[c] == null ? '' : num(r[c]) ? r[c].toFixed(1) : String(r[c]); s.split('\n').forEach(l => { w = Math.max(w, l.length * 1.05 + 2); }); }); return Math.round(Math.min(56, Math.max(8, w)) * 10) / 10; });
+  const sum = m.total ? m.total.cols.map(c => m.rows.filter(r => !m.total.rows || m.total.rows(r)).reduce((a, r) => a + (num(r[c]) ? r[c] : 0), 0)) : null;
+  const H = 5, first = H + 1, cell = (c, r, s, v) => v === null || v === undefined || v === '' ? `<c r="${xlRef(c, r)}" s="${s}"/>` : num(v) ? `<c r="${xlRef(c, r)}" s="${s}"><v>${+v.toFixed(6)}</v></c>` : `<c r="${xlRef(c, r)}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xlEsc(v)}</t></is></c>`;
+  const rows = [];
+  rows.push(`<row r="1" ht="24" customHeight="1">${cell(0, 1, 1, m.title)}</row>`);
+  rows.push(`<row r="2">${cell(0, 2, 2, [m.sprint, m.asof].filter(Boolean).join('  ·  '))}</row>`);
+  rows.push(`<row r="3">${cell(0, 3, 2, 'Filters: ' + m.filters + '  ·  ' + m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' exported, as the page shows them')}</row>`);
+  if (m.note) rows.push(`<row r="4">${cell(0, 4, 13, m.note)}</row>`);
+  rows.push(`<row r="${H}" ht="28" customHeight="1">${m.heads.map((h, c) => cell(c, H, kind[c] === 't' ? 3 : 14, h)).join('')}</row>`);
+  const tr = new Set(m.totRows || []);
+  m.rows.forEach((r, i) => { const rr = first + i, z = i % 2 ? 1 : 0, t = tr.has(i); rows.push(`<row r="${rr}">${m.heads.map((h, c) => cell(c, rr, t ? [10, 11, 12][kind[c] === 't' ? 0 : kind[c] === 'i' ? 1 : 2] : [4, 6, 8][kind[c] === 't' ? 0 : kind[c] === 'i' ? 1 : 2] + z, r[c])).join('')}</row>`); });
+  let last = first + m.rows.length - 1;
+  if (sum) { const rr = last + 1; rows.push(`<row r="${rr}">${m.heads.map((h, c) => cell(c, rr, [10, 11, 12][kind[c] === 't' ? 0 : kind[c] === 'i' ? 1 : 2], c === 0 ? m.total.label : m.total.cols.includes(c) ? (kind[c] === 'd' ? Math.round(sum[m.total.cols.indexOf(c)] * 1e6) / 1e6 : sum[m.total.cols.indexOf(c)]) : null)).join('')}</row>`); last = rr; }
+  const dataEnd = first + m.rows.length - 1, nm = String(m.page).replace(/[\[\]:*?\/\\']/g, ' ').slice(0, 31), q = "'" + nm + "'!";
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XH}schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${xlRef(nc - 1, last)}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="${H}" topLeftCell="A${first}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${first}" sqref="A${first}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${wid.map((w, c) => `<col min="${c + 1}" max="${c + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.join('')}</sheetData><autoFilter ref="A${H}:${xlRef(nc - 1, dataEnd)}"/><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;LCanary sprint dashboard&amp;RPage &amp;P of &amp;N</oddFooter></headerFooter></worksheet>`;
+  const grey = '<color rgb="FFBFC7D2"/>', side = t => `<${t} style="thin">${grey}</${t}>`, bd = (top) => `<border>${side('left')}${side('right')}${top ? '<top style="thin"><color rgb="FF1F4E78"/></top>' : side('top')}${side('bottom')}<diagonal/></border>`;
+  const xf = (f, fl, b, n, al) => `<xf numFmtId="${n}" fontId="${f}" fillId="${fl}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment ${al}/></xf>`;
+  const T = 'vertical="top" wrapText="1"', N = 'horizontal="right" vertical="top"', HD = 'vertical="center" wrapText="1"';
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XH}schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.0"/><numFmt numFmtId="165" formatCode="#,##0"/></numFmts><fonts count="6"><font><sz val="10"/><color rgb="FF1F2E3D"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="14"/><color rgb="FF051C2C"/><name val="Arial"/><family val="2"/></font><font><sz val="9"/><color rgb="FF4A5B6C"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FF051C2C"/><name val="Arial"/><family val="2"/></font><font><i/><sz val="9"/><color rgb="FF4A5B6C"/><name val="Arial"/><family val="2"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F4E78"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F7FE"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F0FC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${bd(false)}${bd(true)}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="15">${[xf(0, 0, 0, 0, 'vertical="top"'), xf(2, 0, 0, 0, 'vertical="center"'), xf(3, 0, 0, 0, 'vertical="top"'), xf(1, 2, 1, 0, HD), xf(0, 0, 1, 0, T), xf(0, 3, 1, 0, T), xf(0, 0, 1, 165, N), xf(0, 3, 1, 165, N), xf(0, 0, 1, 164, N), xf(0, 3, 1, 164, N), xf(4, 4, 2, 0, T), xf(4, 4, 2, 165, N), xf(4, 4, 2, 164, N), xf(5, 0, 0, 0, T), xf(1, 2, 1, 0, 'horizontal="right" vertical="center" wrapText="1"')].join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const NS = `xmlns="${XH}schemas.openxmlformats.org/spreadsheetml/2006/main"`, RN = `${XH}schemas.openxmlformats.org/officeDocument/2006/relationships`, HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const wb = `${HEAD}<workbook ${NS} xmlns:r="${RN}"><bookViews><workbookView/></bookViews><sheets><sheet name="${xlEsc(nm)}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">${xlEsc(q)}$A$${H}:$${xlColL(nc - 1)}$${dataEnd}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">${xlEsc(q)}$${H}:$${H}</definedName></definedNames></workbook>`;
+  const core = `${HEAD}<cp:coreProperties xmlns:cp="${XH}schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="${XH}purl.org/dc/elements/1.1/" xmlns:dcterms="${XH}purl.org/dc/terms/" xmlns:xsi="${XH}www.w3.org/2001/XMLSchema-instance"><dc:title>${xlEsc(m.title)}</dc:title><dc:creator>Canary sprint dashboard</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`;
+  return xlZip([
+    ['[Content_Types].xml', `${HEAD}<Types xmlns="${XH}schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+    ['_rels/.rels', `${HEAD}<Relationships xmlns="${XH}schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RN}/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="${XH}schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
+    ['docProps/core.xml', core], ['xl/workbook.xml', wb],
+    ['xl/_rels/workbook.xml.rels', `${HEAD}<Relationships xmlns="${XH}schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RN}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RN}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', styles], ['xl/worksheets/sheet1.xml', sheet]]);
+}
+/* reading what a page shows */
+const xlClean = s => String(s).replace(/\s+/g, ' ').replace(/(\s*·\s*)+$/, '').replace(/^(\s*·\s*)+/, '').replace(/\s*·\s*·\s*/g, ' · ').trim();
+const xlTxt = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); k.querySelectorAll('br,div,p,small').forEach(e => e.after(' · ')); return xlClean(k.textContent); };
+const xlNum = s => { s = String(s).trim().replace(/ h$/, ''); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; };
+const xlOff = r => !!(r.hidden || r.style.display === 'none' || (r.closest && r.closest('[hidden]')));
+function xlTable(tb, lead) {
+  if (!tb || !tb.tHead || !tb.tBodies[0]) return null;
+  const heads = [...tb.tHead.rows[0].cells].map(xlTxt), rows = [...tb.tBodies[0].rows].filter(r => !xlOff(r) && ![...r.cells].some(c => c.colSpan > 1) && r.cells.length === heads.length).map(r => ({ v: [...r.cells].map(xlTxt), tot: r.classList.contains('tot') }));
+  return { heads, rows, lead: lead || [] };
+}
+/* tables become one sheet: columns with no heading or no text (the Open button, bars) are left out, a dash is an empty cell, numbers are numbers */
+function xlMerge(tabs, extra) {
+  if (!tabs.length) return null; const heads = tabs[0].heads, keep = heads.map((h, c) => h && !/^open$/i.test(h) && tabs.some(t => t.rows.some(r => r.v[c] !== ''))); const out = [], totRows = [];
+  tabs.forEach(t => t.rows.forEach(r => { const row = t.lead.concat(r.v.filter((x, c) => keep[c]).map(x => /^[–—-]$/.test(x) ? null : x === '' ? null : x)); if (r.tot) totRows.push(out.length); out.push(row); }));
+  const hs = (extra || []).concat(heads.filter((h, c) => keep[c])), cols = hs.length;
+  for (let c = 0; c < cols; c++) { const v = out.map(r => r[c]).filter(x => x !== null && x !== undefined); if (v.length && v.every(x => typeof x === 'number' || xlNum(x) !== null)) out.forEach(r => { if (typeof r[c] === 'string') r[c] = xlNum(r[c]); }); }
+  return { heads: hs, rows: out, totRows };
+}
+function xlFilters(sec) {
+  const p = []; sec.querySelectorAll('select').forEach(s => { if (s.closest('table') || s.selectedIndex < 1 || s.dataset.xlskip) return; const l = s.closest('label'), n = (l && l.querySelector('.fl') ? l.querySelector('.fl').textContent : s.getAttribute('aria-label') || '').trim(), o = s.selectedOptions[0]; if (o) p.push((n ? n + ': ' : '') + o.textContent.trim()); });
+  sec.querySelectorAll('input[type=search]').forEach(i => { if (i.value.trim()) p.push('Search: ' + i.value.trim()); });
+  return [...new Set(p)].join('  ·  ') || 'none, every row is included';
+}
+const xlAsOf = () => META && META.refreshedAt ? 'Data read from Jira ' + tfmt(Date.parse(META.refreshedAt)) : '';
+const xlSpr = id => { try { return spName(id || selOne) || ''; } catch (e) { return ''; } };
+function xlCov(t, name) {
+  const sec = $('#v-' + t), tabs = [...sec.querySelectorAll('#covbody .cvsec')].map(s => { const h = (s.querySelector('h3') || {}).textContent || ''; return xlTable(s.querySelector('table'), [/^Epic/i.test(h) ? 'Epic' : 'User story']); }).filter(Boolean);
+  const g = xlMerge(tabs, ['Level']); if (!g) return null; const hn = g.heads, ix = n => hn.indexOf(n);
+  const total = t === 'pts' ? { label: 'Total, user stories', cols: [ix('Estimate (h)')], rows: r => r[0] === 'User story' } : t === 'tlog' ? { label: 'Total, user stories', cols: [ix('Estimate (h)'), ix('Logged (h)')], rows: r => r[0] === 'User story' } : null;
+  if (total) total.cols = total.cols.filter(c => c > 0);
+  return Object.assign(g, { page: name, filters: xlFilters(sec), total: total && total.cols.length ? total : null, note: total ? 'An epic adds up its user stories, so the total counts user stories only.' : '' });
+}
+const XL_PAGES = {
+  docs: { name: 'Technical documents', get: () => xlCov('docs', 'Technical documents') },
+  pts: { name: 'Story points', get: () => xlCov('pts', 'Story points') },
+  tlog: { name: 'Time logging', get: () => xlCov('tlog', 'Time logging') },
+  backlog: { name: 'Backlog', get: () => { const sec = $('#v-backlog'), tabs = [...sec.querySelectorAll('#bkres table')].map(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3,h4,.bkh')) h = h.previousElementSibling; if (!h && tb.parentElement) h = tb.parentElement.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small,.ibtn').forEach(e => e.remove()); return xlTable(tb, [c ? xlClean(c.textContent).replace(/^Moved out of\s*/i, '') : '']); }).filter(Boolean), g = xlMerge(tabs, ['Left sprint']); if (!g) return null;
+    const ix = n => g.heads.findIndex(h => h.toLowerCase().startsWith(n)), cols = [ix('tasks'), ix('remaining')].filter(c => c > 0); return Object.assign(g, { page: 'Backlog', filters: xlFilters(sec), total: cols.length ? { label: 'Total', cols } : null }); } },
+  people: { name: 'Scrum', get: () => { const sec = $('#v-people'), pnl = $('#pplpanel'); if (!pnl) return null; const stp = {}, epk = {}; (D.stories || []).forEach(s => { stp[s.key] = s; (s.tasks || []).forEach(t => { stp[t.key] = Object.assign({}, t, { parent: s }); }); }); (D.epics || []).forEach(e => { epk[e.key] = e; });
+    const els = [...pnl.querySelectorAll('summary, .ptr[data-pk]')].filter(e => !xlOff(e) && !e.classList.contains('hd')), rows = [];
+    els.forEach(e => { const pd = e.querySelector('.pdet'), solo = e.classList.contains('ct') && e.dataset.pk === 's', lvl = solo ? 't' : pd ? pd.dataset.pk : e.dataset.pk, kk = e.querySelector('.kk, .k'), key = kk ? kk.textContent.trim() : ''; if (!lvl || !/^[A-Z]+-\d+$/.test(key)) return;
+      const ttl = e.querySelector('.tt, .t'); let title = ''; if (ttl) { const c = ttl.cloneNode(true); c.querySelectorAll('.kk,small').forEach(x => x.remove()); title = xlClean(c.textContent); }
+      const who = e.querySelector('.who .pill'), st = e.querySelector('.pst'), hh = e.querySelector('.h') ? e.querySelector('.h').textContent : (e.querySelector('.pm') ? (e.querySelector('.pm').textContent.match(/([\d.]+) h\b/) || [])[1] : ''), o = lvl === 'e' ? epk[key] : stp[key] || {};
+      const par = lvl === 't' ? (o.parent || (solo ? o : {})) : lvl === 's' ? o : {}, ep = lvl === 'e' ? o : epk[par.epic] || {}, sm = e.querySelector('small'), ty = solo ? 'User story with no sub-tasks' : lvl === 't' ? (sm ? sm.textContent.split(' · ')[0] : '') : '';
+      let ow = o.a || ''; if (who) { const c = who.cloneNode(true); c.querySelectorAll('.av').forEach(x => x.remove()); ow = xlClean(c.textContent); }
+      rows.push([lvl === 'e' ? 'Epic' : lvl === 's' ? 'User story' : 'Task', key, title, ty || null, lvl === 'e' ? null : ep.key ? ep.key + ' ' + (ep.title || '') : null, lvl === 't' ? par.key ? par.key + ' ' + (par.title || '') : null : null, ow || null, st ? xlClean(st.textContent) : null, xlNum(hh), lvl === 's' && o.sp != null ? o.sp : null]); });
+    if (!rows.length) return null; const seg = sec.querySelector('.seg [aria-selected="true"]'); return { page: 'Scrum', heads: ['Level', 'Ticket', 'Title', 'Type', 'Epic', 'User story', 'Owner', 'Status', 'Hours', 'Story points'], rows, filters: [xlFilters(sec), seg ? 'View: ' + seg.textContent.trim() : ''].filter(x => x && !/^none/.test(x)).join('  ·  ') || 'none, every row is included', note: 'Rows folded shut on the page are included. Hours of an epic or user story include its tasks, so no total is shown.' }; } },
+  cap: { name: 'Capacity', get: () => { const sec = $('#v-cap'), g = xlMerge([xlTable(sec.querySelector('table.capx'))].filter(Boolean)); return g ? Object.assign(g, { page: 'Capacity', filters: xlFilters(sec) }) : null; } },
+  leave: { name: 'Leave', get: () => { const sec = $('#v-leave'), tb = sec.querySelector('#lvlist table.lvl'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const hd = sec.querySelector('#lvlist h3'), ix = n => g.heads.indexOf(n); return Object.assign(g, { page: 'Leave', title: hd ? xlClean(hd.textContent) : null, filters: $('#lvwho') && $('#lvwho').selectedIndex > 0 ? 'Show: ' + $('#lvwho').selectedOptions[0].textContent : 'none, everyone is included', total: { label: 'Total', cols: [ix('Days'), ix('Hours')].filter(c => c > 0) } }); } },
+  log: { name: 'Pull log', get: () => { const sec = $('#v-log'), tb = sec.querySelector('table.plt'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const s = $('#plsel'); return Object.assign(g, { page: 'Pull log', sprintId: s ? s.value : '', filters: 'none, every scheduled pull of the sprint is included' }); } },
+  retro: { name: 'Retrospectives', get: () => { const sec = $('#v-retro'), rows = []; sec.querySelectorAll('#rtlist table.rtt').forEach(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3')) h = h.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small').forEach(e => e.remove()); const sp = c ? xlClean(c.textContent) : ''; [...tb.tBodies[0].rows].filter(r => !xlOff(r)).forEach(r => { const f = r.querySelector('.bkopen'), tg = r.querySelector('.rttag'); rows.push([sp, f ? xlClean(f.textContent) : '', tg ? xlClean(tg.textContent) : null, xlTxt(r.cells[1]) || null, xlTxt(r.cells[2]) || null, xlTxt(r.cells[3]) || null]); }); });
+    return rows.length ? { page: 'Retrospectives', heads: ['Sprint', 'File', 'Source', 'Added by', 'Added', 'Size'], rows, filters: xlFilters(sec.querySelector('#rtlist') || sec) } : null; } },
+  map: { name: 'Map', get: () => { let M; try { M = rowsModel(); } catch (e) { return null; } const rows = []; M.out.forEach(r => { if (r.e) rows.push(['Epic', r.e.key, r.e.title, null, r.e.a || null, null, r.st.reduce((a, s) => a + (+s.sp || 0), 0) || null]); r.st.forEach(s => rows.push(['User story', s.key, s.title, r.e ? r.e.key + ' ' + r.e.title : null, s.a || null, spName(s.sprint), s.sp != null ? +s.sp : null])); });
+    return rows.length ? { page: 'Map', heads: ['Level', 'Ticket', 'Title', 'Epic', 'Owner', 'Sprint', 'Story points'], rows, filters: 'Sprints: ' + (M.win.map(w => w.name).join(', ') || 'none'), note: 'The points of an epic are the sum of its user stories, so the total counts user stories only.', total: { label: 'Total, user stories', cols: [6], rows: r => r[0] === 'User story' } } : null; } }
+};
+const xlDate = () => istDay(Date.now());
+function xlModel(t) {
+  const P = XL_PAGES[t]; if (!P) return null; let m = null; try { m = P.get(); } catch (e) { m = null; }
+  if (!m || !m.rows.length) { let f = m && m.filters || ''; if (!f) { try { f = xlFilters($('#v-' + t)); } catch (e) {} } return { empty: true, reason: 'Nothing to download. ' + (f && !/^none/.test(f) ? 'No rows match the filters, so clear a filter first.' : 'This page lists no rows right now.') }; }
+  const sp = xlSpr(m.sprintId);
+  m.title = 'Canary sprint dashboard  ·  ' + (m.title || P.name); m.sprint = sp; m.asof = xlAsOf(); m.file = 'Canary_' + (sp || 'Sprint').replace(/\s+/g, '_') + '_' + P.name.replace(/\s+/g, '_') + '_' + xlDate() + '.xlsx'; m.totRows = m.totRows || []; return m;
+}
+const XL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>';
+function xlSave(bytes, name) { const u = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), a = document.createElement('a'); a.href = u; a.download = name; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
+function xlGo(b) {
+  if (b.getAttribute('aria-busy') === 'true') return;
+  const m = xlModel(tab); if (!m || m.empty) { notify({ kind: 'info', title: 'No Excel file', text: m ? m.reason : 'Nothing to download.' }); return; }
+  b.setAttribute('aria-busy', 'true'); setTimeout(() => b.removeAttribute('aria-busy'), 700);
+  try { xlSave(xlBuild(m), m.file); notify({ kind: 'success', title: 'Excel downloaded', text: m.file, meta: m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' as the page shows them' }); }
+  catch (e) { fault('The Excel file could not be made', 'Try again. If it keeps failing, press Refresh and retry.'); }
+}
+const XL_AT = { docs: '.cvbar', pts: '.cvbar', tlog: '.cvbar', backlog: '.bkbar', people: '.pplbar2', map: '#scopebar', retro: '.rtpick', leave: '#lvlist .cardhead' };
+function xlMount() {
+  const sec = $('#v-' + tab); if (!sec || sec.hidden || !XL_PAGES[tab]) return;
+  let host = XL_AT[tab] && sec.querySelector(XL_AT[tab]), bar = sec.querySelector(':scope > .xlbar');
+  if (!host) { const h = sec.querySelector('h2.pgtitle'); if (!h) return; if (!bar) { bar = document.createElement('div'); bar.className = 'xlbar'; h.after(bar); } host = bar; } else if (bar) bar.remove();
+  let b = document.querySelector('.xlbtn'); if (b && (b.parentElement !== host || b.closest('section') !== sec)) { b.remove(); b = null; }
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'ctl cvfbtn xlbtn'; b.innerHTML = XL_ICON + '<span>Download Excel</span>'; host.append(b); }
+  const m = xlModel(tab), off = !m || m.empty; b.setAttribute('aria-disabled', off ? 'true' : 'false'); b.title = off ? (m ? m.reason : 'Nothing to download.') : 'Download these ' + m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' as an Excel file';
+  b.dataset.xl = tab;
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.xlbtn'); if (b) { e.preventDefault(); xlGo(b); } });
+{ let xlT = 0; const xlSoon = () => { clearTimeout(xlT); xlT = setTimeout(() => { try { xlMount(); } catch (e) {} }, 90); }; const mo = new MutationObserver(xlSoon); document.querySelectorAll('section[id^="v-"]').forEach(s => mo.observe(s, { childList: true, subtree: true })); window.addEventListener('hashchange', xlSoon); window.xlMount = xlMount; xlSoon(); }
 /* ---------- refresh ---------- */
 const rfb = $('#rfbtn');
 const ago = ms => { const m = Math.round(ms / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };

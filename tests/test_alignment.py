@@ -5,7 +5,7 @@ import pytest
 from test_burndown_math import SCEN
 
 pytestmark = pytest.mark.guard
-TABS = ["map", "people", "cap", "bd", "leave", "log", "how"]
+TABS = ["map", "people", "backlog", "cap", "bd", "tlog", "leave", "docs", "pts", "retro", "log", "how"]
 WIDTHS = [360, 390, 430, 768, 1024, 1280, 1440]
 
 JS_IBTN = """() => [...document.querySelectorAll('.ibtn')].filter(b => b.offsetParent !== null && b.getBoundingClientRect().width > 0 && !b.classList.contains('ci') && !b.closest('[hidden]') && (!b.checkVisibility || b.checkVisibility())).map(b => {
@@ -36,7 +36,9 @@ def open_all(ctx_factory, mock, width, scheme="light", leave=True):
 
 def views(pg):
     for t in TABS:
-        pg.click(f'[data-tab="{t}"]'); pg.wait_for_timeout(120)
+        if pg.evaluate("innerWidth") <= 720: pg.evaluate("t => document.querySelector(`[data-tab=\"${t}\"]`).click()", t)      # a phone reaches the pages the bottom bar hides through More: same handler
+        else: pg.click(f'[data-tab="{t}"]')
+        pg.wait_for_timeout(120)
         if t == "how": pg.evaluate("document.querySelectorAll('.acc details').forEach(d => d.open = true)")
         if t == "bd":
             for v in ("overall", "person"):
