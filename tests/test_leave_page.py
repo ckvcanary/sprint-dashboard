@@ -23,7 +23,7 @@ def test_the_list_groups_consecutive_days_into_periods_and_follows_month_and_per
     pg, M, info = open_leave(ctx_factory, mock)        # Sprint 24 leave in the fixture: Aditi 11, 12, 13 Nov (8 h each), Sumit 12 Nov (4 h) and 13 Nov (6 h)
     assert "Leave in November 2026" in pg.locator("#lvlist h3").inner_text()
     r = rows(pg, "#lvlist")
-    assert r == [["Aditi", "Wed 11 Nov – Fri 13 Nov", "3", "24 h Full days"], ["Sumit", "Thu 12 Nov", "1", "4 h 4 h a day"], ["Sumit", "Fri 13 Nov", "1", "6 h 6 h a day"]], r
+    assert r == [["Aditi", "Wed 11 Nov – Fri 13 Nov", "3", "24 h"], ["Sumit", "Thu 12 Nov", "1", "4 h"], ["Sumit", "Fri 13 Nov", "1", "6 h"]], r
     assert pg.locator("#lvlist .stat b").all_inner_texts() == ["5", "2", "34 h"], "5 leave days, 2 people, 34 hours"
     pg.select_option("#lvwho", "Sumit"); assert {x[0] for x in rows(pg, "#lvlist")} == {"Sumit"} and pg.locator("#lvlist .stat b").all_inner_texts()[:2] == ["2", "1"]
     pg.select_option("#lvwho", "Nikita"); assert "No leave in November 2026" in pg.locator("#lvlist").inner_text()
@@ -36,7 +36,7 @@ def test_a_period_runs_across_a_weekend_but_stops_at_a_change_of_hours_or_a_gap(
     leave = [{"name": "Sumit", "date": d, "hours": h} for d, h in [("2026-12-17", 8), ("2026-12-18", 8), ("2026-12-21", 8), ("2026-12-22", 8), ("2026-12-23", 3), ("2026-12-28", 8), ("2026-12-30", 8)]]
     pg.route("**/data/leave.json*", lambda r: r.fulfill(body=_j.dumps({"_all": leave}), content_type="application/json"))
     pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvlist"); pg.evaluate("lvMonth = '2026-12'; renderLeave()")
-    assert rows(pg, "#lvlist") == [["Sumit", "Thu 17 Dec – Tue 22 Dec", "4", "32 h Full days"], ["Sumit", "Wed 23 Dec", "1", "3 h 3 h a day"], ["Sumit", "Mon 28 Dec", "1", "8 h Full days"], ["Sumit", "Wed 30 Dec", "1", "8 h Full days"]]
+    assert rows(pg, "#lvlist") == [["Sumit", "Thu 17 Dec – Tue 22 Dec", "4", "32 h"], ["Sumit", "Wed 23 Dec", "1", "3 h"], ["Sumit", "Mon 28 Dec", "1", "8 h"], ["Sumit", "Wed 30 Dec", "1", "8 h"]]
 
 
 def test_fifty_leave_days_stay_a_short_list_and_a_grid_that_fits(ctx_factory, mock):

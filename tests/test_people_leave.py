@@ -225,7 +225,7 @@ def test_the_form_has_name_from_to_hours_and_save_and_nothing_else(ctx_factory, 
 
 
 def test_a_name_and_a_first_day_enable_save_and_a_period_counts_working_days(ctx_factory, mock):
-    pg = leave_page(ctx_factory, mock); assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvsum").inner_text() == ""
+    pg = leave_page(ctx_factory, mock); assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvsum").inner_text() == "Choose the first day"
     pick(pg, "2026-12-29"); assert pg.locator("#lvsave").is_enabled() and pg.locator("#lvsum").inner_text() == "1 working day, 8 h"
     pick(pg, "2026-12-28", "2026-12-31"); assert pg.locator("#lvsum").inner_text() == "4 working days, 32 h"
     pick(pg, "2026-12-25", "2026-12-29"); assert pg.locator("#lvsum").inner_text() == "3 working days, 24 h", "Sat and Sun are skipped"
@@ -243,13 +243,14 @@ def test_moving_from_past_to_pulls_to_along_and_to_before_from_is_a_toast_on_sav
 def test_a_weekend_only_period_and_a_too_long_period_are_refused_with_a_toast(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock); pick(pg, "2026-12-26", "2026-12-27"); assert "No working days" in pg.locator("#lvsum").inner_text()
     assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvremove").is_disabled(); pg.evaluate("lvCheck(false)"); pg.wait_for_selector(".tst.error"); assert "weekend" in toast(pg).lower()
-    pick(pg, "2026-12-28", "2027-04-30"); pg.click("#lvsave"); pg.wait_for_function("[...document.querySelectorAll('.tst.error')].some(e => e.innerText.includes('62'))")
+    pick(pg, "2026-12-28", "2027-04-30"); assert pg.locator("#lvsave").is_disabled() and "62" in pg.locator("#lvsum").inner_text()      # 28 Dec 2026 (QA7): Save is disabled and the line says why
+    pg.evaluate("lvCheck(false)"); pg.wait_for_function("[...document.querySelectorAll('.tst.error')].some(e => e.innerText.includes('62'))")
 
 
 def test_date_fields_are_limited_to_what_the_service_accepts_and_empty_values_are_ignored(ctx_factory, mock):
     pg = leave_page(ctx_factory, mock); today = dt.date.fromisoformat(pg.evaluate("todayIST()"))
     assert pg.locator("#lvfrom").get_attribute("min") == (today - dt.timedelta(days=60)).isoformat() and pg.locator("#lvfrom").get_attribute("max") == (today + dt.timedelta(days=400)).isoformat()
-    pick(pg, "2026-12-29"); pg.fill("#lvfrom", ""); assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvsum").inner_text() == ""
+    pick(pg, "2026-12-29"); pg.fill("#lvfrom", ""); assert pg.locator("#lvsave").is_disabled() and pg.locator("#lvsum").inner_text() == "Choose the first day"
     pg.evaluate("lvFrom = 'abc'; lvTo = '2026-13-45'; lvDerive()"); assert pg.evaluate("lvSel.length") == 0
 
 
@@ -398,7 +399,7 @@ def test_half_day_and_hours_of_your_own_are_saved_and_shown(live):
     pick_month(pg, d2); pick(pg, d2); pg.select_option('#lvmode', 'custom'); pg.fill("#lvh", "2.5"); pg.click("#lvsave"); wait_saved(live, ("Sumit", d2))
     pg.wait_for_function("(d) => LEAVE_FLAT.some(x => x.date === d && x.hours === 2.5)", arg=d2)
     assert saved(live)[("Sumit", d2)] == 2.5 and on(pg, d2)
-    assert pg.locator("#lvlist tbody tr", has_text="2.5 h a day").count() >= 1
+    assert pg.locator("#lvlist tbody tr", has_text="2.5 h").count() >= 1
 
 
 def test_several_days_can_be_saved_with_the_same_hours(live):

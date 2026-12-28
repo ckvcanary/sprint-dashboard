@@ -26,7 +26,7 @@ def test_leave_hours_are_numbers_and_the_total_adds_up(ctx_factory, mock):
     h = heads.index("Hours"); people = [r for r in rest if r[0] != "Total"]
     assert all(isinstance(r[h], float) for r in people), people
     assert rest[-1][0] == "Total" and rest[-1][h] == sum(r[h] for r in people) > 0 and rest[-1][heads.index("Days")] == sum(r[heads.index("Days")] for r in people)
-    assert "Hours note" in heads and {"Full days"} & {r[heads.index("Hours note")] for r in people}      # the chip is its own column
+    assert "Hours note" not in heads      # full-day rows carry no note, so no note column
 
 
 def test_backlog_remaining_is_numeric_with_a_separate_note(ctx_factory, mock):

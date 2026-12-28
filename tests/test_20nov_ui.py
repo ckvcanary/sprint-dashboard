@@ -15,7 +15,7 @@ def test_four_cards_in_the_agreed_order_with_the_timeline(page):
     # was 'Sprint' on some runs and 'Sprint timeline' on others (flaky, 1 in 3 runs, 24 Dec 2026)
     labels = page.evaluate("() => [...document.querySelectorAll('#daywidgets .dwc .fl')].map(e => { const c = e.cloneNode(true); c.querySelectorAll('.ibtn').forEach(b => b.remove()); return c.textContent.replace(/\\s+/g, ' ').trim(); })")
     assert labels == ["Sprint timeline", "Sprint day", "Capacity day", "Sprint success"], labels
-    assert page.locator("#wtimeline b").inner_text() == "9 – 20 Nov" and page.locator("#wtimeline em").inner_text() == "Sprint 24 · 10 working days"
+    assert page.locator("#wtimeline b").inner_text() == "9 – 20 Nov" and page.locator("#wtimeline em").inner_text() == "10 working days"
 
 
 @pytest.mark.parametrize("w,h", SIZES)

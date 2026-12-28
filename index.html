@@ -1037,7 +1037,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .lvscroll table{margin:0}.lvscroll thead th{position:sticky;top:0;z-index:1;background:var(--soft)}
 .lvl th:nth-child(2),.lvl td:nth-child(2){text-align:left}.lvl th:nth-child(3),.lvl td:nth-child(3){text-align:center}
 #lvlist{margin-top:16px}
-.lvl td small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.lvl td small{display:inline;margin-left:6px;color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
 @media (max-width:720px){.lvscroll{max-height:none;border:0}}
 .fit td.lv::before{font-weight:400}      /* the card label of the Hours cell stays regular like the other labels */
 @media (min-width:721px) and (max-width:1120px){      /* the four short columns of the month list fit here, so it stays a table instead of tall cards */
@@ -1659,7 +1659,7 @@ body.fresh section[id^="v-"]:not([hidden]) :is(.cvbarf i,.trk i,.bm i,.cb .bar i
 /* PH-09: the retrospective progress steps stack on a phone, so every step reads in full */
 @media (max-width:900px){.rtgsteps{grid-template-columns:1fr!important;gap:8px}}
 /* PH-11: every (i) has an invisible 44 px touch area at every phone size and orientation */
-@media (max-width:720px),(pointer:coarse){.ibtn{position:relative}.ibtn::after{content:"";position:absolute;inset:-18px;border-radius:50%}}      /* 28 Dec 2026: 16 + 36 = 52 px, so a tap 21 px from the centre still lands on it, also beside text and in a stacked card */
+@media (max-width:720px),(pointer:coarse){.ibtn{position:relative}.ibtn::after{content:"";position:absolute;inset:-18px}}      /* 28 Dec 2026: 16 + 36 = 52 px, so a tap 21 px from the centre still lands on it, also beside text and in a stacked card */
 /* F02: a long title with no spaces (a pasted link) wraps instead of widening the page */
 .card .t,.mmb b,.mmb small,.ptr .t,.pe>summary,.ps>summary,#drtitle,.drawer h2,.dtab td.ttl,.bkt2 td,.cvt td[data-l="Title"],.item .t,.hint,.note,.empty,.tst p{overflow-wrap:anywhere}
 .mm,.mmc,.mme,.mms,.mmh,.mmb,.ptr,.pe,.ps{min-width:0;max-width:100%}
@@ -1871,6 +1871,12 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 #v-leave .lvform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;align-items:end}
 #v-leave .lvform .field{min-width:0;width:auto}#v-leave .lvform .field[hidden]{display:none}#v-leave .lvform .ctl{width:100%;min-width:0;height:40px;min-height:40px;box-sizing:border-box;display:block;line-height:38px;padding-top:0;padding-bottom:0}
 #v-leave .lvform input.ctl{cursor:text;-webkit-appearance:none;appearance:none}
+#v-leave .dtw{position:relative;display:block}#v-leave .dtw input.ctl{color:transparent}#v-leave .dtw:focus-within input.ctl{color:var(--ink)}#v-leave .dtw:focus-within .dtv{display:none}
+#v-leave .dtv{position:absolute;left:12px;right:40px;top:0;height:40px;display:flex;align-items:center;line-height:1.2;pointer-events:none;color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}#v-leave .dtv.ph{color:var(--muted)}
+#v-leave .lvform{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#lvsave[disabled]{opacity:.4}
+.tmcell.pick{box-shadow:inset 0 0 0 2px var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+@media (max-width:720px){#v-leave .lvform{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto}#v-leave .dtv{height:44px}}
 #v-leave .lvfoot{align-items:center;gap:10px}#v-leave .lvfoot .btn{height:40px;min-height:40px;box-sizing:border-box}
 #v-leave .lvsum{margin:0;font:500 13px var(--sans);color:var(--muted)}
 #v-leave .tmgrid{--ch:96px}#v-leave .lvfull .tmgrid{--ch:clamp(120px,16vh,150px)}#v-leave .lvfull .tmchip{height:22px;font-size:13px;line-height:22px}#v-leave .tmchips{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:4px;height:18px}#v-leave .lvfull .tmchips{height:22px}
@@ -1961,6 +1967,8 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .cxp.band .sc.rules{padding:16px;border:1px solid var(--cx-hair);border-radius:16px;background:var(--cx-card)}
 .cxp .hxm{margin:0 0 24px;border-radius:16px;border-color:var(--cx-hair);background:var(--cx-card)}.cxp .startsec{margin:32px 0 0}
 .cxpaper .hxs,.cxpaper .hxout,.cxpaper .hxstore,.cxpaper .hxcore,.cxpaper .hxpages span{background:var(--cx-card);border-color:var(--cx-hair)}.cxpaper .hxcore{border-width:1px;box-shadow:0 0 32px var(--cx-g)}
+/* QA7 (28 Dec 2026): the cards of the Pull diagram are solid surfaces on a calm tinted stage, so each reads as a card, not as a disabled box */
+.cxpaper .hxm{background:color-mix(in srgb,var(--ink) 5%,var(--bg))}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cxpaper .hxm{background:var(--page)}}:root[data-theme="dark"] .cxpaper .hxm{background:var(--page)}.cxpaper .hxs,.cxpaper .hxout{background:var(--card);border-color:var(--lineStrong);box-shadow:0 1px 2px rgba(0,0,0,.06)}.cxpaper .hxstore,.cxpaper .hxcore,.cxpaper .hxpages span{background:var(--card);border-color:var(--lineStrong)}.cxpaper .hxout{background:color-mix(in srgb,var(--ink) 2%,var(--card))}
 .cxpaper .startsec h4{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:var(--muted)}
 .cxp .acc{margin:24px 0 0}.cxp .acc details{margin:0;border:1px solid var(--cx-hair);border-radius:16px;background:var(--cx-card)}
 /* How it works scenes (27 Dec 2026): precise line graphics, one grammar, light travels along thin paths. CSS only, paused off screen, still under Reduce Motion */
@@ -1981,7 +1989,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 @keyframes cxq{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cxs .lt{animation:none!important;stroke-dasharray:none;opacity:.55}.cxs .lt.gl{opacity:.1}.cxs .pl{animation:none!important;opacity:0}}
 @media (max-width:720px){.cxhd{grid-template-columns:minmax(0,1fr);gap:16px}.cxs{width:min(352px,100%);height:auto;aspect-ratio:264/112}}
-.armed .reveal{opacity:0;transform:translateY(8px);transition:transform .7s ease,opacity .7s ease}.armed .reveal.in{opacity:1;transform:none}
+.armed .reveal{opacity:0;transform:translateY(8px);transition:transform .7s ease,opacity .7s ease}.armed .reveal.in{opacity:1;transform:none}@media print{.armed .reveal{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){.reveal,.armed .reveal{opacity:1!important;transform:none!important;transition:none!important}.cxcore::before,.cxring i{animation:none!important}}
 @media (max-width:640px){.cxcore{min-height:220px;padding:0 8px}}
 @media (max-width:560px){.cxpaper{padding:16px 16px 32px;border-radius:16px}.cxhero{padding:32px 8px 24px}.cxp{margin-top:32px;padding-top:32px}.cxp .acc details{padding:0 8px}.cxp .lim td,.cxp .lim th{padding-left:6px;padding-right:6px}.cxt{font-size:28px}.cxn{font-size:40px}}
@@ -2361,8 +2369,18 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 .xlbtn[aria-disabled=true]{color:var(--muted);cursor:not-allowed}.xlbtn[aria-busy=true]{pointer-events:none}
 .xlbar{display:flex;justify-content:flex-end;margin:0 0 14px}#v-backlog .bkbar .xlbtn{order:2}
 /* QA6 fixes (28 Dec 2026): the Download Excel button sits in the page title row; epics wrap at spaces; numbers right aligned; one dash for nothing */
-.xlhead{position:relative}.xlhead>h2.pgtitle{min-height:40px;line-height:40px}.xlhead>.xlbar{position:absolute;right:0;top:0;margin:0;z-index:2}@media (min-width:721px){.xlhead>h2.pgtitle{margin-right:176px}}      /* 28 Dec: the title's box ends before the Download Excel button, so the two never share pixels */@media (max-width:720px){#v-backlog .bkbar .bkfw,#v-backlog .bkbar .xlbtn{flex:1 1 0;min-width:0;width:auto!important;margin-left:0}#v-backlog .bkbar .bkfw>button{width:100%}}      /* 28 Dec: on a phone Filter and Download Excel share one row, so the first search match stays close under the box */
+.xlhead{position:relative}.xlhead h2.pgtitle{min-height:40px;line-height:40px}.xlhead>.xlbar{position:absolute;right:0;top:0;margin:0;z-index:2}@media (min-width:721px){.xlhead h2.pgtitle{margin-right:176px}}      /* 28 Dec: the title's box ends before the Download Excel button, so the two never share pixels */@media (max-width:720px){#v-backlog .bkbar .bkfw,#v-backlog .bkbar .xlbtn{flex:1 1 0;min-width:0;width:auto!important;margin-left:0}#v-backlog .bkbar .bkfw>button{width:100%}}      /* 28 Dec: on a phone Filter and Download Excel share one row, so the first search match stays close under the box */
 .qdash{color:var(--faint,var(--muted));font-weight:400}
+/* Page head (28 Dec 2026, QA7): one pattern on a wide window. The title sits on the left; the sprint choice (with its small label above) and Download Excel share ONE right-aligned row at the title's own height, on every page. Narrower than 1180 px the earlier layout stays (the row would run into the title). */
+@media (min-width:1180px){
+ .main>#bar{position:relative;z-index:4;height:0;margin:0;padding:0 var(--xlw,0px) 0 0;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:flex-start;gap:12px;pointer-events:none;overflow:visible}
+ .main>#bar>*{pointer-events:auto;flex:none;margin:0;transform:translateY(calc(-1 * var(--flh,22px)))}
+ .main>#bar .fl,#v-retro .rtpick .fl,#v-log>.pick .fl{display:flex;align-items:center;height:20px;margin:0 0 2px}
+ #v-bd>h2.pgtitle,#v-bd>.hw>h2.pgtitle{min-height:40px;line-height:40px}
+ #v-retro,#v-log{position:relative}
+ #v-retro .rtpick,#v-log>.pick{position:absolute;z-index:4;top:0;right:var(--xlw,0px);margin:0!important;transform:translateY(calc(-1 * var(--flh,22px)));pointer-events:auto}
+ #v-retro>h2.pgtitle,#v-log>h2.pgtitle{min-height:40px;line-height:40px;margin-right:360px}
+}
 .bhead{align-items:baseline;margin-bottom:10px}.bhead b{line-height:1}.budget .cardhead{margin-bottom:6px}
 .stripkey .sk.past{background:color-mix(in srgb,var(--ink) 16%,var(--bg));border-color:var(--lineStrong);opacity:1}
 @media (min-width:761px) and (max-width:1100px){.fnwrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"svg" "leg" "info";column-gap:0}.fninfo:not(.on){display:none}.fnit{display:none}.fnit.on{display:block}}
@@ -2376,7 +2394,7 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 @media (min-width:1361px){#v-backlog table.bkt2:not(.bkout){table-layout:fixed;width:100%}#v-backlog .bkt2:not(.bkout) td:nth-child(2){min-width:0;width:auto}}
 @media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:176px!important}}
 @media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:144px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:132px!important}}
-@media (min-width:1101px){#v-backlog .bkt2 td.n,#v-backlog .bkt2 th.n{text-align:right!important;font-variant-numeric:tabular-nums}#v-backlog .bkt2 td.n .bknoe{display:inline;font-size:inherit;text-align:right}#v-backlog .bkt2 td:nth-child(3){white-space:normal;min-width:0}}
+@media (min-width:1101px){#v-backlog .bkt2:not(.bkout) th:nth-child(8),#v-backlog .bkt2:not(.bkout) td:nth-child(8){padding-right:30px!important}#v-backlog .bkt2 th.n .ibtn{margin:0 -22px 0 6px!important}#v-backlog .bkt2 td.n .v{display:flex;flex-direction:column;align-items:flex-end}#v-backlog .bkt2 td.n .vsm{margin:2px 0 0;min-width:0;white-space:nowrap;text-align:right}#v-backlog .bkt2 td.n,#v-backlog .bkt2 th.n{text-align:right!important;font-variant-numeric:tabular-nums}#v-backlog .bkt2 td.n .bknoe{display:inline;font-size:inherit;text-align:right}#v-backlog .bkt2 td:nth-child(3){white-space:normal;min-width:0}}
 @media (min-width:721px) and (max-width:900px){#v-log .plt thead{display:none}#v-log table.plt,#v-log .plt tbody,#v-log .plt tr,#v-log .plt td{display:block;width:100%;overflow:visible}#v-log .plt tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:var(--soft)}
 #v-log .plt td{display:flex;justify-content:flex-start;align-items:baseline;gap:14px;border:0;padding:6px 0;text-align:left!important;width:auto!important;white-space:normal}#v-log .plt td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:none;min-width:64px}
 #v-log .plt td:first-child{display:block;font-size:15px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line)}#v-log .plt td:first-child::before{content:none}}
@@ -2385,6 +2403,8 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 .rtup .rtdrop{font-size:14px}
 @media (max-width:380px){#v-bd .dwc.tl b{white-space:nowrap;font-size:20px;line-height:1.2}.stripkey{gap:6px 10px}}
 @media (max-width:720px){.cvbar .xlbtn,.bkbar .xlbtn,.pplbar2 .xlbtn,.rtpick .xlbtn{grid-column:1/-1;width:100%!important;margin-left:0}.xlhead>h2.pgtitle{min-height:44px;line-height:44px;padding-right:56px}.xlhead>.xlbar .xlbtn{width:44px!important;min-width:44px;padding:0;justify-content:center}.xlhead>.xlbar .xlbtn span{display:none}}
+/* QA7 (28 Dec 2026): the 11 px floor holds for the small glyphs and labels too */
+.ibtn{font-size:11px}.av{width:20px;height:20px;font-size:11px}#v-tlog .dnn,#v-tlog .mn,#v-tlog .dgh small,#v-tlog small{font-size:11px}
 </style>
 
 <script>
@@ -2782,8 +2802,8 @@ function bdTeamMath(c, head) {
   const L = c.sel, sum = k => L.reduce((a, r) => a + r[k], 0), eqSum = k => { const s = mdSum(L.map(r => r[k])); return `${L.map((r, i) => mdWho(r.name, s.p[i])).join(' + ')} = <b>${s.t} h</b>`; }, sh = shortOf(L), room = sum('left') - sum('remain'), lvs = L.filter(r => r.leaveH > .05);
   let vTag, vRule, vLines, vNote = '';
   if (c.late) { vTag = '–'; vRule = 'The sprint is over'; vLines = [`${mdH(sum('remain'))} of work were still open when the sprint ended`]; }
-  else if (sh.length) { vTag = '<span class="tag bad">Not achievable</span>'; vRule = 'Every person\'s work left must fit their own time left'; vLines = sh.map(r => { const s = mdSub(r.remain, r.left); return `${esc(r.name)}: (${s.a} h remaining) − (${s.b} h time left) = <b>${s.c} h</b> short`; }); vNote = room > .05 ? `Added together the team has room of ${mdH(room)}, but one person's spare time is not moved onto another person's tasks.` : ''; }
-  else { vTag = '<span class="tag ok">Achievable</span>'; vRule = 'Every person\'s work left fits their own time left'; const s = mdSub(sum('left'), sum('remain')); vLines = [`(${s.a} h time left) − (${s.b} h remaining) = <b>${s.c} h</b>${room < 0 ? '' : ' of room'}`]; if (room < 0) vNote = 'Each person is short by 0.05 h or less, which counts as a fit.'; }
+  else if (room < -.05) { vTag = '<span class="tag bad">Not achievable</span>'; vRule = 'The team\'s work left must fit the team\'s time left'; const s = mdSub(sum('remain'), sum('left')); vLines = [`(${s.a} h remaining) − (${s.b} h time left) = <b>${s.c} h</b> short`]; vNote = sh.length ? `${sh.map(r => esc(r.name)).join(', ')} ${sh.length === 1 ? 'is' : 'are'} also short on their own tasks. Open that row for the detail.` : ''; }
+  else { vTag = '<span class="tag ok">Achievable</span>'; vRule = 'The team\'s work left fits the team\'s time left'; const s = mdSub(sum('left'), sum('remain')); vLines = [`(${s.a} h time left) − (${s.b} h remaining) = <b>${s.c} h</b>${room < 0 ? '' : ' of room'}`]; vNote = sh.length ? `${sh.map(r => esc(r.name)).join(', ')} ${sh.length === 1 ? 'is' : 'are'} short on their own tasks (${sh.map(r => mdH(r.gap)).join(', ')}), but the team as a whole has room. Open ${sh.length === 1 ? 'that row' : 'those rows'} for the detail.` : room < 0 ? 'The team is short by 0.05 h or less, which counts as a fit.' : ''; }
   return head('The math for everyone')
     + mdBlock('capacity', 'Capacity', mdH(sum('capP')), 'Everyone\'s capacity, added up', [eqSum('capP')], lvs.length ? lvs.map(r => mdTag(mdLbl('Leave', `${esc(r.name)} ${mdH(r.leaveH)}`))).join('') : mdTag('Nobody is on leave'))
     + mdBlock('estimate', 'Original estimate', mdH(sum('E')), 'Everyone\'s estimates, added up', [eqSum('E')])
@@ -2854,7 +2874,7 @@ function mdSummary(page, who) {
     const sum = k => L.reduce((a, r) => a + r[k], 0), nm = team ? 'The team' : esc(who), E = sum('E'), remain = sum('remain'), left = sum('left'), cap = sum('capP'), lv = sum('leaveH'), done = sum('burned'), r = team ? null : L[0], sh = shortOf(L);
     let ans;
     if (c.late) ans = remain > .05 ? say('bad', `${mdH(remain)} of the ${mdH(E)} planned was not finished when the sprint ended.`) : say('ok', 'All the planned work was finished.');
-    else if (team) ans = sh.length ? say('bad', `${sh.length === 1 ? '1 person is' : sh.length + ' people are'} short of time (${sh.map(x => esc(x.name)).join(', ')}): ${mdH(sh.reduce((a, x) => a + x.gap, 0))} too much work in total.`) : say('ok', `Everyone can finish: ${mdH(remain)} of work fits into ${mdH(left)} of time.`);
+    else if (team) ans = remain - left > .05 ? say('bad', `The team has ${mdH(remain - left)} too much work for the time left (${mdH(remain)} of work, ${mdH(left)} of time).`) : say('ok', `The team can finish: ${mdH(remain)} of work fits into ${mdH(left)} of time.` + (sh.length ? ` ${sh.map(x => esc(x.name)).join(', ')} ${sh.length === 1 ? 'is' : 'are'} short on their own tasks.` : ''));
     else if (r.vd === 'No work planned') ans = say('nil', `Nothing is planned for ${nm}.`);
     else if (r.zeroOpen) ans = say('ok', `${nm} has no hours left, but ${r.openN} ${r.openN === 1 ? 'task is' : 'tasks are'} still open.`);
     else if (r.vd === 'Completed') ans = say('ok', `${nm} has no work left.`);
@@ -2920,7 +2940,7 @@ function renderCap() {
   if (!rows.length) { $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="empty">No estimated team work recorded for ${esc(spName(selOne))}.</div>`; return; }
   const lost = Object.entries(by).filter(([n, h]) => !names.includes(n) && !['null', 'undefined', ''].includes(n) && h > .05).map(([n, h]) => ({ n: n === 'null' || n === 'undefined' || n === '' ? 'no assignee' : n, h }));      // estimated work that belongs to nobody in the table
   MATH.cap = { sp: selOne, rows, cnt, noE, nst, wdn: BD[selOne] && BD[selOne].win ? workDays(BD[selOne].win).length : 0 };      // the numbers the math panels explain
-  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(1200, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 338))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = W < 560 ? 44 : 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
+  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(1600, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 40))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = W < 560 ? 44 : 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
   const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(W < 560 ? 22 : 26, gw * .22);
   let g = ''; for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${f1(Math.round(v))}</text>`;      /* Q4-03: the axis uses the same number format as the bars */
   g += `<text x="2" y="${Tp - 10}" text-anchor="start" font-size="11" font-weight="600" letter-spacing=".06em" fill="var(--muted)">HOURS</text>`;      // the unit of the axis, a title at the left edge
@@ -2940,7 +2960,7 @@ function renderCap() {
     TT.capleg = { h: 'Capacity after leave', p: 'The hours a person can work in the sprint, after their leave.', rt: '', rows: [['blue', 'Formula', byDay ? `(${nw} capacity days) × (8 h a day) − (leave) = capacity` : `(${CAP} h, fixed for Sprint 24 and earlier) − (leave) = capacity`], ['nil', 'Sprint Planning', 'Planning days are not capacity, they are pure planning time']], math: [{ h: 'Example', rows: [[byDay ? `${nw} days × 8 h` : `Fixed capacity`, CAP + ' h'], ['Leave', '8 h'], ['Capacity after leave', (CAP - 8) + ' h']] }] }; }
   $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="capgrid"><div class="panel capl">
     <div class="key keytop"><span><i style="background:var(--green)"></i>${lab('Capacity after leave', 'capleg')}</span><span><i style="background:var(--blue)"></i>Original estimate</span></div>
-    <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;margin-left:auto;margin-right:auto" role="img" aria-label="Capacity and original estimate per person, in hours">${g}</svg></div>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin:auto 0" role="img" aria-label="Capacity and original estimate per person, in hours">${g}</svg></div>
     <div class="panel capr"><span class="mhint mh2">Open a row to see the math</span><div><table class="fit capx"><thead><tr><th>Name</th><th>${lab('Original estimate (h)', 'cxOE')}</th><th>${lab('Leave (h)', 'cxLV')}</th><th>${lab('Capacity (h)', 'cxCP')}</th><th>${lab('Estimate against capacity (h)', 'cxOU')}</th></tr></thead><tbody>
     ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : QDASH}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap, r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
     ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : QDASH}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)">${capGap(tot - tc)}</td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${unRow && unRow.h > .05 ? `<p class="hint capnote" id="capunnote">${f1(unRow.h)} h of work has no owner. It is listed in its own row and is not counted in the Team row or in team capacity, as on Scrum and Burndown.</p>` : ''}${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
@@ -3269,13 +3289,13 @@ function dayWidgets(sd, wd, plan, ad, s) {
   const sprintBig = !sdn ? 'Not started' : over ? 'Complete' : String(sdn), capBig = !sdn ? 'Not started' : over ? 'Complete' : !cdn ? 'Planning' : String(cdn);
   const sprintSub = !sdn ? '' : over ? '10 of 10' : dayName(d1) + ' ' + fmtD(d1), capSub = !sdn ? '' : over ? nm + ' of ' + nm : !cdn ? 'Sprint Planning, no capacity' : dayName(wd[cdn - 1]) + ' ' + fmtD(wd[cdn - 1]);
   const t0 = sd[0], t1 = sd[sd.length - 1], a0 = fmtD(t0), a1 = fmtD(t1), span = a0.split(' ')[1] === a1.split(' ')[1] ? a0.split(' ')[0] + ' – ' + a1 : a0 + ' – ' + a1;
-  return `<div class="dw" id="daywidgets"><div class="dwc sp tl" id="wtimeline"><span class="fl">Sprint timeline${tip('timeline')}</span><b>${esc(span)}</b><em>${esc(((s && s.name) || '') + (s && s.name ? ' · ' : '') + sd.length + ' working days')}</em></div><div class="dwc sp" id="wsprint"><span class="fl">Sprint day${tip('day')}</span><b>${sprintBig}${sdn && !over ? '<small> of 10</small>' : ''}</b><em>${esc(sprintSub)}</em></div><div class="dwc cp" id="wcap"><span class="fl">Capacity day${tip('capday')}</span><b>${capBig}${cdn && !over ? '<small> of ' + nm + '</small>' : ''}</b><em>${esc(capSub)}</em></div><div class="dwc sp su${sc && sc.soFar ? ' sofar' : ''}" id="wsuccess"><span class="fl">Sprint success${tip('success')}</span><b>${!sc ? 'Not worked out' : nT ? pct + '<small>%</small>' : 'No tasks'}</b><em>${!sc ? 'Appears after the next Jira pull' : !nT ? '' : nC + ' closed / ' + nT + ' committed' + (sc.soFar ? ' so far' : '') + (D.stories.some(x => x.sprint === selOne) ? '' : ', tickets no longer listed')}</em></div></div>`;
+  return `<div class="dw" id="daywidgets"><div class="dwc sp tl" id="wtimeline"><span class="fl">Sprint timeline${tip('timeline')}</span><b>${esc(span)}</b><em>${esc(sd.length + ' working days')}</em></div><div class="dwc sp" id="wsprint"><span class="fl">Sprint day${tip('day')}</span><b>${sprintBig}${sdn && !over ? '<small> of 10</small>' : ''}</b><em>${esc(sprintSub)}</em></div><div class="dwc cp" id="wcap"><span class="fl">Capacity day${tip('capday')}</span><b>${capBig}${cdn && !over ? '<small> of ' + nm + '</small>' : ''}</b><em>${esc(capSub)}</em></div><div class="dwc sp su${sc && sc.soFar ? ' sofar' : ''}" id="wsuccess"><span class="fl">Sprint success${tip('success')}</span><b>${!sc ? 'Not worked out' : nT ? pct + '<small>%</small>' : 'No tasks'}</b><em>${!sc ? 'Appears after the next Jira pull' : !nT ? '' : nC + ' closed / ' + nT + ' committed' + (sc.soFar ? ' so far' : '') + (D.stories.some(x => x.sprint === selOne) ? '' : ', tickets no longer listed')}</em></div></div>`;
 }
 /* PH-16 (24 Dec 2026): Burndown leads with one answer. Overall: the team's remaining estimate against the time left; Per person: that person's remaining hours with the verdict first */
 function heroBd(c, label, vd, vc, late) {
-  const gap = c.remain - c.left, sh = c.n > 1 ? c.short : Math.max(0, gap), fits = vd ? vc === 'ok' : sh <= .05;
+  const gap = c.remain - c.left, sh = Math.max(0, gap), fits = vd ? vc === 'ok' : sh <= .05;      /* the team answer follows the team totals while the sprint runs (QA7) */
   const word = vd || (late ? (c.remain <= .05 ? 'Completed' : 'Not completed') : fits ? 'Fits in the time left' : 'More work than time');
-  const sub = c.remain <= .05 ? 'No estimated work left' : late ? 'The sprint is over' : fits ? f1(Math.max(0, c.left - c.remain)) + ' h to spare' : (c.n > 1 && c.shortWho.length ? f1(sh) + ' h short for ' + c.shortWho.join(', ') : 'Short by ' + f1(Math.max(0, gap)) + ' h');
+  const sub = c.remain <= .05 ? 'No estimated work left' : late ? 'The sprint is over' : fits ? f1(Math.max(0, c.left - c.remain)) + ' h to spare' : 'Short by ' + f1(Math.max(0, gap)) + ' h';
   return `<div class="bdhero" id="bdhero"><div class="bdh1"><span class="fl">${esc(label)}</span><b>${f1(c.remain)}<small> h of work left</small></b><em>against ${f1(c.left)} h of time left in the sprint</em></div><div class="bdh2"><span class="tag ${fits && !(late && c.remain > .05) ? 'ok' : 'bad'}">${esc(word)}</span><small>${esc(sub)}</small></div></div>`;
 }
 /* R25-N3, D10 and C2 (25 Dec 2026): Overall answers "who is behind, and why" in one glance, right under the team answer.
@@ -3319,7 +3339,7 @@ const vSlotOf = r => vSlot(vHours(r), r.openN || 0, r.doneN || 0);
 const shortOf = list => list.filter(r => r.remain > .05 && r.gap > .05);      // people whose own remaining estimate is more than their own time left
 function aggOf(list) { const sum = k => list.reduce((a, r) => a + r[k], 0), sh = shortOf(list); return { n: list.length, cap: sum('capP'), used: sum('used'), left: sum('left'), remain: sum('remain'), leave: sum('leaveH'), logged: sum('logged'), short: sh.reduce((a, r) => a + r.gap, 0), shortWho: sh.map(r => r.name) }; }
 function capBars(label, sub, c, wdn) {
-  const pc = v => c.cap > 0 ? Math.max(0, Math.min(100, v / c.cap * 100)) : 0, gap = c.remain - c.left, pShort = c.n > 1 && gap <= .05 && c.short > .05, fits = gap <= .05 && !pShort;   // spare time of one person does not cover another person's shortfall
+  const pc = v => c.cap > 0 ? Math.max(0, Math.min(100, v / c.cap * 100)) : 0, gap = c.remain - c.left, pShort = false, fits = gap <= .05;   // QA7 (28 Dec 2026): the team bar follows the team totals
   const bar = (cls, name, val, note) => `<div class="cb"><div class="cbt"><b>${name}</b><span>${f1(val)} h of ${f1(c.cap)} h (${Math.round(pc(val))}%)</span></div><div class="meter3" role="img" aria-label="${esc(name)}: ${f1(val)} hours of ${f1(c.cap)} hours"><i class="${cls}" style="width:${pc(val)}%"></i></div><div class="cbn">${note}</div></div>`;
   const nom = c.n * CAP, who = c.n === 1 ? '1 person' : c.n + ' people';
   const calc = [['Capacity per person', wdn * DH === CAP ? `(${wdn} working days) × (${DH} hours a day) = ${hoursTxt(CAP)}` : `${hoursTxt(CAP)}, fixed for Sprint 24 and earlier`]].concat(c.n > 1 ? [['Team capacity', `(${who}) × (${hoursTxt(CAP)} each) = ${hoursTxt(nom)}`]] : [])
@@ -3395,10 +3415,10 @@ function renderBd() {
     <div class="panel${bdFull ? ' fs' : ''}" id="lcpanel" style="margin-top:16px"><div class="lchead"><div class="cardhead"><h3>Remaining work vs ideal pace · ${esc(nm)}${tip('chart')}</h3></div><button type="button" class="fsbtn" id="fsbtn" data-fs aria-pressed="${bdFull}"><svg viewBox="0 0 24 24" aria-hidden="true">${bdFull ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg><span class="fst">${bdFull ? 'Exit full screen' : 'Full screen'}</span></button></div><div class="key" style="margin-bottom:6px"><span><i class="ln b"></i>Remaining estimate${tip('remaining')}</span><span><i class="ln d"></i>Ideal pace${tip('ideal')}</span></div>${lineChart(sel, { sd, plan, wd, s, tasks, stories, epics, el, tot, ad, at, late })}<div class="dayd" id="dayd" hidden></div></div>
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Can the work be finished?</h3><span class="mhint">Open a row to see the math</span></div><table class="fit" id="tplan"><thead><tr><th>Name</th><th>${lab('Capacity (h)', 'capcol')}</th><th>Original estimate (h)</th><th>${lab('Remaining estimate (h)', 'remcol')}</th><th>${lab('Time left in the sprint (h)', 'left')}</th><th>${lab('Verdict', 'verdict')}</th></tr></thead><tbody>
     ${sel.map(r => `${mrowOpen('bd', r.name, `<b>${esc(r.name)}</b>`)}${cl('Capacity (h)', 'capcol', f1(r.capP))}${cl('Original estimate (h)', '', f1(r.E))}${cl('Remaining estimate (h)', 'remcol', f1(r.remain))}${cl('Time left in the sprint (h)', 'left', f1(r.left))}${cl('Verdict', 'verdict', vcell(r), 'vd')}${mrowClose('bd', r.name, 6)}`).join('')}
-    ${tot_ ? `${mrowOpen('bd', 'Everyone', 'Everyone', 'tot')}${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remcol', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const sh = shortOf(sel), g = sh.reduce((a, r) => a + r.gap, 0), work = sel.filter(r => r.remain > .05), op = sum('openN'), dn = sum('doneN'), left = work.reduce((a, r) => a + r.left - r.remain, 0), rem = sum('remain');
+    ${tot_ ? `${mrowOpen('bd', 'Everyone', 'Everyone', 'tot')}${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remcol', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const sh = shortOf(sel), work = sel.filter(r => r.remain > .05), op = sum('openN'), dn = sum('doneN'), rem = sum('remain'), tg = rem - sum('left');      /* 28 Dec 2026 (QA7): while the sprint runs, Everyone follows the team totals (remaining against time left); after it ended it mirrors the people rows */
       const nc = late ? sel.filter(r => r.vc === 'bad') : [];      /* 28 Dec 2026: Everyone is Not completed when any one person's row is (a person can have 0 h left yet an open task), so the total row never contradicts a person row */
-      const hrs = late && nc.length && !work.length ? 'All hours logged' : !work.length ? 'No work left' : late ? f1(rem) + ' h not finished' : sh.length ? 'Short by ' + f1(g) + ' h' : f1(left) + ' h to spare', ok = late ? !work.length && !nc.length : !sh.length, word = late ? (work.length || nc.length ? 'Not completed' : 'Completed') : sh.length ? 'Not achievable' : 'Achievable';
-      return `<span class="tag ${ok ? 'ok' : 'bad'}">${word}</span>${vSlot(hrs, op, dn, !late && sh.length ? (sh.length === 1 ? '1 person is' : sh.length + ' people are') + ' short of time' : '')}`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table></div>
+      const hrs = late && nc.length && !work.length ? 'All hours logged' : !work.length ? 'No work left' : late ? f1(rem) + ' h not finished' : tg > .05 ? 'Short by ' + f1(tg) + ' h' : f1(Math.max(0, -tg)) + ' h to spare', ok = late ? !work.length && !nc.length : tg <= .05, word = late ? (work.length || nc.length ? 'Not completed' : 'Completed') : tg > .05 ? 'Not achievable' : 'Achievable';
+      return `<span class="tag ${ok ? 'ok' : 'bad'}">${word}</span>${vSlot(hrs, op, dn, !late && sh.length ? (sh.length === 1 ? '1 person is' : sh.length + ' people are') + ' short of time on their own tasks' : '')}`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table></div>
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Logging pace</h3></div><table class="fit" id="tlog"><thead><tr><th>Name</th><th>${lab('Logged (h)', 'logcol')}</th><th>${lab('Over estimate (h)', 'over')}</th><th>${lab('Pace target by now (h)', 'expected')}</th><th>${lab('Pace gap (h)', 'missing')}</th><th>${lab('Leave (h)', 'leave')}</th><th>${lab('Flag', 'flag')}</th></tr></thead><tbody>
     ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Logged (h)', '', f1(r.logged) + (r.moved > .05 ? `<small class="vsm">incl. ${f1(r.moved)} h on tickets that moved on</small>` : ''))}${cl('Over estimate (h)', 'over', r.over > .05 ? f1(r.over) : '0')}${cl('Pace target by now (h)', 'expected', f1(r.exp))}${cl('Pace gap (h)', 'missing', r.miss > .05 ? f1(r.miss) : '0', r.cl)}${cl('Leave (h)', 'leave', r.leaveH > .05 ? f1(r.leaveH) : '0')}${cl('Flag', 'flag', `<span class="tag ${r.cl === 'ok' && r.st === 'Not started' ? 'nil' : r.cl}">${esc(r.st)}</span>`, 'fg')}</tr>`).join('')}
     ${tot_ ? `<tr class="tot"><td>Everyone</td>${cl('Logged (h)', '', f1(sum('logged')))}${cl('Over estimate (h)', 'over', f1(sum('over')))}${cl('Pace target by now (h)', 'expected', f1(sum('exp')))}${cl('Pace gap (h)', 'missing', f1(sum('miss')))}${cl('Leave (h)', 'leave', f1(sum('leaveH')))}<td></td></tr>` : ''}</tbody></table></div>`;
@@ -3482,11 +3502,12 @@ function renderLeave() {
   /* 27 Dec 2026 (Chetan): the Team calendar is a calm month view. 7 equal columns Monday to Sunday, one cell per day, a neutral amber chip of 2-letter initials for each person away (a part day carries its hours), at most 3 chips then +N (2 on a phone, no hours in the chip: the popover has them). The popover lists who is away and for how many hours. */
   const lead = (new Date(dUTC(ds(1))).getUTCDay() + 6) % 7, nCells = Math.ceil((lead + dim) / 7) * 7; LV_DAYS = {};
   const dowRow = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<span class="tmw" aria-hidden="true">${w}</span>`).join('');
+  const lvPickSet = new Set(lvDerive());
   const calCells = Array.from({ length: nCells }, (_, k) => { const i = k - lead + 1; if (i < 1 || i > dim) return '<div class="tmcell pad" aria-hidden="true"></div>';
     const L = rows.filter(n => at[n + '|' + ds(i)]).map(n => ({ n, h: at[n + '|' + ds(i)] })); if (L.length) LV_DAYS[ds(i)] = L;
     const lbl = dayName(ds(i)) + ' ' + fmtD(ds(i)) + (L.length ? ': ' + L.map(x => x.n + ' ' + f1(x.h) + ' h').join(', ') : '');
-    return `<div class="tmcell${wend(i) ? ' we' : ''}${ds(i) === today ? ' tdy' : ''}${L.length ? ' has' : ''}" data-d="${ds(i)}" data-c="${L.length}"${L.length ? ' tabindex="0" role="button"' : ''} aria-label="${esc(lbl)}"><span class="n">${i}</span>${L.length ? '<span class="tmchips"></span>' : ''}</div>`; }).join('');
-  const lenTxt = x => x.per >= DH ? 'Full days' : f1(x.per) + ' h a day';
+    return `<div class="tmcell${wend(i) ? ' we' : ''}${ds(i) === today ? ' tdy' : ''}${L.length ? ' has' : ''}${lvPickSet.has(ds(i)) ? ' pick' : ''}" data-d="${ds(i)}" data-c="${L.length}"${L.length ? ' tabindex="0" role="button"' : ''} aria-label="${esc(lbl)}"><span class="n">${i}</span>${L.length ? '<span class="tmchips"></span>' : ''}</div>`; }).join('');
+  const lenTxt = x => x.per >= DH || x.days < 2 ? '' : f1(x.per) + ' h a day';      /* hours only; a note appears only when a period runs on part days */
   box.innerHTML = `<h2 class="pgtitle">Leave</h2>${ed}
     <div class="lvpick">${pick}</div>
     <div class="panel acc-amber lvteam${lvFull ? ' lvfull' : ''}" id="lvteam"><div class="cardhead tmhead"><h3>Team calendar</h3>
@@ -3496,7 +3517,7 @@ function renderLeave() {
       <div class="tmgrid" role="group" aria-label="Who is on leave on each day of ${esc(mname)}">${dowRow}${calCells}</div></div>
     <div class="panel acc-amber" id="lvlist"><div class="cardhead"><h3>Leave in ${esc(mname)}</h3></div>
       <div class="pplstats" style="margin:0 0 14px;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><span class="fl">Days on leave</span><b>${list.length}</b></div><div class="stat"><span class="fl">People</span><b>${people}</b></div><div class="stat"><span class="fl">Hours on leave</span><b>${f1(hrsT)} h</b></div></div>
-      ${per.length ? `<div class="lvscroll"><table class="fit hd lvl"><colgroup><col style="width:24%"><col style="width:36%"><col style="width:14%"><col style="width:26%"></colgroup><thead><tr><th>Person</th><th>Leave period</th><th>Days</th><th>Hours</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period">${esc(x.from === x.to ? dayName(x.from) + ' ' + fmtD(x.from) : dayName(x.from) + ' ' + fmtD(x.from) + ' – ' + dayName(x.to) + ' ' + fmtD(x.to))}</td><td data-l="Days">${x.days}</td><td data-l="Hours" class="lv">${f1(x.hours)} h <small>${esc(lenTxt(x))}</small></td></tr>`).join('')}</tbody></table></div>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(mname)}</div>`}</div>`;
+      ${per.length ? `<div class="lvscroll"><table class="fit hd lvl"><colgroup><col style="width:24%"><col style="width:36%"><col style="width:14%"><col style="width:26%"></colgroup><thead><tr><th>Person</th><th>Leave period</th><th>Days</th><th>Hours</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period">${esc(x.from === x.to ? dayName(x.from) + ' ' + fmtD(x.from) : dayName(x.from) + ' ' + fmtD(x.from) + ' – ' + dayName(x.to) + ' ' + fmtD(x.to))}</td><td data-l="Days">${x.days}</td><td data-l="Hours" class="lv">${f1(x.hours)} h${lenTxt(x) ? ` <small>${esc(lenTxt(x))}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(mname)}</div>`}</div>`;
   lvFitChips(box); lvFocusBack(box, fk);
 }
 if (window.ResizeObserver) new ResizeObserver(() => lvFitChips()).observe($('#v-leave'));
@@ -3796,7 +3817,7 @@ function renderBacklog(onlyResults) {
   const bar = `<div class="bkbar">${filt}<label class="field bksearch"><span class="fl">Search</span><span class="bkq"><svg class="bkqi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="bkq" class="ctl" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isNarrow() ? 'Search the backlog' : 'Ticket, title, epic, person or task'}" aria-label="Search the backlog" value="${esc(bkQ)}">${bkQ ? BKX : ''}</span></label></div>`;
   const sumLine = terms.length ? `<div class="bksum" role="status" aria-live="polite">${list.length} of ${list0.length} user ${list0.length === 1 ? 'story' : 'stories'} match “${esc(bkQ.trim())}” · <button type="button" class="bkclr" data-bkclear>Clear search</button></div>` : '';
   const srch = terms.length > 0 && isNarrow();      /* PH-07 (25 Dec 2026): while a search runs on a phone, the tiles and the group headers step aside, so the first match sits right under the search box (above the keyboard) */
-  const stats = srch ? '' : `<div class="pplstats"><div class="stat"><span class="fl">User stories</span><b>${list.length}</b></div><div class="stat"><span class="fl">Open tasks${one ? ' · ' + esc(bkWho) : ''}</span><b>${nt}</b></div><div class="stat"><span class="fl">${lab('Remaining hours' + (one ? ' · ' + esc(bkWho) : ''), 'bkrem')}</span><b>${f1(hrs)} h</b>${ne ? `<span class="vsm">${ne} open ${ne === 1 ? 'task has' : 'tasks have'} no estimate</span>` : ''}</div><div class="stat"><span class="fl">${lab('Already in a sprint', 'bkin')}</span><b>${planned}</b></div></div>`;
+  const stats = srch ? '' : `<div class="pplstats"><div class="stat"><span class="fl">User stories</span><b>${list.length}</b></div><div class="stat"><span class="fl">Open tasks${one ? ' · ' + esc(bkWho) : ''}</span><b>${nt}</b></div><div class="stat"><span class="fl">${lab('Remaining hours' + (one ? ' · ' + esc(bkWho) : ''), 'bkrem')}</span><b>${f1(hrs)} h</b>${ne ? `<span class="vsm">${ne} open ${ne === 1 ? 'task has' : 'tasks have'} no estimate</span>` : ''}</div><div class="stat"><span class="fl">${lab('Already in a sprint', 'bkin')}</span><b>${planned || '<span class="bkdash" aria-label="none">–</span>'}</b></div></div>`;
   const bkDash = '<span class="bkdash" aria-label="none">–</span>';
   const row = i => {
     const why = bkWhy(i), mm = mt.get(i.k), open = bkOpen.has(i.k) || (!!mm && mm.auto && !bkShut.has(i.k)), cols = 9;
@@ -3810,7 +3831,7 @@ function renderBacklog(onlyResults) {
   };
   const groups = lefts.filter(n => list.some(i => i.left === n)).map(n => { const g = list.filter(i => i.left === n).sort((x, y) => (one ? ((x.a || 'Unassigned') !== bkWho) - ((y.a || 'Unassigned') !== bkWho) : 0) || bkIdea(x) - bkIdea(y) || x.k.localeCompare(y.k)), h = g.reduce((a, i) => a + (one ? (bkPeople(i)[bkWho] || 0) : i.rem), 0), t = g.reduce((a, i) => a + (one ? myT(i) : allT(i)), 0), gne = g.reduce((a, i) => a + noEst(i), 0);
     return `${srch ? '' : `<h3 class="bkh">Moved out of ${n != null && n !== '' ? 'Sprint ' + n : 'a sprint'}<small>${g.length} user ${g.length === 1 ? 'story' : 'stories'} · ${t} open ${t === 1 ? 'task' : 'tasks'}${neNote(gne)} · ${f1(h)} h remaining</small></h3>`}
-    <table class="fit bkt2${srch ? ' bksrch' : ''}"><colgroup><col style="width:100px"><col><col style="width:96px"><col style="width:106px"><col style="width:88px"><col style="width:96px"><col style="width:68px"><col style="width:144px"><col style="width:140px"></colgroup><thead><tr><th>Ticket</th><th>User story</th><th>Epic</th><th>Moved out</th><th>Owner</th><th>Reported</th><th class="n">Tasks</th><th class="n">${lab('Remaining (h)', 'bkrem')}</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
+    <table class="fit bkt2${srch ? ' bksrch' : ''}"><colgroup><col style="width:88px"><col><col style="width:116px"><col style="width:88px"><col style="width:80px"><col style="width:88px"><col style="width:68px"><col style="width:130px"><col style="width:92px"></colgroup><thead><tr><th>Ticket</th><th>User story</th><th>Epic</th><th>Moved out</th><th>Owner</th><th>Reported</th><th class="n">Tasks</th><th class="n">${lab('Remaining (h)', 'bkrem')}</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
   /* 27 Dec 2026: open sub-tasks whose own sprint was cleared while their user story stayed in a sprint: not backlog stories, so a quiet list of its own (search and person filters apply) */
   const outT = (BK && Array.isArray(BK.outTasks) ? BK.outTasks : []).filter(t => (bkSprint === 'All' || t.left === +bkSprint) && (bkWho === 'Everyone' || (t.a || 'Unassigned') === bkWho) && bkWhere !== 'backlog' && bkWhat === 'All' && (!terms.length || terms.every(w => at([t.k, t.t, t.a, t.s, t.parent, t.parentT, 'Sprint ' + t.left].join('  ').toLowerCase(), w).length)));
   const outSec = srch || !outT.length ? '' : `<h3 class="bkh bkoh">Tasks moved out of a sprint while their user story stayed<small>${outT.length} open ${outT.length === 1 ? 'task' : 'tasks'} · ${f1(outT.reduce((a, t) => a + t.r, 0))} h remaining</small></h3>
@@ -4199,25 +4220,30 @@ const LV_MAXD = 62;      // the relay and scripts/apply_leave.py refuse more tha
 function lvDerive() { lvSel = []; if (!lvOkD(lvFrom)) return lvSel; const to = lvOkD(lvTo) && lvTo >= lvFrom ? lvTo : lvFrom; lvSel = lvRange(lvFrom, to); return lvSel; }
 function lvPreset() { const hs = [...new Set(lvSel.map(d => lvSaved(lvMe, d)))]; if (hs.length === 1 && hs[0] > 0) { lvMode = hs[0] === 8 ? 'full' : hs[0] === 4 ? 'half' : 'custom'; if (lvMode === 'custom') lvHours = hs[0]; } }
 const lvLimits = () => { const t = todayIST(); return [dStr(dUTC(t) - 60 * 864e5), dStr(dUTC(t) + 400 * 864e5)]; };      /* the dates a person may apply for: 60 days back, 400 days ahead */
-const lvRangeText = () => { const [lo, hi] = lvLimits(); return 'Choose days from ' + repD(lo) + ' ' + lo.slice(0, 4) + ' to ' + repD(hi) + ' ' + hi.slice(0, 4); };
+const lvRangeText = () => { const [lo, hi] = lvLimits(); const yd = s => dayName(s) + ' ' + fmtD(s) + ' ' + s.slice(0, 4); return 'Choose days from ' + yd(lo) + ' to ' + yd(hi); };      /* the year once (QA7: repD already adds a year outside 2026) */
 function lvProblem() {      /* one plain reason a selection cannot be saved or removed, or '' when it can (28 Dec 2026) */
-  if (!lvMe || !lvOkD(lvFrom)) return '';
+  if (!lvMe) return 'Choose your name first';      /* QA7: a disabled button always says why */
+  if (!lvOkD(lvFrom)) return 'Choose the first day';
   const to = lvOkD(lvTo) ? lvTo : lvFrom; if (to < lvFrom) return 'To is before From';
   const [lo, hi] = lvLimits(); if (lvFrom < lo || to > hi) return lvRangeText();
-  lvDerive(); return lvSel.length ? '' : 'No working days in these dates';
+  lvDerive(); if (lvSel.length > LV_MAXD) return 'Choose a period of up to ' + LV_MAXD + ' working days (now ' + lvSel.length + ')';
+  return lvSel.length ? '' : 'No working days in these dates';
 }
 function lvSummary() {
-  if (!lvMe || !lvOkD(lvFrom)) return '';
+  if (!lvMe || !lvOkD(lvFrom)) return lvProblem();
   const n = lvDerive().length, pr = lvProblem(); if (pr) return pr;
   if (!n) return 'No working days in these dates';
   const h = lvH(), saved = lvSel.filter(d => lvSaved(lvMe, d) > 0).length;
   return `${n} working ${n === 1 ? 'day' : 'days'}${lvValid() ? ', ' + f1(n * h) + ' h' : ''}${saved ? ', ' + saved + ' already saved' : ''}`;
 }
+const lvDText = v => lvOkD(v) ? dayName(v) + ' ' + fmtD(v) : 'Choose a day';      /* 28 Dec 2026: one date format on the page (Thu 17 Dec); the native field shows its own dd/mm/yyyy only while it is being typed in */
+function lvDtv() { ['lvfrom', 'lvto'].forEach(id => { const i = $('#' + id), t = document.querySelector('.dtv[data-for="' + id + '"]'); if (i && t) { t.textContent = lvDText(i.value); t.classList.toggle('ph', !lvOkD(i.value)); } }); }
+function lvMark() { const on = new Set(lvDerive()); document.querySelectorAll('#lvteam .tmcell[data-d]').forEach(c => c.classList.toggle('pick', on.has(c.dataset.d))); }      /* the calendar shows the chosen days */
 function lvEditor() {
   const today = todayIST(); if (!lvMonth) lvMonth = today.slice(0, 7);
   const lo = dStr(dUTC(today) - 60 * 864e5), hi = dStr(dUTC(today) + 400 * 864e5);
   const sel = `<label class="field"><span class="fl">Your name</span><select id="lvme" class="ctl" aria-label="Your name" ${lvBusy ? 'disabled' : ''}><option value="">Choose</option>${LV_PEOPLE.map(n => `<option ${n === lvMe ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
-  const dt = (id, lab, v) => `<label class="field"><span class="fl">${lab}</span><input id="${id}" class="ctl" type="date" min="${lo}" max="${hi}" value="${esc(v)}" ${lvBusy ? 'disabled' : ''}></label>`;
+  const dt = (id, lab, v) => `<label class="field lvdate"><span class="fl">${lab}</span><span class="dtw"><input id="${id}" class="ctl" type="date" min="${lo}" max="${hi}" value="${esc(v)}" ${lvBusy ? 'disabled' : ''}><span class="dtv${lvOkD(v) ? '' : ' ph'}" data-for="${id}" aria-hidden="true">${esc(lvDText(v))}</span></span></label>`;
   const hrs = `<label class="field"><span class="fl">Hours per day</span><select id="lvmode" class="ctl" ${lvBusy ? 'disabled' : ''}>${[['full', 'Full day, 8 h'], ['half', 'Half day, 4 h'], ['custom', 'Custom']].map(([k, l]) => `<option value="${k}" ${lvMode === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
   const cus = `<label class="field" id="lvhf" ${lvMode === 'custom' ? '' : 'hidden'}><span class="fl">Hours</span><input id="lvh" class="ctl" type="number" min="0.5" max="8" step="0.5" value="${esc(lvHours)}" inputmode="decimal" ${lvBusy ? 'disabled' : ''}></label>`;
   const can = !!lvMe && lvOkD(lvFrom) && !lvBusy && !lvProblem();
@@ -4228,7 +4254,7 @@ function lvEditor() {
 /* The fields update only the summary line and the buttons, so an open date picker is never rebuilt under the finger. */
 function lvBits() {
   lvDerive(); const can = !!lvMe && lvOkD(lvFrom) && !lvBusy && !lvProblem();
-  const s = $('#lvsum'); if (s) s.textContent = lvSummary(); const a = $('#lvsave'), b = $('#lvremove'); if (a) a.disabled = !can; if (b) b.disabled = !can;
+  lvDtv(); lvMark(); const s = $('#lvsum'); if (s) s.textContent = lvSummary(); const a = $('#lvsave'), b = $('#lvremove'); if (a) a.disabled = !can; if (b) b.disabled = !can;
 }
 function lvCheck(remove) {      // a refused save is always a toast
   const bad = t => { notify({ kind: 'error', title: 'Leave was not saved', text: t }); return false; };
@@ -4289,6 +4315,17 @@ $('#v-leave').addEventListener('change', e => {
   if (id === 'lvmode') { lvMode = e.target.value; const hf = $('#lvhf'); if (hf) hf.hidden = lvMode !== 'custom'; if (lvMode === 'custom') { const hh = $('#lvh'); if (hh) hh.focus(); } return lvBits(); }
   if (id === 'lvme') { lvMe = e.target.value; try { localStorage.setItem('sd_me', lvMe); } catch (x) {} lvDerive(); lvPreset(); renderLeave(); } });
 
+/* a click on a working day of the Team calendar sets the first day, the next click sets the last day; the From and To fields follow, and the fields move the calendar */
+let lvStep = 0;
+$('#v-leave').addEventListener('click', e => {
+  const c = e.target.closest && e.target.closest('#lvteam .tmcell[data-d]'); if (!c || c.classList.contains('we') || lvBusy) return;
+  if (!lvMe) { notify({ kind: 'info', title: 'Choose your name first', text: 'Pick your name in Apply for leave, then choose the days.' }); return; }
+  const d = c.dataset.d; if (!lvOkD(d)) return;
+  if (!lvStep || !lvOkD(lvFrom)) { lvFrom = d; lvTo = ''; lvStep = 1; } else if (d < lvFrom) { lvTo = lvFrom; lvFrom = d; lvStep = 0; } else { lvTo = d; lvStep = 0; }
+  const f = $('#lvfrom'), t = $('#lvto'); if (f) f.value = lvFrom; if (t) t.value = lvTo; lvDerive(); lvPreset();
+  const md = $('#lvmode'), hh = $('#lvh'); if (md) md.value = lvMode; if (hh) hh.value = lvHours; const hf = $('#lvhf'); if (hf) hf.hidden = lvMode !== 'custom'; lvBits();
+});
+
 /* ---------- how it works ---------- */
 /* 24 Dec 2026: pictures first, short labels, details under each (i). Facts follow refresh.yml, scripts/refresh.py, scripts/blob_upload.js, api/data.js and api/refresh.js. */
 const infoBtn = k => `<button type="button" class="ibtn" data-tip="@${k}" aria-label="What is this?">i</button>`;
@@ -4338,7 +4375,7 @@ function cxReveal() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
   $('#v-how .cxpaper').classList.add('armed');
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px 120px 0px' });
-  els.forEach(e => io.observe(e)); setTimeout(() => els.forEach(e => e.classList.add('in')), 2500);
+  els.forEach(e => io.observe(e)); const all = () => els.forEach(e => e.classList.add('in')); setTimeout(all, 1000); addEventListener('beforeprint', all);      /* nothing stays hidden: the observer may reveal early, the fallback shows everything after 1 s, print shows it at once */
 }
 function renderHow() {
   const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
@@ -4578,7 +4615,7 @@ function typeRows(kind) {
 const TT = {   // every (i): one short line, then a formula and a worked example laid out as rows
   dgrid: { h: 'Time logged each day', mk: 'tag', p: 'Each cell is the hours a person logged that day, by log date, on the tickets of this sprint only.', rows: [['ok', 'On pace', 'At or above the daily pace target'], ['warn', 'Behind pace', 'Some time logged, under the daily pace target'], ['bad', 'Nothing logged', 'No time logged on a working day'], ['na', 'Grey', 'Sprint Planning, leave, or a day that has not come yet'], ['now', 'Outline', 'Today, still in progress']], math: [{ h: 'Example', rows: [['Original estimate', '54 h'], ['Capacity days', '9'], ['Daily pace target', '(54 h) / (9) = 6 h']] }] },
   flag: { h: 'Flag', mk: 'tag', p: 'The pace target is a prediction from the original estimates, not a count of missed work.', rows: [['nil', 'Not started', 'Work has not begun'], ['ok', 'On pace', 'Logged is at or above the pace target'], ['warn', 'Behind pace', 'Up to 8 h under the pace target'], ['bad', 'Well behind pace', 'More than 8 h under the pace target']] },
-  verdict: { h: 'Verdict', mk: 'tag', p: 'Can the remaining work fit in the time left?', rows: [['blue', 'Formula', '(remaining estimate) − (time left)'], ['ok', 'Achievable', 'Result is 0 or less'], ['bad', 'Not achievable', 'Result is above 0'], ['ok', 'Completed', 'Remaining estimate is 0 and every task is closed'], ['bad', 'Not completed', 'Sprint over, work left'], ['nil', 'No work planned', 'No estimate for this person'], ['blue', 'Everyone row', 'Not achievable or Not completed when any one person is. Spare time of one person does not cover another person']], math: [{ h: 'Example', rows: [['Remaining estimate', '36 h'], ['Time left', '33.5 h'], ['Short by', '(36 h) − (33.5 h) = 2.5 h']] }] },
+  verdict: { h: 'Verdict', mk: 'tag', p: 'Can the remaining work fit in the time left?', rows: [['blue', 'Formula', '(remaining estimate) − (time left)'], ['ok', 'Achievable', 'Result is 0 or less'], ['bad', 'Not achievable', 'Result is above 0'], ['ok', 'Completed', 'Remaining estimate is 0 and every task is closed'], ['bad', 'Not completed', 'Sprint over, work left'], ['nil', 'No work planned', 'No estimate for this person'], ['blue', 'Everyone row', 'While the sprint runs, the team total: all remaining estimates against all time left. After the sprint ended, Not completed when any one person is']], math: [{ h: 'Example', rows: [['Remaining estimate', '36 h'], ['Time left', '33.5 h'], ['Short by', '(36 h) − (33.5 h) = 2.5 h']] }] },
   left: { h: 'Time left in the sprint (h)', p: 'Working hours still to come, after leave.', rows: [['blue', 'Formula', '(capacity) − (hours passed)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Hours passed', '40 h'], ['Time left', '(72 h) − (40 h) = 32 h']] }], note: 'Sprint Planning days are not capacity. They are pure planning time.' },
   leave: { h: 'Leave (h)', p: 'Hours away. Lowers capacity only.', rows: [['blue', 'Formula', '(capacity) − (leave)']], math: [{ h: 'Example', rows: [['Capacity', '72 h'], ['Leave', '6 h'], ['After leave', '(72 h) − (6 h) = 66 h']] }], note: 'Sprint Planning days are not capacity. They are pure planning time.' },
   missing: { h: 'Pace gap (h)', p: 'How far logged time is under the pace target. The target is a prediction from the original estimates.', mk: 'tag', rows: [['blue', 'Formula', '(pace target) − (logged)'], ['warn', 'Up to 8 h', 'Behind pace'], ['bad', 'More than 8 h', 'Well behind pace']], math: [{ h: 'Example', rows: [['Pace target', '24 h'], ['Logged', '18 h'], ['Pace gap', '(24 h) − (18 h) = 6 h']] }] },
@@ -4710,8 +4747,8 @@ function calcFor(key) {
     remaining: () => [['Original estimate', h(Sm('E'))], ['Logged, up to each task\'s estimate', h(burned)], ['Remaining', subTxt(Sm('E'), burned)]],
     remcol: () => [['Original estimate', h(Sm('E'))], ['Logged, up to each task\'s estimate', h(burned)], ['Remaining', subTxt(Sm('E'), burned)]],
     ideal: () => [['Original estimate', h(Sm('E'))], ['Pace target by now', h(Sm('exp'))], ['Ideal pace', subTxt(Sm('E'), Sm('exp'))]],
-    verdict: () => { const sh = shortOf(rs); if (!one && sh.length) return sh.map(r => [r.name + ' short by', subTxt(r.remain, r.left)]).concat([['Short in total', h(sh.reduce((a, r) => a + r.gap, 0))]]);      // a team is short when any person is short
-      const g = Sm('remain') - Sm('left'), op = one && rs[0].zeroOpen ? [['Tasks still open', `${rs[0].openN}, with 0 h left on their estimates`]] : []; return [['Remaining estimate', h(Sm('remain'))], ['Time left', h(Sm('left'))], g > .05 ? ['Short by', subTxt(Sm('remain'), Sm('left'))] : g > 0 ? ['Short by, counted as a fit', subTxt(Sm('remain'), Sm('left'))] : ['Room of', subTxt(Sm('left'), Sm('remain'))]].concat(op); },      // 0 h left but tasks open is not Completed
+    verdict: () => { const sh = shortOf(rs).map(r => [r.name + ' alone is short by', subTxt(r.remain, r.left)]);      // the team verdict follows the team totals; a person who is short alone is listed below them (QA7, 28 Dec 2026)
+      const g = Sm('remain') - Sm('left'), op = one && rs[0].zeroOpen ? [['Tasks still open', `${rs[0].openN}, with 0 h left on their estimates`]] : []; return [['Remaining estimate', h(Sm('remain'))], ['Time left', h(Sm('left'))], g > .05 ? ['Short by', subTxt(Sm('remain'), Sm('left'))] : g > 0 ? ['Short by, counted as a fit', subTxt(Sm('remain'), Sm('left'))] : ['Room of', subTxt(Sm('left'), Sm('remain'))]].concat(op).concat(one || CALC.late ? [] : sh); },      // 0 h left but tasks open is not Completed
     success: () => CALC.nT ? [['Tasks closed (C)', String(CALC.nC)], ['Tasks committed (T)', String(CALC.nT)], [CALC.soFar ? 'Closed so far (C / T)' : 'Success rate (C / T)', `${CALC.nC} / ${CALC.nT} = ${(CALC.nC / CALC.nT).toFixed(3)} = ${Math.round(CALC.nC / CALC.nT * 1000) / 10}%`]].concat(CALC.late ? [['Closed after the sprint ended', String(CALC.late)]] : []) : null,
     capday: () => CALC.dayNo ? [['Sprint day', String(CALC.dayNo)], ['Planning days', String(CALC.plan)], ['Capacity day', CALC.dayNo - CALC.plan < 0 ? `(${CALC.dayNo}) − (${CALC.plan}) = −${CALC.plan - CALC.dayNo}, so 0 of ${CALC.wd}` : `(${CALC.dayNo}) − (${CALC.plan}) = ${CALC.dayNo - CALC.plan} of ${CALC.wd}`]] : null,
   };
@@ -4852,7 +4889,9 @@ const TOAST_ERR_MS = 6000;      // an error stays a little longer than other mes
 const TOAST_MS = 3500;   // every message leaves after 3.5 seconds; hovering pauses it so it can be read
 /* 27 Dec 2026 (Chetan): every error is a toast, never red text beside a control. `fault` is the one call for it. */
 const fault = (title, text, meta) => notify({ kind: 'error', title, text: text || '', meta: meta || '' });
+/* QA7 (28 Dec 2026): the same toast asked for again within 2 seconds is not stacked, the one on screen stays */
 function notify({ kind = 'info', title, text = '', meta = '', ms }) {
+  const toastLast = notify.tl || (notify.tl = new Map()), sig = kind + '|' + title + '|' + text + '|' + meta, prev = toastLast.get(sig), now = Date.now(); if (prev && now - prev.at < 2000 && prev.el && prev.el.isConnected) return prev.el;
   placeStack(); const box = $('#toasts'), el = document.createElement('div'), life = ms ? Math.min(ms, 15000) : kind === 'error' ? TOAST_ERR_MS : TOAST_MS; el.className = 'tst ' + kind; el.setAttribute('role', kind === 'error' ? 'alert' : 'status'); el.style.setProperty('--life', life + 'ms');
   const phone = isNarrow(), one = phone ? [text, meta].filter(Boolean).join(' · ') : text;      // on a phone the text and its detail share one paragraph that stops at two lines, so a message never covers Refresh or Guide
   el.innerHTML = `<div class="ic">${ICONS[kind]}</div><div><b>${esc(title)}</b>${one ? `<p>${esc(one)}</p>` : ''}${meta && !phone ? `<small>${esc(meta)}</small>` : ''}</div><button class="cl2" type="button" aria-label="Dismiss">×</button><i class="tbar"></i>`;
@@ -4860,7 +4899,7 @@ function notify({ kind = 'info', title, text = '', meta = '', ms }) {
   el.querySelector('.cl2').onclick = kill; el.addEventListener('mouseenter', () => clearTimeout(t)); el.addEventListener('focusin', () => clearTimeout(t)); el.addEventListener('mouseleave', () => { el.querySelector('.tbar').style.animation = 'none'; t = setTimeout(kill, 1200); });
   el.querySelectorAll('.ic path, .ic polyline').forEach(p => p.setAttribute('pathLength', '1'));
   box.prepend(el); while (box.children.length > 3) box.lastChild.remove();
-  requestAnimationFrame(() => el.classList.add('on')); t = setTimeout(kill, life); return el;
+  requestAnimationFrame(() => el.classList.add('on')); t = setTimeout(kill, life); toastLast.set(sig, { at: now, el }); if (toastLast.size > 30) toastLast.delete(toastLast.keys().next().value); return el;
 }
 
 /* ---------- Download Excel (28 Dec 2026, Chetan) ----------
@@ -4922,16 +4961,17 @@ function xlBuild(m) {
 }
 /* reading what a page shows */
 const xlClean = s => String(s).replace(/\s+/g, ' ').replace(/(\s*·\s*)+$/, '').replace(/^(\s*·\s*)+/, '').replace(/\s*·\s*·\s*/g, ' · ').trim();
-const xlTxt = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); k.querySelectorAll('br,div,p,small').forEach(e => e.after(' · ')); k.querySelectorAll('small').forEach(e => e.before(' · ')); return xlClean(k.textContent); };      /* a note beside a value is set off by a dot on both sides, so "Pulled · 10:46 AM" and "Started by ..." never run together */
+const xlTxt = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); k.querySelectorAll('br,div,p,small,.vs1,.vs2').forEach(e => e.after(' · ')); k.querySelectorAll('small').forEach(e => e.before(' · ')); return xlClean(k.textContent); };      /* a note beside a value is set off by a dot on both sides, so "Pulled · 10:46 AM" and "Started by ..." never run together */
 /* a cell split in two: the value and the small note beside it (Full days, 2 without estimate, No estimate) */
 const xlParts = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); const nn = [...k.querySelectorAll('small,.vsm,.bknoe')], note = xlClean(nn.map(e => e.textContent).join(' · ')); nn.forEach(e => e.remove()); k.querySelectorAll('br,div,p').forEach(e => e.after(' · ')); return [xlClean(k.textContent), note]; };
 const XL_HOURCOL = /\(h\)$|^(Hours|Days|Tasks)$/;
 const xlNum = s => { s = String(s).trim().replace(/ h$/, ''); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; };
 const xlOff = r => !!(r.hidden || r.style.display === 'none' || (r.closest && r.closest('[hidden]')));
-function xlTable(tb, lead) {
-  if (!tb || !tb.tHead || !tb.tBodies[0]) return null;
-  const h0 = [...tb.tHead.rows[0].cells].map(xlTxt), hc = h0.map(h => XL_HOURCOL.test(h)), heads = h0.flatMap((h, c) => hc[c] ? [h, h.replace(/\s*\(h\)$/, '') + ' note'] : [h]);      /* an hours, days or tasks column holds numbers only; what sits beside a number goes in a note column that is dropped when empty */
-  const rows = [...tb.tBodies[0].rows].filter(r => !xlOff(r) && ![...r.cells].some(c => c.colSpan > 1) && r.cells.length === h0.length).map(r => ({ v: [...r.cells].flatMap((c, i) => { if (!hc[i]) return [xlTxt(c)]; const [a, n] = xlParts(c); return [a, n]; }), tot: r.classList.contains('tot') }));
+function xlTable(tb, lead, opt) {      /* opt.keep(row) picks the rows; opt.split = {sel, head} takes the small notes matching sel out of every cell into one column of their own, so a title is never glued to its note (QA7, 28 Dec 2026) */
+  if (!tb || !tb.tHead || !tb.tBodies[0]) return null; opt = opt || {};
+  const h0 = [...tb.tHead.rows[0].cells].map(xlTxt), hc = h0.map(h => XL_HOURCOL.test(h)), heads = h0.flatMap((h, c) => hc[c] ? [h, h.replace(/\s*\(h\)$/, '') + ' note'] : [h]).concat(opt.split ? [opt.split.head] : []);      /* an hours, days or tasks column holds numbers only; what sits beside a number goes in a note column that is dropped when empty */
+  const sp = opt.split && opt.split.sel, bare = c => { if (!sp || !c.querySelector(sp)) return c; const k = c.cloneNode(true); k.querySelectorAll(sp).forEach(e => e.remove()); return k; };
+  const rows = [...tb.tBodies[0].rows].filter(r => !xlOff(r) && ![...r.cells].some(c => c.colSpan > 1) && r.cells.length === h0.length && (!opt.keep || opt.keep(r))).map(r => ({ v: [...r.cells].flatMap((c, i) => { if (!hc[i]) return [xlTxt(bare(c))]; const [a, n] = xlParts(c); return [a, n]; }).concat(sp ? [xlClean([...r.querySelectorAll(sp)].map(e => e.textContent).join(' '))] : []), tot: r.classList.contains('tot') }));
   return { heads, rows, lead: lead || [] };
 }
 const XL_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], XL_WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -4957,18 +4997,26 @@ function xlFilters(sec) {
 const xlAsOf = () => META && META.refreshedAt ? 'Data read from Jira ' + tfmt(Date.parse(META.refreshedAt)) : '';
 const xlSpr = id => { try { return spName(id || selOne) || ''; } catch (e) { return ''; } };
 function xlCov(t, name) {
-  const sec = $('#v-' + t), tabs = [...sec.querySelectorAll('#covbody .cvsec')].map(s => { const h = (s.querySelector('h3') || {}).textContent || ''; return xlTable(s.querySelector('table'), [/^Epic/i.test(h) ? 'Epic' : 'User story']); }).filter(Boolean);
-  const g = xlMerge(tabs, ['Level']); if (!g) return null; const hn = g.heads, ix = n => hn.indexOf(n);
-  const total = t === 'pts' ? { label: 'Total, user stories', cols: [ix('Estimate (h)')], rows: r => r[0] === 'User story' } : t === 'tlog' ? { label: 'Total, user stories', cols: [ix('Estimate (h)'), ix('Logged (h)')], rows: r => r[0] === 'User story' } : null;
+  const sec = $('#v-' + t), tabs = [...sec.querySelectorAll('#covbody .cvsec')].map(s => { const h = (s.querySelector('h3') || {}).textContent || ''; return xlTable(s.querySelector('table'), [/^Epic/i.test(h) ? 'Epic' : /^Tasks/i.test(h) ? 'Task' : 'User story']); }).filter(Boolean);
+  const g = xlMerge(tabs, ['Level']); if (!g) return null; const hn = g.heads, ix = n => hn.indexOf(n), lbl = g.rows.some(r => r[0] === 'Task') ? 'Total, user stories and tasks' : 'Total, user stories';      /* QA7: the three pages total the same list, tasks outside a story included */
+  const total = t === 'pts' ? { label: lbl, cols: [ix('Estimate (h)')], rows: r => r[0] !== 'Epic' } : t === 'tlog' ? { label: lbl, cols: [ix('Estimate (h)'), ix('Logged (h)')], rows: r => r[0] !== 'Epic' } : null;
   if (total) total.cols = total.cols.filter(c => c > 0);
-  return Object.assign(g, { page: name, filters: xlFilters(sec), total: total && total.cols.length ? total : null, note: total ? 'An epic adds up its user stories, so the total counts user stories only.' : '' });
+  return Object.assign(g, { page: name, filters: xlFilters(sec), total: total && total.cols.length ? total : null, note: total ? 'An epic adds up its user stories, so the total leaves epics out and counts user stories and tasks outside a story.' : '' });
 }
 const XL_PAGES = {
   docs: { name: 'Technical documents', get: () => xlCov('docs', 'Technical documents') },
   pts: { name: 'Story points', get: () => xlCov('pts', 'Story points') },
   tlog: { name: 'Time logging', get: () => xlCov('tlog', 'Time logging') },
-  backlog: { name: 'Backlog', get: () => { const sec = $('#v-backlog'), tabs = [...sec.querySelectorAll('#bkres table')].map(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3,h4,.bkh')) h = h.previousElementSibling; if (!h && tb.parentElement) h = tb.parentElement.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small,.ibtn').forEach(e => e.remove()); return xlTable(tb, [c ? xlClean(c.textContent).replace(/^Moved out of\s*/i, '') : '']); }).filter(Boolean), g = xlMerge(tabs, ['Left sprint']); if (!g) return null;
-    const ix = n => g.heads.findIndex(h => h.toLowerCase().startsWith(n)), cols = [ix('tasks'), ix('remaining')].filter(c => c > 0); return Object.assign(g, { page: 'Backlog', scope: 'All sprints a story left', fname: 'Canary_Backlog_All', filters: xlFilters(sec), total: cols.length ? { label: 'Total', cols } : null }); } },
+  backlog: { name: 'Backlog', get: () => { const sec = $('#v-backlog'), who = typeof bkWho === 'string' && bkWho !== 'Everyone' && BK && Array.isArray(BK.items) ? bkWho : '', byK = new Map(((BK && BK.items) || []).map(i => [i.k, i]));
+    /* QA7 (28 Dec 2026): only the story rows (open sub-task rows and the other table are not rows of this list); a story glued to its note is split into User story and Note; with a person chosen Tasks and Remaining hold that person's share, exactly what the tiles total, and the whole story sits in two columns of its own */
+    const tabs = [...sec.querySelectorAll('#bkres table.bkt2:not(.bkout)')].map(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3,h4,.bkh')) h = h.previousElementSibling; if (!h && tb.parentElement) h = tb.parentElement.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small,.ibtn').forEach(e => e.remove());
+        const t = xlTable(tb, [c ? xlClean(c.textContent).replace(/^Moved out of\s*/i, '') : ''], { keep: r => r.classList.contains('bkrow'), split: { sel: '.bkother', head: 'Note' } });
+        if (t && who) { const iK = t.heads.indexOf('Ticket'), iT = t.heads.indexOf('Tasks'), iR = t.heads.indexOf('Remaining (h)'), iN = t.heads.indexOf('Remaining note'); if (iK >= 0 && iT >= 0 && iR >= 0) {
+          t.heads[iT] = 'Tasks for ' + who; t.heads[iR] = 'Remaining for ' + who + ' (h)'; t.heads.push('Tasks in the story', 'Remaining in the story (h)');
+          t.rows.forEach(r => { const i = byK.get(r.v[iK]); if (!i) { r.v.push(null, null); return; } const mine = x => (x.a || i.a || 'Unassigned') === who, mt = i.tasks.length ? i.tasks.filter(mine).length : ((i.a || 'Unassigned') === who ? 1 : 0), nn = i.tasks.length ? i.tasks.filter(x => mine(x) && !(x.h > 0)).length : ((i.a || 'Unassigned') === who && !(i.eo > 0) ? 1 : 0);
+            const wt = r.v[iT], wr = r.v[iR]; r.v[iT] = String(mt); r.v[iR] = String(bkPeople(i)[who] || 0); if (iN >= 0) r.v[iN] = nn ? (nn === mt ? 'No estimate' : nn + ' without estimate') : ''; r.v.push(wt, wr); }); } }
+        return t; }).filter(Boolean), g = xlMerge(tabs, ['Left sprint']); if (!g) return null;
+    const ix = n => g.heads.findIndex(h => h.toLowerCase().startsWith(n)), cols = [ix('tasks'), ix('remaining')].filter(c => c > 0); return Object.assign(g, { page: 'Backlog', scope: 'All sprints a story left', fname: 'Canary_Backlog_All', filters: xlFilters(sec), note: who ? 'Tasks and Remaining count ' + who + "'s share of each story, as the tiles on the page do. The whole story is in the last two columns." : '', total: cols.length ? { label: 'Total', cols } : null }); } },
   people: { name: 'Scrum', get: () => { const sec = $('#v-people'), pnl = $('#pplpanel'); if (!pnl) return null; const stp = {}, epk = {}; (D.stories || []).forEach(s => { stp[s.key] = s; (s.tasks || []).forEach(t => { stp[t.key] = Object.assign({}, t, { parent: s }); }); }); (D.epics || []).forEach(e => { epk[e.key] = e; });
     const els = [...pnl.querySelectorAll('summary, .ptr[data-pk]')].filter(e => !xlOff(e) && !e.classList.contains('hd')), rows = [];
     els.forEach(e => { const pd = e.querySelector('.pdet'), solo = e.classList.contains('ct') && e.dataset.pk === 's', lvl = solo ? 't' : pd ? pd.dataset.pk : e.dataset.pk, kk = e.querySelector('.kk, .k'), key = kk ? kk.textContent.trim() : ''; if (!lvl || !/^[A-Z]+-\d+$/.test(key)) return;
@@ -4985,6 +5033,8 @@ const XL_PAGES = {
   leave: { name: 'Leave', get: () => { const sec = $('#v-leave'), tb = sec.querySelector('#lvlist table.lvl'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const hd = sec.querySelector('#lvlist h3'), ix = n => g.heads.indexOf(n); const [ly, lmo] = /^\d{4}-\d{2}$/.test(lvMonth) ? lvMonth.split('-').map(Number) : [0, 0], lm = lmo ? MONTHS[lmo - 1] + ' ' + ly : '';
     return Object.assign(g, { page: 'Leave', scope: lm || 'One month', fname: 'Canary_Leave_' + (lm ? lm.slice(0, 3) + '_' + ly : 'month'), title: hd ? xlClean(hd.textContent) : null, filters: $('#lvwho') && $('#lvwho').selectedIndex > 0 ? 'Show: ' + $('#lvwho').selectedOptions[0].textContent : 'none, everyone is included', total: { label: 'Total', cols: [ix('Days'), ix('Hours')].filter(c => c > 0) } }); } },
   log: { name: 'Pull log', get: () => { const sec = $('#v-log'), tb = sec.querySelector('table.plt'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const s = $('#plsel'); return Object.assign(g, { page: 'Pull log', sprintId: s ? s.value : '', scope: xlSpr(s ? s.value : '') || 'One sprint', filters: 'none, every scheduled pull of the sprint is included' }); } },
+  bd: { name: 'Burndown', get: () => { const sec = $('#v-bd'), tb = sec && sec.querySelector('#tplan'); if (!tb) return { rows: [], reason: 'Choose Per person to download the table "Can the work be finished?".' }; const g = xlMerge([xlTable(tb)]); if (!g) return null;      /* QA7 (28 Dec 2026): the per-person table, one row per person plus Everyone, with the same exporter */
+    return Object.assign(g, { page: 'Burndown', sprintId: selOne, title: 'Can the work be finished?', filters: xlFilters(sec) }); } },
   retro: { name: 'Retrospectives', get: () => { const sec = $('#v-retro'), rows = []; sec.querySelectorAll('#rtlist table.rtt').forEach(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3')) h = h.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small').forEach(e => e.remove()); const sp = c ? xlClean(c.textContent) : ''; [...tb.tBodies[0].rows].filter(r => !xlOff(r)).forEach(r => { const f = r.querySelector('.bkopen'), tg = r.querySelector('.rttag'); rows.push([sp, f ? xlClean(f.textContent) : '', tg ? xlClean(tg.textContent) : null, xlTxt(r.cells[1]) || null, xlTxt(r.cells[2]) || null, xlTxt(r.cells[3]) || null]); }); });
     return rows.length ? { page: 'Retrospectives', scope: 'All sprints', fname: 'Canary_Retrospectives_All', heads: ['Sprint', 'File', 'Source', 'Added by', 'Added', 'Size'], rows, filters: xlFilters(sec.querySelector('#rtlist') || sec) } : null; } },
   map: { name: 'Map', get: () => { let M; try { M = rowsModel(); } catch (e) { return null; } const rows = []; M.out.forEach(r => { if (r.e) rows.push(['Epic', r.e.key, r.e.title, null, r.e.a || null, null, r.st.reduce((a, s) => a + (+s.sp || 0), 0) || null]); r.st.forEach(s => rows.push(['User story', s.key, s.title, r.e ? r.e.key + ' ' + r.e.title : null, s.a || null, spName(s.sprint), s.sp != null ? +s.sp : null])); });
@@ -4995,7 +5045,7 @@ const XL_PAGES = {
 const xlDate = () => istDay(Date.now());
 function xlModel(t) {
   const P = XL_PAGES[t]; if (!P) return null; let m = null; try { m = P.get(); } catch (e) { m = null; }
-  if (!m || !m.rows.length) { let f = m && m.filters || ''; if (!f) { try { f = xlFilters($('#v-' + t)); } catch (e) {} } return { empty: true, reason: 'Nothing to download. ' + (f && !/^none/.test(f) ? 'No rows match the filters, so clear a filter first.' : 'This page lists no rows right now.') }; }
+  if (!m || !m.rows.length) { let f = m && m.filters || ''; if (!f) { try { f = xlFilters($('#v-' + t)); } catch (e) {} } return { empty: true, reason: m && m.reason ? m.reason : 'Nothing to download. ' + (f && !/^none/.test(f) ? 'No rows match the filters, so clear a filter first.' : 'This page lists no rows right now.') }; }
   const sp = m.scope != null ? m.scope : xlSpr(m.sprintId);      /* a page that is not about the selected sprint names its own scope (Backlog, one month of Leave, all Retrospectives) */
   m.title = 'Canary sprint dashboard  ·  ' + (m.title || P.name); m.sprint = sp; m.asof = xlAsOf(); m.file = (m.fname || 'Canary_' + (sp || 'Sprint').replace(/\s+/g, '_') + '_' + P.name.replace(/\s+/g, '_')) + '_' + xlDate() + '.xlsx'; m.totRows = m.totRows || []; return m;
 }
@@ -5008,14 +5058,16 @@ function xlGo(b) {
   try { xlSave(xlBuild(m), m.file); notify({ kind: 'success', title: 'Excel downloaded', text: m.file, meta: m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' as the page shows them' }); }
   catch (e) { fault('The Excel file could not be made', 'Try again. If it keeps failing, press Refresh and retry.'); }
 }
-const XL_AT = { docs: '.cvbar', pts: '.cvbar', tlog: '.cvbar', backlog: '.bkbar', people: '.pplbar2', map: '#scopebar', retro: '.rtpick', leave: '#lvlist .cardhead' };
+const XL_AT = { docs: '.cvbar', pts: '.cvbar', tlog: '.cvbar', bd: '#v-bd .pick', backlog: '.bkbar', people: '.pplbar2', map: '#scopebar', retro: '.rtpick', leave: '#lvlist .cardhead' };
 function xlMount(quick) {
   const sec = $('#v-' + tab); if (!sec || sec.hidden || !XL_PAGES[tab]) return;
-  let host = XL_AT[tab] && sec.querySelector(XL_AT[tab]), bar = sec.querySelector(':scope > .xlbar');
-  if (!host) { const h = sec.querySelector('h2.pgtitle'); if (!h) return; if (!bar) { bar = document.createElement('div'); bar.className = 'xlbar'; h.after(bar); } host = bar; sec.classList.add('xlhead'); } else { if (bar) bar.remove(); sec.classList.remove('xlhead'); }
+  const atTitle = innerWidth >= 1180 && tab !== 'leave' && tab !== 'map';      /* QA7: on a wide window Download Excel sits in the title row on every page except Leave (its list) and Map */
+  let host = !atTitle && XL_AT[tab] && sec.querySelector(XL_AT[tab]), bar = sec.querySelector(':scope > .xlbar');
+  if (!host) { const h = sec.querySelector('h2.pgtitle'); if (!h) return; if (!bar) { bar = document.createElement('div'); bar.className = 'xlbar'; if (h.parentElement === sec) h.after(bar); else sec.prepend(bar); } host = bar; sec.classList.add('xlhead'); } else { if (bar) bar.remove(); sec.classList.remove('xlhead'); }
   let b = document.querySelector('.xlbtn'); if (b && (b.parentElement !== host || b.closest('section') !== sec)) { b.remove(); b = null; }
   if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'ctl cvfbtn xlbtn'; b.innerHTML = XL_ICON + '<span>Download Excel</span>'; b.setAttribute('aria-label', 'Download Excel'); host.append(b); }
   if (bar && host === bar) { const h = sec.querySelector('h2.pgtitle'); if (h) bar.style.top = h.offsetTop + 'px'; }      /* 28 Dec 2026: the button sits in the title row at the right edge, so no empty band is left under the title */
+  document.documentElement.style.setProperty('--xlw', host === bar && b.offsetWidth ? (b.offsetWidth + 12) + 'px' : '0px');
   if (quick) { b.dataset.xl = tab; return; }      /* 28 Dec: the button is placed in the same frame as the page, so the toolbar never grows 21 px after the first paint; the row count and disabled state follow 90 ms later */
   const m = xlModel(tab), off = !m || m.empty; b.setAttribute('aria-disabled', off ? 'true' : 'false'); b.title = off ? (m ? m.reason : 'Nothing to download.') : 'Download these ' + m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' as an Excel file';
   b.dataset.xl = tab;
@@ -5085,7 +5137,7 @@ function covRows(t) {
   const c = { stories: st0, epics: Array.isArray(c0.epics) ? c0.epics.filter(x => x && typeof x === 'object' && inTeam(x.a)) : [] };
   const q = covSt.q.toLowerCase().split(/\s+/).filter(Boolean), who = covSt.who, et = {}; c.epics.forEach(e => { et[e.k] = e.t; });
   const flt = r => (who === 'Everyone' || (r.a || 'Unassigned') === who) && (covSt.st === 'All' || r.s === covSt.st) && (covSt.lvl === 'All' || cvLvl(r) === covSt.lvl) && q.every(w => [r.k, r.t, r.a || 'Unassigned', r.s, r.ep || '', et[r.ep] || ''].join(' ').toLowerCase().includes(w));
-  const st = t === 'pts' ? c.stories.filter(r => r.ty === 'Story' || r.ty == null) : c.stories;      // story points are checked on user stories only; a top-level Task or Bug has none
+  const st = c.stories;      /* QA7 (28 Dec 2026): Story points, Time logging, Technical documents and Capacity read one list: a top-level Task or Bug sits under Tasks with no points to check, but it is listed and its hours are counted */
   return { all: c, stories: st.filter(flt), epics: c.epics.filter(flt), pool: st.filter(flt).concat(c.epics.filter(flt)) };
 }
 const covPts = (r, stories) => r.ty === 'Epic' ? (stories.filter(x => x.ep === r.k).reduce((a, x) => a + (+x.points || 0), 0) || null) : r.points;
@@ -5116,7 +5168,7 @@ const covForm = (t, r) => t !== 'docs' || covSt.form === 'All' || (Array.isArray
 function covBody(t) {
   const R = covRows(t), cfg = CV_CFG[t], f = covSt.f[t];
   const sf = R.stories.filter(r => cfg.match(r, f) && covForm(t, r)), ef = R.epics.filter(r => cfg.match(r, f) && covForm(t, r)), us = sf.filter(r => cvLvl(r) === 's'), tk2 = sf.filter(r => cvLvl(r) === 't'), L = covSt.lvl;
-  const n = ef.length + sf.length, tot = R.all.stories.filter(r => t !== 'pts' || cvLvl(r) === 's').length + R.all.epics.length;
+  const n = ef.length + sf.length, tot = R.all.stories.length + R.all.epics.length;
   return `<p class="cvcount" role="status" aria-live="polite">Showing ${n} of ${tot}</p>` + (n === 0 && tot > 0 ? '<p class="cvempty">No items match these filters. <button type="button" class="cvlink" data-cvclear>Clear all filters</button></p>' : '') + (L === 'All' || L === 'e' ? covTable(t, 'Epics', ef, R.all.stories, 'No epic matches these filters.') : '') + (L === 'All' || L === 's' ? covTable(t, 'User stories', us, R.all.stories, 'No user story matches these filters.') : '') + ((L === 'All' && tk2.length) || L === 't' ? covTable(t, 'Tasks', tk2, R.all.stories, 'No task outside a user story matches these filters.') : '');
 }
 function covTiles(t) {
@@ -5193,6 +5245,11 @@ function covSetPop(open, focusBtn) { covSt.pop = !!open; const p = $('#cvpop'), 
 function covSync() { const set = (id, v) => { const n = document.getElementById(id); if (n) n.value = v; }; set('cvwho', covSt.who); set('cvlvl', covSt.lvl); set('cvst', covSt.st); set('cvform', covSt.form); const f = document.getElementById('cvf'); if (f) f.value = covSt.f[tab] || 'All'; document.querySelectorAll('.lbsel').forEach(lbSync); }
 document.addEventListener('click', e => { if (covSt.pop && !(e.target.closest && e.target.closest('#cvpop, #cvfb, .cvchips'))) covSetPop(false, false); }, true);      /* F5: inside means the popover, its button or the chips, not the wider wrapper, so a tap beside the sheet closes it on a phone too */
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && covSt.pop && !(e.target.closest && e.target.closest('.cvfw'))) covSetPop(false, false); });      /* F5/F6: Escape closes the Filter from anywhere on the page */      /* a click anywhere else closes the Filter and still does what it was meant to do */
+/* QA7 (28 Dec 2026): a popover closes when keyboard focus moves out of it (Tab past the last control); focus stays where the key put it, so nothing jumps */
+document.addEventListener('focusin', e => { const t = e.target; if (!t || !t.closest) return;
+  if (covSt.pop && !t.closest('#cvpop, #cvfb, .cvchips')) covSetPop(false, false);
+  if (bkPop && !t.closest('#bkpop, #bkfb, #bkchips')) bkSetPop(false, false);
+  if (!ddpop.hidden && !t.closest('#ddpop, #ddbtn')) { ddpop.hidden = true; ddbtn.setAttribute('aria-expanded', false); } });
 function covClear(t) { covSt.who = 'Everyone'; whoSave('Everyone'); covSt.lvl = 'All'; covSt.st = 'All'; covSt.f[t] = 'All'; covSt.form = 'All'; }
 function renderCov(t) {
   ['docs', 'pts', 'tlog'].forEach(x => { if (x !== t) $('#v-' + x).innerHTML = ''; });      // one coverage page in the document at a time, so its ids are unique

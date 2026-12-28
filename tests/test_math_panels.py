@@ -152,10 +152,10 @@ def test_a_person_with_no_work_and_a_person_with_nothing_left(ctx_factory, mock)
     assert blocks["Sumit"]["verdict"]["value"] == "Completed" and blocks["Sumit"]["verdict"]["lines"] == ["(8 h original estimate) − (8 h logged) = 0 h"]
 
 
-def test_everyone_is_not_achievable_when_one_person_is_short_and_the_panel_says_who(bd):
+def test_everyone_follows_the_team_totals_while_the_sprint_runs_and_names_the_person_who_is_short(bd):      # 28 Dec 2026 (QA7): the team verdict compares the team's work left with the team's time left
     row(bd, "Everyone").locator("td").first.click(); b = blocks_of(bd, "Everyone")
-    assert b["verdict"]["value"] == "Not achievable" and b["verdict"]["lines"] == ["Nikita: (48.9 h remaining) − (40 h time left) = 8.9 h short"]
-    assert "one person's spare time is not moved onto another person's tasks" in b["verdict"]["note"]
+    assert b["verdict"]["value"] == "Achievable" and b["verdict"]["lines"][0].startswith("(") and "of room" in b["verdict"]["lines"][0]
+    assert "Nikita is short on their own tasks" in b["verdict"]["note"] and "the team as a whole has room" in b["verdict"]["note"]
     assert b["capacity"]["lines"] == ["(Nikita 56 h) + (Sumit 60 h) = 116 h"] and [c.strip() for c in b["capacity"]["note"].split("Leave") if c.strip()] == ["Nikita 16 h", "Sumit 12 h"]
 
 
@@ -389,7 +389,7 @@ def test_the_panel_opens_on_a_plain_answer_and_four_numbers_with_the_working_one
 
 def test_everyone_and_the_capacity_page_have_the_same_kind_of_summary(bd):
     row(bd, "Everyone").locator("td").first.click()
-    assert panels(bd).first.locator(".mans").inner_text().replace("\n", " ").startswith("NO 1 person is short of time (Nikita): 8.9 h too much work in total.")
+    assert panels(bd).first.locator(".mans").inner_text().replace("\n", " ").startswith("YES The team can finish:") and "Nikita is short on their own tasks" in panels(bd).first.locator(".mans").inner_text()
     cap_page(bd, LEAVE, ["Sumit"]); p = panels(bd).first
     assert p.locator(".mans").inner_text().replace("\n", " ") == "YES Sumit has 40 h of work for 60 h of time: room for 20 h more."
     assert [t.split("\n")[0] for t in p.locator(".mtl").all_inner_texts()] == ["WORK PLANNED", "LEAVE", "TIME AVAILABLE", "TIME TO SPARE"]
