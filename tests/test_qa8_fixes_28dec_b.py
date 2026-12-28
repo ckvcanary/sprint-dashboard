@@ -128,6 +128,7 @@ def test_burndown_excel_splits_the_verdict_into_three_columns(ctx_factory, mock)
     pg = rich(ctx_factory, mock, 1440, "light"); pg.evaluate("document.querySelector('.tab[data-tab=bd]').click()"); pg.wait_for_timeout(300)
     pg.click('[data-bdview="person"]'); pg.wait_for_timeout(300); pg.wait_for_selector(".xlbtn", state="attached")
     name, data = download(pg); rows, sh, z = read_xlsx(data); heads, rs = body(rows)
+    rs = rs[:next((k for k, r in enumerate(rs) if r and r[0] == "Logging pace"), len(rs))]      # the Logging pace block (QA9 P3-A) sits below
     i = heads.index("Verdict"); assert heads[i + 1:i + 3] == ["Open", "Closed"], heads
     for r in rs:
         assert isinstance(r[i + 1], float) and isinstance(r[i + 2], float), r

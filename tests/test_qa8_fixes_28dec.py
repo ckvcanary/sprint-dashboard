@@ -118,12 +118,11 @@ def test_download_excel_stays_in_the_title_row(ctx_factory, mock, tab, width):
     assert r["inHead"] and r["dy"] <= 4 and r["right"] <= 2, r
 
 
-def test_backlog_title_is_two_lines_at_most_with_the_full_title_on_hover_and_in_the_details(ctx_factory, mock):
+def test_backlog_title_wraps_in_full_with_no_clamp_and_the_full_title_on_hover_and_in_the_details(ctx_factory, mock):
     pg = tab_at(ctx_factory, mock, "backlog", 1280)
     r = pg.evaluate("""() => { const b = document.querySelector('#v-backlog tr.bkrow .bkopen'); const sp = b.querySelector('span'); const cs = getComputedStyle(sp);
       return { clamp: cs.webkitLineClamp, title: b.title, text: sp.textContent.trim(), lh: parseFloat(cs.lineHeight), h: sp.getBoundingClientRect().height }; }""")
-    assert r["clamp"] == "2" and r["title"] == r["text"], r
-    assert r["h"] <= 2 * r["lh"] + 2, r
+    assert r["clamp"] in ("none", "") and r["title"] == r["text"], r      # QA9 (28 Dec 2026, owner rule): no truncation, the title wraps in full
     pg.evaluate("document.querySelector('#v-backlog tr.bkrow').click()"); pg.wait_for_timeout(200)
     det = pg.evaluate("() => [...document.querySelectorAll('#v-backlog tr.bkmeta dt')].map(e => e.textContent)")
     assert "User story" in det, det
@@ -133,7 +132,7 @@ def test_backlog_title_is_two_lines_at_most_with_the_full_title_on_hover_and_in_
 def test_backlog_story_column_keeps_its_width(ctx_factory, mock, width):
     pg = tab_at(ctx_factory, mock, "backlog", width)
     w = pg.evaluate("() => Math.round(document.querySelector('#v-backlog .bkt2 th:nth-child(2)').getBoundingClientRect().width)")
-    assert w >= (245 if width == 1280 else 250), w
+    assert w >= (235 if width == 1280 else 250), w      # QA9: the Reported column is back, so 1280 keeps 235
 
 
 @pytest.mark.parametrize("width", [768, 1100, 1280])

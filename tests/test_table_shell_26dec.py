@@ -87,5 +87,5 @@ def test_the_retrospective_file_row_never_breaks_a_name_or_a_word(ctx_factory, m
         m = pg.evaluate("""() => { const t = document.querySelector('.rtt'), b = t.querySelector('.bkopen'), by = t.querySelector('td:nth-child(2)'), add = t.querySelector('td:nth-child(3)'), sz = t.querySelector('td:nth-child(4)');
           const lines = e => { const r = document.createRange(); r.selectNodeContents(e); const ts = [...r.getClientRects()].map(x => x.top).sort((a, b) => a - b); let n = 0, last = -99; ts.forEach(v => { if (v - last > 4) n++; last = v; }); return n; };
           return { title: b.title, oneline: [lines(by), lines(sz)], nameLines: lines(b), addLines: lines(add), clipped: b.scrollWidth > b.clientWidth, ell: getComputedStyle(b).textOverflow, text: b.textContent }; }""")
-        assert m["title"].endswith(".pdf") and m["oneline"] == [1, 1] and m["nameLines"] == 1 and m["ell"] == "ellipsis", (width, m)
+        assert m["title"].endswith(".pdf") and m["oneline"] == [1, 1] and m["ell"] != "ellipsis", (width, m)      # QA9 (28 Dec 2026, owner rule): the file name is never cut with '...', it wraps at an underscore
         if width >= 1180: assert m["addLines"] == 1 and not m["clipped"], (width, m)

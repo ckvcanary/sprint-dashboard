@@ -63,7 +63,7 @@ input.ctl{cursor:text;min-width:240px}
 .ddsearch{width:100%;height:36px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:0 10px;font:14px var(--sans);margin-bottom:8px}
 .ddlist{display:flex;flex-direction:column;gap:2px;max-height:260px;overflow-y:auto}
 .ddopt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
-.ddopt:hover{background:var(--soft)}.ddopt input{width:16px;height:16px;accent-color:var(--ink);margin:0}
+.ddopt:hover,.ddopt.act{background:var(--soft)}.ddopt input{width:16px;height:16px;accent-color:var(--ink);margin:0}
 .ddact{display:flex;gap:14px;font-size:12px;padding:8px 4px 0;border-top:1px solid var(--line);margin-top:6px}
 .ddact button{border:0;background:none;color:var(--blue);cursor:pointer;padding:0;font:500 12px var(--sans)}
 .ddnone{color:var(--faint);padding:8px 10px;font-size:13px}
@@ -264,7 +264,6 @@ html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-conte
 .mt td{padding:6px 0;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}.mt td:first-child{font-weight:500;color:var(--muted)}
 .tpn{margin:0;color:var(--muted);font-size:13px}
 .tr{display:flex;justify-content:space-between;gap:18px;padding:3px 0;color:var(--muted)}.tr b{color:var(--ink);font-variant-numeric:tabular-nums}
-.tn{color:var(--muted);margin:2px 0 6px}
 .tc{margin-top:2px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:12px}
 .ttnone{color:var(--muted);font-size:13px}
 .tchips{display:flex;flex-wrap:wrap;gap:5px}.tchip{border-radius:999px;padding:3px 9px;font-size:11.5px;line-height:1.35;background:color-mix(in srgb,currentColor 11%,transparent);border:1px solid color-mix(in srgb,currentColor 18%,transparent);white-space:nowrap}
@@ -335,7 +334,6 @@ body.fsopen{overflow:hidden}
 .flow{display:flex;align-items:flex-start;gap:0}
 .sc.rules{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.sc.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.sc.rules{grid-template-columns:1fr}}
 .node,.chipc{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.node{flex:1 1 0;min-width:0}
 .nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.chipc .nh{margin-bottom:2px}
 .node .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 12px var(--sans)}
 .node b,.chipc b{display:block;font-size:14px}.s{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
@@ -367,7 +365,6 @@ body.fsopen{overflow:hidden}
 .stp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;font-size:11.5px;padding:5px 8px;border-radius:7px;background:var(--soft);border:1px solid var(--line);color:var(--muted);min-width:0}
 .stp>span{display:inline-flex;align-items:center;gap:6px;min-width:0}.stp em{font-style:normal;color:var(--green);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .stp.lr i{width:8px;height:8px;border-radius:2px;background:var(--green);display:inline-block}
-.lc{display:flex;flex-wrap:wrap;gap:4px}
 .dt{display:grid;place-items:center;height:38px;border-radius:7px;font-size:11px;font-weight:600;text-align:center;line-height:1.1;padding:0 1px}
 .pc{display:grid;grid-template-rows:1fr auto;height:100%;gap:3px;text-align:center}.pc i{display:block;border-radius:6px 6px 3px 3px;background:var(--track)}
 .pc em{font-style:normal;font-size:11px;color:var(--muted)}
@@ -384,7 +381,6 @@ body.fsopen{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.hxflow.hxmain .hxcn i{display:none}}
 .hw td:nth-child(n+2),.hw th:nth-child(n+2){text-align:left}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px;padding-bottom:12px}.links a{color:var(--blue);text-decoration:none;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--line)}
-.gk{margin:18px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
 /* refresh progress card and toasts */
 .rfprog{align-items:stretch;margin:0;width:100%;background:var(--bg);border:1px solid var(--lineStrong);box-shadow:var(--shadow);border-radius:14px;padding:14px 16px;gap:8px}
 .rfph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--ink);font-size:13px;font-weight:600}
@@ -585,7 +581,6 @@ h2.pgtitle{margin-bottom:14px}
 .dwc .fl{display:block;margin-bottom:4px}.dwc b{display:block;font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.02em}.dwc.sp b{color:var(--blue)}.dwc.cp b{color:var(--green)}
 .dwc b small{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0}.dwc em{display:block;font-style:normal;color:var(--muted);font-size:13px;margin-top:6px}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.rc{background:var(--soft);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px;padding:14px 16px;min-width:0}
 .rc h4{margin:0 0 6px;font:600 14px var(--sans)}.rc p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--muted)}
 .rc .ttmt td{font-size:12.5px}.rc .ttmt td:first-child{opacity:.75}
 @media (max-width:1100px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1056,7 +1051,6 @@ body.lvs{overflow:hidden}
 .bkh{border-left:3px solid var(--amber);padding-left:10px}
 #v-backlog .pplstats .stat{border-top:3px solid var(--amber)}
 .bkt .bkep{color:var(--epicInk)}      /* one epic colour on every page (Chetan, 25 Dec 2026) */
-.bst.bkne{background:color-mix(in srgb,var(--amber) 14%,transparent);border-color:color-mix(in srgb,var(--amber) 45%,transparent);color:var(--amber);box-sizing:border-box;min-width:92px;text-align:center}      /* N4-11: one width on story and task rows */
 .bst.pl{background:color-mix(in srgb,var(--blue) 13%,transparent);border-color:color-mix(in srgb,var(--blue) 40%,transparent);color:var(--blue)}
 .bst.tn-plan{background:var(--soft);color:var(--muted)}
 .bst.tn-prog{background:color-mix(in srgb,var(--blue) 13%,transparent);border-color:color-mix(in srgb,var(--blue) 40%,transparent);color:var(--blue)}
@@ -1356,7 +1350,7 @@ html.locked #gate{align-items:flex-start}#gate .gwrap{margin-block:auto}@media (
 @media (max-width:720px){.side .tabgrp,.tabgrp{display:none!important}}
 /* coverage pages: Technical documents, Story points, Time logging */
 #v-docs{--ac:#7c3aed}#v-pts{--ac:#d97706}#v-tlog{--ac:#059669}
-.cvhead{display:flex;align-items:center;gap:10px;margin:0 0 4px}.cvhead h2{margin:0}.cvhead i{width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.cvhead{display:flex;align-items:center;gap:10px;margin:0 0 14px}@media (max-width:720px){:root:root .cvhead{min-height:44px;margin-bottom:14px}.xlhead .cvhead h2.pgtitle{min-height:44px;line-height:44px}}.cvhead h2{margin:0}.cvhead i{width:10px;height:10px;border-radius:50%;background:var(--ac)}
 .pplstats.c4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.pplstats.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cvtile{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-top:3px solid var(--ac)}.cvtile.static{cursor:default}
 .cvtile .fl{white-space:normal}.cvtile b{font-size:26px;font-variant-numeric:tabular-nums}.cvtile small{color:var(--muted);font-size:12.5px}
@@ -1480,7 +1474,6 @@ body{background-color:var(--page);background-image:var(--pageGrad);background-at
 .fit th .ibtn,.cvt th .ibtn,.bkt2 th .ibtn,table th .ibtn{position:relative!important;transform:none!important;right:auto!important;top:auto!important;left:auto!important;bottom:auto!important;margin:0 0 0 6px!important;vertical-align:middle!important}      /* relative, not static: its invisible touch area (::after) must stay around the button */
 .fit th:nth-child(n+2),.fit td:nth-child(n+2){padding-right:30px}
 .fit th:nth-child(n+2) .ibtn{margin-right:-22px!important}
-.thl{display:inline-flex;align-items:center;gap:0;white-space:nowrap}
 
 /* coverage tables: real title width, words never broken, numbers right-aligned */
 table.cvt{table-layout:fixed;width:100%}
@@ -1601,7 +1594,6 @@ table.cvt{table-layout:fixed;width:100%}
 @keyframes mDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes mShim{from{background-position:-200% 0}to{background-position:200% 0}}
 @keyframes mFlow{from{background-position:0 0}to{background-position:200% 0}}
-@keyframes mDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
 body.fresh section[id^="v-"]:not([hidden]) :is(.stat,.panel,.card,.cvsec,.pe,.hxs):not(.lvfull):not(.fs):not(#lcpanel){animation:mIn .2s ease-out both}
 body.fresh section[id^="v-"]:not([hidden]) :is(.stat,.panel,.card,.cvsec,.pe):nth-child(2){animation-delay:30ms}
 body.fresh section[id^="v-"]:not([hidden]) :is(.stat,.panel,.card,.cvsec,.pe):nth-child(3){animation-delay:60ms}
@@ -1613,7 +1605,6 @@ body.fresh section[id^="v-"]:not([hidden]) :is(.cvbarf i,.trk i,.bm i,.cb .bar i
 .bootload{position:relative;overflow:hidden}.bootload::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--blue) 10%,transparent),transparent);background-size:200% 100%;animation:mShim 1.4s linear infinite;pointer-events:none}
 .rfprog .bar i{background:linear-gradient(90deg,var(--blue),#8b7cf6,var(--blue));background-size:200% 100%;animation:mFlow 1.6s linear infinite}
 .thinking,.rfprog .dots{display:inline-flex;gap:3px;align-items:center;vertical-align:middle}
-.thinking i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:mDot 1s ease-in-out infinite}.thinking i:nth-child(2){animation-delay:.15s}.thinking i:nth-child(3){animation-delay:.3s}
 .drawer{transition:transform .25s cubic-bezier(.2,.9,.25,1.06)}
 @media (hover:hover){.card{transition:transform .15s ease,box-shadow .15s ease}.card:hover,.card:focus-visible{transform:translateY(-1px);box-shadow:0 6px 16px rgba(2,8,23,.14)}.cvtile{transition:transform .15s ease}.cvtile:not(.static):hover{transform:translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.card:hover,.cvtile:hover{transform:none!important}}
@@ -1712,25 +1703,6 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 /* PH-28: one short label for the Scrum expand button */
 .pfold button{white-space:nowrap}
 @media (max-width:720px){.rfcard{position:relative}}
-/* R25-N3, D10, C2: By person on Burndown Overall: a Behind pace callout, then one compact row per person */
-.bdpp{margin:0 0 16px}.bdpp .cardhead{margin-bottom:10px}
-.bdbh{border:1px solid var(--st-hold-ln,#e3b26f);background:var(--amberBg);border-radius:12px;padding:10px 12px;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}
-.bdbh.ok{border-color:color-mix(in srgb,var(--green) 35%,transparent);background:var(--greenBg)}
-.bdbht{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.bdbht b{font-size:14px;color:var(--ink)}.bdbht span{font-size:12.5px;color:var(--muted)}
-.bdbr{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:6px 4px;min-height:44px;color:var(--ink);cursor:pointer;font:inherit}
-.bdbr:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.bdbr .tag{flex:none;min-width:118px;text-align:center}
-.bdbx{display:flex;flex-direction:column;gap:1px;min-width:0}.bdbx b{font-size:14px}.bdbx span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.bdpl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.bdpr{display:grid;grid-template-columns:minmax(90px,1.2fr) minmax(70px,.8fr) minmax(70px,.8fr) minmax(150px,1.4fr) 16px;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 6px;background:transparent;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:var(--ink);cursor:pointer}
-.bdpr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
-.bdpn b{font-size:14px;font-weight:600}.bdpv{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.bdpv b{font-size:15px;font-weight:600}.bdpv small,.bdpd small{font-size:12px;color:var(--muted)}
-.bdpd{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.bdpd .tag{min-width:124px;text-align:center}
-.bdpa{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:720px){
-  .bdpr{grid-template-columns:minmax(0,1fr) auto auto 14px;grid-template-areas:"n v1 v2 a" "d d d a";row-gap:4px;column-gap:12px;padding:10px 4px}
-  .bdpr .bdpn{grid-area:n}.bdpr .bdpv:nth-of-type(2){grid-area:v1}.bdpr .bdpv:nth-of-type(3){grid-area:v2}.bdpr .bdpd{grid-area:d;flex-direction:row;align-items:center;gap:8px}.bdpr .bdpa{grid-area:a}
-  .bdpv{align-items:flex-end}.bdbr .tag{min-width:0}
-}
 /* D08 (25 Dec 2026): the (i) of the leave table header sits inside its own cell, after the words */
 table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!important;top:-1px!important;inset:auto!important;transform:none!important;margin:0 0 0 6px!important;vertical-align:middle!important;z-index:2}
 /* D19: a user story with no sub-tasks does not open; it carries a small tag instead of an extra row */
@@ -1906,7 +1878,6 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .bked{display:grid;gap:8px;width:min(620px,100%)}.bked textarea{width:100%;min-height:76px;padding:10px 12px;border:1px solid var(--lineStrong);border-radius:9px;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--sans);resize:vertical;box-sizing:border-box}
 .bked textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .bkedr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}.bkedr .btn,.bkedr .ctl{height:40px;min-height:40px;box-sizing:border-box}.bkedr .bkedw{min-width:170px}.bkedr .bkcnt{margin-left:auto;color:var(--muted);font-size:12px;align-self:center;font-variant-numeric:tabular-nums}
-.bkednote{min-height:18px;color:var(--red);font-size:13px}
 @media (max-width:720px){.bkedr .btn,.bkedr .ctl{height:44px;min-height:44px}.bkedr .bkedw{flex:1 1 100%}}
 
 .chipg .runl{position:relative}.chipg .runl::after{content:"";position:absolute;left:0;right:0;top:-11px;bottom:-11px}      /* an invisible 44 px touch area, like the other compact controls */
@@ -1934,7 +1905,6 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 .cxhero.off .cxcore::before,.cxhero.off .cxring i{animation-play-state:paused}
 @keyframes cxb{0%,100%{opacity:.6;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
 .cxtag,.cxcap,.cxpaper .startsec h4{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.cxtag{display:inline-flex;align-items:center;height:28px;padding:0 14px;border:1px solid var(--cx-hair);border-radius:99px;background:var(--cx-pill);color:var(--muted)}
 .cxbig{margin:0;font:500 clamp(38px,5.6vw,60px)/1.06 var(--sans);letter-spacing:-.035em;color:var(--cx-ink)}
 .cxbig em,.cxt em{font-style:italic;color:var(--cx-em)}
 .cxtease{margin:0;text-wrap:balance;max-width:44ch;font:400 18px/1.5 var(--sans);letter-spacing:-.005em;color:var(--muted)}
@@ -2078,9 +2048,6 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkt2 .bkopen{font-size:15px;font-weight:500;line-height:1.4}
 #v-backlog .bkt2 .bkopen:hover{text-decoration:none}#v-backlog .bkt2 .bkopen:hover span{text-decoration:underline}
 #v-backlog .bkt2 .bkopen:focus-visible,#v-backlog .bkt2 .bkid:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
-#v-backlog .bkm1{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:4px 0 0 20px;font-size:13px;line-height:1.45;color:var(--muted)}
-#v-backlog .bkm1 .bkwhy{margin:0;font-size:13px;font-weight:400}#v-backlog .bkm1 .bkep{margin:0;font-size:13px}
-#v-backlog .bkm1 .bkwhy:not(.auto){flex-basis:100%}
 #v-backlog .bkt2 .bkother{margin:4px 0 0 20px;font-size:13px;font-weight:400}
 #v-backlog .bkt2 td.n .vsm{margin-left:auto;font-size:12px}
 #v-backlog .bkt2 tr.bktask td{font-size:14px;color:var(--ink)}
@@ -2106,7 +2073,6 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 @media (max-width:720px){
   #v-backlog .bkt2 tr.bkrow>td:first-child{border-bottom:0;margin:0;padding-top:4px;padding-bottom:0}
   #v-backlog .bkt2 tr.bkrow>td.bkt{padding-top:2px}
-  #v-backlog .bkm1{margin-left:20px}
   #v-backlog .bkt2 tr.bkrow{cursor:pointer}
 }
 /* QA2-11: on a laptop the row accent is a real 3 px bar that starts at the row's first pixel and runs through the row rule (bottom -1 px), so it never notches at a rule and shares the table's left edge with the heading bar. */
@@ -2125,7 +2091,6 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
   .pplstats .stat .fl{display:block;height:2.7em;line-height:1.35}.pplstats .stat .fl .ibtn{vertical-align:top;margin-top:-2px}      /* QA1-05: two label lines reserved, so the numbers in one row share a baseline */
   #v-backlog .bkt2 .bkchev{display:none}      /* QA1-06: one chevron per card, the card's own */
   #v-backlog .bkt2 .bkep,#v-backlog .bkt2 .bkwhy{margin-left:0}
-  #v-backlog .bkt2 .bkm1{margin-left:0}
   #v-backlog .bkt2 tr.bkrow td .bst:not(.pl):not(.bkne):not([class*=" tn-"]){border-color:var(--lineStrong)}      /* the grey Backlog chip gets a visible edge, so its box ends where the numbers end */
 }
 @media (min-width:721px){      /* QA1-16: the accent is a bar drawn over the row hairline, so the hairline never notches it */
@@ -2252,17 +2217,13 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 @media (min-width:721px){}
 @media (max-width:720px){#v-backlog .bkdl>div{grid-template-columns:96px minmax(0,1fr)}}
 .tpf{display:block;font:500 12.5px/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;background:var(--soft);border:1px solid var(--line);border-radius:6px!important;padding:8px 10px!important}
-.tpf .ftk{background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:4px;padding:0 6px;color:var(--ink)}
 .gtip.pop .tpf{font-size:13px!important}
 
 /* 27 Dec 2026 (Chetan): Backlog bone structure. One meta line (epic, moved out), reason only in the opened properties, one action column, level colours with a soft glass gradient */
 #v-backlog .bkbar .bksearch{flex:0 1 420px;max-width:420px}
 @media (min-width:1121px){#v-backlog table.bkt2{table-layout:fixed!important;width:100%}#v-backlog .bkt2 td.bkt{min-width:0}}
 #v-backlog .bkt2 .bkopen{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box}#v-backlog .bkt2 .bkopen>span{min-width:0;overflow-wrap:anywhere}
-#v-backlog .bkt2 .bkm1{max-width:calc(100% - 20px);contain:inline-size}
-#v-backlog .bkm1{display:flex;flex-wrap:nowrap;align-items:baseline;gap:0 10px;margin:4px 0 0 20px;font-size:13px;line-height:1.45;min-width:0}
-#v-backlog .bkm1 .bkep{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;font-weight:500;color:var(--epicInk)}
-#v-backlog .bkm1 .bkep.none,#v-backlog .bkdl .bkmuted{color:var(--muted);font-weight:400}
+#v-backlog .bkdl .bkmuted{color:var(--muted);font-weight:400}
 #v-backlog .bkdl{max-width:none;gap:8px;margin:0}
 #v-backlog .bkdl>div{grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:start}
 #v-backlog .bkdl .bkact{display:flex;justify-content:flex-end;align-items:flex-start;min-width:132px;margin:0}
@@ -2290,7 +2251,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkt2 tr.bktask>td.bkt{padding-left:38px}
 #v-backlog .bkt2 tr.bkrow>td:first-child{box-shadow:inset 3px 0 0 var(--storyInk)!important}
 #v-backlog .bkt2 tr.bktask>td:first-child{box-shadow:inset 3px 0 0 var(--taskInk)!important}
-@media (max-width:720px){#v-backlog .bkdl>div{grid-template-columns:96px minmax(0,1fr)}#v-backlog .bkdl .bkact{grid-column:2;justify-content:flex-start;min-width:0}#v-backlog .bkdl .bkact:empty{display:none}#v-backlog .bkdl .bkact .btn{min-height:44px}#v-backlog .bkm1{flex-wrap:wrap}}
+@media (max-width:720px){#v-backlog .bkdl>div{grid-template-columns:96px minmax(0,1fr)}#v-backlog .bkdl .bkact{grid-column:2;justify-content:flex-start;min-width:0}#v-backlog .bkdl .bkact:empty{display:none}#v-backlog .bkdl .bkact .btn{min-height:44px}}
 
 /* 28 Dec 2026 (Chetan, wave 3): Backlog fixed bone (nine aligned columns, a quiet dash for an empty cell, nothing truncated) and the Map's glass gradient on every level surface: one set of tokens, built from the same level colours, light and dark */
 :root{--gE:linear-gradient(135deg,color-mix(in srgb,var(--epic) 90%,transparent),color-mix(in srgb,var(--epic) 34%,transparent));--gS:linear-gradient(135deg,color-mix(in srgb,var(--story) 85%,transparent),color-mix(in srgb,var(--story) 30%,transparent));--gT:linear-gradient(135deg,color-mix(in srgb,var(--task) 80%,transparent),color-mix(in srgb,var(--task) 28%,transparent))}
@@ -2370,12 +2331,9 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 #v-backlog .bkt2 .bkep{display:block;white-space:normal;overflow:visible;overflow-wrap:break-word;word-break:normal;hyphens:none;font-size:13px;line-height:1.4}
 #v-backlog .bkt2 .bkep .bkek{display:block;font-weight:600;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}#v-backlog .bkt2 .bkep .bket{display:block;font-weight:500}
 #v-backlog .bkt2:not(.bkout) tr.bkrow>td:nth-child(2){overflow-wrap:break-word;word-break:normal;hyphens:none}#v-backlog .bkt2:not(.bkout) tr.bktask>td.bkt{overflow-wrap:anywhere}
-@media (min-width:1101px) and (max-width:1360px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:90px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:0!important}
-#v-backlog .bkt2:not(.bkout) th:nth-child(6),#v-backlog .bkt2:not(.bkout) td:nth-child(6){width:0;max-width:0;padding:0!important;border:0;font-size:0;line-height:0;overflow:hidden;visibility:hidden}
-#v-backlog .bkt2:not(.bkout) td:nth-child(4),#v-backlog .bkt2:not(.bkout) th:nth-child(4){white-space:normal;width:80px}#v-backlog .bkt2:not(.bkout) col:nth-child(4){width:84px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(5){width:94px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(7){width:56px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:128px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:148px!important}}
-@media (min-width:1361px){#v-backlog table.bkt2:not(.bkout){table-layout:fixed;width:100%}#v-backlog .bkt2:not(.bkout) td:nth-child(2){min-width:0;width:auto}}
-@media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:120px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(4){width:96px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(5){width:94px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:96px!important}}
-@media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:144px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:132px!important}}
+@media (min-width:1101px) and (max-width:1360px){#v-backlog .bkt2:not(.bkout) col:nth-child(n){width:9.5%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(1){width:10%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(2){width:auto!important}#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:11%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(4),#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:11%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(7){width:6%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:13%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:10.5%!important}}
+@media (min-width:1230px) and (max-width:1360px){#v-backlog .bkt2:not(.bkout) col:nth-child(1){width:9.5%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(4),#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:10%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:10%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(5){width:8.5%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(7){width:6%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:9.5%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:11.5%!important}}@media (min-width:1361px){#v-backlog table.bkt2:not(.bkout){table-layout:fixed;width:100%}#v-backlog .bkt2:not(.bkout) td:nth-child(2){min-width:0;width:auto}}
+@media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(1){width:8.5%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:12%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(4),#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:10%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:10%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(5){width:7.5%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(7){width:5%!important}#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:12%!important}}
 @media (min-width:1101px){#v-backlog .bkt2:not(.bkout) th:nth-child(8),#v-backlog .bkt2:not(.bkout) td:nth-child(8){padding-right:30px!important}#v-backlog .bkt2 th.n .ibtn{margin:0 -22px 0 6px!important}#v-backlog .bkt2 td.n .v{display:flex;flex-direction:column;align-items:flex-end}#v-backlog .bkt2 td.n .vsm{margin:2px 0 0;min-width:0;white-space:normal;text-align:right}#v-backlog .bkt2 td.n,#v-backlog .bkt2 th.n{text-align:right!important;font-variant-numeric:tabular-nums}#v-backlog .bkt2 td.n .bknoe{display:inline;font-size:inherit;text-align:right}#v-backlog .bkt2 td:nth-child(3){white-space:normal;min-width:0}}
 @media (min-width:721px) and (max-width:900px){#v-log .plt thead{display:none}#v-log table.plt,#v-log .plt tbody,#v-log .plt tr,#v-log .plt td{display:block;width:100%;overflow:visible}#v-log .plt tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:var(--soft)}
 #v-log .plt td{display:flex;justify-content:flex-start;align-items:baseline;gap:14px;border:0;padding:6px 0;text-align:left!important;width:auto!important;white-space:normal}#v-log .plt td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:none;min-width:64px}
@@ -2391,10 +2349,18 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 .cvt .cvc,.cvt .bst{white-space:normal;max-width:100%;line-height:1.25;text-align:left;box-sizing:border-box}
 @media (min-width:721px) and (max-width:1300px){.cvt th{white-space:normal}}
 @media (min-width:1121px) and (max-width:1300px){.capx th:nth-child(n+2),.capx td:nth-child(n+2){padding-right:20px}.capx th{padding-left:6px}}      /* the header stays on one line with its (i), so the table is narrower by padding, never by wrapping */
-#v-backlog .bkt2:not(.bkout) tr.bkrow .bkopen>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-width:0}      /* QA8: a title shows at most two lines; the full title is in the tooltip and in the details row */
-#v-backlog .bkt2:not(.bkout) tr.bkrow .bkep{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important}
+/* QA9: no truncation with '...' anywhere; titles wrap in full at spaces */
+#v-backlog .bkt2 .bkopen>span,#v-backlog .bkt2 .bkep,.bkt2 .bket{display:inline;overflow:visible;white-space:normal;text-overflow:clip;overflow-wrap:break-word;word-break:normal}
+#v-backlog .bkt2 .bkep{display:block!important;margin:0!important}
+.ptr{align-items:start}.ptr .t,.ptr .t small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}.ptr .t small{margin-top:2px}
+.tst p,.tst small{display:block;overflow:visible;-webkit-line-clamp:unset;line-clamp:unset;white-space:normal;text-overflow:clip;overflow-wrap:break-word}
+@media (min-width:721px){#toasts{top:12px;width:min(440px,calc(100vw - 32px))}}
+@media (min-width:1101px){#v-backlog .bkt2:not(.bkout) td:nth-child(4),#v-backlog .bkt2:not(.bkout) td:nth-child(6){white-space:nowrap}#v-backlog .bkt2:not(.bkout) th:nth-child(8){overflow-wrap:normal}#v-backlog .bkt2:not(.bkout) thead th{letter-spacing:0}#v-backlog .bkt2 td .bst{white-space:normal;max-width:100%;box-sizing:border-box;line-height:1.25}}
+@media (min-width:1101px) and (max-width:1360px){#v-backlog .bkt2:not(.bkout) th:nth-child(8){white-space:normal}}
+.calc li span,.dwc em,.gdn,.fnt,.lbb .lbt,.rtt .rtf .bkopen,.sdc .l,.dtab td.ttl,#v-leave .tmchip .nm,#v-leave .dtv,.lvd .h{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+@media (max-width:420px){#v-log .chipg{max-width:100%;min-width:0}#v-log .chipg>.chip:first-child{white-space:normal;min-width:0}}
+#v-map .legend{margin:0 0 14px}@media (max-width:720px){#v-map .legend{display:none!important}}
 #v-backlog .bkt2 th,#v-backlog .bkt2 th.n{font-size:11px}
-#v-tlog>.seg,#v-tlog>h2.pgtitle+.seg{margin-top:8px}      /* QA8: the Overall / Per person control never touches the title */
 #v-backlog .bkt2:not(.bkout) th:nth-child(4){white-space:nowrap;letter-spacing:0;padding-right:2px!important}#v-backlog .bkt2 tr.bktask td .bst{margin-left:0}      /* QA8: 'MOVED OUT' stays on one line at 11 px; the task status chip starts at the cell edge */
 </style>
 
@@ -2474,12 +2440,11 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
       <div class="dd"><button class="ctl" id="ddbtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="ddlab">Sprint</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4.5 6 8l4-3.5"/></svg></button>
         <div class="ddpop" id="ddpop" hidden><input class="ddsearch" id="ddsearch" placeholder="Search sprint" aria-label="Search sprint" autocomplete="off"><div class="ddlist" id="ddlist"></div><div class="ddact" id="ddact"><button type="button" data-q="all">Select all</button><button type="button" data-q="none">Clear</button></div></div></div></div>
     <div class="field" id="fasof" hidden><span class="fl">As of<button class="ibtn" id="asinfo" type="button" data-tip="Time of the latest Jira pull, not the current time." aria-label="What does As of mean?">i</button></span><div class="ctl ro" id="asof" role="status" aria-label="Time of the latest Jira pull">Loading</div></div>
-    <div class="legend" id="legend"><span><i style="background:var(--epicInk)"></i>Epic</span><span><i style="background:var(--storyInk)"></i>User story</span></div>
   </div>
   <div class="loaderr" id="loaderr" role="alert" hidden><b>Could not load the dashboard data</b><p>Check your connection, then press Refresh or reload the page.</p><p class="hint">If it keeps happening, the latest scheduled update may have failed. The Pull log shows every update.</p></div>
   <div class="datawarn" id="datawarn" role="alert" hidden></div>
   <div class="bootload" id="bootload" role="status" aria-live="polite" hidden><span class="bootspin" aria-hidden="true"></span><div><b>Loading the latest Jira pull</b><p>The sprints, tickets and time logs appear in a moment.</p></div></div>
-  <section id="v-map">    <h2 class="pgtitle">Map</h2><div class="scopebar" id="scopebar"></div><p class="note" id="mapnote" hidden></p><p class="hint mapmore" id="mapmore" hidden>Scroll sideways to see the other sprints.</p><div class="mapwrap"><div class="map" id="map"></div><div class="mlist" id="mlist"></div><div class="mm" id="mm"></div></div></section>
+  <section id="v-map">    <h2 class="pgtitle">Map</h2><div class="scopebar" id="scopebar"></div><div class="legend" id="legend"><span><i style="background:var(--epicInk)"></i>Epic</span><span><i style="background:var(--storyInk)"></i>User story</span></div><p class="note" id="mapnote" hidden></p><p class="hint mapmore" id="mapmore" hidden>Scroll sideways to see the other sprints.</p><div class="mapwrap"><div class="map" id="map"></div><div class="mlist" id="mlist"></div><div class="mm" id="mm"></div></div></section>
   <section id="v-people" hidden></section>
   <section id="v-backlog" hidden></section>
   <section id="v-retro" hidden></section>
@@ -2642,13 +2607,26 @@ function ddLabel() {
 }
 function ddRender() {
   const q = ddsearch.value.trim().toLowerCase(), list = SP.filter(s => s.name.toLowerCase().includes(q));
-  ddlist.innerHTML = list.length ? list.map(s => `<label class="ddopt"><input type="${multi() ? 'checkbox' : 'radio'}" name="sp" value="${s.id}" ${(multi() ? selMap.includes(s.id) : selOne === s.id) ? 'checked' : ''}>${esc(s.name)}</label>`).join('') : '<div class="ddnone">No sprint found</div>';
+  const on = s => multi() ? selMap.includes(s.id) : selOne === s.id;
+  ddlist.innerHTML = list.length ? list.map(s => `<label class="ddopt" role="option" id="ddo-${esc(s.id)}" aria-selected="${on(s)}"><input type="${multi() ? 'checkbox' : 'radio'}" name="sp" value="${s.id}" ${on(s) ? 'checked' : ''}>${esc(s.name)}</label>`).join('') : '<div class="ddnone">No sprint found</div>';
+  ddlist.setAttribute('role', 'listbox'); ddlist.setAttribute('aria-label', 'Sprints'); ddlist.setAttribute('aria-multiselectable', multi()); ddsearch.setAttribute('aria-activedescendant', '');      /* QA9 P3-D: the search box is the combobox, the list a listbox of options */
   $('#ddact').style.display = multi() ? '' : 'none';
 }
 function saveSel() { try { localStorage.setItem('sprintdash.map', JSON.stringify(selMap)); localStorage.setItem('sprintdash.one', selOne); } catch (e) {} ddLabel(); closeD(); show(); }
 ddbtn.onclick = e => { e.stopPropagation(); const o = ddpop.hidden; ddpop.hidden = !o; ddbtn.setAttribute('aria-expanded', o); if (o) { ddsearch.value = ''; ddRender(); ddsearch.focus(); } };
 ddpop.addEventListener('click', e => e.stopPropagation());
 ddsearch.addEventListener('input', ddRender);
+ddsearch.setAttribute('role', 'combobox'); ddsearch.setAttribute('aria-controls', 'ddlist'); ddsearch.setAttribute('aria-autocomplete', 'list'); ddsearch.setAttribute('aria-expanded', 'false');
+new MutationObserver(() => ddsearch.setAttribute('aria-expanded', String(!ddpop.hidden))).observe(ddpop, { attributes: true, attributeFilter: ['hidden'] });
+/* QA9 P3-D: Down, Up, Home and End move through the sprints from the search box (aria-activedescendant), Enter picks the highlighted one, Escape closes (handled with the other overlays) */
+ddsearch.addEventListener('keydown', e => {
+  const opts = [...ddlist.querySelectorAll('.ddopt')]; if (!opts.length || !/^(ArrowDown|ArrowUp|Home|End|Enter)$/.test(e.key)) return;
+  let i = opts.findIndex(o => o.classList.contains('act')); if (i < 0) i = opts.findIndex(o => o.getAttribute('aria-selected') === 'true');
+  if (e.key === 'Enter') { if (opts[i]) { e.preventDefault(); opts[i].querySelector('input').click(); } return; }
+  e.preventDefault(); i = e.key === 'Home' ? 0 : e.key === 'End' ? opts.length - 1 : e.key === 'ArrowDown' ? Math.min(opts.length - 1, i + 1) : Math.max(0, i < 0 ? 0 : i - 1);
+  opts.forEach(o => o.classList.toggle('act', o === opts[i])); ddsearch.setAttribute('aria-activedescendant', opts[i].id); opts[i].scrollIntoView({ block: 'nearest' });
+});
+ddbtn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' && ddpop.hidden) { e.preventDefault(); ddbtn.click(); } });
 let ddArrow = false;      // an arrow key moves through the single-sprint list without closing it: the choice is made by a click, Space or Enter
 ddlist.addEventListener('keydown', e => { ddArrow = /^Arrow|^Home$|^End$/.test(e.key); if (e.key === 'Enter' && !multi()) { e.preventDefault(); ddpop.hidden = true; ddbtn.setAttribute('aria-expanded', false); ddbtn.focus(); } });
 ddlist.addEventListener('keyup', () => { ddArrow = false; });
@@ -2906,13 +2884,12 @@ document.addEventListener('click', e => {
 /* 28 Dec 2026 (QA8 P3-7): Escape closes the math panel of the row the keyboard is in (focus goes back to its arrow) and cancels the Backlog reason editor */
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.defaultPrevented) return; const a = document.activeElement; if (!a || !a.closest) return;
-  const mp = a.closest('tr.mathrow'), tr = a.closest('tr.mrow.open') || (mp && mp.previousElementSibling && mp.previousElementSibling.classList.contains('mrow') ? mp.previousElementSibling : null);
+  const mp = a.closest('tr.mathrow'), tr = a.closest('tr.mrow.open') || (mp && mp.previousElementSibling && mp.previousElementSibling.classList.contains('mrow') ? mp.previousElementSibling : null) || (!/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && (a === document.body || a.closest('table') || a.closest('main,section')) ? ([...document.querySelectorAll('tr.mrow.open')].find(r => !r.closest('[hidden]')) || null) : null);      /* QA9 P3-B: an open math panel closes with Esc however it was opened, also when focus is on the page; focus returns to its row's button */
   if (tr) { mathToggle(tr, ''); const b = tr.querySelector('.mbtn'); if (b) b.focus({ preventScroll: true }); e.preventDefault(); return; }
   if (a.closest('.bked')) { const c = a.closest('.bked').querySelector('[data-bkedcancel]'); if (c) { e.preventDefault(); c.click(); } }
 });
 
 /* ---------- capacity ---------- */
-function leaveDaysIn(name, sp) { const b = BD[sp]; if (!b || !b.win) return 0; const wd = workDays(b.win); return new Set((LEAVE[sp] || []).filter(x => x.name === name && wd.includes(x.date) && +x.hours > 0).map(x => x.date)).size; }
 function leaveInSprint(name, sp) {
   const b = BD[sp]; if (!b || !b.win) return 0; const wd = workDays(b.win), perDay = {};
   (LEAVE[sp] || []).filter(x => x.name === name && wd.includes(x.date)).forEach(x => { perDay[x.date] = Math.min(DH, (perDay[x.date] || 0) + (+x.hours || 0)); });
@@ -3241,7 +3218,7 @@ const pct1 = v => v >= 100 ? '100' : String(Math.min(99.9, Math.round(v * 10) / 
 function funnelPanel(sp) {
   const f = funnelData(sp); if (!f.c) return '';
   const pc = (a, b) => b ? (a === b ? '100%' : a === 0 ? '0%' : a / b * 100 < 1 ? '<1%' : pct1(a / b * 100) + '%') : '–';
-  const items = [{ t: 'Committed', v: f.c, p: '100%', s: 'Committed at the sprint end: every task in the sprint when it ended, also tasks that moved out later (Scrum shows the tasks now in the sprint)' }, { t: 'Started', v: f.stt, p: pc(f.stt, f.c), s: 'Committed tasks that are in progress or closed' + (f.mixed ? '. Progress is read from the ' + f.here + (f.here === 1 ? ' task' : ' tasks') + ' in the sprint now' + (f.c > f.here ? '; the other ' + (f.c - f.here) + (f.c - f.here === 1 ? ' committed task cannot be checked' : ' committed tasks cannot be checked') : '; ' + (f.here - f.c) + (f.here - f.c === 1 ? ' task was' : ' tasks were') + ' added after the commitment') : '') }, { t: f.soFar ? 'Tasks closed so far' : 'Tasks closed', v: f.cl, p: pc(f.cl, f.c), s: 'Committed tasks that are closed' + (f.c - f.cl ? ', ' + (f.c - f.cl) + ' still open' + (f.soFar ? '' : ', moving to the backlog') : ', none left open') }];
+  const items = [{ t: f.soFar ? 'Committed so far' : 'Committed', v: f.c, p: '100%', s: f.soFar ? 'Committed so far: every task in the sprint today. The sprint is still running, so tasks added later raise this number' : 'Committed at the sprint end: every task in the sprint when it ended, also tasks that moved out later (Scrum shows the tasks now in the sprint)' }, { t: 'Started', v: f.stt, p: pc(f.stt, f.c), s: (f.soFar ? 'At least this many committed tasks are in progress or closed' : 'Committed tasks that are in progress or closed') + (f.mixed ? '. Progress is read from the ' + f.here + (f.here === 1 ? ' task' : ' tasks') + ' in the sprint now' + (f.c > f.here ? '; the other ' + (f.c - f.here) + (f.c - f.here === 1 ? ' committed task cannot be checked' : ' committed tasks cannot be checked') : '; ' + (f.here - f.c) + (f.here - f.c === 1 ? ' task was' : ' tasks were') + ' added after the commitment') : '') }, { t: f.soFar ? 'Tasks closed so far' : 'Tasks closed', v: f.cl, p: pc(f.cl, f.c), s: 'Committed tasks that are closed' + (f.c - f.cl ? ', ' + (f.c - f.cl) + ' still open' + (f.soFar ? '' : ', moving to the backlog') : ', none left open') }];
   const rows = [f.c, f.stt, f.cl]; const mx = Math.max(f.c, 1), mn = Math.min(...rows.filter(v => v > 0).concat([mx])) / mx, k = mn < .002 ? .3 : mn < .03 ? .5 : 1;
   const rx = rows.map(v => v === 0 ? 40 : Math.max(44, 168 * Math.pow(v / mx, k)));
   /* 26 Dec 2026 (Chetan): the discs never touch. Each disc sits a fixed gap below the lowest point of the one above (its side plus its bottom curve), so no curve ever runs into the next disc. */
@@ -3299,32 +3276,6 @@ function heroBd(c, label, vd, vc, late) {
   const sub = c.remain <= .05 ? 'No estimated work left' : late ? 'The sprint is over' : fits ? f1(Math.max(0, c.left - c.remain)) + ' h to spare' : 'Short by ' + f1(Math.max(0, gap)) + ' h';
   return `<div class="bdhero" id="bdhero"><div class="bdh1"><span class="fl">${esc(label)}</span><b>${f1(c.remain)}<small> h of work left</small></b><em>against ${f1(c.left)} h of time left in the sprint</em></div><div class="bdh2"><span class="tag ${fits && !(late && c.remain > .05) ? 'ok' : 'bad'}">${esc(word)}</span><small>${esc(sub)}</small></div></div>`;
 }
-/* R25-N3, D10 and C2 (25 Dec 2026): Overall answers "who is behind, and why" in one glance, right under the team answer.
-   Behind pace lists each person under their pace target with the reason in one line; the list under it gives every person's work left, time left and verdict. A row opens that person's view. */
-function behindWhy(r) {
-  const lv = r.leaveH > .05 ? `, after ${f1(r.leaveH)} h of leave` : '';
-  return r.logged <= .05 ? `No time logged yet; the pace target by now is ${f1(r.exp)} h${lv}` : `${f1(r.logged)} h logged against a pace target of ${f1(r.exp)} h by now, ${f1(r.miss)} h short${lv}`;
-}
-function bdPeople(rs, late) {
-  const behind = late ? [] : rs.filter(r => r.cl === 'warn' || r.cl === 'bad').sort((a, b) => b.miss - a.miss || a.name.localeCompare(b.name));
-  const bh = late ? '' : behind.length
-    ? `<div class="bdbh" id="bdbehind" role="list" aria-label="Behind pace"><div class="bdbht"><b>Behind pace</b><span>${behind.length === 1 ? '1 person' : behind.length + ' people'}${tip('flag')}</span></div>${behind.map(r => `<button type="button" class="bdbr" role="listitem" data-bdperson="${esc(r.name)}"><span class="tag ${r.cl}">${esc(r.st)}</span><span class="bdbx"><b>${esc(r.name)}</b><span>${esc(behindWhy(r))}</span></span></button>`).join('')}</div>`
-    : `<div class="bdbh ok" id="bdbehind"><div class="bdbht"><b>Everyone is on pace</b><span>Logged time is at or above each person's pace target${tip('flag')}</span></div></div>`;
-  const row = r => {
-    return `<button type="button" class="bdpr" role="row" data-bdperson="${esc(r.name)}"><span class="bdpn" role="cell"><b>${esc(r.name)}</b></span><span class="bdpv" role="cell"><b>${f1(r.remain)} h</b><small>work left</small></span><span class="bdpv" role="cell"><b>${f1(r.left)} h</b><small>time left</small></span><span class="bdpd" role="cell"><span class="tag ${r.vc}">${esc(r.vd)}</span>${vSlotOf(r)}</span><svg class="bdpa" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`; };
-  return `<div class="panel bdpp" id="bdpeople"><div class="cardhead"><h3>By person${tip('verdict')}</h3><span class="mhint">Open a name for that person's chart</span></div>${bh}<div class="bdpl" id="bdplist" role="table" aria-label="Work left and time left by person">${rs.map(row).join('')}</div></div>`;
-}
-/* T2 (25 Dec 2026): the success of the last two sprints that have ended, next to the current one, from the same numbers the retrospective uses */
-function prevSuccess(id) {
-  const n = +String(id).slice(1); return Object.keys(BD || {}).filter(k => /^S\d+$/.test(k) && +k.slice(1) < n).sort((a, b) => b.slice(1) - a.slice(1))
-    .map(k => ({ k, c: succOf(BD[k]) })).filter(x => x.c && !x.c.soFar && x.c.nT > 0).slice(0, 2);
-}
-function capBlock(label, sub, used, cap) {
-  const pu = cap ? used / cap * 100 : 0, left = cap - used;
-  return `<div class="capb"><div class="capt"><b>${esc(label)}</b><span>${esc(sub)}</span></div>
-    <div class="meter2" role="img" aria-label="${esc(label)}: capacity used ${Math.round(pu)} percent, left ${Math.round(100 - pu)} percent"><i class="u" style="width:${pu}%"></i><i class="l" style="width:${100 - pu}%"></i></div>
-    <div class="capl2"><span><i class="u"></i>Used <b>${f1(used)} h</b> (${Math.round(pu)}%)</span><span><i class="l"></i>Left <b>${f1(left)} h</b> (${Math.round(100 - pu)}%)</span><span class="of">of ${f1(cap)} h</span></div></div>`;
-}
 
 /* ---------- capacity: three bars (used, left, remaining estimate) and the working-out in plain words ---------- */
 const isNarrow = () => window.matchMedia('(max-width:720px)').matches;
@@ -3368,7 +3319,7 @@ function leavePanel(sel) {
   const G2 = '<colgroup><col style="width:18%"><col style="width:28%"><col style="width:10%"><col style="width:16%"><col style="width:28%"></colgroup>';
   return `<div class="panel" id="leavep" style="margin-top:16px">${head}
     ${(() => { const tr = x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period">${esc(mdRange(x.from, x.to))}</td><td data-l="Days">${x.n}</td><td data-l="Hours on leave">${f1(x.tot)}</td><td data-l="Counts toward capacity">${x.st === 'c' ? 'Yes' : x.st === 'p' ? 'No, Sprint Planning day' : 'No, after the sprint'}</td></tr>`, hd = `<thead><tr><th>Person</th><th>Leave period</th><th>Days</th><th>Hours on leave</th><th>Counts toward capacity${tip('lvcounts')}</th></tr></thead>`, inS = runs.filter(x => x.st !== 'a'), aft = runs.filter(x => x.st === 'a');
-      return (inS.length ? `<h4 class="sub">Days on leave</h4><table class="fit lvg">${G2}${hd}<tbody>${inS.map(tr).join('')}</tbody></table>` : '') + (aft.length ? `<h4 class="sub" id="lvafter">Leave after the sprint ends</h4><table class="fit lvg lva">${G2}${hd}<tbody>${aft.map(tr).join('')}</tbody></table>` : ''); })()}</div>`;
+      return (inS.length ? `<h4 class="sub">Days on leave</h4><table class="fit lvg">${G2}${hd}<tbody>${inS.map(tr).join('')}</tbody></table>` : '') + (aft.length ? `<h4 class="sub" id="lvafter">Leave after the sprint ends</h4><p class="empty" style="padding:0 0 8px">${(() => { const a = dStr(dUTC(wEnd) + 864e5), z = dStr(dUTC(wEnd) + 30 * 864e5); return 'Only leave that no sprint counts yet, in the 30 days after the sprint ends (' + esc(dayName(a) + ' ' + fmtD(a) + ' to ' + dayName(z) + ' ' + fmtD(z)) + '). Leave that a later sprint counts is listed there.'; })()}</p><table class="fit lvg lva">${G2}${hd}<tbody>${aft.map(tr).join('')}</tbody></table>` : ''); })()}</div>`;
 }
 // one table cell: the label for the phone card, then the value; on a phone the label itself is the tap target (like a field name on a trading screen)
 const cl = (label, key, val, cls) => `<td data-l="${label}"${key ? ` data-tip="@${key}"` : ''}${cls ? ` class="${cls}"` : ''}><span class="v">${val}</span></td>`;
@@ -3419,7 +3370,7 @@ function renderBd() {
     ${tot_ ? `${mrowOpen('bd', 'Everyone', 'Everyone', 'tot')}${cl('Capacity (h)', 'capcol', f1(sum('capP')))}${cl('Original estimate (h)', '', f1(sum('E')))}${cl('Remaining estimate (h)', 'remcol', f1(sum('remain')))}${cl('Time left in the sprint (h)', 'left', f1(sum('left')))}${cl('Verdict', 'verdict', (() => { const sh = shortOf(sel), work = sel.filter(r => r.remain > .05), op = sum('openN'), dn = sum('doneN'), rem = sum('remain'), tg = rem - sum('left');      /* 28 Dec 2026 (QA7): while the sprint runs, Everyone follows the team totals (remaining against time left); after it ended it mirrors the people rows */
       const nc = late ? sel.filter(r => r.vc === 'bad') : [];      /* 28 Dec 2026: Everyone is Not completed when any one person's row is (a person can have 0 h left yet an open task), so the total row never contradicts a person row */
       const hrs = late && nc.length && !work.length ? 'All hours logged' : !work.length ? 'No work left' : late ? f1(rem) + ' h not finished' : tg > .05 ? 'Short by ' + f1(tg) + ' h' : f1(Math.max(0, -tg)) + ' h to spare', ok = late ? !work.length && !nc.length : tg <= .05, word = late ? (work.length || nc.length ? 'Not completed' : 'Completed') : tg > .05 ? 'Not achievable' : 'Achievable';
-      return `<span class="tag ${ok ? 'ok' : 'bad'}">${word}</span>${vSlot(hrs, op, dn, !late && sh.length ? (sh.length === 1 ? '1 person is' : sh.length + ' people are') + ' short of time on their own tasks' : '')}`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table></div>
+      return `<span class="tag ${ok ? 'ok' : 'bad'}">${word}</span>${vSlot(hrs, op, dn, !late && sh.length ? (sh.length === 1 ? '1 person is' : sh.length + ' people are') + ' short of time on their own tasks' : '')}`; })(), 'vd')}${mrowClose('bd', 'Everyone', 6)}` : ''}</tbody></table>${(() => { if (bdWho !== 'Team') return ''; const scN = (D.stories || []).filter(x => x.sprint === selOne).reduce((a, x) => a + (x.tasks.length || 1), 0), bdN = sel.reduce((a, r) => a + (r.openN || 0) + (r.doneN || 0), 0); return scN > bdN ? `<p class="empty" style="padding:8px 0 0">Everyone counts ${bdN} tasks here. Scrum lists ${scN}. The other ${scN - bdN} belong to a person with no row in this table (no estimate and no time logged) or to someone outside the team table.</p>` : ''; })()}</div>
     <div class="panel" style="margin-top:16px"><div class="cardhead"><h3>Logging pace</h3></div><table class="fit" id="tlog"><thead><tr><th>Name</th><th>${lab('Logged (h)', 'logcol')}</th><th>${lab('Over estimate (h)', 'over')}</th><th>${lab('Pace target by now (h)', 'expected')}</th><th>${lab('Pace gap (h)', 'missing')}</th><th>${lab('Leave (h)', 'leave')}</th><th>${lab('Flag', 'flag')}</th></tr></thead><tbody>
     ${sel.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cl('Logged (h)', '', f1(r.logged) + (r.moved > .05 ? `<small class="vsm">incl. ${f1(r.moved)} h on tickets that moved on</small>` : ''))}${cl('Over estimate (h)', 'over', r.over > .05 ? f1(r.over) : '0')}${cl('Pace target by now (h)', 'expected', f1(r.exp))}${cl('Pace gap (h)', 'missing', r.miss > .05 ? f1(r.miss) : '0', r.cl)}${cl('Leave (h)', 'leave', r.leaveH > .05 ? f1(r.leaveH) : '0')}${cl('Flag', 'flag', `<span class="tag ${r.cl === 'ok' && r.st === 'Not started' ? 'nil' : r.cl}">${esc(r.st)}</span>`, 'fg')}</tr>`).join('')}
     ${tot_ ? `<tr class="tot"><td>Everyone</td>${cl('Logged (h)', '', f1(sum('logged')))}${cl('Over estimate (h)', 'over', f1(sum('over')))}${cl('Pace target by now (h)', 'expected', f1(sum('exp')))}${cl('Pace gap (h)', 'missing', f1(sum('miss')))}${cl('Leave (h)', 'leave', f1(sum('leaveH')))}<td></td></tr>` : ''}</tbody></table></div>`;
@@ -3652,6 +3603,7 @@ function pplModel(sp, who) {
   return Object.keys(groups).sort((a, b) => (!a) - (!b) || ((E[a] || {}).title || '').localeCompare((E[b] || {}).title || '')).map(k => ({ key: k, epic: E[k], stories: groups[k] }));
 }
 const tk = s => s.tasks,      /* the team filter at load already decided which sub-tasks count */ whoP = who;      /* names outside the India team were already replaced at load by teamOnly() */
+const hasH = h => h > .05 ? f1(h) + ' h' : 'No estimate';      /* 28 Dec 2026 (QA9 P3-F): no hours is "No estimate", as on Backlog, Capacity and Time logging, never "0 h" */
 const sumH = rs => rs.reduce((a, r) => a + r.items.reduce((b, i) => b + i.h, 0), 0);
 // Closed and open counts for the Scrum page: one tile per level, named for what the page lists (Epics closed, User stories closed, Tasks closed, All levels closed)
 let scLastKey = '', SCR = null, scOpenK = null, SCLG = null, scF = { q: '', scty: 'All', scow: 'All', scst: 'All' };
@@ -3728,7 +3680,7 @@ function renderPeople() { requestAnimationFrame(pehSet);
   const sel = `<label class="field"><span class="fl">Person</span><select id="pplwho" class="ctl" aria-label="Person"><option value="Everyone">Everyone</option>${names.map(n => `<option value="${esc(n)}" ${n === pplWho ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
   const seg = `<div class="seg" role="tablist" aria-label="What to list">${[['epic', 'Epics'], ['story', 'User stories'], ['task', 'Tasks'], ['tree', 'All levels']].map(([k, l]) => `<button type="button" role="tab" data-pv="${k}" aria-selected="${pplView === k}" aria-controls="pplpanel" tabindex="${pplView === k ? 0 : -1}">${l}</button>`).join('')}</div>`;      // one tab stop, the arrow keys move between the four views
   const hdr = (cols, showO = many) => `<div class="ptr ${showO ? '' : 'noa'} hd" aria-hidden="true">${cols.map(c => `<span>${c}</span>`).join('')}</div>`;
-  const row = (kind, key, title, sub, owner, st, h, tone, showO = many) => `<div class="ptr ${showO ? '' : 'noa'} c${key ? (tone || kind) : 'n'}" data-pk="${kind}" ${key ? `data-pkey="${esc(key)}" role="button" tabindex="0"` : ''}><span class="k">${key ? esc(key) : '–'}</span><span class="t" title="${esc(title)}">${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>${showO ? `<span class="who">${key ? whoP(owner) : ''}</span>` : ''}${key ? stChip(st, kind) : '<span></span>'}<span class="h">${f1(h)} h</span></div>`;      // a group with no ticket (stories without an epic) has no owner, no status and no click
+  const row = (kind, key, title, sub, owner, st, h, tone, showO = many) => `<div class="ptr ${showO ? '' : 'noa'} c${key ? (tone || kind) : 'n'}" data-pk="${kind}" ${key ? `data-pkey="${esc(key)}" role="button" tabindex="0"` : ''}><span class="k">${key ? esc(key) : '–'}</span><span class="t" title="${esc(title)}">${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>${showO ? `<span class="who">${key ? whoP(owner) : ''}</span>` : ''}${key ? stChip(st, kind) : '<span></span>'}<span class="h">${hasH(h)}</span></div>`;      // a group with no ticket (stories without an epic) has no owner, no status and no click
   let body = '';
   const G = many ? g : pplModel(sp, 'Everyone'), mineIn = key => { const x = g.find(y => y.key === key); return x ? x.stories.reduce((a, r) => a + r.items.length, 0) : 0; };
   const ownE = many ? g : G.filter(x => x.epic && x.epic.a === pplWho).concat(g.filter(x => !x.key)), otherE = many ? [] : g.filter(x => x.key && !(x.epic && x.epic.a === pplWho));      // with Everyone, stories with no epic stay in the main list
@@ -3748,17 +3700,16 @@ function renderPeople() { requestAnimationFrame(pehSet);
   else if (pplView === 'story') body = `<div class="plist">${hdr(['User story', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${ownBlock('user stories', ownS, r => sRow(r, many))}</div>${otherS.length ? `${others('User stories', otherS.length)}<div class="plist">${hdr(['User story', 'Title', 'Owner', 'Status', 'Hours'], true)}${otherS.map(r => sRow(Object.assign({}, r, { items: (allS.find(y => y.s.key === r.s.key) || r).items }), true)).join('')}</div>` : ''}`;
   else if (pplView === 'task') body = `<div class="plist">${hdr(['Task', 'Title', 'Owner', 'Status', 'Hours'].filter(c => many || c !== 'Owner'))}${g.flatMap(x => x.stories.flatMap(r => r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') + ' · ' + r.s.title : 'User story with no sub-tasks' + (x.epic ? ' · ' + x.epic.title : ''), i.a, i.s, i.h, 't')))).join('')}</div>`;
   else body = tree.map(x => { const it = x.stories.reduce((a, r) => a + r.items.length, 0);
-    return `<details class="pe${x.key ? '' : ' nk'}" ${pplAll ? 'open' : ''}><summary><span class="kb ${x.key ? 'e' : 'n'}">${x.key ? 'Epic' : 'No epic'}</span><span class="tt">${x.key ? `<span class="kk">${esc(x.key)}</span>` : ''}${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span>${x.epic ? stChip(x.epic.s, 'e') : '<span class="pst pst0" aria-hidden="true"></span>'}<span class="pm">${!many && x.epic && x.epic.a !== pplWho ? `<span class="pown">Owner ${esc(x.epic.a || 'Unassigned')}</span>` : ''}${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${f1(sumH(x.stories))} h</span>${x.key ? `<button type="button" class="pdet" data-pk="e" data-pkey="${esc(x.key)}" aria-label="Details of epic ${esc(x.key)}">Details</button>` : ``}</summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
+    return `<details class="pe${x.key ? '' : ' nk'}" ${pplAll ? 'open' : ''}><summary><span class="kb ${x.key ? 'e' : 'n'}">${x.key ? 'Epic' : 'No epic'}</span><span class="tt">${x.key ? `<span class="kk">${esc(x.key)}</span>` : ''}${esc(x.epic ? x.epic.title : 'Stories without an epic')}</span>${x.epic ? stChip(x.epic.s, 'e') : '<span class="pst pst0" aria-hidden="true"></span>'}<span class="pm">${!many && x.epic && x.epic.a !== pplWho ? `<span class="pown">Owner ${esc(x.epic.a || 'Unassigned')}</span>` : ''}${x.stories.length} user ${x.stories.length === 1 ? 'story' : 'stories'} · ${it} ${it === 1 ? 'task' : 'tasks'} · ${hasH(sumH(x.stories))}</span>${x.key ? `<button type="button" class="pdet" data-pk="e" data-pkey="${esc(x.key)}" aria-label="Details of epic ${esc(x.key)}">Details</button>` : ``}</summary><div class="pbody">${x.stories.map(r => { const st = r.s, of = st.tasks.length ? ` of ${tk(st).length}` : '';
       const solo = r.items.length === 1 && r.items[0].self;      /* D19 (25 Dec 2026): a user story with no sub-tasks is one row; a small "No sub-tasks" tag says it counts as one task, and no extra row repeats it */
-      return `<details class="ps${solo ? ' solo' : ''}" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span>${stChip(st.s, 's')}<span class="pm">${!many && st.a !== pplWho ? `<span class="pown">Owner ${esc(st.a || 'Unassigned')}</span>` : ''}${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${(of ? tk(st).length : r.items.length) === 1 ? 'task' : 'tasks'} · ${f1(sumH([r]))} h</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary>${solo ? '' : `<div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div>`}</details>`; }).join('')}</div></details>`; }).join('');
+      return `<details class="ps${solo ? ' solo' : ''}" ${pplAll ? 'open' : ''}><summary><span class="kb s">User story</span><span class="tt"><span class="kk">${esc(st.key)}</span>${esc(st.title)}</span>${stChip(st.s, 's')}<span class="pm">${!many && st.a !== pplWho ? `<span class="pown">Owner ${esc(st.a || 'Unassigned')}</span>` : ''}${pts(st) ? esc(pts(st)) + ' · ' : ''}${r.items.length}${of} ${(of ? tk(st).length : r.items.length) === 1 ? 'task' : 'tasks'} · ${hasH(sumH([r]))}</span>${st.key ? `<button type="button" class="pdet" data-pk="s" data-pkey="${esc(st.key)}" aria-label="Details of user story ${esc(st.key)}">Details</button>` : ``}</summary>${solo ? '' : `<div class="ptasks">${r.items.map(i => row(i.task ? 't' : 's', i.key, i.t, i.task ? (typeOf(i.key) || 'Sub-task') : 'User story', i.a, i.s, i.h, 't')).join('')}</div>`}</details>`; }).join('')}</div></details>`; }).join('');
   box.innerHTML = `<h2 class="pgtitle">Scrum</h2><div class="pplbar2">${sel}${seg}${pplView === 'tree' ? `<div class="pfold" role="group" aria-label="Open or close every dropdown"><button type="button" data-fold="open">Expand all</button><button type="button" data-fold="close">Collapse all</button></div>` : ''}</div>
-    ${gone}<div id="pplpanel" role="tabpanel" aria-label="${esc({ epic: 'Epics', story: 'User stories', task: 'Tasks', tree: 'All levels' }[pplView] || '')}">${scTiles(ownE.filter(x => x.key && x.epic), ownS.map(r => r.s), flat, hours, capH, lvH, pc, { inCap, hoursIn, outside: many ? hours - hoursIn : 0, n: capNames.length })}
+    ${gone}<div id="pplpanel" role="tabpanel" aria-label="${esc({ epic: 'Epics', story: 'User stories', task: 'Tasks', tree: 'All levels' }[pplView] || '')}">${scTiles(ownE.filter(x => x.key && x.epic && isMember(x.epic.a)), ownS.map(r => r.s), flat, hours, capH, lvH, pc, { inCap, hoursIn, outside: many ? hours - hoursIn : 0, n: capNames.length })}
     ${body || '<div class="empty">No work is assigned to ' + esc(pplWho) + ' in ' + esc(spName(sp)) + '.</div>'}</div>`;
 }
 
 
 let BMEM = null;
-const BM_KIND = { silent_move: 'Silent move', reparented: 'Re-parented', missing_in_memory: 'New on the board, not remembered yet', deleted_in_jira: 'Deleted in Jira', count_mismatch: 'Count mismatch' };
 function boardCheck() {      /* 27 Dec 2026 (Chetan): the statement strip is gone; the same facts head the Filter popover as a quiet note (no comparison with an earlier pull: the list is read from Jira's change log at each pull) */
   if (!BK || !Array.isArray(BK.items)) return '';
   const moved = BK.items.reduce((a, i) => a + (i.tasks || []).filter(t => t && t.mv).length, 0), ms = Date.parse(BK.asOf);
@@ -3832,7 +3783,7 @@ function renderBacklog(onlyResults) {
   const bar = `<div class="bkbar">${filt}<label class="field bksearch"><span class="fl">Search</span><span class="bkq"><svg class="bkqi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="bkq" class="ctl" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isNarrow() ? 'Search the backlog' : 'Ticket, title, epic, person or task'}" aria-label="Search the backlog" value="${esc(bkQ)}">${bkQ ? BKX : ''}</span></label></div>`;
   const sumLine = terms.length ? `<div class="bksum" role="status" aria-live="polite">${list.length} of ${list0.length} user ${list0.length === 1 ? 'story' : 'stories'} match “${esc(bkQ.trim())}” · <button type="button" class="bkclr" data-bkclear>Clear search</button></div>` : '';
   const srch = terms.length > 0 && isNarrow();      /* PH-07 (25 Dec 2026): while a search runs on a phone, the tiles and the group headers step aside, so the first match sits right under the search box (above the keyboard) */
-  const stats = srch ? '' : `<div class="pplstats"><div class="stat"><span class="fl">User stories</span><b>${list.length}</b></div><div class="stat"><span class="fl">Open tasks${one ? ' · ' + esc(bkWho) : ''}</span><b>${nt}</b></div><div class="stat"><span class="fl">${lab('Remaining hours' + (one ? ' · ' + esc(bkWho) : ''), 'bkrem')}</span><b>${f1(hrs)} h</b>${ne ? `<span class="vsm">${ne} open ${ne === 1 ? 'task has' : 'tasks have'} no estimate</span>` : ''}</div><div class="stat"><span class="fl">${lab('Already in a sprint', 'bkin')}</span><b>${planned || '<span class="bkdash" aria-label="none">–</span>'}</b></div></div>`;
+  const stats = srch ? '' : `<div class="pplstats${planned ? '' : ' c3'}"><div class="stat"><span class="fl">User stories</span><b>${list.length}</b></div><div class="stat"><span class="fl">Open tasks${one ? ' · ' + esc(bkWho) : ''}</span><b>${nt}</b></div><div class="stat"><span class="fl">${lab('Remaining hours' + (one ? ' · ' + esc(bkWho) : ''), 'bkrem')}</span><b>${f1(hrs)} h</b>${ne ? `<span class="vsm">${ne} open ${ne === 1 ? 'task has' : 'tasks have'} no estimate</span>` : ''}</div>${planned ? `<div class="stat"><span class="fl">${lab('Already in a sprint', 'bkin')}</span><b>${planned}</b></div>` : ''}</div>`;      /* QA9: a tile that would only show a dash is not drawn */
   const bkDash = '<span class="bkdash" aria-label="none">–</span>';
   const row = i => {
     const why = bkWhy(i), mm = mt.get(i.k), open = bkOpen.has(i.k) || (!!mm && mm.auto && !bkShut.has(i.k)), cols = 9;
@@ -3846,7 +3797,7 @@ function renderBacklog(onlyResults) {
   };
   const groups = lefts.filter(n => list.some(i => i.left === n)).map(n => { const g = list.filter(i => i.left === n).sort((x, y) => (one ? ((x.a || 'Unassigned') !== bkWho) - ((y.a || 'Unassigned') !== bkWho) : 0) || bkIdea(x) - bkIdea(y) || x.k.localeCompare(y.k)), h = g.reduce((a, i) => a + (one ? (bkPeople(i)[bkWho] || 0) : i.rem), 0), t = g.reduce((a, i) => a + (one ? myT(i) : allT(i)), 0), gne = g.reduce((a, i) => a + noEst(i), 0);
     return `${srch ? '' : `<h3 class="bkh">Moved out of ${n != null && n !== '' ? 'Sprint ' + n : 'a sprint'}<small>${g.length} user ${g.length === 1 ? 'story' : 'stories'} · ${t} open ${t === 1 ? 'task' : 'tasks'}${neNote(gne)} · ${f1(h)} h remaining</small></h3>`}
-    <table class="fit bkt2${srch ? ' bksrch' : ''}"><colgroup><col style="width:98px"><col><col style="width:116px"><col style="width:88px"><col style="width:80px"><col style="width:88px"><col style="width:68px"><col style="width:130px"><col style="width:92px"></colgroup><thead><tr><th>Ticket</th><th>User story</th><th>Epic</th><th>Moved out</th><th>Owner</th><th>Reported</th><th class="n">Tasks</th><th class="n">${lab('Remaining (h)', 'bkrem')}</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
+    <table class="fit bkt2${srch ? ' bksrch' : ''}"><colgroup><col style="width:96px"><col><col style="width:150px"><col style="width:92px"><col style="width:84px"><col style="width:92px"><col style="width:56px"><col style="width:100px"><col style="width:92px"></colgroup><thead><tr><th>Ticket</th><th>User story</th><th>Epic</th><th>Moved out</th><th>Owner</th><th>Reported</th><th class="n">Tasks</th><th class="n">${lab('Remaining (h)', 'bkrem')}</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
   /* 27 Dec 2026: open sub-tasks whose own sprint was cleared while their user story stayed in a sprint: not backlog stories, so a quiet list of its own (search and person filters apply) */
   const outT = (BK && Array.isArray(BK.outTasks) ? BK.outTasks : []).filter(t => (bkSprint === 'All' || t.left === +bkSprint) && (bkWho === 'Everyone' || (t.a || 'Unassigned') === bkWho) && bkWhere !== 'backlog' && bkWhat === 'All' && (!terms.length || terms.every(w => at([t.k, t.t, t.a, t.s, t.parent, t.parentT, 'Sprint ' + t.left].join('  ').toLowerCase(), w).length)));
   const outSec = srch || !outT.length ? '' : `<h3 class="bkh bkoh">Tasks moved out of a sprint while their user story stayed<small>${outT.length} open ${outT.length === 1 ? 'task' : 'tasks'} · ${f1(outT.reduce((a, t) => a + t.r, 0))} h remaining</small></h3>
@@ -3898,7 +3849,7 @@ $('#v-backlog').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.ke
 $('#v-backlog').addEventListener('click', e => {
   if (e.target.closest('[data-bkclear]')) { bkQ = ''; bkShut.clear(); clearTimeout(bkTm); renderBacklog(); const q = $('#bkq'); if (q) q.focus(); return; }
   const ed = e.target.closest('[data-bkedit]'); if (ed) { bkEdit = ed.dataset.bkedit; bkNoteMsg = ''; bkDraft = null; bkOpen.add(bkEdit); renderBacklog(true); const t = $('#bkedt'); if (t) t.focus(); return; }
-  if (e.target.closest('[data-bkedcancel]')) { bkEdit = ''; bkNoteMsg = ''; bkDraft = null; renderBacklog(true); return; }
+  if (e.target.closest('[data-bkedcancel]')) { const was = bkEdit; bkEdit = ''; bkNoteMsg = ''; bkDraft = null; renderBacklog(true); const back = was && [...document.querySelectorAll('[data-bkedit]')].find(x => x.dataset.bkedit === was); if (back) back.focus({ preventScroll: true }); return; }      /* QA9 P3-C: focus goes back to Add reason / Edit reason */
   const sv = e.target.closest('[data-bkedsave], [data-bkedremove]'); if (sv) { const it = (BK ? BK.items : []).find(x => x.k === bkEdit); if (it && !bkNoteBusy) bkSaveNote(it, sv.hasAttribute('data-bkedremove')); return; }
   const bt = e.target.closest('tr[data-bkt]'); if (bt && !e.target.closest('a, button, input, select, textarea, .ibtn') && !(window.getSelection && String(window.getSelection()))) { bkOpenTask(bt); return; }      // F2: a task row opens its own ticket panel
   const bi = e.target.closest('[data-bki]'); if (bi) { const k = bi.dataset.bki; stack = []; if (S[k]) openItem('s', k); else if (T[k]) openItem('t', k); else openBk(k); return; }
@@ -3923,7 +3874,8 @@ async function loadRetroBlobs() {
     if (r.status === 404 || r.status === 405) { RT.err = 'off'; RT.loaded = true; return; }
     if (!r.ok) throw new Error('status ' + r.status);
     const j = await r.json(); RT.files = Array.isArray(j.files) ? j.files.filter(f => f && /^S\d+$/.test(String(f.sprint))) : []; RT.max = j.maxBytes || RT.max; RT.err = ''; RT.loaded = true;
-  } catch (e) { if (!RT.loaded) RT.err = 'error'; }
+    RT.toasted = false;
+  } catch (e) { if (!RT.loaded) RT.err = 'error'; if (!RT.toasted) { RT.toasted = true; fault('The retrospectives list could not be loaded', 'Try again in a minute.'); } }      /* QA9 P3-J: a failed load is a toast; the quiet inline empty state stays */
 }
 // ---------- Generated retrospectives: the page asks the relay (api/retro-generate.js), a GitHub job builds the PDF from the dashboard's own data and saves it in data/retrospectives/ (index.json lists them)
 const RTG_URL = /github\.io$/.test(location.hostname) ? 'https://sprint-dashboard-umber.vercel.app/api/retro-generate' : '/api/retro-generate';
@@ -4038,7 +3990,7 @@ function renderRetro() {
     const shown = rtAll().filter(f => rtFilter === 'All' || f.sprint === rtFilter);
     const group = id => { const g = shown.filter(f => f.sprint === id); if (!g.length) return '';
       return `<h3 class="bkh">${esc(spName(id))}<small>${g.length} ${g.length === 1 ? 'file' : 'files'}</small></h3><table class="fit rtt" id="rtt-${esc(id)}"><thead><tr><th>File</th><th>Added by</th><th>Added</th><th>Size</th><th></th></tr></thead><tbody>${g.map(f => `<tr${RT.deleting === f.id ? ' class="rtbusy"' : ''}>
-        <td data-l="File" class="rtn"><div class="rtf"><button type="button" class="bkopen" data-rtv="${esc(f.id)}" title="${esc(f.name)}.pdf" aria-label="View ${esc(f.name)}.pdf">${esc(f.name)}.pdf</button>${f.src === 'gen' ? '<span class="rttag">Generated</span>' : '<span class="rttag up">Added</span>'}</div></td>${cl('Added by', '', esc(f.by))}${cl('Added', '', esc(rtWhen(f.at)))}${cl('Size', '', rtSize(f.size))}
+        <td data-l="File" class="rtn"><div class="rtf"><button type="button" class="bkopen" data-rtv="${esc(f.id)}" title="${esc(f.name)}.pdf" aria-label="View ${esc(f.name)}.pdf">${esc(f.name).replace(/_/g, '_<wbr>')}.pdf</button>${f.src === 'gen' ? '<span class="rttag">Generated</span>' : '<span class="rttag up">Added</span>'}</div></td>${cl('Added by', '', esc(f.by))}${cl('Added', '', esc(rtWhen(f.at)))}${cl('Size', '', rtSize(f.size))}
         <td data-l="" class="rtact"><div class="rtbtns">${rtConfirm === f.id ? (RT.deleting === f.id ? `<span class="rtmsg" role="status">Deleting this file</span><button type="button" class="rtdel yes busy" disabled aria-busy="true"><span class="rtspin" aria-hidden="true"></span>Deleting</button><button type="button" class="rtdel" disabled>Keep</button>` : `<span class="rtmsg">Delete this file?</span><button type="button" class="rtdel yes" data-rtyes="${esc(f.id)}">Yes, delete</button><button type="button" class="rtdel" data-rtno="1">Keep</button>`) : `<button type="button" class="rtdel plain" data-rtv="${esc(f.id)}" aria-label="View ${esc(f.name)}.pdf">View</button><a class="rtdel plain" href="${esc(rtLink(f.id, true))}" download="${esc(f.name)}.pdf" aria-label="Download ${esc(f.name)}.pdf">Download</a><button type="button" class="rtdel" data-rtd="${esc(f.id)}" aria-label="Delete ${esc(f.name)}.pdf">Delete</button>`}</div></td></tr>`).join('')}</tbody></table>`; };
     list = pick + (shown.length ? ids.map(group).join('') : '<div class="empty">No retrospectives yet.</div>');
   }
@@ -4231,7 +4183,6 @@ const LV_NOSAVED = 'No saved leave on these days';      /* Remove leave is off, 
 const lvHasSaved = () => lvDerive().some(d => lvSaved(lvMe, d) > 0);
 const lvH = () => lvMode === 'full' ? 8 : lvMode === 'half' ? 4 : +lvHours;
 const lvValid = () => { const h = lvH(); return isFinite(h) && h >= 0.5 && h <= 8 && (h * 2) % 1 === 0; };
-const lvHrs = h => (h >= DH ? 'On leave' : f1(h) + ' h');
 const lvOkD = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(dUTC(d));
 const LV_MAXD = 62;      // the relay and scripts/apply_leave.py refuse more than 62 days in one update
 function lvDerive() { lvSel = []; if (!lvOkD(lvFrom)) return lvSel; const to = lvOkD(lvTo) && lvTo >= lvFrom ? lvTo : lvFrom; lvSel = lvRange(lvFrom, to); return lvSel; }
@@ -4678,6 +4629,8 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   cvdnr: { h: 'Not required', p: 'The description says no technical document is needed. Press the card to list them.', rows: [['nil', 'Counts', 'Nothing was added later']] },
   cvdmiss: { h: 'No document', p: 'Nothing is attached or linked yet. Press the card to list them.', rows: [['bad', 'Counts', 'No file and no link on the ticket or its sub-tasks']] },
   cvtest: { h: 'Original estimate', p: 'The original estimate of the user stories listed below, in hours.', rows: [['blue', 'Formula', 'Sum of the original estimates of the sub-tasks of each user story']] },
+  cvtestp: { h: 'Original estimate', p: 'The person\'s own sub-tasks, as on Capacity and Burndown. A story with no sub-tasks counts as one task of its owner. The list below holds whole stories with every colleague\'s hours, so it can add up to more.', rows: [['blue', 'Formula', '(task A) + (task B) = (12 h) + (20 h) = 32 h']] },
+  cvtlogp: { h: 'Logged', p: 'The time the person logged in this sprint, as in the grid above and on Burndown. The list below holds whole stories with every colleague\'s hours, so it can add up to more.', rows: [['blue', 'Formula', '(Monday) + (Tuesday) = (6 h) + (5 h) = 11 h']] },
   cvtlog: { h: 'Logged', p: 'This page counts the hours logged on the tickets that are in this sprint now, and their share of the original estimate. Burndown also counts hours logged while a ticket was in this sprint on tickets that have since moved to a later sprint, so its Logged total can be higher.', rows: [['blue', 'Formula', '(logged) / (original estimate) × 100']], math: [{ h: 'Example', rows: [['Logged', '12 h'], ['Original estimate', '40 h'], ['Share', '(12) / (40) × 100 = 30%']] }] },
   cvtnone: { h: 'Stories with no time logged', p: 'User stories that have an estimate but no hours logged. Press the card to list them.', rows: [['nil', 'Counts', 'Original estimate above 0 h and logged 0 h']] },
   cvtenone: { h: 'Epics with no time logged', p: 'Epics that have an estimate but no hours logged. Press the card to list them.', rows: [['nil', 'Counts', 'Original estimate above 0 h and logged 0 h']] },
@@ -4741,7 +4694,7 @@ function jiraPop() {
 }
 // Colour appears in a legend only as the same tag or chip the page draws (Flag, Verdict, Pull status) or the same dot beside the time; every other row is a plain grey bullet. A marker appears only when the page really shows it: a coloured tag (Flag, Verdict), a chip with a dot (Pull status), or nothing.
 const mark = (mk, c, t) => mk === 'tag' && ['na', 'now'].includes(c) ? `<span class="swc dgc ${c}"></span><span class="swl">${esc(t)}</span>` : mk === 'tag' && ['ok', 'bad', 'warn', 'nil'].includes(c) ? `<span class="tag ${c}">${esc(t)}</span>` : mk === 'chip' ? `<span class="chip ${c === 'nil' ? 'na' : c}"><i></i>${esc(t)}</span>` : `<i class="bl"></i>${esc(t)}`;      // a plain grey bullet where colour would mean nothing
-TT.scEpic = { h: 'Epics closed', p: 'Epics that reached their closing status. With a person chosen, only epics assigned to that person count. Every other status counts as open.', groups: [['Closed in', EPIC_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog or In Progress'], ['blue', 'Formula', '(epics) − (closed) = open']], note: 'An epic can include deployments. They sit in its user stories. Only epics owned by the India team are counted here, and on Story points, Time logging and Technical documents. The Map shows every epic, so its count can be higher.' };
+TT.scEpic = { h: 'Epics closed', p: 'Epics owned by the India team that reached their closing status. An epic owned by someone else heads its stories here but is not counted, as on the other pages. With a person chosen, only epics assigned to that person count. Every other status counts as open.', groups: [['Closed in', EPIC_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog or In Progress'], ['blue', 'Formula', '(epics) − (closed) = open']], note: 'An epic can include deployments. They sit in its user stories. Only epics owned by the India team are counted here, and on Story points, Time logging and Technical documents. The Map shows every epic, so its count can be higher.' };
 TT.scStory = { h: 'User stories closed', p: 'User stories that reached a closing status. With a person chosen, only user stories assigned to that person count. Every other status counts as open.', groups: [['Closed in', STORY_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog, In Progress, Technical Review or In Documentation'], ['blue', 'Formula', '(user stories) − (closed) = open']] };
 TT.scTask = { h: 'Tasks closed', p: 'Sub-tasks, plus user stories that have no sub-tasks (each counts as one task). Every other status counts as open. This is the tasks now in the sprint. Burndown Sprint success counts the tasks committed at the sprint end, also tasks that later moved out, so its total can differ.', groups: [['Sub-tasks closed in', TASK_CLOSED], ['A user story with no sub-tasks closed in', STORY_CLOSED]], rows: [['nil', 'Open', 'Any other status, such as Backlog, In Progress, Technical Review or In Documentation'], ['blue', 'Formula', '(tasks) − (closed) = open']] };
 TT.scAll = { h: 'All levels closed', p: 'Epics, user stories and tasks added together. Each level uses its own closing statuses.', groups: [['Epics closed in', EPIC_CLOSED], ['User stories closed in', STORY_CLOSED], ['Tasks closed in', TASK_CLOSED]], rows: [['nil', 'Open', 'Any other status'], ['blue', 'Formula', '(epics closed) + (user stories closed) + (tasks closed)']] };
@@ -4799,7 +4752,6 @@ const tip = key => `<button type="button" class="ibtn" data-tip="@${key}" aria-l
 /* ---------- tooltips: hover or focus an (i) button; tap on touch screens ---------- */
 const gtip = document.createElement('div'); gtip.id = 'gtip'; gtip.className = 'gtip'; gtip.setAttribute('role', 'tooltip'); gtip.hidden = true; document.body.appendChild(gtip);
 /* The Backlog as a picture (Chetan, 26 Dec 2026): a short flow for a user story and one for a sub-task, instead of reading a list of rules. Same body in the (i) and on How it works. */
-const BKA = '<span class="bkar" aria-hidden="true"><svg viewBox="0 0 12 16"><path d="M6 1v11M2 9l4 5 4-5"/></svg></span>';
 function bkFlowBody() {
   const I = { a: '<path d="M10 4H5v16h5M14 8l5 4-5 4M19 12H9"/>', b: '<path d="M4 8h12M12 4l4 4-4 4M20 16H8M12 12l-4 4 4 4"/>', c: '<path d="m5 12 5 5 9-10"/>' };
   const row = (ic, txt) => `<li><span class="bki"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]}</svg></span><span>${txt}</span></li>`;
@@ -4921,7 +4873,7 @@ function notify({ kind = 'info', title, text = '', meta = '', ms }) {
   const toastLast = notify.tl || (notify.tl = new Map()), sig = kind + '|' + title + '|' + text + '|' + meta, prev = toastLast.get(sig), now = Date.now(); if (prev && now - prev.at < 2000 && prev.el && prev.el.isConnected) return prev.el;
   placeStack(); const box = $('#toasts'), el = document.createElement('div'), life = ms ? Math.min(ms, 15000) : kind === 'error' ? TOAST_ERR_MS : TOAST_MS; el.className = 'tst ' + kind; el.setAttribute('role', kind === 'error' ? 'alert' : 'status'); el.style.setProperty('--life', life + 'ms');
   const phone = isNarrow(), one = phone ? [text, meta].filter(Boolean).join(' · ') : text;      // on a phone the text and its detail share one paragraph that stops at two lines, so a message never covers Refresh or Guide
-  el.innerHTML = `<div class="ic">${ICONS[kind]}</div><div><b>${esc(title)}</b>${one ? `<p>${esc(one)}</p>` : ''}${meta && !phone ? `<small>${esc(meta)}</small>` : ''}</div><button class="cl2" type="button" aria-label="Dismiss">×</button><i class="tbar"></i>`;
+  el.innerHTML = `<div class="ic">${ICONS[kind]}</div><div><b>${esc(title)}</b>${one ? `<p>${esc(one).replace(/_/g, '_<wbr>')}</p>` : ''}${meta && !phone ? `<small>${esc(meta)}</small>` : ''}</div><button class="cl2" type="button" aria-label="Dismiss">×</button><i class="tbar"></i>`;
   let t = null; const kill = () => { clearTimeout(t); el.classList.remove('on'); setTimeout(() => el.remove(), 220); };
   el.querySelector('.cl2').onclick = kill; el.addEventListener('mouseenter', () => clearTimeout(t)); el.addEventListener('focusin', () => clearTimeout(t)); el.addEventListener('mouseleave', () => { el.querySelector('.tbar').style.animation = 'none'; t = setTimeout(kill, 1200); });
   el.querySelectorAll('.ic path, .ic polyline').forEach(p => p.setAttribute('pathLength', '1'));
@@ -4970,8 +4922,16 @@ function xlBuild(m) {
   m.rows.forEach((r, i) => { const rr = first + i, z = i % 2 ? 1 : 0, t = tr.has(i); rows.push(`<row r="${rr}">${m.heads.map((h, c) => cell(c, rr, t ? [10, 11, 12][kind[c] === 't' || kind[c] === 'D' ? 0 : kind[c] === 'i' ? 1 : 2] : ({ t: 4, i: 6, d: 8, D: 15 })[kind[c]] + z, r[c])).join('')}</row>`); });
   let last = first + m.rows.length - 1;
   if (sum) { const rr = last + 1; rows.push(`<row r="${rr}">${m.heads.map((h, c) => cell(c, rr, [10, 11, 12][kind[c] === 't' ? 0 : kind[c] === 'i' ? 1 : 2], c === 0 ? m.total.label : m.total.cols.includes(c) ? (kind[c] === 'd' ? Math.round(sum[m.total.cols.indexOf(c)] * 1e6) / 1e6 : sum[m.total.cols.indexOf(c)]) : null)).join('')}</row>`); last = rr; }
+  const B = m.block; let nc2 = nc;      /* 28 Dec 2026 (QA9 P3-A): a second table of the page (Burndown, Logging pace) goes below the first with its own title, header row and Everyone row */
+  if (B && B.rows.length) {
+    let r0 = last + 2; rows.push(`<row r="${r0}" ht="20" customHeight="1">${cell(0, r0, 1, B.title)}</row>`); r0++;
+    const bk = B.heads.map((h, c) => { const v = B.rows.map(r => r[c]).filter(x => x !== null && x !== '' && x !== undefined); return v.length && v.every(num) ? 'd' : 't'; }), bt = new Set(B.totRows || []);
+    rows.push(`<row r="${r0}" ht="28" customHeight="1">${B.heads.map((h, c) => cell(c, r0, bk[c] === 't' ? 3 : 14, h)).join('')}</row>`);
+    B.rows.forEach((r, i) => { const rr = r0 + 1 + i, t = bt.has(i); rows.push(`<row r="${rr}">${B.heads.map((h, c) => cell(c, rr, t ? [10, 12][bk[c] === 't' ? 0 : 1] : (bk[c] === 'd' ? 8 : 4) + (i % 2 ? 1 : 0), r[c])).join('')}</row>`); });
+    last = r0 + B.rows.length; nc2 = Math.max(nc, B.heads.length);
+  }
   const dataEnd = first + m.rows.length - 1, nm = String(m.page).replace(/[\[\]:*?\/\\']/g, ' ').slice(0, 31), q = "'" + nm + "'!";
-  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XH}schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${xlRef(nc - 1, last)}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="${H}" topLeftCell="A${first}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${first}" sqref="A${first}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${wid.map((w, c) => `<col min="${c + 1}" max="${c + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.join('')}</sheetData><autoFilter ref="A${H}:${xlRef(nc - 1, dataEnd)}"/><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;LCanary sprint dashboard&amp;RPage &amp;P of &amp;N</oddFooter></headerFooter></worksheet>`;
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XH}schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${xlRef(nc2 - 1, last)}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="${H}" topLeftCell="A${first}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${first}" sqref="A${first}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${wid.map((w, c) => `<col min="${c + 1}" max="${c + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.join('')}</sheetData><autoFilter ref="A${H}:${xlRef(nc - 1, dataEnd)}"/><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;LCanary sprint dashboard&amp;RPage &amp;P of &amp;N</oddFooter></headerFooter></worksheet>`;
   const grey = '<color rgb="FFBFC7D2"/>', side = t => `<${t} style="thin">${grey}</${t}>`, bd = (top) => `<border>${side('left')}${side('right')}${top ? '<top style="thin"><color rgb="FF1F4E78"/></top>' : side('top')}${side('bottom')}<diagonal/></border>`;
   const xf = (f, fl, b, n, al) => `<xf numFmtId="${n}" fontId="${f}" fillId="${fl}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment ${al}/></xf>`;
   const T = 'vertical="top" wrapText="1"', N = 'horizontal="right" vertical="top"', HD = 'vertical="center" wrapText="1"';
@@ -5028,7 +4988,7 @@ function xlCov(t, name) {
   const g = xlMerge(tabs, ['Level']); if (!g) return null; const hn = g.heads, ix = n => hn.indexOf(n), lbl = g.rows.some(r => r[0] === 'Task') ? 'Total, user stories and tasks' : 'Total, user stories';      /* QA7: the three pages total the same list, tasks outside a story included */
   const total = t === 'pts' ? { label: lbl, cols: [ix('Estimate (h)')], rows: r => r[0] !== 'Epic' } : t === 'tlog' ? { label: lbl, cols: [ix('Estimate (h)'), ix('Logged (h)')], rows: r => r[0] !== 'Epic' } : null;
   if (total) total.cols = total.cols.filter(c => c > 0);
-  return Object.assign(g, { page: name, filters: xlFilters(sec), total: total && total.cols.length ? total : null, note: total ? 'An epic adds up its user stories, so the total leaves epics out and counts user stories and tasks outside a story.' : '' });
+  return Object.assign(g, { page: name, filters: xlFilters(sec), total: total && total.cols.length ? total : null, note: total ? 'An epic adds up its user stories, so the total leaves epics out and counts user stories and tasks outside a story.' + (t === 'tlog' && covSt.who !== 'Everyone' ? (o => ' Rows are the whole user stories ' + covSt.who + ' owns, with every colleague\'s hours. ' + covSt.who + '\'s own share: original estimate ' + f1(o.h) + ' h, logged ' + f1(o.lg) + ' h, as on the page tiles, Capacity and Burndown.')(tlOwnShare(selOne, covSt.who)) : '') : '' });
 }
 const XL_PAGES = {
   docs: { name: 'Technical documents', get: () => xlCov('docs', 'Technical documents') },
@@ -5063,9 +5023,10 @@ const XL_PAGES = {
     const ix = n => g.heads.indexOf(n); const [ly, lmo] = /^\d{4}-\d{2}$/.test(lvMonth) ? lvMonth.split('-').map(Number) : [0, 0], lm = lmo ? MONTHS[lmo - 1] + ' ' + ly : '';
     return Object.assign(g, { page: 'Leave', scope: lm || 'One month', fname: 'Canary_Leave_' + (lm ? lm.slice(0, 3) + '_' + ly : 'month'), title: hd ? xlClean(hd.textContent) : null, filters: $('#lvwho') && $('#lvwho').selectedIndex > 0 ? 'Show: ' + $('#lvwho').selectedOptions[0].textContent : 'none, everyone is included', total: { label: 'Total', cols: [ix('Days'), ix('Hours')].filter(c => c > 0) } }); } },
   log: { name: 'Pull log', get: () => { const sec = $('#v-log'), tb = sec.querySelector('table.plt'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const s = $('#plsel'); return Object.assign(g, { page: 'Pull log', sprintId: s ? s.value : '', scope: xlSpr(s ? s.value : '') || 'One sprint', filters: 'none, every scheduled pull of the sprint is included' }); } },
-  bd: { name: 'Burndown', get: () => { const sec = $('#v-bd'), tb = sec && sec.querySelector('#tplan'); if (!tb) return { rows: [], reason: 'Choose Per person to download the table "Can the work be finished?".' }; const g = xlMerge([xlTable(tb)]); if (!g) return null;      /* QA7 (28 Dec 2026): the per-person table, one row per person plus Everyone, with the same exporter */
+  bd: { name: 'Burndown', get: () => { const sec = $('#v-bd'), tb = sec && sec.querySelector('#tplan'); if (!tb) return { rows: [], reason: bdView === 'person' ? 'No rows to download.' : 'Choose Per person to download the table "Can the work be finished?".' }; const g = xlMerge([xlTable(tb)]); if (!g) return null;      /* QA7 (28 Dec 2026): the per-person table, one row per person plus Everyone, with the same exporter */
     { const iv = g.heads.indexOf('Verdict'); if (iv >= 0) { g.heads.splice(iv + 1, 0, 'Open', 'Closed'); g.rows.forEach(r => { const m = /^(.*?)(?:\s*·\s*)?(\d+) open\s*·\s*(\d+) closed$/.exec(String(r[iv] == null ? '' : r[iv])); if (m) r.splice(iv, 1, m[1] || null, +m[2], +m[3]); else r.splice(iv + 1, 0, null, null); }); } }      /* QA8 P3-1: the verdict cell held three facts; Verdict, Open tasks and Closed tasks are three columns, the counts real numbers */
-    return Object.assign(g, { page: 'Burndown', sprintId: selOne, title: 'Can the work be finished?', filters: xlFilters(sec) }); } },
+    const lp = sec.querySelector('#tlog'), gp = lp ? xlMerge([xlTable(lp)]) : null;      /* QA9 P3-A: the Logging pace table goes into the same file as a second block */
+    return Object.assign(g, { page: 'Burndown', sprintId: selOne, title: 'Can the work be finished?', filters: xlFilters(sec), block: gp && gp.rows.length ? { title: 'Logging pace', heads: gp.heads, rows: gp.rows, totRows: gp.totRows } : null }); } },
   retro: { name: 'Retrospectives', get: () => { const sec = $('#v-retro'), rows = []; sec.querySelectorAll('#rtlist table.rtt').forEach(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3')) h = h.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small').forEach(e => e.remove()); const sp = c ? xlClean(c.textContent) : ''; [...tb.tBodies[0].rows].filter(r => !xlOff(r)).forEach(r => { const f = r.querySelector('.bkopen'), tg = r.querySelector('.rttag'); rows.push([sp, f ? xlClean(f.textContent) : '', tg ? xlClean(tg.textContent) : null, xlTxt(r.cells[1]) || null, xlTxt(r.cells[2]) || null, xlTxt(r.cells[3]) || null]); }); });
     return rows.length ? { page: 'Retrospectives', scope: 'All sprints', fname: 'Canary_Retrospectives_All', heads: ['Sprint', 'File', 'Source', 'Added by', 'Added', 'Size'], rows, filters: xlFilters(sec.querySelector('#rtlist') || sec) } : null; } },
   map: { name: 'Map', get: () => { let M; try { M = rowsModel(); } catch (e) { return null; } const rows = []; M.out.forEach(r => { if (r.e) rows.push(['Epic', r.e.key, r.e.title, null, r.e.a || null, null, r.st.reduce((a, s) => a + (+s.sp || 0), 0) || null]); r.st.forEach(s => rows.push(['User story', s.key, s.title, r.e ? r.e.key + ' ' + r.e.title : null, s.a || null, spName(s.sprint), s.sp != null ? +s.sp : null])); });
@@ -5092,7 +5053,7 @@ function xlGo(b) {
 const XL_AT = { docs: '.cvbar', pts: '.cvbar', tlog: '.cvbar', bd: '#v-bd .pick', backlog: '.bkbar', people: '.pplbar2', map: '#scopebar', retro: '.rtpick', leave: '#lvlist .cardhead' };
 function xlMount(quick) {
   const sec = $('#v-' + tab); if (!sec || sec.hidden || !XL_PAGES[tab]) return;
-  const atTitle = innerWidth >= 721 && tab !== 'leave' && tab !== 'map';      /* QA7 and QA8: on a tablet and a laptop window Download Excel sits in the title row on every page except Leave (its list) and Map */
+  const atTitle = true;      /* QA9 (28 Dec 2026): ONE rule on every page and every width, Download Excel sits at the right end of the title row; on a phone it is the same 44 px icon button everywhere */
   let host = !atTitle && XL_AT[tab] && sec.querySelector(XL_AT[tab]), bar = sec.querySelector(':scope > .xlbar');
   if (!host) { const h = sec.querySelector('h2.pgtitle'); if (!h) return; if (!bar) { bar = document.createElement('div'); bar.className = 'xlbar'; if (h.parentElement === sec) h.after(bar); else sec.prepend(bar); } host = bar; sec.classList.add('xlhead'); } else { if (bar) bar.remove(); sec.classList.remove('xlhead'); }
   let b = document.querySelector('.xlbtn'); if (b && (b.parentElement !== host || b.closest('section') !== sec)) { b.remove(); b = null; }
@@ -5102,6 +5063,7 @@ function xlMount(quick) {
   if (quick) { b.dataset.xl = tab; return; }      /* 28 Dec: the button is placed in the same frame as the page, so the toolbar never grows 21 px after the first paint; the row count and disabled state follow 90 ms later */
   const m = xlModel(tab), off = !m || m.empty; b.setAttribute('aria-disabled', off ? 'true' : 'false'); b.title = off ? (m ? m.reason : 'Nothing to download.') : 'Download these ' + m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' as an Excel file';
   b.dataset.xl = tab;
+  b.style.display = off && tab === 'retro' ? 'none' : '';      /* QA9: an empty Retrospectives list has nothing to download, so the button is not shown */
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.xlbtn'); if (b) { e.preventDefault(); xlGo(b); } });
 { let xlT = 0; const xlSoon = () => { clearTimeout(xlT); xlT = setTimeout(() => { try { xlMount(); } catch (e) {} }, 90); }; const mo = new MutationObserver(() => { try { xlMount(true); } catch (e) {} mo.takeRecords(); xlSoon(); });      /* takeRecords drops the changes xlMount itself made, so the observer can never feed itself */ document.querySelectorAll('section[id^="v-"]').forEach(s => mo.observe(s, { childList: true, subtree: true })); window.addEventListener('hashchange', xlSoon); window.addEventListener('resize', xlSoon); window.xlMount = xlMount; xlSoon(); }
@@ -5202,12 +5164,19 @@ function covBody(t) {
   const n = ef.length + sf.length, tot = R.all.stories.length + R.all.epics.length;
   return `<p class="cvcount" role="status" aria-live="polite">Showing ${n} of ${tot}</p>` + (n === 0 && tot > 0 ? '<p class="cvempty">No items match these filters. <button type="button" class="cvlink" data-cvclear>Clear all filters</button></p>' : '') + (L === 'All' || L === 'e' ? covTable(t, 'Epics', ef, R.all.stories, 'No epic matches these filters.') : '') + (L === 'All' || L === 's' ? covTable(t, 'User stories', us, R.all.stories, 'No user story matches these filters.') : '') + ((L === 'All' && tk2.length) || L === 't' ? covTable(t, 'Tasks', tk2, R.all.stories, 'No task outside a user story matches these filters.') : '');
 }
+/* a person's own share of the sprint: the original estimate of their own sub-tasks (a story with no sub-tasks is one task of its owner) and the time they logged, the two numbers Capacity and Burndown show */
+function tlOwnShare(sp, who) {
+  let h = 0; (D.stories || []).filter(s => s.sprint === sp).forEach(s => (s.tasks.length ? s.tasks : [{ a: s.a, h: s.own }]).forEach(t => { if (t.a === who) h += +t.h || 0; }));
+  const p = ((BD[sp] || {}).people || {})[who], lg = p && p.logs ? Object.values(p.logs).reduce((a, x) => a + (+x || 0), 0) : 0;
+  return { h, lg };
+}
 function covTiles(t) {
   const R = covRows(t), tile = (label, val, sub, fk) => { const inner = `<span class="fl">${label}${sub ? tip(sub) : ''}</span><b>${val}</b>`; return fk ? `<div role="button" tabindex="0" aria-pressed="${covSt.f[t] === fk}" class="stat cvtile${covSt.f[t] === fk ? ' on' : ''}" data-covf="${fk}">${inner}</div>` : `<div class="stat cvtile static">${inner}</div>`; }      /* 26 Dec 2026: only a tile that filters the list below is a button with a hover; a plain total is a quiet card */, P = R.pool, S2 = P.filter(r => r.ty !== 'Epic'), E2 = P.filter(r => r.ty === 'Epic');
   if (t === 'docs') { const n = k => P.filter(r => cvDk(r) === k).length; return `<div class="pplstats c4">${tile('Story has a document', n('exists'), 'cvdown', 'exists')}${tile('Epic has a document', n('via_epic'), 'cvdepic', 'via_epic')}${tile('Not required', n('not_required'), 'cvdnr', 'not_required')}${tile('No document', n('missing'), 'cvdmiss', 'missing')}</div>${(k => k ? `<p style="margin:8px 2px 0;font-size:12px;color:var(--muted)">${k} of ${P.length} rows are not checked: Jira data for documents is not kept for this sprint, so they are in none of the four counts.</p>` : '')(P.filter(r => !cvHas(CV_DOC, r.doc)).length)}`; }
   if (t === 'pts') { const sj = S2.reduce((a, r) => a + (+r.points || 0), 0), sh = S2.reduce((a, r) => a + (+r.points_from_hours || 0), 0), bad = S2.filter(r => r.gap !== 'none').length; return `<div class="pplstats c4">${tile('User stories', S2.length, 'cvtus')}${tile('Points in Jira', sj, 'cvtpj')}${tile('Points from hours', sh, 'cvtph')}${tile('Need attention', bad, 'cvtattn', 'attn')}</div>`; }
-  const est = S2.reduce((a, r) => a + (r.has_estimate ? cvN(r.est) : 0), 0), lg = S2.reduce((a, r) => a + cvN(r.logged), 0), sz = S2.filter(r => cvTl(r)[2] === 'none').length, ez = E2.filter(r => cvTl(r)[2] === 'none').length;
-  return `<div class="pplstats c4">${tile('Original estimate', f1(est) + ' h', 'cvtest')}${tile('Logged', f1(lg) + ' h', 'cvtlog')}${tile('Stories with no time logged', sz, 'cvtnone', 'none')}${tile('Epics with no time logged', ez, 'cvtenone', 'enone')}</div>`;
+  const own = covSt.who !== 'Everyone' ? tlOwnShare(selOne, covSt.who) : null;      /* 28 Dec 2026 (QA9 P2-B): with a person chosen the tiles are that person's own share, as on Capacity and Burndown */
+  const est = own ? own.h : S2.reduce((a, r) => a + (r.has_estimate ? cvN(r.est) : 0), 0), lg = own ? own.lg : S2.reduce((a, r) => a + cvN(r.logged), 0), sz =S2.filter(r => cvTl(r)[2] === 'none').length, ez = E2.filter(r => cvTl(r)[2] === 'none').length;
+  return `<div class="pplstats c4">${tile('Original estimate', f1(est) + ' h', own ? 'cvtestp' : 'cvtest')}${tile('Logged', f1(lg) + ' h', own ? 'cvtlogp' : 'cvtlog')}${tile('Stories with no time logged', sz, 'cvtnone', 'none')}${tile('Epics with no time logged', ez, 'cvtenone', 'enone')}</div>`;
 }
 /* ---------- one Filter button for Technical documents, Story points and Time logging (25 Dec 2026, Chetan; plan attacked by a review agent) ---------- */
 const covActive = t => [['who', 'Person', covSt.who !== 'Everyone' ? covSt.who : ''], ['lvl', 'Level', covSt.lvl !== 'All' ? ({ e: 'Epics', s: 'User stories', t: 'Tasks' }[covSt.lvl] || covSt.lvl) : ''], ['st', 'Status', covSt.st !== 'All' ? covSt.st : ''],

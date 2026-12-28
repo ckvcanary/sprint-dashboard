@@ -187,6 +187,7 @@ def test_burndown_downloads_the_per_person_table(ctx_factory, mock):
     assert pg.get_attribute(".xlbtn", "aria-disabled") == "false"
     name, data = download(pg); assert re.fullmatch(r"Canary_.+_Burndown_\d{4}-\d{2}-\d{2}\.xlsx", name), name
     rows, _, _ = read_xlsx(data); heads, rest = body(rows)
+    rest = rest[:next((i for i, r in enumerate(rest) if r and r[0] == "Logging pace"), len(rest))]      # 28 Dec (QA9 P3-A): the Logging pace table is a second block below this one
     assert heads[:6] == ["Name", "Capacity (h)", "Original estimate (h)", "Remaining estimate (h)", "Time left in the sprint (h)", "Verdict"], heads
     page = pg.evaluate("[...document.querySelectorAll('#tplan tbody tr.mrow')].map(r => r.cells[0].innerText.trim())")
     assert [r[0] for r in rest] == page and rest[-1][0] == "Everyone"
