@@ -1,1 +1,1 @@
-{"refreshedAt":"2026-12-26T14:35:16Z","trigger":"manual","issues":400,"sprint":"Sprint 26","sprintIssues":86,"by":"Refresh button","latestLogAt":null,"mode":"incremental"}
+{"refreshedAt": "2026-12-28T13:20:36Z", "trigger": "schedule", "issues": 402, "sprint": "Sprint 26", "sprintIssues": 86, "by": "Scheduler", "latestLogAt": "2026-12-28T08:13:27.755-0500", "mode": "incremental"}
