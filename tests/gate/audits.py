@@ -168,6 +168,27 @@ document.querySelectorAll('section[id^=v-]:not([hidden]) :is(.key, .keytop, .leg
   const t = txt(e).replace(/\\s*\\((h|%)\\)/g, ''); if (!t) return; n++; if (t.length > 28 || /[(;=]/.test(t)) bad.push(name(e) + ' :: "' + t.slice(0, 50) + '"'); });
 return { n, bad: bad.slice(0, 6) };"""
 
+
+# 28 Dec 2026 (Chetan): a word is never broken in the middle. A long token may wrap only after an underscore, dot, hyphen or slash; a text box is never narrower than three characters.
+JS["word_break"] = COMMON + """
+const bad = [], seenB = new Set(); let n = 0;
+const OKB = '-_./\\u2010\\u2013,:;)(|';
+const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: t => /\\S/.test(t.nodeValue) && !/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(t.parentElement.tagName) && !t.parentElement.closest('svg,[hidden],[inert],template') ? 1 : 3 });
+const rg = document.createRange(), key = t => (name(t.parentElement) + ' :: ' + t.nodeValue.replace(/\\s+/g, ' ').trim().slice(0, 28));
+while (w.nextNode()) { const t = w.currentNode, pe = t.parentElement, cs = getComputedStyle(pe);
+  if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.fontSize) < 1 || cs.textOverflow === 'ellipsis') continue;
+  const pr = pe.getBoundingClientRect(); if (pr.width === 0 || pr.height === 0) continue;
+  const s = t.nodeValue, re = /\\S+/g; let m, boxed = false;
+  while ((m = re.exec(s))) { const word = m[0], a = m.index; n++;
+    rg.setStart(t, a); rg.setEnd(t, a + word.length); const rs = [...rg.getClientRects()].filter(r => r.width > 0);
+    if (rs.length < 2 || Math.max(...rs.map(r => r.top)) - Math.min(...rs.map(r => r.top)) < 3) continue;
+    let tops = []; for (let i = 0; i < word.length; i++) { rg.setStart(t, a + i); rg.setEnd(t, a + i + 1); const r = rg.getClientRects()[0]; tops.push(r ? Math.round(r.top) : null); }
+    for (let i = 1; i < word.length; i++) if (tops[i] !== null && tops[i - 1] !== null && Math.abs(tops[i] - tops[i - 1]) > 2 && !OKB.includes(word[i - 1]) && !OKB.includes(word[i])) { const k = key(t); if (!seenB.has(k)) { seenB.add(k); bad.push(k + ' :: "' + word.slice(0, 30) + '" broken after "' + word.slice(0, i).slice(-8) + '"'); } break; } }
+  const txt = s.replace(/\\s+/g, ''); if (txt.length >= 4) { let bl = pe; while (bl && getComputedStyle(bl).display.startsWith('inline') && bl.parentElement) bl = bl.parentElement;
+    const br = bl.getBoundingClientRect(), pad = parseFloat(getComputedStyle(bl).paddingLeft) + parseFloat(getComputedStyle(bl).paddingRight), cw = br.width - pad, fs = parseFloat(cs.fontSize);
+    if (cw > 0 && cw < 3 * 0.5 * fs && cs.overflow !== 'hidden') { const k = 'narrow ' + key(t); if (!seenB.has(k)) { seenB.add(k); bad.push(k + ' :: box ' + Math.round(cw) + 'px wide'); } } } }
+return { n, bad: bad.slice(0, 30) };"""
+
 # (id, bug class from the owner's list, js key or python function name, minimum elements across a whole run, applies to widths)
 AUDITS = [
     dict(id="role_height", cls="role-size-mismatch", js="role_height", min_total=8),
@@ -198,6 +219,7 @@ AUDITS = [
     dict(id="copy_dangling_key", cls="copy-dangling-key", py="copy_dangling_key", min_total=3),
     dict(id="copy_empty_label", cls="copy-empty-label", py="copy_empty_label", min_total=50),
     dict(id="copy_stops", cls="copy-stops", py="copy_stops", min_total=5),
+    dict(id="word_break", cls="word-break", js="word_break", min_total=500),
     dict(id="overlay_buttons", cls="overlay-buttons", py="overlay_buttons", min_total=40),
 ]
 BY_ID = {a["id"]: a for a in AUDITS}
@@ -472,6 +494,8 @@ SYNTH = {   # audit id -> (good html, bad html, viewport width)
         _page("<button class=ibtn data-tip=1 style='margin-top:200px' onclick=\"var t=document.getElementById('gtip');t.style.display='block'\">i</button><div id=gtip style='display:none;position:fixed;left:10px;top:20px;width:150px;height:60px;background:#eee'>tip</div>"),
         _page("<button class=ibtn data-tip=1 style='margin-top:200px' onclick=\"var t=document.getElementById('gtip');t.style.display='block'\">i</button><div id=gtip style='display:none;position:fixed;left:0;top:150px;width:300px;height:500px;background:#eee'>tip</div>"), 390),
 }
+
+SYNTH["word_break"] = (_page("<div style='width:200px'>Plain words wrap at spaces only, BLOB_<wbr>READ_WRITE and cron-job.org</div>"), _page("<div style='width:40px;overflow-wrap:anywhere'>BLOB_READ_WRITE_TOKEN</div>"), 1280)
 
 _CP = lambda *t: _page("".join(t))
 SYNTH.update({

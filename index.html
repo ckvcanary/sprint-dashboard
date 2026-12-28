@@ -138,6 +138,7 @@ input.ctl{cursor:text;min-width:240px}
 .item.story{background:var(--story);border-color:var(--storyLine);color:var(--storyInk)}.item.task{background:var(--task);border-color:var(--taskLine);color:var(--taskInk)}
 .item .k{font-size:12px;font-weight:600}.item .t{font-weight:500;overflow-wrap:anywhere}.item .h{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .item .s{grid-column:2/4;font-size:12px;opacity:.8}
+@media (max-width:480px){.item{grid-template-columns:1fr auto}.item .h{grid-column:2;grid-row:1}.item .t,.item .s{grid-column:1/3}.item .t{grid-row:2}.item .s{grid-row:3}}      /* the title gets the whole row: never a word per line */
 a.item{text-decoration:none;color:inherit}.item.lkd{background:var(--soft);border-color:var(--lineStrong);color:var(--ink)}.item.lkd .h{font-weight:500;color:var(--muted)}
 .scopebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;color:var(--muted);font-size:12.5px}.scopebar b{font-weight:600;color:var(--ink)}.scopebar .sep{color:var(--faint)}
 .where{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.where span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11.5px;color:var(--muted)}.where b{color:var(--ink);font-weight:600}
@@ -663,7 +664,7 @@ html.locked #gate{min-height:0}
 @media (prefers-reduced-motion:reduce){.gprev .ga,.gprev .gd,.gprev .gi{animation:none}.gprev .ga{stroke-dashoffset:0;opacity:1}.gprev .gd{opacity:1;transform:none}}
 @media (max-width:900px){.gwrap{padding:32px 20px calc(48px + env(safe-area-inset-bottom,0px))}.ghero h2{margin-top:0}}
 html.locked #gate{padding-bottom:env(safe-area-inset-bottom,0px)}
-.lvg{table-layout:fixed;width:100%}.lvg th,.lvg td{white-space:normal;overflow-wrap:anywhere;padding-right:16px!important}.lvg th:first-child,.lvg td:first-child{width:20%!important}
+.lvg{table-layout:fixed;width:100%}.lvg th,.lvg td{white-space:normal;overflow-wrap:break-word;padding-right:16px!important}.lvg th:first-child,.lvg td:first-child{width:auto!important}
 .lvg th:nth-child(n+2),.lvg td:nth-child(n+2){text-align:right!important}
 .lvg tbody tr:last-child td{border-bottom:0}
 h4.sub{margin:22px 0 10px;font:600 12px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.cardhead+h4.sub{margin-top:6px}
@@ -763,7 +764,7 @@ h4.sub{margin:22px 0 10px;font:600 12px var(--sans);letter-spacing:.07em;text-tr
 .tnw{white-space:nowrap}
 .cst{color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap;margin-left:6px}.cst.ov{color:var(--amber);font-weight:600}
 
-/* ---------- 17 Nov: landing page in the style of a terminal expo poster, in our blue theme: dark grid, one accent band, big title, a 3D monitor showing the dashboard; Canary logo top left on the dashboard and here ---------- */
+/* ---------- 17 Nov: landing page ---------- */
 .clogo{display:block;height:30px;width:auto;color:var(--ink)}.brandbar{display:flex;align-items:center;margin:0 0 14px}
 @media (max-width:720px){.clogo{height:24px}.brandbar{margin-bottom:10px}}
 html.locked #gate{background:radial-gradient(900px 620px at 88% 100%,rgba(10,132,255,.5),transparent 62%),radial-gradient(700px 500px at 0% 0%,rgba(10,132,255,.14),transparent 60%),linear-gradient(160deg,#03060d,#08111f 55%,#0a1a38);color:#eaf1ff}
@@ -920,7 +921,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .pe{border:1px solid var(--epicLine);background:var(--epic);border-radius:14px;margin:0 0 12px;overflow:hidden}
 .pe>summary,.ps>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:14px 96px minmax(0,1fr) auto auto;gap:12px;align-items:center}
 .pe>summary::-webkit-details-marker,.ps>summary::-webkit-details-marker{display:none}
-@media (max-width:1100px){.pe>summary,.ps>summary{grid-template-columns:14px 1fr auto;grid-template-areas:"c b d" ". t t" ". m m";row-gap:6px}.pe>summary .pdet,.ps>summary .pdet{grid-area:d}.pe>summary::before,.ps>summary::before{grid-area:c}.pe>summary .kb,.ps>summary .kb{grid-area:b;justify-self:start}.pe>summary .tt,.ps>summary .tt{grid-area:t}.pe>summary .pm,.ps>summary .pm{grid-area:m;text-align:left;white-space:normal}}
+@media (max-width:1279px){.pe>summary,.ps>summary{grid-template-columns:14px 1fr auto;grid-template-areas:"c b d" ". t t" ". m m";row-gap:6px}.pe>summary .pdet,.ps>summary .pdet{grid-area:d}.pe>summary::before,.ps>summary::before{grid-area:c}.pe>summary .kb,.ps>summary .kb{grid-area:b;justify-self:start}.pe>summary .tt,.ps>summary .tt{grid-area:t}.pe>summary .pm,.ps>summary .pm{grid-area:m;text-align:left;white-space:normal}}
 .pe>summary{padding:12px 16px;color:var(--epicInk)}.ps>summary{padding:10px 14px;color:var(--storyInk)}
 .pe>summary .tt,.ps>summary .tt{font:600 14px/1.35 var(--sans);min-width:0}
 .kk{display:inline-block;margin-right:10px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.8;white-space:nowrap}
@@ -976,7 +977,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 @media (max-width:720px){.lvfoot .btn{flex:1 1 40%}.lvd{min-height:48px;padding:5px 6px}.lvmonth b{min-width:110px}}
 
 .lvpick{margin:16px 0 0}.lvteam{margin-top:12px}.lvteam .cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
-/* Team calendar as a calm month view (27 Dec 2026): 7 equal columns Monday to Sunday, every cell the same size, a neutral amber chip of 2-letter initials per person away. Nothing is positioned by a fraction of a width, so nothing can run into the next day. */
+/* Team calendar (27 Dec 2026): 7 equal columns, every cell the same size, an amber chip of initials per person away. */
 .tmgrid{--ch:76px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:var(--ch);gap:6px;margin:4px 0 0}
 .tmgrid .tmw{height:20px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 2px;font:600 11px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .tmgrid{grid-template-rows:20px}
@@ -1159,7 +1160,8 @@ body.rtvopen{overflow:hidden}
   .dgs{--cell:26px}
 }
 
-@media (max-width:1100px){
+@media (max-width:1279px){
+  .ptr.hd{display:none}.ptr .k{grid-area:k}.ptr .t{grid-area:t}.ptr .who{min-width:0}.ptr.noa .pst{justify-self:start}
   .ptr .t{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px;line-height:1.35}
   .ptr .t small{white-space:normal;font-size:12px}
   .ptr .h{grid-area:h;justify-self:end;white-space:nowrap}.ptr .who{grid-area:w}.ptr .pst{grid-area:s;justify-self:end}
@@ -1477,7 +1479,7 @@ table.cvt{table-layout:fixed;width:100%}
 @media (max-width:1100px){.cvbar{grid-template-columns:repeat(2,minmax(0,1fr))}.cvbar .cvqf{grid-column:1/-1}}
 
 /* Scrum All levels: epic, story and task statuses share one column */
-@media (min-width:1101px){
+@media (min-width:1280px){
   .pe>summary,.ps>summary{grid-template-columns:14px 96px minmax(0,1fr) 168px 210px 84px}
   .pe>summary{padding-right:27px}
   .pe>summary>.pst,.ps>summary>.pst{justify-self:start}
@@ -1485,10 +1487,14 @@ table.cvt{table-layout:fixed;width:100%}
   .ptasks .ptr.noa{grid-template-columns:96px minmax(0,1fr) 168px 210px 84px}
   .ptasks .ptr .h{text-align:right}
 }
+@media (min-width:1280px) and (max-width:1439px){      /* a laptop: narrower side columns keep the title at least 200 px wide */
+  .pe>summary,.ps>summary{grid-template-columns:14px 96px minmax(200px,1fr) 140px 170px 84px}
+  .ptasks .ptr{grid-template-columns:96px minmax(200px,1fr) 130px 140px 170px 84px}.ptasks .ptr.noa{grid-template-columns:96px minmax(200px,1fr) 140px 170px 84px}
+}
 .pe>summary>.pst,.ps>summary>.pst{font-size:11.5px}
 .pe[open]{margin-bottom:22px}.pe[open]+.pe{margin-top:4px}
 .pe>summary .pm{color:inherit;opacity:.92}
-@media (max-width:1100px){.pe>summary,.ps>summary{grid-template-areas:"c b d" ". t t" ". p p" ". m m"}.pe>summary>.pst,.ps>summary>.pst{grid-area:p;justify-self:start}}
+@media (max-width:1279px){.pe>summary,.ps>summary{grid-template-areas:"c b d" ". t t" ". p p" ". m m"}.pe>summary>.pst,.ps>summary>.pst{grid-area:p;justify-self:start}}
 .pst.pst0{background:none;border:0;padding:0}
 .bootload{display:flex;align-items:center;gap:16px;margin:24px 0;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background-color:var(--card);background-image:var(--cardGrad);box-shadow:var(--cardShadow)}
 .bootload[hidden]{display:none}.bootload b{font-size:15px}.bootload p{margin:4px 0 0;color:var(--muted);font-size:13px}
@@ -1506,7 +1512,7 @@ table.cvt{table-layout:fixed;width:100%}
 .chipg .runl:hover{filter:brightness(1.08)}.chipg .runl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .cvdot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:2px;align-self:center}.cvdot.e{background:var(--epicInk)}.cvdot.s{background:var(--storyInk)}.cvdot.t{background:var(--taskInk)}
 @media (pointer:coarse){.chipg .runl{min-width:44px}}
-/* QA2-05 (27 Dec 2026): on a phone the arrow beside a pulled slot is a real 44 px tall button; the painted chip part stays as slim as the chip (drawn by ::before) and the box grows through negative margins, so the row does not get taller */
+/* QA2-05: on a phone the arrow beside a pulled slot is a 44 px tall button; the chip stays slim (::before) */
 @media (max-width:720px),(pointer:coarse){.chipg .runl{margin-top:-10.5px;margin-bottom:-10.5px;min-width:44px;box-sizing:border-box;background:none;border:0;border-radius:0}.chipg .runl::after{display:none}
 .chipg .runl::before{content:"";position:absolute;left:0;right:0;top:10.5px;bottom:10.5px;border-radius:0 999px 999px 0;background:var(--st-done-bg);border:1px solid var(--st-done-ln);border-left:0;z-index:0}.chipg .runl svg{position:relative;z-index:1}}
 /* Backlog: calm, scannable */
@@ -1671,7 +1677,7 @@ body.dlock #rfprog,body.rtvopen #rfprog{display:none!important}
 @media (max-width:720px){body.kbd .tabs{display:none!important}body.kbd #v-backlog,#v-backlog{min-height:calc(100dvh - 40px)}}
 /* D15: the Remaining estimate bar uses the agreed palette: amber when it fits, red when it does not */
 .meter3 .a{background:var(--amber)!important}
-@media (max-width:720px){.stripkey{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}}      /* N4-12: the day key wraps in two even columns, never one word alone on a third row */
+@media (max-width:720px){.stripkey{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 14px}.stripkey:has(>span:nth-child(4)){grid-template-columns:1fr 1fr}}      /* N4-12: the day key wraps in two even columns, never one word alone on a third row */
 /* D17: the focus ring shows for the keyboard only, never after a mouse click */
 :is(select,button,.ctl,.bkopen,.bkid):focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 /* D13: the full screen chart fills the screen */
@@ -1711,8 +1717,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 @media (min-width:721px){.rfcard .rfv{white-space:nowrap}}
 @media (min-width:721px) and (max-width:1120px){.hr .rfcard{max-width:calc(100% - 110px);gap:8px;padding-left:12px}}      /* the pull status shrinks with an ellipsis, never under the Refresh button */
 @media (min-width:721px){.rfcard .rftx{flex:1 1 auto;min-width:0;overflow:hidden}.rfcard #rfbtn{flex:none}.rfcard .fl{display:flex!important;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}.rfcard .fl .ibtn{flex:none}.rfcard .fl .rfage{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.rfcard .fl .rfpull{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-/* PH-24 and R25-N1 (25 Dec 2026): the phone header is an app bar. Row 1: logo, the sprint chip and Guide; row 2: one slim Last refreshed card with Refresh at its right end.
-   Theme and Sign out live in More. As of repeats the refresh time, so it is not shown on a phone; the Map legend gives way to the Epics and User stories switch. */
+/* PH-24 (25 Dec 2026): the phone header is an app bar: logo, sprint chip and Guide, then one slim Last refreshed card. */
 @media (max-width:720px){
   .main{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px;row-gap:0;align-items:center;padding-top:10px!important}
   .main>*{grid-column:1/-1;min-width:0}
@@ -1754,9 +1759,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 }
 
 
-/* ===== Light theme, one authoritative block (25 Dec 2026). It replaces the three stacked overrides above for light only. Principles: a quiet cool-neutral
-   surface scale (page, card, soft), ink and two greys that all clear WCAG AA (7.7:1 and 5:1 on white), one accent (Canary blue), status colours that keep
-   5:1 against their own tint, level colours that read on white (epic pink, user story green, task blue), a light side panel with a tinted selection. ===== */
+/* ===== Light theme, one authoritative block (25 Dec 2026): a cool-neutral surface scale, ink and greys at WCAG AA, one accent, level colours that read on white. ===== */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   --bg:#ffffff;--soft:#f1f4f9;--card:#ffffff;--page:#e4e8f0;--track:#d5dce8;--ink:#101828;--muted:#475467;--faint:#556073;--line:#d3d9e5;--lineStrong:#98a2b3;--ctlLine:#6b788c;
   --epic:#fdf0f6;--epicInk:#9d174d;--epicLine:#f5c6da;--story:#ecf7f0;--storyInk:#166534;--storyLine:#bfe0cb;--task:#edf2ff;--taskInk:#1d4ed8;--taskLine:#c5d6fb;
@@ -1923,13 +1926,17 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 @keyframes cxl{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 @keyframes cxq{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cxs .lt{animation:none!important;stroke-dasharray:none;opacity:.55}.cxs .lt.gl{opacity:.1}.cxs .pl{animation:none!important;opacity:0}}
-@media (max-width:720px){.cxhd{grid-template-columns:minmax(0,1fr);gap:16px}.cxs{width:min(352px,100%);height:auto;aspect-ratio:264/112}}
+@media (max-width:1000px){.cxcap{white-space:nowrap}.cxhd{grid-template-columns:minmax(0,1fr);gap:16px}.cxs{width:min(352px,100%);height:auto;aspect-ratio:264/112}}
 .armed .reveal{opacity:0;transform:translateY(8px);transition:transform .7s ease,opacity .7s ease}.armed .reveal.in{opacity:1;transform:none}@media print{.armed .reveal{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){.reveal,.armed .reveal{opacity:1!important;transform:none!important;transition:none!important}.cxcore::before,.cxring i{animation:none!important}}
 @media (max-width:640px){.cxcore{min-height:220px;padding:0 8px}}
 @media (max-width:560px){.cxpaper{padding:16px 16px 32px;border-radius:16px}.cxhero{padding:32px 8px 24px}.cxp{margin-top:32px;padding-top:32px}.cxp .acc details{padding:0 8px}.cxp .lim td,.cxp .lim th{padding-left:6px;padding-right:6px}.cxt{font-size:28px}.cxn{font-size:40px}}
 
-.acct{table-layout:fixed;width:100%}.hwt.acct thead th{padding-left:8px;padding-right:8px}.hwt.acct th:nth-child(1){width:17%}.hwt.acct th:nth-child(2){width:31%}.hwt.acct th:nth-child(3){width:18%}.hwt.acct th:nth-child(4){width:16%}.hwt.acct th:nth-child(5){width:18%}.acct th,.acct td{overflow-wrap:anywhere;word-break:break-word}.acct .accg th{background:var(--soft);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px}
+.acct{table-layout:fixed;width:100%}.hwt.acct thead th{padding-left:8px;padding-right:8px}.hwt.acct th:nth-child(1){width:17%}.hwt.acct th:nth-child(2){width:31%}.hwt.acct th:nth-child(3){width:18%}.hwt.acct th:nth-child(4){width:16%}.hwt.acct th:nth-child(5){width:18%}.acct th,.acct td{overflow-wrap:break-word;word-break:normal}.acct .accg th{background:var(--soft);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px}
+@media (min-width:721px) and (max-width:1100px){      /* the accounts table becomes one card per account, as on a phone: five narrow columns would split the names */
+  .acct thead{display:none}table.acct,.acct tbody,.acct tr,.acct td,.acct th{display:block;width:100%!important}.acct tr:not(.accg){border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--bg)}
+  .acct td{display:flex;gap:14px;align-items:baseline;border:0;padding:5px 0}.acct td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:none;width:92px}.acct td:first-child{display:block;font-size:15px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line)}.acct td:first-child::before{content:none}
+}
 .accsoon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--amberBg);color:var(--amber);font:600 11px var(--sans)}.accsoon.hot{background:var(--redBg);color:var(--red)}
 .accnext{margin:0 0 10px;color:var(--muted);font-size:13px}
 
@@ -1948,11 +1955,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
 :root[data-theme="light"] .fit thead th,:root[data-theme="light"] .plt thead th,:root[data-theme="light"] .hwt thead th,:root[data-theme="light"] .dsum thead th,:root[data-theme="light"] .dtab thead th,:root[data-theme="light"] .lvscroll thead th,:root[data-theme="light"] .dlist thead th,:root[data-theme="light"] #v-how .scroll thead th{background:var(--thBg);color:var(--thInk);border-bottom:1px solid var(--thLine)}
 :root[data-theme="light"] .fit thead th .ibtn,:root[data-theme="light"] .plt thead th .ibtn,:root[data-theme="light"] .hwt thead th .ibtn,:root[data-theme="light"] .dsum thead th .ibtn,:root[data-theme="light"] .dtab thead th .ibtn,:root[data-theme="light"] .lvscroll thead th .ibtn,:root[data-theme="light"] .dlist thead th .ibtn,:root[data-theme="light"] #v-how .scroll thead th .ibtn{color:var(--thInk);border-color:var(--ctlLine)}
 
-/* ---------- ONE table shell, ONE focus ring, nested corners (26 Dec 2026 night, Chetan: "not even one border misplaced") ----------
-   Table: the heading bar is flush with its rows (same left and right edge, square bottom, one rule under every heading, no side borders).
-   The bar is ONE surface: each heading paints 1 px over its neighbour, so no hairline shows where a cell edge falls between two device pixels.
-   In a panel the bar has round top corners only; in a bordered shell (.cvwrap, .lvscroll, the Backlog table) the shell clips it, so the bar follows the shell's radius exactly.
-   Level accent strips (epic pink, story green, task blue) are painted by the rows, so they start at the bar's lower edge. */
+/* ONE table shell, ONE focus ring, nested corners (26 Dec 2026): the heading bar is one surface flush with its rows; a bordered shell clips it. */
 :root{--thFill:var(--band);--thLine:var(--lineStrong);--ring:var(--ink);--ctlFocus:color-mix(in srgb,var(--ink) 55%,var(--lineStrong))}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--thFill:var(--thBg);--thLine:#9eacc4}}
 /* light-theme column headings */
@@ -2058,7 +2061,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
   #v-backlog .bkt2 tr.bkrow>td.bkt{padding-top:2px}
   #v-backlog .bkt2 tr.bkrow{cursor:pointer}
 }
-/* QA2-11: on a laptop the row accent is a real 3 px bar that starts at the row's first pixel and runs through the row rule (bottom -1 px), so it never notches at a rule and shares the table's left edge with the heading bar. */
+/* QA2-11: on a laptop the row accent is a real 3 px bar that runs through the row rule, so it never notches. */
 @media (min-width:721px){
   .cvt tr[data-kind]>td:first-child,.bkt2 tr.bkrow>td:first-child,.bkt2 tr.bktask>td:first-child,.cvt tr[data-kind]:hover>td:first-child{box-shadow:none!important;position:relative}
   .cvt tr[data-kind]>td:first-child::before,.bkt2 tr.bkrow>td:first-child::before,.bkt2 tr.bktask>td:first-child::before{content:""!important;position:absolute;left:0;top:0;bottom:-1px;width:3px;background:var(--storyInk);pointer-events:none}
@@ -2155,7 +2158,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 .bdleg i{background:color-mix(in srgb,var(--line) 70%,var(--lineStrong));border:1px solid var(--lineStrong);opacity:1;box-sizing:border-box;width:16px;height:8px;border-radius:4px}      /* N4-09: a short rounded bar, so a legend swatch never reads as an unticked checkbox */
 /* QA2-17: one weekend style on the whole Leave page, the neutral hatched grey of the Team calendar (no violet) */
 .lvd.we,.lvd.we:disabled,.lvleg i.we,.lvleg i.wk{background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--ink) 6%,transparent) 5px 6px),color-mix(in srgb,var(--ink) 3%,var(--bg));border-color:var(--line);color:var(--faint)}
-/* 27 Dec 2026 (Chetan): Backlog, Notion style. One neutral surface, hairline rows, no accent bars, one tag style (grey; blue working, green closed, amber needs attention), a property list for the opened row, a designed Reason area. The (i) Formula is a code block. */
+/* 27 Dec 2026: Backlog, Notion style: one neutral surface, hairline rows, one tag style. */
 #v-backlog .bkbar{align-items:flex-end;gap:12px}#v-backlog .bkbar .bksearch{order:-1}#v-backlog .bkbar .bkfw{order:1;position:relative}
 .bkpop .bkfacts{display:grid;gap:2px;padding:0 0 12px;margin:0 0 2px;border-bottom:1px solid var(--line)}.bkpop .bkfacts p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 #v-backlog .bkh{border-left:0;padding-left:0}
@@ -2228,7 +2231,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkt2 tr.bktask>td:first-child{box-shadow:inset 3px 0 0 var(--taskInk)!important}
 @media (max-width:720px){#v-backlog .bkdl>div{grid-template-columns:96px minmax(0,1fr)}#v-backlog .bkdl .bkact{grid-column:2;justify-content:flex-start;min-width:0}#v-backlog .bkdl .bkact:empty{display:none}#v-backlog .bkdl .bkact .btn{min-height:44px}}
 
-/* 28 Dec 2026 (Chetan, wave 3): Backlog fixed bone (nine aligned columns, a quiet dash for an empty cell, nothing truncated) and the Map's glass gradient on every level surface: one set of tokens, built from the same level colours, light and dark */
+/* 28 Dec 2026: Backlog fixed bone (nine aligned columns) and the Map's glass gradient on every level surface */
 :root{--gE:linear-gradient(135deg,color-mix(in srgb,var(--epic) 90%,transparent),color-mix(in srgb,var(--epic) 34%,transparent));--gS:linear-gradient(135deg,color-mix(in srgb,var(--story) 85%,transparent),color-mix(in srgb,var(--story) 30%,transparent));--gT:linear-gradient(135deg,color-mix(in srgb,var(--task) 80%,transparent),color-mix(in srgb,var(--task) 28%,transparent))}
 #v-backlog .bkdash{color:var(--faint,var(--muted));font-weight:400}
 #v-backlog .bkt2 .bkep{display:block;margin:0;font-weight:500;line-height:1.4;color:var(--epicInk);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
@@ -2242,7 +2245,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 .pe>summary,.pe[open]>summary{background:var(--gE)}.ps>summary,.ps[open]>summary{background:var(--gS)}
 .pe,.ps{background:transparent}
 .ptr.ce{background:var(--gE)}.ptr.cs{background:var(--gS)}
-/* 27 Dec 2026 (Chetan): a list inside a filter popover opens right under its field, inside the popover, never as the browser's own list at the bottom of the page. The real <select> stays in the page (invisible) so its value and change event still drive everything. */
+/* 27 Dec 2026: a list inside a filter popover opens under its field; the real select stays in the page, invisible, and drives the value. */
 .lbsel{position:absolute!important;left:0;bottom:0;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;opacity:0;pointer-events:none;padding:0!important;border:0!important;overflow:hidden}
 .lbx{position:relative;display:block}
 .lbb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;height:40px;padding:0 12px;border:1px solid var(--ctlLine,var(--lineStrong));border-radius:9px;background:var(--card,var(--bg));color:var(--ink);font:500 14px var(--sans);text-align:left;cursor:pointer}
@@ -2275,7 +2278,7 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 .kind,.kb,.tmk,.rttag{font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 /* sidebar brand: the logo shares its left edge with the nav icons and group labels (26 px) */
 @media (min-width:721px){.sidelogo{padding-left:26px;padding-right:26px}.side .tabgrp{padding:18px 14px 6px}.side .tabgrp:first-child{padding-top:14px}}
-/* 28 Dec 2026: one left and right edge in Refresh limits and the Pull log budget card. Title and count share one size and baseline, the count has tabular figures, the bar and the table run edge to edge, and the table text starts where the title starts */
+/* 28 Dec 2026: Refresh limits and the Pull log budget card share one left and right edge */
 .capt b,.capt span{font-size:14px;line-height:20px}.capt span{font-variant-numeric:tabular-nums;white-space:nowrap}
 .lim{background:transparent!important}.lim .capb{padding:12px 0 8px!important}
 :root:root:root .lim table thead th{background:transparent;border-radius:0;padding-left:0;padding-right:0;box-shadow:none}:root:root:root .lim table th:not(:first-child),:root:root:root .lim table td:not(:first-child){padding-left:0}
@@ -2562,7 +2565,7 @@ fixSel();
 // one line of Jira text: `code`, [text](url), **bold** and bare https:// links. Everything is escaped first; code and links are held aside so nothing inside them is changed again
 function mdInline(raw) {
   const keep = [], hold = x => '\u0001' + (keep.push(x) - 1) + '\u0001';
-  let h = esc(raw).replace(/`([^`]+)`/g, (m, c) => hold(`<code>${c}</code>`));
+  let h = esc(raw).replace(/`([^`]+)`/g, (m, c) => hold(`<code>${c.replace(/([_./-])(?=[A-Za-z0-9])/g, '$1<wbr>')}</code>`));
   h = h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (m, x, u) => hold(`<a class="link" target="_blank" rel="noopener" href="${u}">${x}</a>`));
   h = h.replace(/(^|[\s(])(https?:\/\/[^\s<]*[^\s<.,;:!?)'])/g, (m, p, u) => p + hold(`<a class="link" target="_blank" rel="noopener" href="${u}">${u}</a>`));
   h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
@@ -4321,7 +4324,8 @@ const ACCOUNTS = [
 ];
 const accDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null, accDays = v => Math.ceil((dUTC(v) - dUTC(todayIST())) / 864e5);
 function accRenew(v) { const d = accDate(v); if (!d) return esc(v); const n = accDays(d), soon = n <= 60; return `<b>${esc(fmtD(d) + ' ' + d.slice(0, 4))}</b>${soon ? ` <span class="accsoon${n <= 14 ? ' hot' : ''}">${n < 0 ? 'Overdue' : 'Due in ' + n + (n === 1 ? ' day' : ' days')}</span>` : ''}`; }
-function accRows() { return ACCOUNTS.map(([g, items]) => `<tr class="accg"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` + items.map(r => `<tr><td><b>${esc(r[0])}</b></td><td data-l="What it does">${esc(r[1])}</td><td data-l="Stored in">${esc(r[2])}</td><td data-l="Account">${esc(r[3])}</td><td data-l="Renew by">${accRenew(r[4])}</td></tr>`).join('')).join(''); }
+const wb = s => esc(s).replace(/([_./-])(?=[A-Za-z0-9])/g, '$1<wbr>');      // a long name may wrap only after an underscore, dot, slash or hyphen, never inside a word
+function accRows() { return ACCOUNTS.map(([g, items]) => `<tr class="accg"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` + items.map(r => `<tr><td><b>${wb(r[0])}</b></td><td data-l="What it does">${wb(r[1])}</td><td data-l="Stored in">${wb(r[2])}</td><td data-l="Account">${wb(r[3])}</td><td data-l="Renew by">${accRenew(r[4])}</td></tr>`).join('')).join(''); }
 function accNext() { const L = ACCOUNTS.flatMap(([, it]) => it).filter(r => accDate(r[4])).sort((a, b) => a[4] < b[4] ? -1 : 1), x = L[0]; return x ? `<p class="accnext">Next renewal: <b>${esc(x[0])}</b> on <b>${esc(fmtD(x[4]) + ' ' + x[4].slice(0, 4))}</b> (${accDays(x[4])} days). Dates not recorded yet are marked Not recorded.</p>` : ''; }
 function hxFlow(items) { return '<div class="flow hwflow">' + items.map((x, i) => (i ? `<span class="arr">${HXA}</span>` : '') + `<div class="chipc fnode"><div class="nh"><span class="fnn">${i + 1}</span><b>${x[0]}</b>${x[2] ? infoBtn(x[2]) : ''}</div><span class="s">${x[1]}</span></div>`).join('') + '</div>'; }
 /* Scenes: [base paths, lit paths, nodes, extras]. All share the 264 x 112 box and the gradient #cxg (userSpaceOnUse, so straight lines keep their colour). */
