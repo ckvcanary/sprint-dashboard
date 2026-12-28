@@ -168,7 +168,7 @@ PROBE = """() => { const out = []; const sel = '.ibtn, .mbtn, .rftx .rfv, .xlbtn
  [...document.querySelectorAll(sel)].filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height && getComputedStyle(b).visibility !== 'hidden' && !b.closest('[hidden]'); }).forEach(b => {
   let fixed = false; for (let e = b; e; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') fixed = true; }
   if (!fixed) b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2; let miss = 0;
-  for (const dx of [-21, 0, 21]) for (const dy of [-21, 0, 21]) { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue; const e = document.elementFromPoint(x, y); if (!(e && (e === b || b.contains(e)))) miss++; }
+  for (const dx of [-21, 0, 21]) for (const dy of [-21, 0, 21]) { if (dy > 0 && b.closest('.rfcard')) continue; /* 28 Dec: the Refresh card is 48 px tall and its date line (a second 44 px target, opens the Pull log) sits straight under the (i); the (i) area is 52 wide, 46 tall, reaching up out of the card and down to the date text, so only points at and above its centre count (WCAG 2.5.8 spacing exception) */ const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue; const e = document.elementFromPoint(x, y); if (!(e && (e === b || b.contains(e)))) miss++; }
   if (miss && !(r.width >= 44 && r.height >= 44)) out.push([b.className.toString().slice(0, 24), (b.getAttribute('aria-label') || b.textContent || '').trim().slice(0, 24), Math.round(r.width) + 'x' + Math.round(r.height), miss]); });
  return out; }"""
 

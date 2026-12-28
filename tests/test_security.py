@@ -36,7 +36,7 @@ def test_hostile_names_and_titles_stay_text_on_every_page(ctx_factory, mock):
         if t == "bd":
             for v in ("person", "overall"): pg.click(f'[data-bdview="{v}"]'); pg.wait_for_timeout(150)
         clean(pg)
-    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvwho"); assert EVIL[0] in pg.locator("#v-leave").inner_text(), "shown as literal text"
+    pg.click('[data-tab="leave"]'); pg.wait_for_selector("#lvwho"); assert EVIL[0] not in pg.locator("#v-leave").inner_text(), "a name outside the team never shows (28 Dec)"
     assert not pg.errors or all("onerror" not in e for e in pg.errors)
 
 

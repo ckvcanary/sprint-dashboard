@@ -228,7 +228,7 @@ def test_d35_map_uses_the_width_at_1920(ctx_factory, mock):
 def test_d36_level_bar_gap(browser, real, w):
     c, pg = open_real(browser, real, w, 900, w < 700, "#/backlog")
     try:
-        g = pg.evaluate("(() => { const td = document.querySelector('.bkt2 tr.bkrow>td:first-child'), b = td.querySelector('.bkid'), rg = document.createRange(); rg.selectNodeContents(b); return rg.getBoundingClientRect().left - td.getBoundingClientRect().left - 3; })()")
+        g = pg.evaluate("(() => { const td = document.querySelector('.bkt2 tr.bkrow>td:first-child'), b = td.querySelector('.bkid'), rg = document.createRange(); rg.selectNodeContents(b); return rg.getBoundingClientRect().left - td.closest('tr').getBoundingClientRect().left - 3; })()")
         assert g >= 6.5, g
     finally: c.close()
 

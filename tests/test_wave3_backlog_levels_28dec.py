@@ -7,7 +7,7 @@ pytestmark = pytest.mark.guard
 
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
-@pytest.mark.parametrize("width", [1440, 1200])
+@pytest.mark.parametrize("width", [1440, 1280])
 def test_backlog_columns_align_between_header_and_rows_and_nothing_is_cut(site, width, scheme):
     pg = site(width, scheme); go(pg, "backlog"); pg.evaluate("document.querySelector('[data-bko]') && document.querySelector('[data-bko]').click()"); pg.wait_for_timeout(300)
     r = pg.evaluate("""() => { const bad = [];

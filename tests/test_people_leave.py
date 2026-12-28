@@ -266,7 +266,7 @@ def test_hours_per_day_full_half_and_custom_with_the_input_aligned(ctx_factory, 
     pg.select_option("#lvmode", "half"); assert pg.locator("#lvsave").is_enabled()
     pg.select_option("#lvmode", "custom"); h = pg.locator("#lvh"); assert h.is_visible()
     for bad in ["9", "0", "0.3", "", "-1", "7.25"]:
-        h.fill(bad); pg.click("#lvsave"); pg.wait_for_selector(".tst.error"); assert "0.5 to 8" in pg.locator(".tst.error").last.inner_text(), bad
+        h.fill(bad); assert pg.locator("#lvsave").is_disabled() and "0.5 to 8" in pg.locator("#lvsum").inner_text(), bad      # 28 Dec: Save is off with the reason beside it (it was a toast after the click)
     for good in ["3", "0.5", "7.5", "8"]: h.fill(good); assert pg.locator("#lvsum").inner_text() == f"1 working day, {good if good != '8' else '8'} h", good
     boxes = pg.evaluate("[...document.querySelectorAll('#lvedit .lvform .ctl, #lvedit .lvfoot .btn')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.height), Math.round(r.top)]; })")
     assert len({b[0] for b in boxes}) == 1 and boxes[0][0] == 40, boxes

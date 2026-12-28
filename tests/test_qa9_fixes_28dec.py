@@ -22,7 +22,7 @@ JS_TRUNC = """() => { const out = []; const sec = document.querySelector('sectio
 
 JS_XL = """() => { const sec = document.querySelector('section[id^=v-]:not([hidden])'), b = document.querySelector('.xlbtn'), h = sec.querySelector('h2.pgtitle');
   if (!b || !b.offsetParent) return null; const br = b.getBoundingClientRect(), hr = h.getBoundingClientRect(), sr = sec.getBoundingClientRect();
-  return { right: Math.round(sr.right - br.right), dTop: Math.round(br.top - hr.top), w: Math.round(br.width), h: Math.round(br.height), icon: getComputedStyle(b.querySelector('span')).display === 'none' }; }"""
+  return { right: Math.round(sr.right - br.right), top: Math.round(br.top), dTop: Math.round(br.top - hr.top), w: Math.round(br.width), h: Math.round(br.height), icon: getComputedStyle(b.querySelector('span')).display === 'none' }; }"""
 
 JS_GAP = """() => { const sec = document.querySelector('section[id^=v-]:not([hidden])'), x = document.querySelector('.xlbtn'), s = document.querySelector('#fsprint:not([hidden])');
   const hb = Math.max(...[sec.querySelector('h2.pgtitle'), s, x && x.offsetParent ? x : null].filter(Boolean).map(e => e.getBoundingClientRect().bottom));
@@ -49,7 +49,8 @@ def test_real_data_download_excel_is_in_the_same_place_on_every_page(browser, rs
     c.close()
     first = next(iter(seen.values()))
     for t, r in seen.items():
-        assert r["right"] == first["right"] and r["dTop"] == first["dTop"] and r["h"] == first["h"], (width, t, r, first)
+        assert r["right"] == first["right"] and r["h"] == first["h"], (width, t, r, first)
+        assert (r["top"] == first["top"]) if width < 1180 else (r["dTop"] == first["dTop"]), (width, t, r, first)      # QA10: below 1180 px the same y on every page
         if width < 721: assert r["w"] == 44 and r["h"] == 44 and r["icon"], (t, r)
 
 

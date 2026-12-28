@@ -115,7 +115,7 @@ def test_download_excel_stays_in_the_title_row(ctx_factory, mock, tab, width):
     pg = tab_at(ctx_factory, mock, tab, width); pg.wait_for_timeout(250)
     r = pg.evaluate("""() => { const b = document.querySelector('.xlbtn'), sec = b.closest('section'), h = sec.querySelector('h2.pgtitle'), hr = h.getBoundingClientRect(), br = b.getBoundingClientRect();
       return { inHead: sec.classList.contains('xlhead'), dy: Math.abs((br.top + br.bottom) / 2 - (hr.top + hr.bottom) / 2), right: Math.round(sec.getBoundingClientRect().right - br.right) }; }""")
-    assert r["inHead"] and r["dy"] <= 4 and r["right"] <= 2, r
+    assert r["inHead"] and r["right"] <= 2 and (r["dy"] <= 4 or width < 1180), r      # 28 Dec QA10: below 1180 px the button keeps the top slot (same y on every page)
 
 
 def test_backlog_title_wraps_in_full_with_no_clamp_and_the_full_title_on_hover_and_in_the_details(ctx_factory, mock):

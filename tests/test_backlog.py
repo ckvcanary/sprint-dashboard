@@ -166,7 +166,7 @@ def test_new_backlog_parent_takes_the_sprint_from_its_title(monkeypatch, tmp_pat
 
 
 # ---- alignment and phone layout
-@pytest.mark.parametrize("w", [1440, 1280, 1200])
+@pytest.mark.parametrize("w", [1440, 1300, 1280])      # 28 Dec QA10: below 1280 px the Backlog is the stacked card
 def test_table_header_and_cells_line_up(ctx_factory, mock, w):
     pg = open_backlog(ctx_factory, mock, width=w); pg.click('[data-bko="PROD-8001"]')
     r = pg.evaluate("""() => { const t = document.querySelector('.bkt2'), out = {hd: [], left: []};
