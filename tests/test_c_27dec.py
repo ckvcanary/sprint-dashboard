@@ -30,7 +30,8 @@ def test_funnel_bracket_ends_outside_the_panel_and_discs_keep_apart(ctx_factory,
         g = pg.evaluate("""() => { const c = document.querySelector('#sfun .fbr circle').getBoundingClientRect(), p = document.querySelector('#sfun .fninfo').getBoundingClientRect(),
             ln = document.querySelector('#sfun .fbr path').getBoundingClientRect(), leg = document.querySelector('#sfun .fnleg').getBoundingClientRect();
             return {cr: c.right, cl: c.left, pl: p.left, pr: p.right, lnb: ln.bottom, lnt: ln.top, legl: leg.left, legr: leg.right, legt: leg.top, legb: leg.bottom}; }""")
-        assert g["cr"] <= g["pl"] - 2, ("the dot must sit outside the panel's border", g)
+        if g["cl"] >= g["pr"]: assert g["cl"] >= g["pr"] + 2, ("stacked layout (761 to 1100 px since 28 Dec): the dot runs down the gutter right of the panel, outside its border", g)
+        else: assert g["cr"] <= g["pl"] - 2, ("the dot must sit outside the panel's border", g)
         assert not (g["lnt"] < g["legb"] and g["lnb"] > g["legt"] and g["cl"] < g["legr"] and g["cr"] > g["legl"]) or g["cr"] <= g["legl"], ("the line must not cross the legend", g)
     b = pg.evaluate("[...document.querySelectorAll('#sfun .fdisc')].map(g => { const b = g.getBBox(); return {t: b.y, b: b.y + b.height, fi: +g.dataset.fi}; }).sort((a, c) => a.fi - c.fi)")
     for up, lo in zip(b, b[1:]): assert lo["t"] - up["b"] >= 10, (up, lo)      # the 4 px lift and the 2 px edge never reach the next disc

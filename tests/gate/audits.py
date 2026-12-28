@@ -312,8 +312,9 @@ OV_MEASURE = """root => { const r0 = document.querySelector(root); if (!r0) retu
     const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let lines = 0, words = 0;
     while (w.nextNode()) { const t = w.currentNode.textContent.trim(); if (!t) continue; words += t.split(/\\s+/).length; const rg = document.createRange(); rg.selectNodeContents(w.currentNode); const tops = new Set([...rg.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top / 4))); lines += tops.size; }
     if (words && lines > words) bad.push(nm(e) + ' "' + label + '" wraps by letter (' + lines + ' lines, ' + words + ' words)'); });
-  groups.forEach((g, k) => { if (g.length < 2) return; const hs = g.map(e => Math.round(e.getBoundingClientRect().height));
-    if (Math.max(...hs) - Math.min(...hs) > 1) bad.push(nm(k) + ' buttons differ in height: ' + g.map((e, i) => (e.innerText || e.getAttribute('aria-label') || '?').trim().slice(0, 12) + '=' + hs[i]).join(', ')); });
+  groups.forEach((g0, k) => { const rows = new Map(); g0.forEach(e => { const t = Math.round(e.getBoundingClientRect().top / 4); rows.set(t, (rows.get(t) || []).concat(e)); });      // 28 Dec: only buttons that share a row are side by side; stacked list rows (linked items) differ in height by their text
+    rows.forEach(g => { if (g.length < 2) return; const hs = g.map(e => Math.round(e.getBoundingClientRect().height));
+      if (Math.max(...hs) - Math.min(...hs) > 1) bad.push(nm(k) + ' buttons differ in height: ' + g.map((e, i) => (e.innerText || e.getAttribute('aria-label') || '?').trim().slice(0, 12) + '=' + hs[i]).join(', ')); }); });
   return { n: btns.length, bad }; }"""
 
 

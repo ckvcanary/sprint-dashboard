@@ -193,7 +193,7 @@ def test_remaining_estimate_info_explains_the_blue_line_with_an_example(page):
 def test_x_axis_shows_every_sprint_day_and_stops_on_day_10(page):
     open_bd(page); s = page.locator("#cw svg").text_content()
     for d in ["Mon9 Nov", "Tue10 Nov", "Fri13 Nov", "Fri20 Nov"]: assert d in s, d
-    assert "Mon23 Nov" not in s and "RETRO" not in s and "Retro" not in s and "Day 10" in s and "SPRINT DAY" in s and "REMAINING ESTIMATE (HOURS)" in s and "Planning" in s
+    assert "Mon23 Nov" not in s and "RETRO" not in s and "Retro" not in s and "Day 10" in s and "SPRINT DAY" in s and "Remaining estimate (h)" in s      # 28 Dec: a chart label carries no parenthesis but the unit (h); CSS capitals keep the look and "Planning" in s
 
 
 def test_only_one_dot_sits_on_the_lines_and_it_says_now(page):

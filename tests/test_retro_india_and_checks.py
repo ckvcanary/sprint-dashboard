@@ -99,7 +99,7 @@ def test_real_data_the_story_owner_decides():
     D = RP.load_data(ROOT / "data")
     s25 = RP.model(D, "S25"); edgar = {"PROD-4013", "PROD-4015", "PROD-4016", "PROD-4019", "PROD-4020", "PROD-4021", "PROD-4022"}
     assert {k for k, t in s25["tasks"].items() if t["story"] == "PROD-4048"} == edgar | {"PROD-4014", "PROD-4017"}, "PROD-4048 (Sumit) keeps Edgar's seven sub-tasks"
-    assert (s25["committed"], s25["closed"]) == (69, 66) == recount_end(D, "S25")[2:4]
+    assert (s25["committed"], s25["closed"]) == (66, 66) == recount_end(D, "S25")[2:4]      # 25 Dec: PROD-4039 and its tasks were deleted in Jira, so the verified Sprint 25 is 66 of 66
     for sp in ("S24", "S25", "S26"):
         M = RP.model(D, sp); t = text_of(RP.build_html(M)[0])
         assert all(p["name"] in RP.INDIA for p in M["people"]), (sp, "people rows are the India team only")
@@ -139,7 +139,11 @@ def test_a_continued_table_page_with_one_row_is_flagged():
     cols = RP.norm([("A", 500, "left"), ("B", 511, "left")])
     one = RP.table_html(cols, [dict(cells=[RP.cell("only"), RP.cell("row")])])
     h = page(one).replace('<div class="cap">X</div>', '<div class="cap">X</div><div class="part">PART 2 OF 2</div>')
-    assert any("single row" in x for x in RP.text_problems(h))
+    assert not any("single row" in x for x in RP.text_problems(h)), "a table alone on its page is not a continuation"      # 28 Dec: only a table whose title repeats on a neighbouring page can leave one row alone
+    first = page(one).replace('<div class="cap">X</div>', '<div class="cap">X</div><div class="part">PART 1 OF 2</div>')
+    sec = lambda x: re.search(r'<section class="page">.*?</section>', x, re.S).group(0)
+    both = first.replace("</section>", "</section>" + sec(h), 1)
+    assert any("single row" in x for x in RP.text_problems(both))
 
 
 def test_codes_like_i9_never_break_and_keys_keep_their_label():

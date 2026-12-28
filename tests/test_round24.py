@@ -150,9 +150,9 @@ def test_run_link_is_an_icon_attached_to_its_pill(page):
 
 
 # ---------- 10. Backlog is calm
-def test_backlog_shows_seven_columns_and_details_on_expand(page):
+def test_backlog_shows_nine_columns_and_details_on_expand(page):
     go(page, "backlog")
-    heads = page.locator(".bkt2").first.locator("thead th").all_inner_texts(); assert len(heads) == 7 and not any(h.strip().lower() in ("status", "points") for h in heads), heads
+    heads = page.locator(".bkt2").first.locator("thead th").all_inner_texts(); assert [h.strip().lower() for h in heads][:4] == ["ticket", "user story", "epic", "moved out"] and len(heads) == 9 and not any(h.strip().lower() in ("status", "points") for h in heads), heads      # 28 Dec: the Backlog bone is nine columns (Ticket, User story, Epic, Moved out, Owner, Reported, Tasks, Remaining, Where now)
     page.locator("[data-bko]").first.click(); assert page.locator("tr.bkmeta").first.is_visible()
     assert "STATUS" in page.inner_text("tr.bkmeta").upper() and "STORY POINTS" in page.inner_text("tr.bkmeta").upper()
 

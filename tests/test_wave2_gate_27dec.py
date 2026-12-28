@@ -22,8 +22,7 @@ def test_100_people_on_leave_one_day_keeps_the_cell_fixed_and_the_popover_inside
       names = [...c.querySelectorAll('.tmchip:not(.more):not(.count)')].length, more = (c.querySelector('.tmchip.more') || {}).textContent || '', count = (c.querySelector('.tmchip.count') || {}).textContent || '';
       return { h: b.height, oh: ob.height, w: b.width, ow: ob.width, names, more, count, clip: c.scrollHeight > c.clientHeight + .5 || c.scrollWidth > c.clientWidth + .5, page: document.documentElement.scrollWidth > innerWidth }; }""", DAY)
     assert abs(r["h"] - r["oh"]) < .6 and abs(r["w"] - r["ow"]) < .6 and not r["clip"] and not r["page"], r
-    if width > 700: assert r["names"] <= 3 and r["more"] == f"+{100 - r['names']}", r
-    else: assert r["count"] == "100", r
+    assert r["names"] == 0 and r["count"] == "100", r      # 28 Dec (Chetan): a day cell never holds names; from 6 people on it shows one count chip at every width, the popover names them
     pg.evaluate("d => document.querySelector(`#lvteam .tmcell[data-d=\"${d}\"]`).click()", DAY); pg.wait_for_selector("#lvtip")
     t = pg.evaluate("() => { const e = document.getElementById('lvtip'), b = e.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right, vh: innerHeight, vw: innerWidth, sh: e.scrollHeight, ch: e.clientHeight, ov: getComputedStyle(e).overflowY, rows: e.querySelectorAll('div').length }; }")
     assert t["rows"] == 100 and t["top"] >= 0 and t["bottom"] <= t["vh"] + 1 and t["left"] >= 0 and t["right"] <= t["vw"] and t["ov"] == "auto" and t["sh"] > t["ch"], t

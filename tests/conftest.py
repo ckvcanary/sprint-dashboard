@@ -41,7 +41,7 @@ def ctx_factory(browser, mock):
     def make(width=1440, height=900, scheme="light", signed_in=True, rf=None, now=NOW, tz=None, touch=False):
         c = browser.new_context(viewport={"width": width, "height": height}, color_scheme=scheme, **({"timezone_id": tz} if tz else {}), **({"has_touch": True, "is_mobile": True} if touch else {}))
         init = LAND_MAP      # the page opens on Burndown since 24 Dec 2026 (PH-15); the older tests start on the Map, so they open #map unless a test names a page itself
-        if signed_in: init += "localStorage.setItem('sd_auth', 'fa9304349b9d');"
+        if signed_in: init += "try { localStorage.setItem('sd_auth', 'fa9304349b9d'); } catch (e) {}"      # the script also runs inside the sandboxed PDF viewer frame, where storage is denied by design
         if rf: init += "window.RF_TEST = " + rf + ";"
         if init: c.add_init_script(init)
         pg = c.new_page(); pg.errors = []; pg.set_default_timeout(12000)

@@ -101,7 +101,7 @@ def test_text_over_the_ring_keeps_aa_contrast(ctx_factory, mock, scheme):
 
 
 def test_the_page_stays_under_the_size_guard_and_costs_little():
-    assert len(SRC.encode()) < 800000
+    assert len(SRC.encode()) < 830000      # 28 Dec: the owner's guard for the page is 830,000 bytes (wave 3 added Excel export, label system, Backlog bone)
     seg = SRC[SRC.index("const CXS = {"):SRC.index("const cxp = ")]; assert len(seg) < 3600, "the scenes stay compact"
 
 

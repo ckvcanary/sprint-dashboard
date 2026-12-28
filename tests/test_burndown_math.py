@@ -122,7 +122,9 @@ def load(ctx_factory, mock, name, width=1440):
     return pg, M, info
 
 
-def num(t): return float(re.search(r"-?\d+(?:\.\d+)?", t).group(0))
+def num(t):
+    m = re.search(r"-?\d+(?:\.\d+)?", t)
+    return float(m.group(0)) if m else 0.0      # 28 Dec: the Leave column shows a dash for zero leave
 def near(a, b, tol=.06): return abs(a - b) <= tol
 
 

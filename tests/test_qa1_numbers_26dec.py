@@ -28,7 +28,7 @@ ind = lambda a: a in (None, "") or a in INDIA
 def stories_in(sid): return [s for s in M.get("stories", []) if s.get("sprint") == sid]
 def tasks_of(s): return s["tasks"] if s["tasks"] else [dict(key=s["key"], a=s["a"], h=s.get("own") or 0, s=s["s"])]
 def num(t):
-    m = re.search(r"-?\d+(?:\.\d+)?", t.replace("−", "-").replace(",", "")); return float(m.group(0)) if m else None
+    m = re.search(r"-?\d+(?:\.\d+)?", t.replace("−", "-").replace(",", "")); return float(m.group(0)) if m else (0.0 if t.strip() in ("–", "-", "—") else None)      # 28 Dec: a dash is zero leave
 
 
 # ---------- data-only guards (no browser) ----------
@@ -150,8 +150,8 @@ def test_daily_grid_cells_equal_the_logs_in_the_data(page, sid):
 @pytest.mark.parametrize("sid", [s for s in ("S25", "S26") if s in SPRINTS])
 def test_each_task_total_says_what_it_counts(page, sid):
     """QA1-02: the Scrum tile says 'tasks now in', the funnel says 'Committed at the sprint end' and the Scrum (i) names the other basis."""
-    txt = section(page, "people", sid)["text"]; assert "tasks now in" in txt.lower(), txt[:300]
-    section(page, "bd", sid, "overall"); body = page.evaluate("() => document.querySelector('section[id^=v-]:not([hidden])').innerText")
+    section(page, "people", sid); assert "tasks now in" in page.evaluate("() => TT.scTask.p").lower()      # 28 Dec: subtitle sentences removed from the tile; the (i) carries the basis
+    section(page, "bd", sid, "overall"); body = page.evaluate("() => document.querySelector('section[id^=v-]:not([hidden])').innerText + ' ' + [...document.querySelectorAll('.fis')].map(e => e.textContent).join(' ')")      # 28 Dec: each disc's sentence sits in its own (hidden until active) info block
     assert "Committed at the sprint end" in body, body[:400]
     assert "committed at the sprint end" in page.evaluate("() => TT.scTask.p"), "Scrum (i) does not name the Burndown basis"
 

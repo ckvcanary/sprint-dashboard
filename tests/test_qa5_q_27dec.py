@@ -19,7 +19,8 @@ def test_q5_01_epic_info_shows_a_calculation_from_real_stories(ctx_factory, mock
     pg = ctx_factory(width=width, scheme=scheme); pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0")
     k = epic_with_points(pg); assert k, "the fixture holds an epic with two stories"; pg.wait_for_selector(".drawer.on")
     for lbl, want in (("User stories", "User stories"), ("Story points", "Epic total")):
-        b = pg.locator(f".drawer.on .fact:has(span:text-is('{lbl}')) .ibtn"); assert b.count() == 1
+        shown = {"Story points": "Total story points"}.get(lbl, lbl)      # 28 Dec: the epic's fact reads "Total story points" (earlier checkpoint)
+        b = pg.locator(f".drawer.on .fact:has(span:text-is('{shown}')) .ibtn"); assert b.count() == 1
         t = hover(pg, b) if width == 1440 else None
         if t is None:
             b.click(); t = pg.locator("#gtip, .tip.on, .tippop").first

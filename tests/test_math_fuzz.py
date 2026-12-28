@@ -293,12 +293,12 @@ def check_cap(pg, sc):
     for r in rows:
         g = got[r["n"]]; d = r["h"] - r["cap"]
         for i, key in ((1, "h"), (2, "lv"), (3, "cap")):
-            if not close(float(g[i]), r[key]): probs.append(f"{r['n']}: table {key} {g[i]} vs model {r[key]:.3f}")
+            if not close(0.0 if g[i].strip() in ("–", "-", "—") else float(g[i]), r[key]): probs.append(f"{r['n']}: table {key} {g[i]} vs model {r[key]:.3f}")
         shown = g[4].split()[0]; val = 0.0 if shown == "0" else mm.num(shown) * (1 if "over capacity" in g[4] else -1 if "to spare" in g[4] else 0)      # QA2-05: '44 h to spare', '10 h over capacity', '0 h at capacity' 
         if abs(val - d) > TOL and abs(d) > .05: probs.append(f"{r['n']}: over/under {g[4]!r} vs model {d:+.2f}")
     tot = lambda k: sum(r[k] for r in rows)
     for i, key in ((1, "h"), (2, "lv"), (3, "cap")):
-        if not close(float(got["Team"][i]), tot(key)): probs.append(f"Team {key}: {got['Team'][i]} vs {tot(key):.3f}")
+        if not close(0.0 if got["Team"][i].strip() in ("–", "-", "—") else float(got["Team"][i]), tot(key)): probs.append(f"Team {key}: {got['Team'][i]} vs {tot(key):.3f}")
     panels = pg.evaluate(md.READ_PANELS); by_key = {p["key"].split("|", 2)[2]: p for p in panels}
     for who in [r["n"] for r in rows] + ["Team"]:
         if who not in by_key: probs.append(f"{who}: the math panel did not open"); continue
@@ -310,7 +310,10 @@ def check_cap(pg, sc):
         src = next((r for r in rows if r["n"] == who), None)
         for key, k in (("estimate", "h"), ("leave", "lv"), ("capacity", "cap")):
             want = src[k] if src else tot(k)
-            if not close(mm.num(blocks[key]["value"]), want): probs.append(f"{who} panel {key} {blocks[key]['value']} vs model {want:.3f}")
+            if key not in blocks:      # 28 Dec: no zero filler, a panel with no leave has no leave block at all
+                if key == "leave" and want < .05: continue
+                probs.append(f"{who}: the {key} block is missing although the model has {want:.3f}"); continue
+            if not close(0.0 if not re.search(r"\d", blocks[key]["value"]) and key == "leave" else mm.num(blocks[key]["value"]), want): probs.append(f"{who} panel {key} {blocks[key]['value']} vs model {want:.3f}")
         if src and src["lv"] > .05:                       # the leave chips add up to the leave shown
             chips = re.findall(r"<b>(\d+(?:\.\d+)?) h</b>", blocks["leave"]["noteHtml"].split('data-k="skip"')[0]); s = sum(float(x) for x in chips)
             if abs(s - src["lv"]) > .06: probs.append(f"{who}: leave chips add up to {s} but the leave is {src['lv']:.2f}")

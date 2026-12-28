@@ -2096,7 +2096,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 #v-backlog .bkt2 .bkmv{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
 #v-backlog .bkdl{display:grid;gap:8px;margin:0}#v-backlog .bkdl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center}
 #v-backlog .bkdl dt{letter-spacing:.06em}#v-backlog .bkdl dd{font-size:14px}
-#v-backlog .bkrs{margin-top:0;gap:6px}#v-backlog .bkrs>.fl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#v-backlog .bkrs{margin-top:0;gap:6px}#v-backlog .bkrs>.fl{letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 #v-backlog .bkrs .bkwhy{font-size:14px;color:var(--ink);line-height:1.5}
 @media (min-width:1121px){
   #v-backlog .bkt2 tr.bkrow{cursor:pointer}
@@ -2300,7 +2300,7 @@ select option{background-color:var(--card,var(--bg));color:var(--ink)}
 /* 28 Dec 2026 (Chetan, wave 3): Backlog fixed bone (nine aligned columns, a quiet dash for an empty cell, nothing truncated) and the Map's glass gradient on every level surface: one set of tokens, built from the same level colours, light and dark */
 :root{--gE:linear-gradient(135deg,color-mix(in srgb,var(--epic) 90%,transparent),color-mix(in srgb,var(--epic) 34%,transparent));--gS:linear-gradient(135deg,color-mix(in srgb,var(--story) 85%,transparent),color-mix(in srgb,var(--story) 30%,transparent));--gT:linear-gradient(135deg,color-mix(in srgb,var(--task) 80%,transparent),color-mix(in srgb,var(--task) 28%,transparent))}
 #v-backlog .bkdash{color:var(--faint,var(--muted));font-weight:400}
-#v-backlog .bkt2 .bkep{display:block;margin:0;font-size:13.5px;font-weight:500;line-height:1.4;color:var(--epicInk);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#v-backlog .bkt2 .bkep{display:block;margin:0;font-weight:500;line-height:1.4;color:var(--epicInk);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 #v-backlog .bkt2 td{vertical-align:top}
 @media (min-width:1121px){
 #v-backlog .bkt2 tr.bkrow>td{vertical-align:top}
@@ -2356,7 +2356,7 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 .xlbtn[aria-disabled=true]{color:var(--muted);cursor:not-allowed}.xlbtn[aria-busy=true]{pointer-events:none}
 .xlbar{display:flex;justify-content:flex-end;margin:0 0 14px}#v-backlog .bkbar .xlbtn{order:2}
 /* QA6 fixes (28 Dec 2026): the Download Excel button sits in the page title row; epics wrap at spaces; numbers right aligned; one dash for nothing */
-.xlhead{position:relative}.xlhead>h2.pgtitle{min-height:40px;line-height:40px}.xlhead>.xlbar{position:absolute;right:0;top:0;margin:0;z-index:2}
+.xlhead{position:relative}.xlhead>h2.pgtitle{min-height:40px;line-height:40px}.xlhead>.xlbar{position:absolute;right:0;top:0;margin:0;z-index:2}@media (min-width:721px){.xlhead>h2.pgtitle{margin-right:176px}}      /* 28 Dec: the title's box ends before the Download Excel button, so the two never share pixels */@media (max-width:720px){#v-backlog .bkbar .bkfw,#v-backlog .bkbar .xlbtn{flex:1 1 0;min-width:0;width:auto!important;margin-left:0}#v-backlog .bkbar .bkfw>button{width:100%}}      /* 28 Dec: on a phone Filter and Download Excel share one row, so the first search match stays close under the box */
 .qdash{color:var(--faint,var(--muted));font-weight:400}
 .bhead{align-items:baseline;margin-bottom:10px}.bhead b{line-height:1}.budget .cardhead{margin-bottom:6px}
 .stripkey .sk.past{background:color-mix(in srgb,var(--ink) 16%,var(--bg));border-color:var(--lineStrong);opacity:1}
@@ -2915,7 +2915,7 @@ function renderCap() {
   if (!rows.length) { $('#v-cap').innerHTML = pageTitle('Capacity') + `<div class="empty">No estimated team work recorded for ${esc(spName(selOne))}.</div>`; return; }
   const lost = Object.entries(by).filter(([n, h]) => !names.includes(n) && !['null', 'undefined', ''].includes(n) && h > .05).map(([n, h]) => ({ n: n === 'null' || n === 'undefined' || n === '' ? 'no assignee' : n, h }));      // estimated work that belongs to nobody in the table
   MATH.cap = { sp: selOne, rows, cnt, noE, nst, wdn: BD[selOne] && BD[selOne].win ? workDays(BD[selOne].win).length : 0 };      // the numbers the math panels explain
-  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(1200, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 36))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = W < 560 ? 44 : 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
+  const avail = $('#v-cap').clientWidth || 1300, W = Math.max(240, Math.min(1200, Math.floor((avail >= 1101 && innerWidth > 1500 ? (avail - 18) * 5 / 11 : avail) - 338))), top = Math.ceil(Math.max(CAP, ...rows.map(r => r.h)) * 1.1 / 16) * 16, H = W < 560 ? 330 : 330, L = 36, R = 8, Tp = W < 560 ? 44 : 24, B = W < 560 ? 70 : 34, ph = H - Tp - B, pw = W - L - R;
   const y = v => Tp + ph - v / top * ph, gw = pw / rows.length, bw = Math.min(W < 560 ? 22 : 26, gw * .22);
   let g = ''; for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${f1(Math.round(v))}</text>`;      /* Q4-03: the axis uses the same number format as the bars */
   g += `<text x="2" y="${Tp - 10}" text-anchor="start" font-size="11" font-weight="600" letter-spacing=".06em" fill="var(--muted)">HOURS</text>`;      // the unit of the axis, a title at the left edge
@@ -3080,7 +3080,7 @@ function lineChart(rs, ctx) {
   for (let i = 0; i <= 4; i++) { const v = top / 4 * i; g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="${fs}" fill="var(--muted)">${Math.round(v)}</text>`; }
   for (let i = 0; i < slots; i++) { const d = i < sd.length ? sd[i] : s.end, end = i >= sd.length;
     g += `<text x="${X(i + .5)}" y="${Tp + ph + 18}" text-anchor="middle" font-size="${fs}" fill="var(--ink)" font-weight="600">${nw ? dayName(d).slice(0, 1) : dayName(d)}</text><text x="${X(i + .5)}" y="${Tp + ph + 18 + fs + 5}" text-anchor="middle" font-size="${fs}" fill="var(--muted)">${nw ? new Date(dUTC(d)).getUTCDate() : esc(fmtD(d))}</text>${nw ? '' : `<text x="${X(i + .5)}" y="${Tp + ph + 48}" text-anchor="middle" font-size="10" fill="var(--faint)">${end ? 'Retro' : 'Day ' + (i + 1)}</text>`}`; }
-  if (!nw) g += `<text x="${L + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)" letter-spacing=".06em">SPRINT DAY</text><text transform="translate(14 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--muted)" letter-spacing=".06em">REMAINING ESTIMATE (HOURS)</text>`;
+  if (!nw) g += `<text x="${L + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)" letter-spacing=".06em">SPRINT DAY</text><text style="text-transform:uppercase" transform="translate(14 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--muted)" letter-spacing=".06em">Remaining estimate (h)</text>`;
   const ip = [[plan, sumE]].concat(wd.map((_, j) => [plan + j + 1, idealAt((j + 1) * DH)])); if (retro) ip.push([slots, 0]);   // the original estimate is fixed when Sprint Planning ends, so both lines start there
   g += `<polyline id="idealline" points="${ip.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="6 5"/>`;
   const line = [[plan, act[0] && act[0][0] <= plan + 1e-9 ? act[0][1] : sumE]].concat(act.filter(q => q[0] > plan + 1e-9)), last = act[act.length - 1] || [plan, sumE];
@@ -5004,18 +5004,19 @@ function xlGo(b) {
   catch (e) { fault('The Excel file could not be made', 'Try again. If it keeps failing, press Refresh and retry.'); }
 }
 const XL_AT = { docs: '.cvbar', pts: '.cvbar', tlog: '.cvbar', backlog: '.bkbar', people: '.pplbar2', map: '#scopebar', retro: '.rtpick', leave: '#lvlist .cardhead' };
-function xlMount() {
+function xlMount(quick) {
   const sec = $('#v-' + tab); if (!sec || sec.hidden || !XL_PAGES[tab]) return;
   let host = XL_AT[tab] && sec.querySelector(XL_AT[tab]), bar = sec.querySelector(':scope > .xlbar');
   if (!host) { const h = sec.querySelector('h2.pgtitle'); if (!h) return; if (!bar) { bar = document.createElement('div'); bar.className = 'xlbar'; h.after(bar); } host = bar; sec.classList.add('xlhead'); } else { if (bar) bar.remove(); sec.classList.remove('xlhead'); }
   let b = document.querySelector('.xlbtn'); if (b && (b.parentElement !== host || b.closest('section') !== sec)) { b.remove(); b = null; }
   if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'ctl cvfbtn xlbtn'; b.innerHTML = XL_ICON + '<span>Download Excel</span>'; b.setAttribute('aria-label', 'Download Excel'); host.append(b); }
   if (bar && host === bar) { const h = sec.querySelector('h2.pgtitle'); if (h) bar.style.top = h.offsetTop + 'px'; }      /* 28 Dec 2026: the button sits in the title row at the right edge, so no empty band is left under the title */
+  if (quick) { b.dataset.xl = tab; return; }      /* 28 Dec: the button is placed in the same frame as the page, so the toolbar never grows 21 px after the first paint; the row count and disabled state follow 90 ms later */
   const m = xlModel(tab), off = !m || m.empty; b.setAttribute('aria-disabled', off ? 'true' : 'false'); b.title = off ? (m ? m.reason : 'Nothing to download.') : 'Download these ' + m.rows.length + (m.rows.length === 1 ? ' row' : ' rows') + ' as an Excel file';
   b.dataset.xl = tab;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.xlbtn'); if (b) { e.preventDefault(); xlGo(b); } });
-{ let xlT = 0; const xlSoon = () => { clearTimeout(xlT); xlT = setTimeout(() => { try { xlMount(); } catch (e) {} }, 90); }; const mo = new MutationObserver(xlSoon); document.querySelectorAll('section[id^="v-"]').forEach(s => mo.observe(s, { childList: true, subtree: true })); window.addEventListener('hashchange', xlSoon); window.addEventListener('resize', xlSoon); window.xlMount = xlMount; xlSoon(); }
+{ let xlT = 0; const xlSoon = () => { clearTimeout(xlT); xlT = setTimeout(() => { try { xlMount(); } catch (e) {} }, 90); }; const mo = new MutationObserver(() => { try { xlMount(true); } catch (e) {} mo.takeRecords(); xlSoon(); });      /* takeRecords drops the changes xlMount itself made, so the observer can never feed itself */ document.querySelectorAll('section[id^="v-"]').forEach(s => mo.observe(s, { childList: true, subtree: true })); window.addEventListener('hashchange', xlSoon); window.addEventListener('resize', xlSoon); window.xlMount = xlMount; xlSoon(); }
 /* ---------- refresh ---------- */
 const rfb = $('#rfbtn');
 const ago = ms => { const m = Math.round(ms / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };

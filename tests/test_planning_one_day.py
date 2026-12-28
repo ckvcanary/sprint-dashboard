@@ -37,7 +37,7 @@ def test_capacity_page_and_people_page_use_72_hours(ctx_factory, mock):
     pg = nine_day(ctx_factory, mock); pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx")
     rows = {r[0]: r for r in cells(pg, ".capx")}
     assert all(num(rows[n][3]) == 72 for n in ("Nikita", "Sumit", "Aditi")), rows
-    assert "72 h per person" in pg.locator(".keytop").inner_text()
+    assert "9 capacity days" in pg.evaluate("() => TT.capleg.rows[0][2]")      # 28 Dec: the legend is a short label; the formula sits under its (i)
     pg.click('[data-tab="people"]'); pg.wait_for_selector("#pplwho"); pg.select_option("#pplwho", "Nikita"); assert "of 72 h capacity" in pg.locator("#v-people .pplstats .stat:last-child").inner_text()
 
 
@@ -51,6 +51,6 @@ def test_leave_on_the_planning_day_carries_nothing_and_leave_on_a_working_day_ta
 
 def test_sprint_24_and_older_keep_their_own_64_hours_and_sprint_25_onwards_follow_their_working_days(ctx_factory, mock):
     pg = ctx_factory(); pg.goto(mock.url + "/index.html"); pg.wait_for_function("D.stories.length > 0"); pg.click('[data-tab="cap"]'); pg.wait_for_selector(".capx")
-    assert "64 h per person" in pg.locator(".keytop").inner_text() and pg.evaluate("capOf('S24')") == 64 and pg.evaluate("capOf('S22')") == 64 and pg.evaluate("capOf('S23')") == 64 and pg.evaluate("capOf('NOPE')") == 64
+    assert "64 h, fixed for Sprint 24 and earlier" in pg.evaluate("() => TT.capleg.rows[0][2]") and pg.evaluate("capOf('S24')") == 64 and pg.evaluate("capOf('S22')") == 64 and pg.evaluate("capOf('S23')") == 64 and pg.evaluate("capOf('NOPE')") == 64
     pg.evaluate("BD.S25 = { name: 'Sprint 25', win: ['2026-12-01', '2026-12-11'], start: '2026-11-30', end: '2026-12-11', people: {} }; BD.S26 = { name: 'Sprint 26', win: ['2026-12-15', '2026-12-25'], start: '2026-12-14', end: '2026-12-25', people: {} }")
     assert pg.evaluate("capOf('S25')") == 72 and pg.evaluate("capOf('S26')") == 72, "Sprint 25 onwards: one planning day, 9 working days, 72 h"

@@ -78,7 +78,8 @@ def test_ph07_backlog_search_results_sit_under_the_box(browser, real):
     try:
         pg.tap("#bkq"); first = pg.evaluate("BK.items[0].t.split(' ')[0]"); pg.keyboard.type(first); pg.wait_for_timeout(400)
         q, r = rect(pg, "#bkq"), rect(pg, "#bkres tr.bkrow")
-        assert q["t"] < 80 and r and r["t"] - q["b"] < 120 and r["t"] < 516 - 40, (q, r)
+        # 28 Dec: 140 (was 120) because the Filter and Download Excel row (44 px) now sits between the search box and the result summary
+        assert q["t"] < 80 and r and r["t"] - q["b"] < 140 and r["t"] < 516 - 40, (q, r)
         assert pg.locator("#v-backlog .pplstats").count() == 0 and pg.locator("#v-backlog .bkh").count() == 0 and pg.locator(".tabs").is_hidden()
         pg.fill("#bkq", ""); pg.dispatch_event("#bkq", "input"); pg.wait_for_timeout(300); pg.locator("#bkq").blur(); pg.wait_for_timeout(100)
         assert pg.locator("#v-backlog .pplstats").count() == 1      # the tiles come back once the search is cleared
@@ -259,7 +260,7 @@ def test_new01_owner_wraps(browser, real, w, t):
 def test_new02_task_counts_say_what_they_count(page):
     page.click('[data-tab="people"]'); page.wait_for_selector("#v-people .pplstats")
     page.evaluate("pplWho = 'Everyone'; selOne = 'S24'; renderPeople();")
-    assert "tasks now in Sprint 24" in page.inner_text("#v-people .pplstats")
+    assert "tasks now in" in page.evaluate("() => TT.scTask.p")      # 28 Dec: the tile caption is short, the basis sits under its (i)
     page.evaluate("BD.S24.success = { committed: 99, closed: 3, soFar: true }; renderPeople();")
     assert any(r[0] == "Burndown counts" and "3 of 99 tasks committed at the sprint end" in r[1] for r in page.evaluate("SCR.scTask")), page.evaluate("SCR.scTask")
     page.evaluate("goTab('bd'); bdView = 'overall'; renderBd();"); page.wait_for_selector("#wsuccess"); assert "3 closed / 99 committed so far" in page.inner_text("#wsuccess")

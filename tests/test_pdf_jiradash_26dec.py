@@ -126,7 +126,7 @@ def test_23_docs_distinguishes_four_states_including_not_required(pgd):
 
 def test_26_story_without_subtasks_gets_points_from_its_own_hours(pgd):
     tab(pgd, "pts"); t = pgd.evaluate("document.querySelector('#v-pts').innerText")
-    assert "counts its own estimate as one task" in t
+    assert "counts its own estimate as one task" in pgd.evaluate("() => TT.covpts.p")      # 28 Dec: the subtitle sentence is gone, the (i) carries the rule
     row = pgd.locator("#v-pts tbody tr", has_text="PROD-4120").first        # a story with no sub-tasks and its own estimate
     cells = row.evaluate("r=>[...r.cells].map(c=>c.innerText.trim())") if row.count() else None
     if cells: assert cells[5] not in ("", "–"), cells

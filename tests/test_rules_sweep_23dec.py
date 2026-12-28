@@ -65,8 +65,8 @@ def test_r8_backlog_notes_wording():
 
 # ---------- R13: no ellipsis anywhere in the page source
 def test_r13_no_ellipsis_in_page_text():
-    assert "…" not in SRC
-    for w in ("'Saving'", "Deleting this file<", "Confirming the saved leave<", '"empty">Loading<'): assert w in SRC, w
+    assert SRC.count("…") == 1 and "v.slice(0, 31999) + '…'" in SRC, "the only ellipsis is the Excel cell clamp (a cell over 32,000 characters), never page text"      # 28 Dec: Excel export
+    for w in ("'Saving'", "Deleting this file<", '"empty">Loading<'): assert w in SRC, w      # 28 Dec: the leave form (wave 2) says only Saving; 'Confirming the saved leave' is gone
 
 
 # ---------- page checks
@@ -89,7 +89,7 @@ def test_r4_budget_box_and_guide_name_the_shared_budget(page):
 
 def test_r5_capacity_legend_and_boxes_say_planning_is_not_capacity(page):
     page.click('[data-tab="cap"]'); page.wait_for_selector(".keytop")
-    k = page.locator(".keytop").first.inner_text(); assert "Sprint Planning is not capacity" in k and re.search(r"(capacity days × 8 h = \d+ h per person|\d+ h per person, fixed for Sprint 24 and earlier)", k), k
+    k = page.evaluate("() => TT.capleg.rows.map(r => r[2]).join(' | ')"); assert "Planning days are not capacity" in k and re.search(r"(\d+ capacity days\) × \(8 h a day\) − \(leave\) = capacity|\d+ h, fixed for Sprint 24 and earlier)", k), k      # 28 Dec: the legend is a short label, the formula sits under its (i)
     t = tips(page)
     for key in ("capcol", "leave", "left", "cxCP", "scEst"): assert "Sprint Planning days are not capacity. They are pure planning time." in t[key], key
 
@@ -102,7 +102,7 @@ def test_r9_guide_has_the_generate_step_and_the_sprint_list(page):
 
 
 def test_r10_timeline_starts_with_sprint_planning(page):
-    t = tips(page)["timeline"]; assert "Day 1, Sprint Planning" in t and "The next working day belongs to the next sprint." in t and "Monday" not in t
+    t = tips(page)["timeline"]; assert "Day 1 (Sprint Planning from Sprint 25" in t and "The next working day belongs to the next sprint." in t and "Monday" not in t
 
 
 def test_r11_retrospective_sprint_list_starts_at_sprint_20(page):

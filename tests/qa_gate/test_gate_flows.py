@@ -78,7 +78,7 @@ def test_flow_laptop_walks_every_main_page_and_opens_what_a_pm_opens(page):
     pg.click("#fsbtn"); pg.wait_for_selector("#lcpanel"); assert pg.locator("#fsbtn").inner_text().strip() == "Exit full screen"
     pg.keyboard.press("Escape"); pg.wait_for_timeout(200); assert pg.locator("#fsbtn").inner_text().strip() == "Full screen"
     # Leave, Pull log, How it works draw cleanly
-    for t, sel in (("leave", "#lvcal"), ("log", ".plt"), ("how", ".hw")):
+    for t, sel in (("leave", "#lvteam"), ("log", ".plt"), ("how", ".hw")):
         pg.click(f'[data-tab="{t}"]'); pg.wait_for_selector(sel)
     assert no_side_scroll(pg) and not errs(pg), errs(pg)[:3]
 

@@ -32,7 +32,7 @@ def test_board_check_survives_a_sprint_that_is_not_text(page):
     try: go_backlog(page, bm)
     except Exception as e: page.errors.append(str(e))
     assert not page.errors, page.errors
-    assert "left a sprint unfinished" in visible(page, "#v-backlog")
+    assert "left a sprint unfinished" in page.evaluate("() => document.querySelector('#v-backlog').textContent")      # 28 Dec: the facts head the (closed) Filter popover
 
 
 def test_board_check_with_an_unreadable_compared_at_prints_no_nan(page):

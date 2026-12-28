@@ -8,7 +8,7 @@ LEAVE = [{"name": n, "date": d, "hours": h} for n, ds, h in [
     ("Abhishek", ["2026-12-28", "2026-12-29"], 8)] for d in ds]
 
 JS = """() => { const r = e => e.getBoundingClientRect(), g = document.querySelector('#lvteam .tmgrid');
-  const cells = [...g.querySelectorAll('.tmcell[data-d]')].map(c => ({ d: c.dataset.d, chips: [...c.querySelectorAll('.tmchip:not(.more)')].map(x => x.textContent.trim()), more: (c.querySelector('.tmchip.more') || {}).textContent || '', we: c.classList.contains('we'), label: c.getAttribute('aria-label') }));
+  const cells = [...g.querySelectorAll('.tmcell[data-d]')].map(c => ({ d: c.dataset.d, chips: [...c.querySelectorAll('.tmdot')].map(x => x.classList.contains('part') ? 'part' : 'full'), count: (c.querySelector('.tmchip.count') || {}).textContent || '', more: (c.querySelector('.tmchip.more') || {}).textContent || '', we: c.classList.contains('we'), label: c.getAttribute('aria-label') }));
   return { cells, cols: getComputedStyle(g).gridTemplateColumns.split(' ').length, head: [...g.querySelectorAll('.tmw')].map(e => e.textContent.trim()),
     over: document.documentElement.scrollWidth > document.documentElement.clientWidth, sx: g.scrollWidth > g.clientWidth }; }"""
 
@@ -23,9 +23,10 @@ def test_the_month_is_seven_equal_columns_monday_to_sunday_and_chips_name_who_is
         r = page(ctx_factory, mock, scheme).evaluate(JS)
         assert r["head"] == ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] and r["cols"] == 7 and len(r["cells"]) == 31, r["head"]
         by = {c["d"]: c for c in r["cells"]}
-        assert by["2026-12-17"]["chips"] == ["SU"] and by["2026-12-21"]["chips"] == ["SU"], "a run of days is one chip on each day, the weekend between has none"
-        assert by["2026-12-23"]["chips"] == ["AD 4 h"], "a part day carries its hours"
-        assert by["2026-12-28"]["chips"] == ["AB"] and by["2026-12-29"]["chips"] == ["AB"] and by["2026-12-19"]["chips"] == []
+        assert by["2026-12-17"]["chips"] == ["full"] and by["2026-12-21"]["chips"] == ["full"], "a run of days is one dot on each day, the weekend between has none"      # 28 Dec: a day holds dots, never names or initials; names are in the popover
+        assert by["2026-12-23"]["chips"] == ["part"], "a part day is a part dot"
+        assert by["2026-12-28"]["chips"] == ["full"] and by["2026-12-29"]["chips"] == ["full"] and by["2026-12-19"]["chips"] == []
+        assert all(not c["count"] for c in r["cells"]), "one person a day never needs a count chip"
         assert by["2026-12-19"]["we"] and by["2026-12-20"]["we"] and not by["2026-12-18"]["we"]
         assert not r["over"] and not r["sx"], r
 
