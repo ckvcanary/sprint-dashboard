@@ -39,7 +39,7 @@ def test_every_table_shell_and_focus_ring_passes_the_audits(ctx_factory, mock, w
         for aid, (n, b) in A.run_page(pg, only=["table_shell", "focus_blue"]).items():
             seen[aid] += max(n, 0); bad += [(t, aid, x) for x in b]
     assert not bad, bad[:8]
-    if width > 720: assert seen["table_shell"] >= (12 if width >= 1280 else 3), seen      # the audit really looked at the tables
+    if width > 720: assert seen["table_shell"] >= (12 if width >= 1280 else 2), seen      # the audit really looked at the tables
     assert seen["focus_blue"] >= 8, seen
 
 

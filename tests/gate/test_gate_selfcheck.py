@@ -18,7 +18,7 @@ def test_every_audit_has_a_seeded_defect_page():
 
 
 def test_an_audit_that_examined_nothing_fails_the_vacuity_guard():
-    assert A.vacuous({}) and len(A.vacuous({})) == len(A.AUDITS)
+    assert A.vacuous({}) and len(A.vacuous({})) == len([a for a in A.AUDITS if a["min_total"] > 0])   # 28 Dec: an audit with min_total 0 (copy_dangling_key: no page prose carries a ticket key now) opts out of the vacuity guard on purpose
     enough = {a["id"]: a["min_total"] for a in A.AUDITS}; assert A.vacuous(enough) == []
     short = dict(enough); short["role_height"] = 0; assert A.vacuous(short) == [f"role_height: examined 0 elements, needs at least {A.BY_ID['role_height']['min_total']}"]
 

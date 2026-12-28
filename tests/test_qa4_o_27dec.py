@@ -78,7 +78,7 @@ def test_p3_chart_bands_share_one_orientation_and_legend_swatches_are_not_square
     assert "const rotAll = " in SRC and "rot = (rotAll || !fit(long))" in SRC
     assert "width:16px;height:8px;border-radius:4px" in SRC and "width:12px;height:12px}" not in SRC.split(".bdleg i{background:color-mix")[1][:260]
     assert ".rtmsg.why{color:var(--muted);font-style:normal}" in SRC
-    assert ".stripkey{display:grid;grid-template-columns:1fr 1fr" in SRC
+    assert ".stripkey{display:grid;grid-template-columns:repeat(3,auto)" in SRC
 
 
 def test_p3_chart_bands_render_with_one_orientation(ctx_factory, mock):

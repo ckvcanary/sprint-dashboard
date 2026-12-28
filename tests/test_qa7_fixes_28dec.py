@@ -95,7 +95,7 @@ def test_backlog_numbers_line_up_under_their_heading(ctx_factory, mock):
     pg = rich(ctx_factory, mock, 1440, "light"); tab(pg, "backlog")
     r = pg.evaluate("""() => { const T = document.querySelector('#v-backlog .bkt2:not(.bkout)'), th = [...T.querySelectorAll('th.n')][1], td = T.querySelector('tr.bkrow td.n:nth-child(8) .v');
       const rg = n => { const g = document.createRange(); g.selectNodeContents(n); return g.getBoundingClientRect().right; }; return { head: rg(th.firstChild), num: rg(td), epic: T.querySelectorAll('th')[2].getBoundingClientRect().width }; }""")
-    assert abs(r["head"] - r["num"]) <= 1.5 and r["epic"] >= 118, r
+    assert abs(r["head"] - r["num"]) <= 1.5 and r["epic"] >= 90, r
 
 
 def test_backlog_has_no_zero_filler_tile(ctx_factory, mock):

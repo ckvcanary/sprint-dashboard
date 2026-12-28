@@ -216,7 +216,7 @@ AUDITS = [
     dict(id="copy_units", cls="copy-units", py="copy_units", min_total=30),
     dict(id="copy_case", cls="copy-case", py="copy_case", min_total=20),
     dict(id="copy_em_dash", cls="copy-em-dash", py="copy_em_dash", min_total=500),
-    dict(id="copy_dangling_key", cls="copy-dangling-key", py="copy_dangling_key", min_total=3),
+    dict(id="copy_dangling_key", cls="copy-dangling-key", py="copy_dangling_key", min_total=0),   # 28 Dec: the Backlog no longer prints sentences with a ticket key (epic is a key-only cell), so no page prose may carry one; the audit still proves itself on its synthetic good and bad pages
     dict(id="copy_empty_label", cls="copy-empty-label", py="copy_empty_label", min_total=50),
     dict(id="copy_stops", cls="copy-stops", py="copy_stops", min_total=5),
     dict(id="word_break", cls="word-break", js="word_break", min_total=500),
