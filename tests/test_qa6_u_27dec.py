@@ -97,13 +97,14 @@ def test_qa6_u5_the_popover_lists_who_is_away_with_hours_and_closes_on_escape_an
 
 
 def test_qa6_u6_keyboard_reaches_days_with_leave_and_opens_the_popover(ctx_factory, mock):
-    pg = cal(ctx_factory, mock, 1440, "light"); cells = pg.locator("#lvteam .tmcell[tabindex='0']")
-    assert cells.count() == len(BY_DAY) and pg.locator("#lvteam .tmcell:not(.has)[tabindex]").count() == 0 and pg.locator("#lvteam .tmcell.has[role='button']").count() == len(BY_DAY)
-    cells.first.focus(); pg.wait_for_timeout(100); t = pg.locator("#lvtip"); assert t.count() == 1 and "on leave" in t.inner_text()
-    pg.keyboard.press("Shift+Tab"); pg.keyboard.press("Tab"); pg.wait_for_timeout(100); ring = cells.first.evaluate("e => getComputedStyle(e).outlineStyle"); assert ring == "solid", "a visible focus ring"
+    """28 Dec 2026 (QA8 P2-2): every working day is a button and the grid is one tab stop (roving tabindex); a day with leave still shows its popover on focus"""
+    pg = cal(ctx_factory, mock, 1440, "light"); work = pg.locator("#lvteam .tmcell[role='button']")
+    assert work.count() >= 18 and pg.locator("#lvteam .tmcell[tabindex='0']").count() == 1 and pg.locator("#lvteam .tmcell.has[role='button']").count() == len(BY_DAY)
+    cells = pg.locator("#lvteam .tmcell.has"); cells.first.focus(); pg.wait_for_timeout(100); t = pg.locator("#lvtip"); assert t.count() == 1 and "on leave" in t.inner_text()
+    pg.keyboard.press("Shift+Tab"); pg.keyboard.press("Tab"); pg.wait_for_timeout(100); ring = pg.evaluate("document.activeElement.classList.contains('tmcell') ? getComputedStyle(document.activeElement).outlineStyle : ''"); assert ring == "solid", "a visible focus ring"
     pg.keyboard.press("Escape"); assert pg.locator("#lvtip").count() == 0
-    pg.keyboard.press("Enter"); assert pg.locator("#lvtip").count() == 1
-    pg.keyboard.press("Tab"); pg.wait_for_timeout(100); assert pg.evaluate("document.activeElement.classList.contains('tmcell') && +document.activeElement.dataset.c > 0")
+    pg.locator("#lvteam .tmcell.has").first.focus(); pg.keyboard.press("Enter"); assert pg.locator("#lvtip").count() == 1      # Enter also picks the day; the popover stays for a day with leave
+    pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(100); assert pg.evaluate("document.activeElement.classList.contains('tmcell')")
 
 
 def test_qa6_u7_one_person_filter_shows_only_that_persons_chips_and_a_short_month_has_no_empty_row(ctx_factory, mock):

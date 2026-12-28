@@ -106,7 +106,8 @@ def test_weekend_only_and_backwards_selections_disable_save_and_remove(ctx_facto
     _form(pg, frm=sat, to=sun); assert pg.is_disabled("#lvsave") and pg.is_disabled("#lvremove") and "No working days" in pg.inner_text("#lvsum")
     _form(pg, frm=sun, to=sat); assert pg.is_disabled("#lvsave") and "To is before From" in pg.inner_text("#lvsum")
     mon = (datetime.date.fromisoformat(sat) + datetime.timedelta(days=2)).isoformat()
-    _form(pg, frm=mon); assert pg.evaluate("lvProblem()") == "" and not pg.is_disabled("#lvsave") and not pg.is_disabled("#lvremove")
+    _form(pg, frm=mon); assert pg.evaluate("lvProblem()") == "" and not pg.is_disabled("#lvsave")
+    assert pg.is_disabled("#lvremove") and pg.get_attribute("#lvremove", "title") == "No saved leave on these days"      # 28 Dec (QA8 P3-6): nothing saved on that day, so Remove is off with its reason
 
 
 # ---------------------------------------------------------------- phone taps

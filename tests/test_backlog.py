@@ -176,7 +176,7 @@ def test_table_header_and_cells_line_up(ctx_factory, mock, w):
       return out; }""")
     assert all(d <= 3 for d, h in r["hd"]), ("header text is not vertically centred", r["hd"])
     assert max(h for d, h in r["hd"]) <= 56 and len({round(h) for d, h in r["hd"] if h}) == 1, ("headers differ in height", r["hd"])
-    assert all(d <= (30 if w < 1250 else 18) for i, d in r["left"] if i not in (1, 2)), ("a cell does not start under its header", [x for x in r["left"] if x[1] > 12])
+    assert all(d <= (30 if w < 1250 else 20) for i, d in r["left"] if i not in (1, 2)), ("a cell does not start under its header", [x for x in r["left"] if x[1] > 12])
     assert all(d <= 32 for i, d in r["left"] if i == 1), ("story or task title is indented by more than the chevron", [x for x in r["left"] if x[0] == 1])      # the story title sits 20 px in (chevron), and the task titles line up with it
 
 

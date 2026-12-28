@@ -866,7 +866,7 @@ html.locked #gate{background:radial-gradient(900px 620px at 88% 100%,rgba(10,132
 /* ---------- 18 Nov: breathing room, a light theme with contrast, side panel colours, grid labels, landing without beating ---------- */
 .gtip .ttc .tph{display:block}
 .dgh .wl{display:none}.dgh i{font-style:normal}.dgh b{font-size:12px}.dgh small{font-size:10.5px}
-@media (max-width:720px){.dgh .wf{display:none}.dgh .wl{display:inline}.dgh .mn{display:none}.dgh small{display:block;font-size:10px}.dgr.dgh span:last-child{display:none}}
+@media (max-width:720px){.dgh .wf{display:none}.dgh .wl{display:inline}.dgh .mn{display:none}.dgh small{display:block;font-size:11px}.dgr.dgh span:last-child{display:none}}
 :root{--page:#dde4ee;--soft:#eef2f8;--line:#c5cfdf;--lineStrong:#97a8c2;--cardShadow:0 1px 2px rgba(20,33,61,.08),0 10px 28px rgba(20,33,61,.10);--sb-bg:#15213b;--sb-ink:#eef3fb;--sb-muted:#a9b8d4;--sb-sel:rgba(255,255,255,.14);--sb-line:rgba(255,255,255,.16);--band:#e1e9f5;--mapLine:#66748c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mapLine:#76768a;--sb-bg:var(--soft);--sb-ink:var(--ink);--sb-muted:var(--muted);--sb-sel:color-mix(in srgb,var(--blue) 14%,var(--bg));--sb-line:var(--line);--band:color-mix(in srgb,var(--blue) 9%,var(--soft))}}
 :root[data-theme="dark"]{--mapLine:#76768a;--sb-bg:var(--soft);--sb-ink:var(--ink);--sb-muted:var(--muted);--sb-sel:color-mix(in srgb,var(--blue) 14%,var(--bg));--sb-line:var(--line);--band:color-mix(in srgb,var(--blue) 9%,var(--soft))}
@@ -985,27 +985,12 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .lvmonth{display:flex;align-items:center;gap:6px}.lvmonth b{min-width:140px;text-align:center;font:600 15px var(--sans)}
 .lvmonth button{width:36px;height:36px;border-radius:9px;border:1px solid var(--lineStrong);background:var(--bg);color:var(--ink);font:600 18px var(--sans);cursor:pointer}.lvmonth button:disabled{opacity:.35;cursor:default}
 #lvfs{height:36px;border-radius:9px;padding:0 14px 0 11px;border-color:var(--lineStrong);background:var(--bg);font-weight:600}#lvfs svg{width:16px;height:16px}
-.lvgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.lvgrid .dn{font:600 11px var(--sans);color:var(--muted);text-align:center;padding:2px 0;letter-spacing:.04em;text-transform:uppercase}
-.lvd{position:relative;min-height:56px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px var(--sans);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6px 8px;cursor:pointer;text-align:left}
-.lvd .h{font:600 11px var(--sans);min-height:13px}
-.lvd .o{position:absolute;right:6px;top:6px;font:600 10px var(--sans);color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 6px;line-height:15px}
-.lvd:hover:not(:disabled){background:var(--soft)}
-.lvd:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.lvd:disabled{background:var(--soft);color:var(--faint);cursor:default;border-style:dashed}.lvd.we:disabled{background:var(--wkBg);color:var(--wkInk);border-color:var(--wkLine)}.lvd.today:disabled{color:var(--ink)}
-.lvd.pad{visibility:hidden}
-@media (max-width:720px){.lvd .o{top:auto;bottom:4px;right:4px;padding:0;min-width:14px;height:14px;line-height:12px;text-align:center;font-size:9px}.lvd .h{font-size:10px}.lvd{padding:4px 5px}}
 
-.lvd.we{background:var(--wkBg);border-color:var(--wkLine);color:var(--wkInk)}
-.lvd.today .n{font-weight:700}.lvd.today .n::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--blue);vertical-align:middle}      /* 26 Dec 2026 (Chetan): a day has ONE fill (leave, part day, weekend) and today is only a blue dot, so no state ever fights another; the only outline on the calendar is the dark ring of a selected day */
-.lvd.sel::before{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:9px;pointer-events:none}      /* N4-01: a drawn edge, not an outline, so no focus rule can remove the selection */
-
-.lvd.on,.lvd.oth{background:var(--orBg);border-color:var(--amber);color:var(--orInk)}.lvd.on .o,.lvd.oth .o{background:var(--amber);border-color:var(--amber);color:var(--bg)}
-.lvleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:12px 0 0}.lvleg span{display:inline-flex;align-items:center;gap:6px}.lvleg i{width:12px;height:12px;border-radius:4px;border:1px solid var(--lineStrong)}
-.lvleg i.on{background:var(--orBg);border-color:var(--amber)}.lvleg i.td,.lvleg i.tdy{width:8px;height:8px;margin:0 2px;border:0;border-radius:50%;background:var(--blue)}.lvleg i.wk,.lvleg i.we{background:var(--wkBg);border-color:var(--wkLine)}.lvleg i.sel{border:2px solid var(--ink)}.lvsum{font:500 14px var(--sans);margin:0 0 12px}
+.lvsum{font:500 14px var(--sans);margin:0 0 12px}
 .lvwarn{color:var(--red);font-size:13px}.lvconf{color:var(--muted);font-size:13px}
 #lvedit .ctl:focus,#lvedit .ctl:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .lvfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+.lvfsrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 14px}.lvfsrow .lvfoot{margin:0}      /* full screen: the name, Save, Remove and the summary sit above the calendar */
 @media (max-width:720px){.lvfoot .btn{flex:1 1 40%}.lvd{min-height:48px;padding:5px 6px}.lvmonth b{min-width:110px}}
 
 .lvpick{margin:16px 0 0}.lvteam{margin-top:12px}.lvteam .cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
@@ -1020,6 +1005,7 @@ body{padding:0}.wrap{max-width:none;margin:0}
 .tmcell.we .n{color:var(--muted);font-weight:500}
 .tmcell.tdy .n::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
 .tmcell.has{cursor:pointer}.tmcell.has:hover{border-color:var(--lineStrong)}
+.tmcell[role=button]:not(.off){cursor:pointer}.tmcell.off{cursor:not-allowed;background:color-mix(in srgb,var(--ink) 3%,var(--bg))}.tmcell.off .n{color:var(--muted);font-weight:500}      /* a day outside the allowed window cannot be picked */
 .tmcell:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .tmchips{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;min-width:0;min-height:0}
 .tmchip{box-sizing:border-box;flex:none;display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 6px;border-radius:6px;background:var(--orBg);border:1px solid var(--amber);color:var(--orInk);font:600 11px/16px var(--sans);font-style:normal;letter-spacing:.02em;white-space:nowrap}
@@ -1114,8 +1100,8 @@ tr.bkx{margin-top:-6px}}
 
 /* tablets and small laptops: six columns plus the side panel must still fit */
 @media (min-width:1101px) and (max-width:1360px){
-#tplan th,#tplan td,#tlog th,#tlog td{padding-left:6px;padding-right:30px}#tplan th,#tlog th{font-size:10.5px;letter-spacing:.02em}
-.bkt2 th,.bkt2 td{padding-left:8px;padding-right:8px!important}.bkt2 th{font-size:10.5px;letter-spacing:.02em}
+#tplan th,#tplan td,#tlog th,#tlog td{padding-left:6px;padding-right:30px}#tplan th,#tlog th{font-size:11px;letter-spacing:.02em}
+.bkt2 th,.bkt2 td{padding-left:8px;padding-right:8px!important}.bkt2 th{font-size:11px;letter-spacing:.02em}
 .bkt2 td:nth-child(2){min-width:150px;width:36%}.bkt2 .bst{padding:2px 8px}
 }
 @media (min-width:1121px) and (max-width:1250px){.bkt2 td:nth-child(2){min-width:110px}.bkt2 td:nth-child(4){white-space:normal}}      /* just above the card layout the nine Backlog columns still fit without a sideways scroll */
@@ -1402,7 +1388,7 @@ html.locked #gate{align-items:flex-start}#gate .gwrap{margin-block:auto}@media (
 .drawer{overscroll-behavior:contain}body.dlock{overflow:hidden}
 @media (max-width:720px){.drawer.on{z-index:70}}
 @media (max-width:900px){#v-log table.plt{display:block;max-width:100%;overflow-x:auto}#v-log{overflow-x:clip}#v-log .chipg{max-width:100%}}      /* 28 Dec 2026: the Pull log page never scrolls sideways at tablet width (a run link reached 3 px past the edge at 768 px); the table scrolls inside its own box */
-@media (min-width:721px) and (max-width:900px){.dgh .wf{display:none}.dgh .wl{display:inline}.dgh .mn{display:none}.dgr{gap:2px}.dgc{font-size:10px;letter-spacing:-.02em;padding-left:0!important;padding-right:0!important;min-width:0;overflow:hidden}}
+@media (min-width:721px) and (max-width:900px){.dgh .wf{display:none}.dgh .wl{display:inline}.dgh .mn{display:none}.dgr{gap:2px}.dgc{font-size:11px;letter-spacing:-.03em;padding-left:0!important;padding-right:0!important;min-width:0;overflow:hidden}}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 @media (pointer:coarse) and (max-height:500px){.side .tab{height:44px!important;min-height:44px}.side .tabs{max-height:none}.mbtn{width:44px;height:44px}.btn,details>summary{min-height:44px}.ibtn{position:relative}.ibtn::after{content:"";position:absolute;inset:-14px}}
 .scopen{margin:12px 0 4px;border:1px solid var(--lineStrong);border-radius:14px;padding:12px 16px;background:var(--soft)}
@@ -1508,7 +1494,7 @@ table.cvt{table-layout:fixed;width:100%}
 .cvt td[data-l="Title"]{white-space:normal;line-height:1.4}
 .cvt td.n,.cvt th.n{text-align:right!important;font-variant-numeric:tabular-nums}
 .cvwrap{overflow-x:auto;border-radius:12px}
-.cvwrap table.cvt{min-width:860px}
+.cvwrap table.cvt{min-width:780px}
 .cvbar{display:grid;grid-template-columns:minmax(220px,2fr) repeat(4,minmax(140px,1fr));gap:12px;align-items:end;margin:4px 0 14px}
 .cvbar .field{min-width:0}.cvbar .ctl{width:100%;min-width:0}
 .cvbar .cvq{position:relative}.cvbar .cvq svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}.cvbar .cvq input{padding-left:36px}
@@ -1798,6 +1784,7 @@ table.fit.lvg th .ibtn{position:relative!important;left:0!important;right:auto!i
   .rfcard .fl{font-size:0!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
   .rfcard .fl .ibtn{font-size:11px;vertical-align:middle}
   .rfcard .rfv{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rfcard #rftx{display:flex;flex-direction:column;min-width:0}.rfcard .fl{padding:18px 0;margin:-18px 0}.rfcard .rfv{padding:14px 0;margin:-14px 0}      /* 28 Dec 2026 (QA8 P2-3): both boxes clip what overflows them (the ellipsis), so the 44 px touch area of the (i) and of the date link is made of real padding, cancelled by an equal negative margin: nothing moves */
   #fasof,#bar .legend{display:none!important}
   .main>section>.pgtitle:first-child{margin-top:0}
 }
@@ -2388,23 +2375,32 @@ h4.sub,.startsec h3,.hw .hxs h3,.lgrp h4{font-size:13px;line-height:20px;font-we
 #v-backlog .bkt2 .bkep{display:block;white-space:normal;overflow:visible;overflow-wrap:break-word;word-break:normal;hyphens:none;font-size:13px;line-height:1.4}
 #v-backlog .bkt2 .bkep .bkek{display:block;font-weight:600;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}#v-backlog .bkt2 .bkep .bket{display:block;font-weight:500}
 #v-backlog .bkt2:not(.bkout) tr.bkrow>td:nth-child(2){overflow-wrap:break-word;word-break:normal;hyphens:none}#v-backlog .bkt2:not(.bkout) tr.bktask>td.bkt{overflow-wrap:anywhere}
-@media (min-width:1101px) and (max-width:1360px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:108px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:0!important}
+@media (min-width:1101px) and (max-width:1360px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:90px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:0!important}
 #v-backlog .bkt2:not(.bkout) th:nth-child(6),#v-backlog .bkt2:not(.bkout) td:nth-child(6){width:0;max-width:0;padding:0!important;border:0;font-size:0;line-height:0;overflow:hidden;visibility:hidden}
-#v-backlog .bkt2:not(.bkout) td:nth-child(4),#v-backlog .bkt2:not(.bkout) th:nth-child(4){white-space:normal;width:80px}#v-backlog .bkt2:not(.bkout) col:nth-child(4){width:84px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(5){width:84px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(7){width:56px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:128px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:148px!important}}
+#v-backlog .bkt2:not(.bkout) td:nth-child(4),#v-backlog .bkt2:not(.bkout) th:nth-child(4){white-space:normal;width:80px}#v-backlog .bkt2:not(.bkout) col:nth-child(4){width:84px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(5){width:94px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(7){width:56px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:128px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:148px!important}}
 @media (min-width:1361px){#v-backlog table.bkt2:not(.bkout){table-layout:fixed;width:100%}#v-backlog .bkt2:not(.bkout) td:nth-child(2){min-width:0;width:auto}}
-@media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:176px!important}}
+@media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(3){width:120px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(4){width:96px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(5){width:94px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(6){width:96px!important}}
 @media (min-width:1361px){#v-backlog .bkt2:not(.bkout) col:nth-child(8){width:144px!important}#v-backlog .bkt2:not(.bkout) col:nth-child(9){width:132px!important}}
-@media (min-width:1101px){#v-backlog .bkt2:not(.bkout) th:nth-child(8),#v-backlog .bkt2:not(.bkout) td:nth-child(8){padding-right:30px!important}#v-backlog .bkt2 th.n .ibtn{margin:0 -22px 0 6px!important}#v-backlog .bkt2 td.n .v{display:flex;flex-direction:column;align-items:flex-end}#v-backlog .bkt2 td.n .vsm{margin:2px 0 0;min-width:0;white-space:nowrap;text-align:right}#v-backlog .bkt2 td.n,#v-backlog .bkt2 th.n{text-align:right!important;font-variant-numeric:tabular-nums}#v-backlog .bkt2 td.n .bknoe{display:inline;font-size:inherit;text-align:right}#v-backlog .bkt2 td:nth-child(3){white-space:normal;min-width:0}}
+@media (min-width:1101px){#v-backlog .bkt2:not(.bkout) th:nth-child(8),#v-backlog .bkt2:not(.bkout) td:nth-child(8){padding-right:30px!important}#v-backlog .bkt2 th.n .ibtn{margin:0 -22px 0 6px!important}#v-backlog .bkt2 td.n .v{display:flex;flex-direction:column;align-items:flex-end}#v-backlog .bkt2 td.n .vsm{margin:2px 0 0;min-width:0;white-space:normal;text-align:right}#v-backlog .bkt2 td.n,#v-backlog .bkt2 th.n{text-align:right!important;font-variant-numeric:tabular-nums}#v-backlog .bkt2 td.n .bknoe{display:inline;font-size:inherit;text-align:right}#v-backlog .bkt2 td:nth-child(3){white-space:normal;min-width:0}}
 @media (min-width:721px) and (max-width:900px){#v-log .plt thead{display:none}#v-log table.plt,#v-log .plt tbody,#v-log .plt tr,#v-log .plt td{display:block;width:100%;overflow:visible}#v-log .plt tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:var(--soft)}
 #v-log .plt td{display:flex;justify-content:flex-start;align-items:baseline;gap:14px;border:0;padding:6px 0;text-align:left!important;width:auto!important;white-space:normal}#v-log .plt td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:none;min-width:64px}
 #v-log .plt td:first-child{display:block;font-size:15px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line)}#v-log .plt td:first-child::before{content:none}}
-#v-leave input[type=date]{font-variant-numeric:tabular-nums}#v-leave input[type=date]::-webkit-calendar-picker-indicator{opacity:.5}
+#v-leave input[type=date]{font-variant-numeric:tabular-nums}#v-leave input[type=date]::-webkit-calendar-picker-indicator{display:none}#v-leave .dtv{right:12px}      /* 28 Dec QA8: the From and To fields are read-style fields the calendar fills in; no second picker opens from them (typing stays possible) */
 #rtlist>.empty{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:24px 18px;text-align:center;font-size:14px;color:var(--muted)}
 .rtup .rtdrop{font-size:14px}
 @media (max-width:380px){#v-bd .dwc.tl b{white-space:nowrap;font-size:20px;line-height:1.2}.stripkey{gap:6px 10px}}
 @media (max-width:720px){.cvbar .xlbtn,.bkbar .xlbtn,.pplbar2 .xlbtn,.rtpick .xlbtn{grid-column:1/-1;width:100%!important;margin-left:0}.xlhead>h2.pgtitle{min-height:44px;line-height:44px;padding-right:56px}.xlhead>.xlbar .xlbtn{width:44px!important;min-width:44px;padding:0;justify-content:center}.xlhead>.xlbar .xlbtn span{display:none}}
 /* QA7 (28 Dec 2026): the 11 px floor holds for the small glyphs and labels too */
 .ibtn{font-size:11px}.av{width:20px;height:20px;font-size:11px}#v-tlog .dnn,#v-tlog .mn,#v-tlog .dgh small,#v-tlog small{font-size:11px}
+/* QA8 (28 Dec 2026): chips and status pills may wrap inside their column instead of running over the next one; headers wrap on a laptop width; the Capacity table fits its card */
+.cvt .cvc,.cvt .bst{white-space:normal;max-width:100%;line-height:1.25;text-align:left;box-sizing:border-box}
+@media (min-width:721px) and (max-width:1300px){.cvt th{white-space:normal}}
+@media (min-width:1121px) and (max-width:1300px){.capx th:nth-child(n+2),.capx td:nth-child(n+2){padding-right:20px}.capx th{padding-left:6px}}      /* the header stays on one line with its (i), so the table is narrower by padding, never by wrapping */
+#v-backlog .bkt2:not(.bkout) tr.bkrow .bkopen>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-width:0}      /* QA8: a title shows at most two lines; the full title is in the tooltip and in the details row */
+#v-backlog .bkt2:not(.bkout) tr.bkrow .bkep{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important}
+#v-backlog .bkt2 th,#v-backlog .bkt2 th.n{font-size:11px}
+#v-tlog>.seg,#v-tlog>h2.pgtitle+.seg{margin-top:8px}      /* QA8: the Overall / Per person control never touches the title */
+#v-backlog .bkt2:not(.bkout) th:nth-child(4){white-space:nowrap;letter-spacing:0;padding-right:2px!important}#v-backlog .bkt2 tr.bktask td .bst{margin-left:0}      /* QA8: 'MOVED OUT' stays on one line at 11 px; the task status chip starts at the cell edge */
 </style>
 
 <script>
@@ -2775,6 +2771,8 @@ const mdRunsTxt = (runs, full) => runs.length ? runs.map(x => mdRange(x.from, x.
 function mdLeave(name, sp) {
   const b = BD[sp], wd = b && b.win ? workDays(b.win) : [], per = {}, skip = {};
   (LEAVE[sp] || []).filter(x => x.name === name && +x.hours > 0).forEach(x => { if (wd.includes(x.date)) per[x.date] = Math.min(DH, (per[x.date] || 0) + (+x.hours || 0)); else skip[x.date] = Math.min(DH, (skip[x.date] || 0) + (+x.hours || 0)); });
+  const last = wd[wd.length - 1];      /* QA8 (28 Dec 2026): every leave day after the sprint ends is listed, also the days no dated sprint holds yet, exactly as the Leave tables list them (Nikita: 30 Dec, 31 Dec, 1 Jan) */
+  if (last) { const more = {}; LEAVE_FLAT.filter(x => x.name === name && +x.hours > 0 && x.date > last && dUTC(x.date) - dUTC(last) <= 30 * 864e5).forEach(x => { more[x.date] = Math.min(DH, (more[x.date] || 0) + (+x.hours || 0)); }); Object.keys(more).forEach(d => { if (!(d in skip) && !(d in per)) skip[d] = more[d]; }); }
   const counted = wd.filter(d => per[d] > 0).map(d => ({ d, h: per[d] }));
   const skipped = Object.keys(skip).sort().map(d => ({ d, h: skip[d], why: !wd.length ? '' : d < wd[0] ? 'Sprint Planning day, which carries no capacity' : d > wd[wd.length - 1] ? 'falls after the sprint ends (' + mdn(wd[wd.length - 1]) + ')' : 'not a working day' }));
   return { wd, counted, hours: counted.reduce((a, x) => a + x.h, 0), skipped };
@@ -2910,6 +2908,14 @@ document.addEventListener('click', e => {
   mathToggle(tr, hot);
 });
 
+/* 28 Dec 2026 (QA8 P3-7): Escape closes the math panel of the row the keyboard is in (focus goes back to its arrow) and cancels the Backlog reason editor */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return; const a = document.activeElement; if (!a || !a.closest) return;
+  const mp = a.closest('tr.mathrow'), tr = a.closest('tr.mrow.open') || (mp && mp.previousElementSibling && mp.previousElementSibling.classList.contains('mrow') ? mp.previousElementSibling : null);
+  if (tr) { mathToggle(tr, ''); const b = tr.querySelector('.mbtn'); if (b) b.focus({ preventScroll: true }); e.preventDefault(); return; }
+  if (a.closest('.bked')) { const c = a.closest('.bked').querySelector('[data-bkedcancel]'); if (c) { e.preventDefault(); c.click(); } }
+});
+
 /* ---------- capacity ---------- */
 function leaveDaysIn(name, sp) { const b = BD[sp]; if (!b || !b.win) return 0; const wd = workDays(b.win); return new Set((LEAVE[sp] || []).filter(x => x.name === name && wd.includes(x.date) && +x.hours > 0).map(x => x.date)).size; }
 function leaveInSprint(name, sp) {
@@ -2962,8 +2968,8 @@ function renderCap() {
     <div class="key keytop"><span><i style="background:var(--green)"></i>${lab('Capacity after leave', 'capleg')}</span><span><i style="background:var(--blue)"></i>Original estimate</span></div>
     <svg class="chart" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin:auto 0" role="img" aria-label="Capacity and original estimate per person, in hours">${g}</svg></div>
     <div class="panel capr"><span class="mhint mh2">Open a row to see the math</span><div><table class="fit capx"><thead><tr><th>Name</th><th>${lab('Original estimate (h)', 'cxOE')}</th><th>${lab('Leave (h)', 'cxLV')}</th><th>${lab('Capacity (h)', 'cxCP')}</th><th>${lab('Estimate against capacity (h)', 'cxOU')}</th></tr></thead><tbody>
-    ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : QDASH}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap, r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
-    ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : QDASH}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)">${capGap(tot - tc)}</td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${unRow && unRow.h > .05 ? `<p class="hint capnote" id="capunnote">${f1(unRow.h)} h of work has no owner. It is listed in its own row and is not counted in the Team row or in team capacity, as on Scrum and Burndown.</p>` : ''}${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
+    ${rows.map(r => `${mrowOpen('cap', r.n, `<b>${esc(r.n)}</b>`)}<td data-l="Original estimate (h)" data-xv="${+(+r.h).toFixed(6)}">${f1(r.h)}</td><td data-l="Leave (h)"${r.lv > .05 ? ' class="lvc"' : ''}>${r.lv > .05 ? `<span class="lvlk">${f1(r.lv)}</span>` : QDASH}</td><td data-l="Capacity (h)">${f1(r.cap)}</td><td data-l="Estimate against capacity (h)">${capGap(r.h - r.cap, r.cap)}</td>${mrowClose('cap', r.n, 5)}`).join('')}
+    ${mrowOpen('cap', 'Team', 'Team', 'tot')}<td data-l="Original estimate (h)" data-xv="${+(+tot).toFixed(6)}">${f1(tot)}</td><td data-l="Leave (h)"${tl > .05 ? ' class="lvc"' : ''}>${tl > .05 ? `<span class="lvlk">${f1(tl)}</span>` : QDASH}</td><td data-l="Capacity (h)">${f1(tc)}</td><td data-l="Estimate against capacity (h)">${capGap(tot - tc)}</td>${mrowClose('cap', 'Team', 5)}</tbody></table></div>${unRow && unRow.h > .05 ? `<p class="hint capnote" id="capunnote">${f1(unRow.h)} h of work has no owner. It is listed in its own row and is not counted in the Team row or in team capacity, as on Scrum and Burndown.</p>` : ''}${lost.length ? `<p class="hint capnote">Not in the Team row: ${(() => { const inn = lost.filter(x => x.n === 'no assignee' || inTeam(x.n)), out = lost.filter(x => !(x.n === 'no assignee' || inTeam(x.n))), oh = out.reduce((t, x) => t + x.h, 0); return inn.map(x => f1(x.h) + ' h with ' + esc(x.n)).concat(oh > .05 ? [f1(oh) + ' h on sub-tasks done outside the India team'] : []).join(', '); })()}. The Team row adds up only the people listed.</p>` : ''}</div></div>`;
   const en = endedNote([selOne]); if (en) { const h2 = $('#v-cap .pgtitle'); (h2 ? h2 : $('#v-cap')).insertAdjacentHTML(h2 ? 'afterend' : 'afterbegin', `<p class="note" id="capnote">${en}</p>`); }
   $('#v-cap').insertAdjacentHTML('beforeend', leavePanel(prow.map(r => ({ name: r.n, leaveH: r.lv }))));      /* 27 Dec 2026 (Chetan, one subsection on one page): the days-on-leave table sits on Capacity, where leave changes the numbers; Burndown no longer repeats it */
   phoneChartText($('#v-cap'));
@@ -3502,11 +3508,13 @@ function renderLeave() {
   /* 27 Dec 2026 (Chetan): the Team calendar is a calm month view. 7 equal columns Monday to Sunday, one cell per day, a neutral amber chip of 2-letter initials for each person away (a part day carries its hours), at most 3 chips then +N (2 on a phone, no hours in the chip: the popover has them). The popover lists who is away and for how many hours. */
   const lead = (new Date(dUTC(ds(1))).getUTCDay() + 6) % 7, nCells = Math.ceil((lead + dim) / 7) * 7; LV_DAYS = {};
   const dowRow = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<span class="tmw" aria-hidden="true">${w}</span>`).join('');
-  const lvPickSet = new Set(lvDerive());
+  const lvPickSet = new Set(lvDerive()), [wlo, whi] = lvLimits();
+  const wkday = d => d.startsWith(lvMonth) && !wend(+d.slice(8)), roveD = [lvFrom, today, ds(1)].find(d => lvOkD(d) && wkday(d)) || Array.from({ length: dim }, (_, k) => ds(k + 1)).find(d => !wend(+d.slice(8)));
   const calCells = Array.from({ length: nCells }, (_, k) => { const i = k - lead + 1; if (i < 1 || i > dim) return '<div class="tmcell pad" aria-hidden="true"></div>';
     const L = rows.filter(n => at[n + '|' + ds(i)]).map(n => ({ n, h: at[n + '|' + ds(i)] })); if (L.length) LV_DAYS[ds(i)] = L;
     const lbl = dayName(ds(i)) + ' ' + fmtD(ds(i)) + (L.length ? ': ' + L.map(x => x.n + ' ' + f1(x.h) + ' h').join(', ') : '');
-    return `<div class="tmcell${wend(i) ? ' we' : ''}${ds(i) === today ? ' tdy' : ''}${L.length ? ' has' : ''}${lvPickSet.has(ds(i)) ? ' pick' : ''}" data-d="${ds(i)}" data-c="${L.length}"${L.length ? ' tabindex="0" role="button"' : ''} aria-label="${esc(lbl)}"><span class="n">${i}</span>${L.length ? '<span class="tmchips"></span>' : ''}</div>`; }).join('');
+    const wk = !wend(i), okc = ds(i) >= wlo && ds(i) <= whi, pk = lvPickSet.has(ds(i));      /* 28 Dec 2026: every working day is a button the keyboard can reach (one tab stop, arrow keys move); a day outside the allowed window is aria-disabled and muted */
+    return `<div class="tmcell${wend(i) ? ' we' : ''}${ds(i) === today ? ' tdy' : ''}${L.length ? ' has' : ''}${pk ? ' pick' : ''}${wk && !okc ? ' off' : ''}" data-d="${ds(i)}" data-c="${L.length}" data-lbl="${esc(lbl + (wk && !okc ? ', not available' : ''))}"${wk ? ` tabindex="${ds(i) === roveD ? 0 : -1}" role="button"${okc ? ` aria-pressed="${pk}"` : ' aria-disabled="true"'}` : ''} aria-label="${esc(lbl + (wk && !okc ? ', not available' : '') + (pk ? ', selected' : ''))}"><span class="n">${i}</span>${L.length ? '<span class="tmchips"></span>' : ''}</div>`; }).join('');
   const lenTxt = x => x.per >= DH || x.days < 2 ? '' : f1(x.per) + ' h a day';      /* hours only; a note appears only when a period runs on part days */
   box.innerHTML = `<h2 class="pgtitle">Leave</h2>${ed}
     <div class="lvpick">${pick}</div>
@@ -3514,10 +3522,11 @@ function renderLeave() {
       <div class="tmtools"><div class="lvmonth"><button type="button" data-lvm="-1" aria-label="Previous month" ${lvMonth <= mlo || lvBusy ? 'disabled' : ''}>‹</button><b>${esc(mname)}</b><button type="button" data-lvm="1" aria-label="Next month" ${lvMonth >= mhi || lvBusy ? 'disabled' : ''}>›</button></div>
       <label class="field tmfsel"><span class="fl">Show</span><select id="lvwho2" class="ctl" aria-label="Show leave of">${['Team'].concat(LV_PEOPLE).map(n => `<option value="${n}" ${n === lvWho ? 'selected' : ''}>${n === 'Team' ? 'Everyone' : n}</option>`).join('')}</select></label>
       <button type="button" class="fsbtn" id="lvfs" aria-pressed="${lvFull}"><svg viewBox="0 0 24 24" aria-hidden="true">${lvFull ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg><span class="fst">${lvFull ? 'Exit full screen' : 'Full screen'}</span></button></div></div>
+      ${lvFull ? `<div class="lvfsrow"><label class="field"><span class="fl">Your name</span><select id="lvme2" class="ctl" aria-label="Your name" ${lvBusy ? 'disabled' : ''}><option value="">Choose</option>${LV_PEOPLE.map(n => `<option ${n === lvMe ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${lvFoot('2')}</div>` : ''}
       <div class="tmgrid" role="group" aria-label="Who is on leave on each day of ${esc(mname)}">${dowRow}${calCells}</div></div>
     <div class="panel acc-amber" id="lvlist"><div class="cardhead"><h3>Leave in ${esc(mname)}</h3></div>
       <div class="pplstats" style="margin:0 0 14px;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><span class="fl">Days on leave</span><b>${list.length}</b></div><div class="stat"><span class="fl">People</span><b>${people}</b></div><div class="stat"><span class="fl">Hours on leave</span><b>${f1(hrsT)} h</b></div></div>
-      ${per.length ? `<div class="lvscroll"><table class="fit hd lvl"><colgroup><col style="width:24%"><col style="width:36%"><col style="width:14%"><col style="width:26%"></colgroup><thead><tr><th>Person</th><th>Leave period</th><th>Days</th><th>Hours</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period">${esc(x.from === x.to ? dayName(x.from) + ' ' + fmtD(x.from) : dayName(x.from) + ' ' + fmtD(x.from) + ' – ' + dayName(x.to) + ' ' + fmtD(x.to))}</td><td data-l="Days">${x.days}</td><td data-l="Hours" class="lv">${f1(x.hours)} h${lenTxt(x) ? ` <small>${esc(lenTxt(x))}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(mname)}</div>`}</div>`;
+      ${per.length ? `<div class="lvscroll"><table class="fit hd lvl"><colgroup><col style="width:24%"><col style="width:36%"><col style="width:14%"><col style="width:26%"></colgroup><thead><tr><th>Person</th><th>Leave period</th><th>Days</th><th>Hours</th></tr></thead><tbody>${per.map(x => `<tr><td><b>${esc(x.name)}</b></td><td data-l="Leave period" data-xf="${x.from}" data-xt="${x.to}">${esc(x.from === x.to ? dayName(x.from) + ' ' + fmtD(x.from) : dayName(x.from) + ' ' + fmtD(x.from) + ' – ' + dayName(x.to) + ' ' + fmtD(x.to))}</td><td data-l="Days">${x.days}</td><td data-l="Hours" class="lv">${f1(x.hours)} h${lenTxt(x) ? ` <small>${esc(lenTxt(x))}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty" style="padding:8px 0">No leave in ${esc(mname)}</div>`}</div>`;
   lvFitChips(box); lvFocusBack(box, fk);
 }
 if (window.ResizeObserver) new ResizeObserver(() => lvFitChips()).observe($('#v-leave'));
@@ -3553,7 +3562,18 @@ $('#v-leave').addEventListener('mouseleave', e => { if (!(e.relatedTarget && e.r
 $('#v-leave').addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.lvd[data-d],.tmcell[data-d]'); if (c) lvTipShow(c, c.dataset.d); });
 $('#v-leave').addEventListener('click', e => { const c = e.target.closest('.tmcell.has'); if (c) lvTipShow(c, c.dataset.d); });      // a tap on a phone opens the same popover; a tap anywhere else closes it
 document.addEventListener('click', e => { if (lvTipEl && !(e.target.closest && e.target.closest('.tmcell.has, #lvcal, .lvtip'))) lvTipHide(); });      /* a tap on a day of the calendar keeps its note (touch has no hover) */
-$('#v-leave').addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.tmcell.has'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lvTipShow(c, c.dataset.d); } });
+/* 28 Dec 2026 (QA8 P2-2): the calendar works from the keyboard. One tab stop (roving tabindex), arrows move between working days (left and right: previous and next, up and down: a week), Home and End: first and last day of the week, Enter or Space picks the day exactly like a click (first the From day, then the To day). */
+function lvKeyDay(e) {
+  const c = e.target.closest && e.target.closest('#lvteam .tmcell[role="button"]'); if (!c) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); return; }
+  const all = [...c.parentNode.querySelectorAll('.tmcell')], i = all.indexOf(c), row = Math.floor(i / 7) * 7, ok = x => x && x.getAttribute('role') === 'button';
+  let t = null; const walk = (from, step, stop) => { for (let k = from + step; k >= stop[0] && k <= stop[1]; k += step) if (ok(all[k])) return all[k]; return null; };
+  if (e.key === 'ArrowRight') t = walk(i, 1, [0, all.length - 1]); else if (e.key === 'ArrowLeft') t = walk(i, -1, [0, all.length - 1]);
+  else if (e.key === 'ArrowDown') t = walk(i, 7, [0, all.length - 1]); else if (e.key === 'ArrowUp') t = walk(i, -7, [0, all.length - 1]);
+  else if (e.key === 'Home') t = walk(row - 1, 1, [row, row + 6]); else if (e.key === 'End') t = walk(row + 7, -1, [row, row + 6]); else return;
+  e.preventDefault(); if (!t) return; c.tabIndex = -1; t.tabIndex = 0; t.focus();
+}
+$('#v-leave').addEventListener('keydown', lvKeyDay);
 $('#v-leave').addEventListener('focusout', lvTipHide);
 ['scroll', 'wheel', 'touchmove'].forEach(ev => window.addEventListener(ev, () => { const a = document.activeElement; if (ev === 'scroll' && lvTipEl && a && a.classList && a.classList.contains('tmcell') && a.classList.contains('has')) return lvTipShow(a, a.dataset.d); lvTipHide(); }, { passive: true }));      /* a keyboard user tabbing to a day scrolls the page: the popover follows its day instead of closing */
 document.addEventListener('keydown', e => { if (e.key === 'Escape') lvTipHide(); });
@@ -3822,20 +3842,20 @@ function renderBacklog(onlyResults) {
   const row = i => {
     const why = bkWhy(i), mm = mt.get(i.k), open = bkOpen.has(i.k) || (!!mm && mm.auto && !bkShut.has(i.k)), cols = 9;
     const remCell = (() => { const n = (i.tasks.length ? i.tasks.filter(t => !(t.h > 0)).length : (i.eo > 0 ? 0 : 1)); return n === allT(i) ? neTag : f1(i.rem) + (n ? `<span class="vsm nw">${n} without estimate</span>` : ''); })();
-    const tr = `<tr data-bkr="${esc(i.k)}" class="bkrow${open ? ' open' : ''}">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(i.k)}" title="Open the ticket panel">${hl(i.k)}</button>`)}<td data-l="User story" class="bkt"><button type="button" class="bkopen" data-bko="${esc(i.k)}" aria-expanded="${open}"><svg class="bkchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>${hl(i.t)}</span></button>${one && (i.a || 'Unassigned') !== bkWho ? `<span class="bkother">Owned by ${esc(i.a || 'nobody')}. ${esc(bkWho)} has ${myT(i)} open ${myT(i) === 1 ? 'task' : 'tasks'} here (${f1(bkPeople(i)[bkWho] || 0)} h).</span>` : ''}</td>
-      ${cl('Epic', '', i.epT ? `<span class="bkep"><b class="bkek">${hl(i.ep)}</b> <span class="bket">${hl(i.epT)}</span></span>` : bkDash)}${cl('Moved out', '', i.leftOn ? hl(repD(String(i.leftOn))) : bkDash)}${cl('Owner', '', hl(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(allT(i)), 'n')}${cl('Remaining (h)', 'bkrem', remCell, 'n')}${cl('Where now', '', (i.now || []).length ? `<span class="bst pl">${hl(i.now.map(n => 'Sprint ' + n).join(', '))}</span>` : `<span class="bst">${hl('Backlog')}</span>`)}</tr>`;
+    const tr = `<tr data-bkr="${esc(i.k)}" class="bkrow${open ? ' open' : ''}">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(i.k)}" title="Open the ticket panel">${hl(i.k)}</button>`)}<td data-l="User story" class="bkt"><button type="button" class="bkopen" data-bko="${esc(i.k)}" aria-expanded="${open}" title="${esc(i.t)}"><svg class="bkchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>${hl(i.t)}</span></button>${one && (i.a || 'Unassigned') !== bkWho ? `<span class="bkother">Owned by ${esc(i.a || 'nobody')}. ${esc(bkWho)} has ${myT(i)} open ${myT(i) === 1 ? 'task' : 'tasks'} here (${f1(bkPeople(i)[bkWho] || 0)} h).</span>` : ''}</td>
+      ${cl('Epic', '', i.epT ? `<span class="bkep" title="${esc(i.ep + ' ' + i.epT)}"><b class="bkek">${hl(i.ep)}</b> <span class="bket">${hl(i.epT)}</span></span>` : bkDash)}${cl('Moved out', '', i.leftOn ? hl(repD(String(i.leftOn))) : bkDash)}${cl('Owner', '', hl(i.a || '–'))}${cl('Reported', '', repD(i.cr))}${cl('Tasks', '', String(allT(i)), 'n')}${cl('Remaining (h)', 'bkrem', remCell, 'n')}${cl('Where now', '', (i.now || []).length ? `<span class="bst pl">${hl(i.now.map(n => 'Sprint ' + n).join(', '))}</span>` : `<span class="bst">${hl('Backlog')}</span>`)}</tr>`;
     const epicTxt = i.epT ? hl(i.ep + ' ' + i.epT) : 'No epic', movedTxt = (i.left != null && i.left !== '' ? 'Sprint ' + i.left : 'A sprint') + (i.leftOn ? ' · ' + esc(repD(String(i.leftOn))) : '');
-    const meta = `<tr class="bkmeta"><td colspan="${cols}"><dl class="bkdl"><div><dt>Ticket</dt><dd>${esc(i.k)}</dd><dd class="bkact"><button type="button" class="btn ghost sm" data-bki="${esc(i.k)}">Open details</button></dd></div><div><dt>Status</dt><dd><span class="bst ${stTone(i.s)}">${hl(i.s)}</span></dd><dd class="bkact"></dd></div><div><dt>Story points</dt><dd>${i.sp != null ? String(i.sp) : '–'}</dd><dd class="bkact"></dd></div><div><dt>Epic</dt><dd class="${i.epT ? 'bkepv' : 'bkmuted'}">${epicTxt}</dd><dd class="bkact"></dd></div><div><dt>Moved out</dt><dd>${movedTxt}</dd><dd class="bkact"></dd></div><div class="bkrsn"><dt>Reason</dt>${bkEdit === i.k ? `<dd class="bkrs bked-wrap">${bkEditor(i)}</dd><dd class="bkact"></dd>` : `<dd class="bkrs">${bkWhy(i) ? `<span class="bkwhy">${hl(bkWhy(i))}</span>` : '<span class="bkempty">No reason recorded yet</span>'}</dd><dd class="bkact"><button type="button" class="btn ghost sm bkedb" data-bkedit="${esc(i.k)}">${bkWhy(i) ? 'Edit reason' : 'Add reason'}</button></dd>`}</div></dl></td></tr>`;
+    const meta = `<tr class="bkmeta"><td colspan="${cols}"><dl class="bkdl"><div><dt>Ticket</dt><dd>${esc(i.k)}</dd><dd class="bkact"><button type="button" class="btn ghost sm" data-bki="${esc(i.k)}">Open details</button></dd></div><div><dt>User story</dt><dd>${esc(i.t)}</dd><dd class="bkact"></dd></div><div><dt>Status</dt><dd><span class="bst ${stTone(i.s)}">${hl(i.s)}</span></dd><dd class="bkact"></dd></div><div><dt>Story points</dt><dd>${i.sp != null ? String(i.sp) : '–'}</dd><dd class="bkact"></dd></div><div><dt>Epic</dt><dd class="${i.epT ? 'bkepv' : 'bkmuted'}">${epicTxt}</dd><dd class="bkact"></dd></div><div><dt>Moved out</dt><dd>${movedTxt}</dd><dd class="bkact"></dd></div><div class="bkrsn"><dt>Reason</dt>${bkEdit === i.k ? `<dd class="bkrs bked-wrap">${bkEditor(i)}</dd><dd class="bkact"></dd>` : `<dd class="bkrs">${bkWhy(i) ? `<span class="bkwhy">${hl(bkWhy(i))}</span>` : '<span class="bkempty">No reason recorded yet</span>'}</dd><dd class="bkact"><button type="button" class="btn ghost sm bkedb" data-bkedit="${esc(i.k)}">${bkWhy(i) ? 'Edit reason' : 'Add reason'}</button></dd>`}</div></dl></td></tr>`;
     const tasks = open ? meta + (i.tasks.length ? i.tasks.map((t, ti) => `<tr class="bkx bktask bktclk${mm && mm.tasks[ti] ? ' hit' : ''}" data-bkt="${esc(t.k)}" data-bkp="${esc(i.k)}" tabindex="0" role="button" aria-label="Open ${esc(t.k)}">${cl('Task', '', hl(t.k))}<td data-l="Title" class="bkt">${hl(t.t)}${t.mv ? `<small class="bkmv">Moved here from ${esc(t.mv.from)} on ${esc(repD(t.mv.on))}</small>` : ''}</td><td class="bke" data-l="Epic"></td><td class="bke" data-l="Moved out"></td>${cl('Owner', '', hl(t.a || '–'))}<td class="bke" data-l="Reported"></td><td class="bke" data-l="Tasks"></td>${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}${cl('Status', '', `<span class="bst ${stTone(t.s)}">${hl(t.s)}</span>`)}</tr>`).join('') : `<tr class="bkx"><td colspan="${cols}"><span class="empty">This story has no sub-tasks, so it counts as one open task. ${i.eo > 0 ? `Its own estimate is ${f1(i.eo)} h.` : 'It has no estimate yet.'}</span></td></tr>`) : '';
     return tr + tasks;
   };
   const groups = lefts.filter(n => list.some(i => i.left === n)).map(n => { const g = list.filter(i => i.left === n).sort((x, y) => (one ? ((x.a || 'Unassigned') !== bkWho) - ((y.a || 'Unassigned') !== bkWho) : 0) || bkIdea(x) - bkIdea(y) || x.k.localeCompare(y.k)), h = g.reduce((a, i) => a + (one ? (bkPeople(i)[bkWho] || 0) : i.rem), 0), t = g.reduce((a, i) => a + (one ? myT(i) : allT(i)), 0), gne = g.reduce((a, i) => a + noEst(i), 0);
     return `${srch ? '' : `<h3 class="bkh">Moved out of ${n != null && n !== '' ? 'Sprint ' + n : 'a sprint'}<small>${g.length} user ${g.length === 1 ? 'story' : 'stories'} · ${t} open ${t === 1 ? 'task' : 'tasks'}${neNote(gne)} · ${f1(h)} h remaining</small></h3>`}
-    <table class="fit bkt2${srch ? ' bksrch' : ''}"><colgroup><col style="width:88px"><col><col style="width:116px"><col style="width:88px"><col style="width:80px"><col style="width:88px"><col style="width:68px"><col style="width:130px"><col style="width:92px"></colgroup><thead><tr><th>Ticket</th><th>User story</th><th>Epic</th><th>Moved out</th><th>Owner</th><th>Reported</th><th class="n">Tasks</th><th class="n">${lab('Remaining (h)', 'bkrem')}</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
+    <table class="fit bkt2${srch ? ' bksrch' : ''}"><colgroup><col style="width:98px"><col><col style="width:116px"><col style="width:88px"><col style="width:80px"><col style="width:88px"><col style="width:68px"><col style="width:130px"><col style="width:92px"></colgroup><thead><tr><th>Ticket</th><th>User story</th><th>Epic</th><th>Moved out</th><th>Owner</th><th>Reported</th><th class="n">Tasks</th><th class="n">${lab('Remaining (h)', 'bkrem')}</th><th>Where now</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table>`; }).join('');
   /* 27 Dec 2026: open sub-tasks whose own sprint was cleared while their user story stayed in a sprint: not backlog stories, so a quiet list of its own (search and person filters apply) */
   const outT = (BK && Array.isArray(BK.outTasks) ? BK.outTasks : []).filter(t => (bkSprint === 'All' || t.left === +bkSprint) && (bkWho === 'Everyone' || (t.a || 'Unassigned') === bkWho) && bkWhere !== 'backlog' && bkWhat === 'All' && (!terms.length || terms.every(w => at([t.k, t.t, t.a, t.s, t.parent, t.parentT, 'Sprint ' + t.left].join('  ').toLowerCase(), w).length)));
   const outSec = srch || !outT.length ? '' : `<h3 class="bkh bkoh">Tasks moved out of a sprint while their user story stayed<small>${outT.length} open ${outT.length === 1 ? 'task' : 'tasks'} · ${f1(outT.reduce((a, t) => a + t.r, 0))} h remaining</small></h3>
-    <table class="fit bkt2 bkout"><colgroup><col style="width:112px"><col><col style="width:104px"><col style="width:120px"><col style="width:116px"><col style="width:96px"><col style="width:148px"></colgroup><thead><tr><th>Ticket</th><th>Task</th><th>Owner</th><th>Moved out of</th><th>User story</th><th class="n">Remaining (h)</th><th>Status</th></tr></thead><tbody>${outT.map(t => `<tr class="bkrow bkotr">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(t.k)}" title="Open the ticket panel">${hl(t.k)}</button>`)}<td data-l="Task" class="bkt">${hl(t.t)}</td>${cl('Owner', '', hl(t.a || '–'))}${cl('Moved out of', '', 'Sprint ' + t.left + ' · ' + esc(repD(String(t.leftOn))))}${cl('User story', '', esc(t.parent || '–'))}${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}${cl('Status', '', `<span class="bst ${stTone(t.s)}">${hl(t.s)}</span>`)}</tr>`).join('')}</tbody></table>`;
+    <table class="fit bkt2 bkout"><colgroup><col style="width:112px"><col><col style="width:118px"><col style="width:120px"><col style="width:116px"><col style="width:96px"><col style="width:148px"></colgroup><thead><tr><th>Ticket</th><th>Task</th><th>Owner</th><th>Moved out of</th><th>User story</th><th class="n">Remaining (h)</th><th>Status</th></tr></thead><tbody>${outT.map(t => `<tr class="bkrow bkotr">${cl('Ticket', '', `<button type="button" class="bkid" data-bki="${esc(t.k)}" title="Open the ticket panel">${hl(t.k)}</button>`)}<td data-l="Task" class="bkt">${hl(t.t)}</td>${cl('Owner', '', hl(t.a || '–'))}${cl('Moved out of', '', 'Sprint ' + t.left + ' · ' + esc(repD(String(t.leftOn))))}${cl('User story', '', esc(t.parent || '–'))}${cl('Remaining (h)', '', t.h > 0 ? f1(t.r) : neTag, 'n')}${cl('Status', '', `<span class="bst ${stTone(t.s)}">${hl(t.s)}</span>`)}</tr>`).join('')}</tbody></table>`;
   const res = `${sumLine}${stats}${groups ||`<div class="empty">${terms.length ? 'No backlog stories match “' + esc(bkQ.trim()) + '”' + (list0.length < all.length ? ' with these choices. Clear the search or change the choices.' : '. Check the spelling or try fewer words.') : 'Nothing matches these choices.'}</div>`}${outSec}`;
   const q = document.getElementById('bkq'), r = document.getElementById('bkres');
   if (onlyResults && q && r) {      // typing in the search box: only the list under it is drawn again, so the box keeps its text, caret and a phone keyboard's word suggestions
@@ -4212,6 +4232,8 @@ try { lvMe = localStorage.getItem('sd_me') || ''; } catch (e) {}
 if (!LV_PEOPLE.includes(lvMe)) lvMe = '';
 const todayIST = () => istDay(Date.now());
 const lvSaved = (n, d) => { const x = LEAVE_FLAT.find(y => y.name === n && y.date === d); return x ? +x.hours : 0; };
+const LV_NOSAVED = 'No saved leave on these days';      /* Remove leave is off, with this reason, when none of the chosen days holds saved leave: it would only use up one of the 40 daily updates */
+const lvHasSaved = () => lvDerive().some(d => lvSaved(lvMe, d) > 0);
 const lvH = () => lvMode === 'full' ? 8 : lvMode === 'half' ? 4 : +lvHours;
 const lvValid = () => { const h = lvH(); return isFinite(h) && h >= 0.5 && h <= 8 && (h * 2) % 1 === 0; };
 const lvHrs = h => (h >= DH ? 'On leave' : f1(h) + ' h');
@@ -4238,7 +4260,7 @@ function lvSummary() {
 }
 const lvDText = v => lvOkD(v) ? dayName(v) + ' ' + fmtD(v) : 'Choose a day';      /* 28 Dec 2026: one date format on the page (Thu 17 Dec); the native field shows its own dd/mm/yyyy only while it is being typed in */
 function lvDtv() { ['lvfrom', 'lvto'].forEach(id => { const i = $('#' + id), t = document.querySelector('.dtv[data-for="' + id + '"]'); if (i && t) { t.textContent = lvDText(i.value); t.classList.toggle('ph', !lvOkD(i.value)); } }); }
-function lvMark() { const on = new Set(lvDerive()); document.querySelectorAll('#lvteam .tmcell[data-d]').forEach(c => c.classList.toggle('pick', on.has(c.dataset.d))); }      /* the calendar shows the chosen days */
+function lvMark() { const on = new Set(lvDerive()); document.querySelectorAll('#lvteam .tmcell[data-d]').forEach(c => { const p = on.has(c.dataset.d); c.classList.toggle('pick', p); if (c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed', p); if (c.dataset.lbl) c.setAttribute('aria-label', c.dataset.lbl + (p ? ', selected' : '')); }); }      /* the calendar shows the chosen days */
 function lvEditor() {
   const today = todayIST(); if (!lvMonth) lvMonth = today.slice(0, 7);
   const lo = dStr(dUTC(today) - 60 * 864e5), hi = dStr(dUTC(today) + 400 * 864e5);
@@ -4249,12 +4271,18 @@ function lvEditor() {
   const can = !!lvMe && lvOkD(lvFrom) && !lvBusy && !lvProblem();
   return `<div class="panel acc-blue" id="lvedit"><div class="cardhead"><h3>Apply for leave</h3></div>
     <div class="lvform">${sel}${dt('lvfrom', 'From', lvFrom)}${dt('lvto', 'To', lvTo)}${hrs}${cus}</div>
-    <div class="lvfoot"><button type="button" class="btn" id="lvsave" ${can ? '' : 'disabled'}>${lvBusy ? 'Saving' : 'Save leave'}</button><button type="button" class="btn ghost" id="lvremove" ${can ? '' : 'disabled'}>Remove leave</button><span class="lvsum" id="lvsum" role="status">${esc(lvSummary())}</span>${lvConfirm ? '<span class="lvconf" role="status">Confirming</span>' : ''}</div></div>`;
+    ${lvFoot('')}</div>`;
+}
+/* The Save, Remove and summary row. It is drawn twice: under Apply for leave and, in full screen (where the form is hidden under the calendar), inside the calendar, so choosing days and saving never needs leaving full screen. */
+function lvFoot(sfx) {
+  const can = !!lvMe && lvOkD(lvFrom) && !lvBusy && !lvProblem(), canRm = can && lvHasSaved();
+  return `<div class="lvfoot${sfx ? ' lvfsbar' : ''}"><button type="button" class="btn" id="lvsave${sfx}" ${can ? '' : 'disabled'}>${lvBusy ? 'Saving' : 'Save leave'}</button><button type="button" class="btn ghost" id="lvremove${sfx}" ${canRm ? '' : 'disabled'}${can && !canRm ? ` title="${LV_NOSAVED}"` : ''}>Remove leave</button><span class="lvsum" id="lvsum${sfx}" role="status">${esc(lvSummary())}</span>${sfx || !lvConfirm ? '' : '<span class="lvconf" role="status">Confirming</span>'}</div>`;
 }
 /* The fields update only the summary line and the buttons, so an open date picker is never rebuilt under the finger. */
 function lvBits() {
   lvDerive(); const can = !!lvMe && lvOkD(lvFrom) && !lvBusy && !lvProblem();
-  lvDtv(); lvMark(); const s = $('#lvsum'); if (s) s.textContent = lvSummary(); const a = $('#lvsave'), b = $('#lvremove'); if (a) a.disabled = !can; if (b) b.disabled = !can;
+  lvDtv(); lvMark(); const canRm = can && lvHasSaved();
+  ['', '2'].forEach(sf => { const s = $('#lvsum' + sf), a = $('#lvsave' + sf), b = $('#lvremove' + sf); if (s) s.textContent = lvSummary(); if (a) a.disabled = !can; if (b) { b.disabled = !canRm; if (can && !canRm) b.title = LV_NOSAVED; else b.removeAttribute('title'); } });
 }
 function lvCheck(remove) {      // a refused save is always a toast
   const bad = t => { notify({ kind: 'error', title: 'Leave was not saved', text: t }); return false; };
@@ -4265,6 +4293,7 @@ function lvCheck(remove) {      // a refused save is always a toast
   lvDerive(); if (!lvSel.length) return bad('Those dates are a weekend. Choose working days.');
   if (lvSel.length > LV_MAXD) return bad('Choose a period of up to ' + LV_MAXD + ' working days.');
   if (!remove && !lvValid()) return bad('Hours per day must be 0.5 to 8, in steps of half an hour.');
+  if (remove && !lvHasSaved()) return bad(LV_NOSAVED + '.');
   return true;
 }
 function lvApply(raw, changes, who) {    // the same rule as scripts/apply_leave.py, so the page shows the result at once; `who` is the person the request was sent for, even if the name was changed meanwhile
@@ -4275,7 +4304,7 @@ function lvApply(raw, changes, who) {    // the same rule as scripts/apply_leave
 let lvSaveSeq = 0, lvConfirm = 0;
 async function lvSave(remove) {
   const hours = remove ? 0 : lvH(), changes = [...lvSel].sort().map(date => ({ date, hours })), who = lvMe;
-  if (!who || !changes.length || lvBusy || (!remove && !lvValid())) return;
+  if (!who || !changes.length || lvBusy || (!remove && !lvValid()) || (remove && !lvHasSaved())) return;
   lvBusy = true; renderLeave();
   const fail = (title, text) => { lvBusy = false; renderLeave(); notify({ kind: 'error', title, text }); };
   let r; try { r = await fetch(LEAVE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: who, changes }) }); } catch (e) { return fail('Leave was not saved', 'The leave service could not be reached. Check your connection and try again.'); }
@@ -4301,7 +4330,7 @@ const lvRange = (a, b) => { const out = []; for (let ms = Math.min(dUTC(a), dUTC
 $('#v-leave').addEventListener('click', e => {
   if (lvBusy) return;
   const m = e.target.closest('[data-lvm]'); if (m && !m.disabled) { const [Y, M] = lvMonth.split('-').map(Number), n = new Date(Date.UTC(Y, M - 1 + +m.dataset.lvm, 1)); lvMonth = n.getUTCFullYear() + '-' + String(n.getUTCMonth() + 1).padStart(2, '0'); return renderLeave(); }
-  const sv = e.target.closest('#lvsave'), rm = e.target.closest('#lvremove');
+  const sv = e.target.closest('#lvsave,#lvsave2'), rm = e.target.closest('#lvremove,#lvremove2');
   if (sv && !sv.disabled && lvCheck(false)) lvSave(false);
   if (rm && !rm.disabled && lvCheck(true)) lvSave(true);
 });
@@ -4313,12 +4342,12 @@ $('#v-leave').addEventListener('change', e => {
     const v = lvOkD(e.target.value) ? e.target.value : ''; if (id === 'lvfrom') { lvFrom = v; if (v && lvOkD(lvTo) && lvTo < v) lvTo = v; } else lvTo = v;
     const t = $('#lvto'); if (t && t.value !== lvTo) t.value = lvTo; lvDerive(); lvPreset(); const md = $('#lvmode'), hh = $('#lvh'); if (md) md.value = lvMode; if (hh) hh.value = lvHours; const hf = $('#lvhf'); if (hf) hf.hidden = lvMode !== 'custom'; return lvBits(); }
   if (id === 'lvmode') { lvMode = e.target.value; const hf = $('#lvhf'); if (hf) hf.hidden = lvMode !== 'custom'; if (lvMode === 'custom') { const hh = $('#lvh'); if (hh) hh.focus(); } return lvBits(); }
-  if (id === 'lvme') { lvMe = e.target.value; try { localStorage.setItem('sd_me', lvMe); } catch (x) {} lvDerive(); lvPreset(); renderLeave(); } });
+  if (id === 'lvme' || id === 'lvme2') { lvMe = e.target.value; try { localStorage.setItem('sd_me', lvMe); } catch (x) {} lvDerive(); lvPreset(); renderLeave(); } });
 
 /* a click on a working day of the Team calendar sets the first day, the next click sets the last day; the From and To fields follow, and the fields move the calendar */
 let lvStep = 0;
 $('#v-leave').addEventListener('click', e => {
-  const c = e.target.closest && e.target.closest('#lvteam .tmcell[data-d]'); if (!c || c.classList.contains('we') || lvBusy) return;
+  const c = e.target.closest && e.target.closest('#lvteam .tmcell[data-d]'); if (!c || c.classList.contains('we') || c.classList.contains('off') || lvBusy) return;
   if (!lvMe) { notify({ kind: 'info', title: 'Choose your name first', text: 'Pick your name in Apply for leave, then choose the days.' }); return; }
   const d = c.dataset.d; if (!lvOkD(d)) return;
   if (!lvStep || !lvOkD(lvFrom)) { lvFrom = d; lvTo = ''; lvStep = 1; } else if (d < lvFrom) { lvTo = lvFrom; lvFrom = d; lvStep = 0; } else { lvTo = d; lvStep = 0; }
@@ -4375,7 +4404,10 @@ function cxReveal() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
   $('#v-how .cxpaper').classList.add('armed');
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px 120px 0px' });
-  els.forEach(e => io.observe(e)); const all = () => els.forEach(e => e.classList.add('in')); setTimeout(all, 1000); addEventListener('beforeprint', all);      /* nothing stays hidden: the observer may reveal early, the fallback shows everything after 1 s, print shows it at once */
+  els.forEach(e => io.observe(e));
+  const pass = () => els.forEach(e => { if (!e.classList.contains('in') && e.getBoundingClientRect().top < innerHeight + 120) { e.classList.add('in'); io.unobserve(e); } });      /* QA8: a step the page scrolled past (a fast jump to the bottom and back) is revealed too, and once revealed it stays revealed */
+  addEventListener('scroll', pass, { capture: true, passive: true }); cxOff.push(() => removeEventListener('scroll', pass, { capture: true }));
+  const all = () => els.forEach(e => e.classList.add('in')); setTimeout(all, 1000); addEventListener('beforeprint', all);      /* nothing stays hidden: the observer may reveal early, the fallback shows everything after 1 s, print shows it at once */
 }
 function renderHow() {
   const u = usage(), pu = Math.min(100, u.n / LIMIT * 100);
@@ -4651,7 +4683,7 @@ const TT = {   // every (i): one short line, then a formula and a worked example
   cvdnr: { h: 'Not required', p: 'The description says no technical document is needed. Press the card to list them.', rows: [['nil', 'Counts', 'Nothing was added later']] },
   cvdmiss: { h: 'No document', p: 'Nothing is attached or linked yet. Press the card to list them.', rows: [['bad', 'Counts', 'No file and no link on the ticket or its sub-tasks']] },
   cvtest: { h: 'Original estimate', p: 'The original estimate of the user stories listed below, in hours.', rows: [['blue', 'Formula', 'Sum of the original estimates of the sub-tasks of each user story']] },
-  cvtlog: { h: 'Logged', p: 'Hours logged on the user stories listed below, and their share of the original estimate. Burndown also counts hours logged on tickets that later moved to another sprint, so its Logged total can be higher.', rows: [['blue', 'Formula', '(logged) / (original estimate) × 100']], math: [{ h: 'Example', rows: [['Logged', '12 h'], ['Original estimate', '40 h'], ['Share', '(12) / (40) × 100 = 30%']] }] },
+  cvtlog: { h: 'Logged', p: 'This page counts the hours logged on the tickets that are in this sprint now, and their share of the original estimate. Burndown also counts hours logged while a ticket was in this sprint on tickets that have since moved to a later sprint, so its Logged total can be higher.', rows: [['blue', 'Formula', '(logged) / (original estimate) × 100']], math: [{ h: 'Example', rows: [['Logged', '12 h'], ['Original estimate', '40 h'], ['Share', '(12) / (40) × 100 = 30%']] }] },
   cvtnone: { h: 'Stories with no time logged', p: 'User stories that have an estimate but no hours logged. Press the card to list them.', rows: [['nil', 'Counts', 'Original estimate above 0 h and logged 0 h']] },
   cvtenone: { h: 'Epics with no time logged', p: 'Epics that have an estimate but no hours logged. Press the card to list them.', rows: [['nil', 'Counts', 'Original estimate above 0 h and logged 0 h']] },
   covtl: { h: 'Flag', p: 'How much of the original estimate has been logged.', rows: [['ok', 'Fully logged', 'Logged hours reach the estimate'], ['blue', 'Partly logged', 'Some time logged, less than the estimate'], ['nil', 'No time logged', 'Estimate exists and nothing is logged yet'], ['nil', 'No estimate', 'Nothing to compare with']] },
@@ -4838,7 +4870,7 @@ document.addEventListener('mouseover', e => { if (!canHover()) return; const b =
 document.addEventListener('mouseout', e => { if (canHover() && e.target.closest('.ibtn[data-tip]')) hideSoon(); });
 document.addEventListener('focusin', e => { if (!canHover()) return; const b = e.target.closest && e.target.closest('.ibtn[data-tip]'); if (b) showTip(b); });
 document.addEventListener('focusout', e => { if (canHover() && e.target.closest && e.target.closest('.ibtn[data-tip]') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#gtip'))) hideTip(); });
-document.addEventListener('click', e => { const b = e.target.closest('.ibtn[data-tip], td[data-tip]'); if (b && b.tagName === 'TD' && !window.matchMedia('(max-width:1120px)').matches) return hideTip(); if (b) { e.stopPropagation(); (!gtip.hidden && b.getAttribute('aria-describedby')) ? hideTip() : showTip(b); } else hideTip(); });
+document.addEventListener('click', e => { const b = e.target.closest('.ibtn[data-tip], td[data-tip]'); if (b && b.tagName === 'TD' && !window.matchMedia('(max-width:1120px)').matches) return hideTip(); if (b) { e.stopPropagation(); (!gtip.hidden && b.getAttribute('aria-describedby') && !canHover()) ? hideTip() : showTip(b); } else hideTip(); });      /* 28 Dec 2026: where there is hover, the tip is already open from the pointer or the focus, so Enter or a click keeps it open (Escape or moving away closes it); a tap on a touch screen still toggles */
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
 window.addEventListener('scroll', hideTip, { passive: true });
 /* PH-03 and PH-29 (24 Dec 2026): on a touch screen the first tap outside an open (i) box only closes it, like a bottom sheet on Kite or Groww.
@@ -4961,9 +4993,9 @@ function xlBuild(m) {
 }
 /* reading what a page shows */
 const xlClean = s => String(s).replace(/\s+/g, ' ').replace(/(\s*·\s*)+$/, '').replace(/^(\s*·\s*)+/, '').replace(/\s*·\s*·\s*/g, ' · ').trim();
-const xlTxt = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); k.querySelectorAll('br,div,p,small,.vs1,.vs2').forEach(e => e.after(' · ')); k.querySelectorAll('small').forEach(e => e.before(' · ')); return xlClean(k.textContent); };      /* a note beside a value is set off by a dot on both sides, so "Pulled · 10:46 AM" and "Started by ..." never run together */
+const xlTxt = c => { if (c.dataset && c.dataset.xv) return c.dataset.xv; const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); k.querySelectorAll('br,div,p,small,.vs1,.vs2').forEach(e => e.after(' · ')); k.querySelectorAll('small').forEach(e => e.before(' · ')); return xlClean(k.textContent); };      /* a note beside a value is set off by a dot on both sides, so "Pulled · 10:46 AM" and "Started by ..." never run together */
 /* a cell split in two: the value and the small note beside it (Full days, 2 without estimate, No estimate) */
-const xlParts = c => { const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); const nn = [...k.querySelectorAll('small,.vsm,.bknoe')], note = xlClean(nn.map(e => e.textContent).join(' · ')); nn.forEach(e => e.remove()); k.querySelectorAll('br,div,p').forEach(e => e.after(' · ')); return [xlClean(k.textContent), note]; };
+const xlParts = c => { if (c.dataset && c.dataset.xv) return [c.dataset.xv, '']; const k = c.cloneNode(true); k.querySelectorAll('.ibtn,svg,.mbtn,.rttag,[aria-hidden="true"]').forEach(e => e.remove()); const nn = [...k.querySelectorAll('small,.vsm,.bknoe')], note = xlClean(nn.map(e => e.textContent).join(' · ')); nn.forEach(e => e.remove()); k.querySelectorAll('br,div,p').forEach(e => e.after(' · ')); return [xlClean(k.textContent), note]; };
 const XL_HOURCOL = /\(h\)$|^(Hours|Days|Tasks)$/;
 const xlNum = s => { s = String(s).trim().replace(/ h$/, ''); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; };
 const xlOff = r => !!(r.hidden || r.style.display === 'none' || (r.closest && r.closest('[hidden]')));
@@ -5030,10 +5062,14 @@ const XL_PAGES = {
     const oi = g.heads.indexOf('Estimate against capacity (h)'), un = sec.querySelector('#capunnote');      /* "9 h over capacity" and "25 h to spare" become one signed number (over is plus, under is minus) with the words kept in their own column */
     if (oi > 0) { const words = g.rows.map(r => r[oi]); g.heads[oi] = 'Over (+) or under (−) capacity (h)'; g.rows.forEach(r => { const mm = /^([\d.]+) h (over capacity|to spare|at capacity)$/.exec(r[oi] || ''); r[oi] = mm ? (mm[2] === 'over capacity' ? 1 : mm[2] === 'to spare' ? -1 : 0) * parseFloat(mm[1]) : null; }); g.heads.push('Result'); g.rows.forEach((r, i) => r.push(words[i] || null)); }
     return Object.assign(g, { page: 'Capacity', filters: xlFilters(sec), note: un ? xlClean(un.textContent) : '' }); } },
-  leave: { name: 'Leave', get: () => { const sec = $('#v-leave'), tb = sec.querySelector('#lvlist table.lvl'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const hd = sec.querySelector('#lvlist h3'), ix = n => g.heads.indexOf(n); const [ly, lmo] = /^\d{4}-\d{2}$/.test(lvMonth) ? lvMonth.split('-').map(Number) : [0, 0], lm = lmo ? MONTHS[lmo - 1] + ' ' + ly : '';
+  leave: { name: 'Leave', get: () => { const sec = $('#v-leave'), tb = sec.querySelector('#lvlist table.lvl'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const hd = sec.querySelector('#lvlist h3');
+    { const ip = g.heads.indexOf('Leave period'), trs = [...tb.tBodies[0].rows].filter(r => !xlOff(r) && r.cells.length > 1), ser = s => Math.round(dUTC(s) / 864e5) + 25569;      /* QA8 P3-2: real From and To dates (sortable, filterable) instead of one text period; Days and Hours stay numbers */
+      if (ip >= 0 && trs.length === g.rows.length) { g.heads.splice(ip, 1, 'From', 'To'); g.rows.forEach((r, i) => { const c = trs[i].cells[ip], f = c && c.dataset.xf, t = c && c.dataset.xt; r.splice(ip, 1, f ? { d: ser(f) } : null, t ? { d: ser(t) } : null); }); } }
+    const ix = n => g.heads.indexOf(n); const [ly, lmo] = /^\d{4}-\d{2}$/.test(lvMonth) ? lvMonth.split('-').map(Number) : [0, 0], lm = lmo ? MONTHS[lmo - 1] + ' ' + ly : '';
     return Object.assign(g, { page: 'Leave', scope: lm || 'One month', fname: 'Canary_Leave_' + (lm ? lm.slice(0, 3) + '_' + ly : 'month'), title: hd ? xlClean(hd.textContent) : null, filters: $('#lvwho') && $('#lvwho').selectedIndex > 0 ? 'Show: ' + $('#lvwho').selectedOptions[0].textContent : 'none, everyone is included', total: { label: 'Total', cols: [ix('Days'), ix('Hours')].filter(c => c > 0) } }); } },
   log: { name: 'Pull log', get: () => { const sec = $('#v-log'), tb = sec.querySelector('table.plt'), g = tb ? xlMerge([xlTable(tb)]) : null; if (!g) return null; const s = $('#plsel'); return Object.assign(g, { page: 'Pull log', sprintId: s ? s.value : '', scope: xlSpr(s ? s.value : '') || 'One sprint', filters: 'none, every scheduled pull of the sprint is included' }); } },
   bd: { name: 'Burndown', get: () => { const sec = $('#v-bd'), tb = sec && sec.querySelector('#tplan'); if (!tb) return { rows: [], reason: 'Choose Per person to download the table "Can the work be finished?".' }; const g = xlMerge([xlTable(tb)]); if (!g) return null;      /* QA7 (28 Dec 2026): the per-person table, one row per person plus Everyone, with the same exporter */
+    { const iv = g.heads.indexOf('Verdict'); if (iv >= 0) { g.heads.splice(iv + 1, 0, 'Open', 'Closed'); g.rows.forEach(r => { const m = /^(.*?)(?:\s*·\s*)?(\d+) open\s*·\s*(\d+) closed$/.exec(String(r[iv] == null ? '' : r[iv])); if (m) r.splice(iv, 1, m[1] || null, +m[2], +m[3]); else r.splice(iv + 1, 0, null, null); }); } }      /* QA8 P3-1: the verdict cell held three facts; Verdict, Open tasks and Closed tasks are three columns, the counts real numbers */
     return Object.assign(g, { page: 'Burndown', sprintId: selOne, title: 'Can the work be finished?', filters: xlFilters(sec) }); } },
   retro: { name: 'Retrospectives', get: () => { const sec = $('#v-retro'), rows = []; sec.querySelectorAll('#rtlist table.rtt').forEach(tb => { let h = tb.previousElementSibling; while (h && !h.matches('h3')) h = h.previousElementSibling; const c = h ? h.cloneNode(true) : null; if (c) c.querySelectorAll('small').forEach(e => e.remove()); const sp = c ? xlClean(c.textContent) : ''; [...tb.tBodies[0].rows].filter(r => !xlOff(r)).forEach(r => { const f = r.querySelector('.bkopen'), tg = r.querySelector('.rttag'); rows.push([sp, f ? xlClean(f.textContent) : '', tg ? xlClean(tg.textContent) : null, xlTxt(r.cells[1]) || null, xlTxt(r.cells[2]) || null, xlTxt(r.cells[3]) || null]); }); });
     return rows.length ? { page: 'Retrospectives', scope: 'All sprints', fname: 'Canary_Retrospectives_All', heads: ['Sprint', 'File', 'Source', 'Added by', 'Added', 'Size'], rows, filters: xlFilters(sec.querySelector('#rtlist') || sec) } : null; } },
@@ -5061,7 +5097,7 @@ function xlGo(b) {
 const XL_AT = { docs: '.cvbar', pts: '.cvbar', tlog: '.cvbar', bd: '#v-bd .pick', backlog: '.bkbar', people: '.pplbar2', map: '#scopebar', retro: '.rtpick', leave: '#lvlist .cardhead' };
 function xlMount(quick) {
   const sec = $('#v-' + tab); if (!sec || sec.hidden || !XL_PAGES[tab]) return;
-  const atTitle = innerWidth >= 1180 && tab !== 'leave' && tab !== 'map';      /* QA7: on a wide window Download Excel sits in the title row on every page except Leave (its list) and Map */
+  const atTitle = innerWidth >= 721 && tab !== 'leave' && tab !== 'map';      /* QA7 and QA8: on a tablet and a laptop window Download Excel sits in the title row on every page except Leave (its list) and Map */
   let host = !atTitle && XL_AT[tab] && sec.querySelector(XL_AT[tab]), bar = sec.querySelector(':scope > .xlbar');
   if (!host) { const h = sec.querySelector('h2.pgtitle'); if (!h) return; if (!bar) { bar = document.createElement('div'); bar.className = 'xlbar'; if (h.parentElement === sec) h.after(bar); else sec.prepend(bar); } host = bar; sec.classList.add('xlhead'); } else { if (bar) bar.remove(); sec.classList.remove('xlhead'); }
   let b = document.querySelector('.xlbtn'); if (b && (b.parentElement !== host || b.closest('section') !== sec)) { b.remove(); b = null; }
@@ -5142,18 +5178,18 @@ function covRows(t) {
 }
 const covPts = (r, stories) => r.ty === 'Epic' ? (stories.filter(x => x.ep === r.k).reduce((a, x) => a + (+x.points || 0), 0) || null) : r.points;
 function covRow(t, r, stories) {
-  const kind = r.ty === 'Epic' ? 'e' : 's', lv = cvLvl(r), k = esc(r.k), cell = (l, v, cls) => `<td data-l="${l}"${cls ? ` class="${cls}"` : ''}>${v}</td>`;
+  const kind = r.ty === 'Epic' ? 'e' : 's', lv = cvLvl(r), k = esc(r.k), cell = (l, v, cls, xv) => `<td data-l="${l}"${cls ? ` class="${cls}"` : ''}${xv != null && isFinite(xv) ? ` data-xv="${+(+xv).toFixed(6)}"` : ''}>${v}</td>`;      /* data-xv: the exact number, read by the Excel file (the page shows one decimal) */
   const head = `<tr tabindex="0" role="button" aria-label="Open ${k}" data-covi="${k}" data-kind="${lv}" data-open="${kind}"><td data-l="Ticket"><span class="flink">${k}</span></td>${cell('Title', esc(r.t))}${cell('Owner', esc(r.a || 'Unassigned'))}${t === 'docs' ? cell('Status', `<span class="bst">${esc(r.s || '–')}</span>`) : ''}`;
   const go = '<td class="scgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></td></tr>';
   if (t === 'docs') { const d = cvHas(CV_DOC, cvDk(r)) ? CV_DOC[cvDk(r)] : ['Not checked', 'nil']; return head + cell('Document', covChip(d[0], d[1])) + cell('Where', esc((r.doc_where || []).map(cvWhereLbl).join(', ') || (r.doc === 'via_epic' ?'In the epic' : '–'))) + go; }
-  if (t === 'pts') { const g = cvHas(CV_PTS, r.gap) ? CV_PTS[r.gap] : ['–', 'nil'], pj = covPts(r, stories), ph = r.ty === 'Epic' ? (stories.filter(x => x.ep === r.k).reduce((a, x) => a + (+x.points_from_hours || 0), 0) || null) : r.points_from_hours; return head + cell('Original estimate (h)', r.has_estimate ? f1(cvN(r.est)) : '–', 'n') + cell('Points in Jira', pj == null ? '–' : pj, 'n') + cell('Points from hours', ph == null ? '–' : ph, 'n') + cell('Check', r.ty === 'Epic' ? '–' : covChip(g[0], g[1])) + go; }
+  if (t === 'pts') { const g = cvHas(CV_PTS, r.gap) ? CV_PTS[r.gap] : ['–', 'nil'], pj = covPts(r, stories), ph = r.ty === 'Epic' ? (stories.filter(x => x.ep === r.k).reduce((a, x) => a + (+x.points_from_hours || 0), 0) || null) : r.points_from_hours; return head + cell('Original estimate (h)', r.has_estimate ? f1(cvN(r.est)) : '–', 'n', r.has_estimate ? cvN(r.est) : null) + cell('Points in Jira', pj == null ? '–' : pj, 'n') + cell('Points from hours', ph == null ? '–' : ph, 'n') + cell('Check', r.ty === 'Epic' ? '–' : covChip(g[0], g[1])) + go; }
   const fl = cvTl(r), pc = r.has_estimate && cvN(r.est) > 0 ? Math.min(100, cvN(r.logged) / cvN(r.est) * 100) : 0;
-  return head + cell('Original estimate (h)', r.has_estimate ? f1(cvN(r.est)) : '–', 'n') + cell('Logged (h)', f1(cvN(r.logged)), 'n') + cell('Logged', `<span class="cvbarf" role="img" aria-label="${Math.round(pc)} percent logged"><i style="width:${pc}%"></i></span>`) + cell('Flag', covChip(fl[0], fl[1])) + go;
+  return head + cell('Original estimate (h)', r.has_estimate ? f1(cvN(r.est)) : '–', 'n', r.has_estimate ? cvN(r.est) : null) + cell('Logged (h)', f1(cvN(r.logged)), 'n', cvN(r.logged)) + cell('Logged', `<span class="cvbarf" role="img" aria-label="${Math.round(pc)} percent logged"><i style="width:${pc}%"></i></span>`) + cell('Flag', covChip(fl[0], fl[1])) + go;
 }
 const CV_COLS = {
-  docs: [['Ticket', 11], ['Title', 29], ['Owner', 12], ['Status', 13], ['Document', 14], ['Where', 17], ['', 4]],
-  pts: [['Ticket', 11], ['Title', 31], ['Owner', 12], ['Estimate (h)', 11, 'n'], ['Jira points', 9, 'n'], ['From hours', 9, 'n'], ['Check', 13], ['', 4]],
-  tlog: [['Ticket', 11], ['Title', 31], ['Owner', 12], ['Estimate (h)', 11, 'n'], ['Logged (h)', 10, 'n'], ['Progress', 9], ['Flag', 12], ['', 4]]      /* D09: short labels on one line; the full names are on the phone cards and in the (i) */
+  docs: [['Ticket', 12], ['Title', 22], ['Owner', 11], ['Status', 15], ['Document', 20], ['Where', 16], ['', 4]],
+  pts: [['Ticket', 12], ['Title', 26], ['Owner', 11], ['Estimate (h)', 10, 'n'], ['Jira points', 9, 'n'], ['From hours', 9, 'n'], ['Check', 19], ['', 4]],
+  tlog: [['Ticket', 12], ['Title', 25], ['Owner', 11], ['Estimate (h)', 10, 'n'], ['Logged (h)', 10, 'n'], ['Progress', 9], ['Flag', 19], ['', 4]]      /* D09: short labels on one line; the full names are on the phone cards and in the (i) */
 };
 function covTable(t, title, list, stories, note) {
   const cols = CV_COLS[t], tipOf = { Document: 'covdoc', Check: 'covpts', Flag: 'covtl', Status: 'jira', Where: 'covwhere' };
@@ -5533,12 +5569,21 @@ const GUIDE = [
 /* The guide is split into short tours a person picks from a start menu (Chetan, 24 Dec 2026). Each section is 2 to 7 steps with its own progress; finished sections are remembered in this browser. */
 const GSEC = [['nav', 'Getting around', 'Sprints, pages, theme and the (i) buttons'], ['work', 'Map and Scrum', 'Epics, user stories and who works on what'], ['bk', 'Backlog', 'Stories that left a sprint unfinished'], ['prog', 'Capacity and Burndown', 'Can the work fit, and is it on pace?'], ['time', 'Time logging and Leave', 'Hours logged each day, and who is away'], ['docs', 'Documents and Retrospectives', 'Technical documents, story points, retrospective PDFs'], ['sys', 'System', 'Refresh, the Pull log and how it works']];
 let GD = null;
-const gSteps = s => GUIDE.map((x, i) => x.sec === s ? i : -1).filter(i => i >= 0);
+const gSteps = s => GUIDE.map((x, i) => x.sec === s && (!GD || !GD.real || GD.real.has(i)) ? i : -1).filter(i => i >= 0);
+/* 28 Dec 2026 (QA8 P3-9): the step count is the number of steps this screen really shows. A step that is optional (a table shown as cards, a calendar that a phone hides) is looked for once, when the guide opens, on its own page; the page the person was on is restored at once. */
+function guideScan() {
+  const sv = { tab, bdView, bdWho, pplView, y: window.scrollY }, phone = isNarrow(), real = new Set();
+  GUIDE.forEach((st, gi) => { if (st.opt) { if (st.tab) { tab = st.tab; if (st.view) bdView = st.view; if (st.pview) pplView = st.pview; closeD(); show(); }
+      const e0 = st.sel ? document.querySelector(phone && st.sn ? st.sn : st.sel) : null, el = e0 && e0.matches('.ibtn') ? (e0.closest('th, .fl, label, h3, .nh') || e0) : e0;
+      if (el && el.getBoundingClientRect().width > 0 && (el.offsetParent !== null || getComputedStyle(el).position === 'fixed')) real.add(gi); } else real.add(gi); });
+  tab = sv.tab; bdView = sv.bdView; bdWho = sv.bdWho; pplView = sv.pplView; closeD(); show(); window.scrollTo({ top: sv.y, behavior: 'instant' }); return real;
+}
 function startGuide() {
   document.body.classList.add('gdroom');      // room under the page, so a target near the end of a short page can still scroll up clear of the card
   if (GD) return; if (!D.stories.length) return notify({ kind: 'info', title: 'Data is not loaded yet', text: 'Press Refresh to load the data, then start the guide.' }); closeD(); hideTip();
   GD = { i: 0, list: [], menu: true, all: false, save: { tab, bdView, bdWho, pplView, y: window.scrollY } }; ovlPush('g');
   const o = document.createElement('div'); o.id = 'gd'; o.className = 'gdo'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Guided tour');
+  try { GD.real = guideScan(); } catch (x) { GD.real = null; }
   o.innerHTML = '<div class="gdh" id="gdh"></div><div class="gdp" id="gdp"></div>'; document.body.appendChild(o); guideMenu();
 }
 function guideMenu() {
