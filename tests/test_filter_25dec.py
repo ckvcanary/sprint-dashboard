@@ -75,7 +75,10 @@ def test_a_saved_person_not_in_the_sprint_resets_without_a_ghost_chip(cov):
 
 
 def test_typing_in_search_does_not_rebuild_the_bar_or_close_the_popover(cov):
-    go(cov, "docs"); cov.click("#cvfb"); cov.fill("#cvq", "epic"); assert opened(cov) and cov.evaluate("document.activeElement.id") == "cvq"
+    go(cov, "docs"); cov.click("#cvfb"); cov.focus("#cvq"); assert not opened(cov)      # 28 Dec 2026 (QA7): a popover closes when keyboard focus leaves it, so moving into the search closes it
+    bar = cov.evaluate("(() => { window.__bar = document.querySelector('.cvbar'); return 1; })()"); cov.fill("#cvq", "epic")
+    assert cov.evaluate("document.activeElement.id") == "cvq" and cov.evaluate("document.querySelector('.cvbar') === window.__bar"), "typing keeps focus and never rebuilds the bar"
+    cov.click("#cvfb"); assert opened(cov); cov.keyboard.type("x"); cov.focus("#cvfb"); assert opened(cov)      # typing while the Filter is open and focus inside it keeps it open
 
 
 def test_the_popover_sits_inside_the_screen_above_sticky_headers(cov):

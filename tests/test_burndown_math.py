@@ -186,7 +186,9 @@ def test_overall_bars_and_the_working_out_agree(ctx_factory, mock, name):
     else: assert "Leave taken off" not in t
     m = re.search(r"\(([\d.]+) hours\) − \(([\d.]+) hours used\) = ([\d.]+) hours", t)
     assert m and near(float(m.group(1)) - float(m.group(2)), float(m.group(3)), .15), t           # the sum shown in words is itself correct
-    fits = remain <= left + .05 and all(m["remain"] <= m["left"] + .05 or m["remain"] <= .05 for m in M.values())      # the team fits only when every person fits (audit BD12): one person's spare time does not cover another's shortfall
+    # RULE (Fixer Q, 28 Dec 2026): while a sprint runs, the team bar follows the TEAM totals (team remaining estimate against team time left); a person who is
+    # short on their own tasks is named in a note and in their own row, not in the team verdict. After the sprint ends the Everyone row mirrors the person rows.
+    fits = remain <= left + .05
     assert ("to spare" in b["Remaining estimate"][3]) == fits and ("more than the time left" in b["Remaining estimate"][3]) == (not fits)
     assert pg.locator("#capov .meter3 i").nth(2).get_attribute("class") == ("a" if fits else "r")
 

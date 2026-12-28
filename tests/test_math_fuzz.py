@@ -126,9 +126,8 @@ def compare_bd(pg, sc, plan, log, panels):
             # the table must add up as printed (QA1-12): the Everyone cell is the exact total, or, when the printed people would not add up to it, the sum of the printed people
             exact = sum(m[key] for m in M.values()); printed = sum(float(r[i]) for n, r in rows.items() if n != "Everyone")
             if not (close(float(ev[i]), exact) or (abs(float(ev[i]) - printed) < .001 and abs(float(ev[i]) - exact) <= TOL * len(M))): probs.append(f"Everyone {key}: {ev[i]} vs {exact:.3f} (printed people add up to {printed:.1f})")
-        if not M[next(iter(M))]["late"]:
-            want = "Not achievable" if any(m["remain"] > .05 and m["gap"] > .05 for m in M.values()) else "Achievable"
-            if not ev[5].startswith(want): probs.append(f"Everyone verdict {ev[5]!r} vs model {want}")
+        want = mm.everyone_verdict(M)      # team totals while the sprint runs, the people rows after it ended (rule in tests/mathmodel.py)
+        if not ev[5].startswith(want): probs.append(f"Everyone verdict {ev[5]!r} vs model {want}")
     # the math panels
     by = {p["key"].split("|", 2)[2]: p for p in panels}
     for n in list(M) + (["Everyone"] if len(M) > 1 else []):
@@ -292,15 +291,18 @@ def check_cap(pg, sc):
     if set(got) - {"Team"} != {r["n"] for r in rows}: return [f"people on the page {sorted(set(got) - {'Team'})} differ from the model {sorted(r['n'] for r in rows)}"]
     for r in rows:
         g = got[r["n"]]; d = r["h"] - r["cap"]
+        if r.get("unassigned"):      # its own row: the estimate only, no capacity, no leave, and no over/under verdict
+            if not close(float(g[1]), r["h"]): probs.append(f"Unassigned: table h {g[1]} vs model {r['h']:.3f}")
+            continue
         for i, key in ((1, "h"), (2, "lv"), (3, "cap")):
             if not close(0.0 if g[i].strip() in ("–", "-", "—") else float(g[i]), r[key]): probs.append(f"{r['n']}: table {key} {g[i]} vs model {r[key]:.3f}")
         shown = g[4].split()[0]; val = 0.0 if shown == "0" else mm.num(shown) * (1 if "over capacity" in g[4] else -1 if "to spare" in g[4] else 0)      # QA2-05: '44 h to spare', '10 h over capacity', '0 h at capacity' 
         if abs(val - d) > TOL and abs(d) > .05: probs.append(f"{r['n']}: over/under {g[4]!r} vs model {d:+.2f}")
-    tot = lambda k: sum(r[k] for r in rows)
+    tot = lambda k: sum(r[k] for r in rows if not r.get("unassigned"))      # the Team row adds up the people only
     for i, key in ((1, "h"), (2, "lv"), (3, "cap")):
         if not close(0.0 if got["Team"][i].strip() in ("–", "-", "—") else float(got["Team"][i]), tot(key)): probs.append(f"Team {key}: {got['Team'][i]} vs {tot(key):.3f}")
     panels = pg.evaluate(md.READ_PANELS); by_key = {p["key"].split("|", 2)[2]: p for p in panels}
-    for who in [r["n"] for r in rows] + ["Team"]:
+    for who in [r["n"] for r in rows if not r.get("unassigned")] + ["Team"]:
         if who not in by_key: probs.append(f"{who}: the math panel did not open"); continue
         blocks = {b["p"]: b for b in by_key[who]["blocks"]}
         for b in by_key[who]["blocks"]:

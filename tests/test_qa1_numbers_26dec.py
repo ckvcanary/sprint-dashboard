@@ -152,7 +152,10 @@ def test_each_task_total_says_what_it_counts(page, sid):
     """QA1-02: the Scrum tile says 'tasks now in', the funnel says 'Committed at the sprint end' and the Scrum (i) names the other basis."""
     section(page, "people", sid); assert "tasks now in" in page.evaluate("() => TT.scTask.p").lower()      # 28 Dec: subtitle sentences removed from the tile; the (i) carries the basis
     section(page, "bd", sid, "overall"); body = page.evaluate("() => document.querySelector('section[id^=v-]:not([hidden])').innerText + ' ' + [...document.querySelectorAll('.fis')].map(e => e.textContent).join(' ')")      # 28 Dec: each disc's sentence sits in its own (hidden until active) info block
-    assert "Committed at the sprint end" in body, body[:400]
+    # RULE: a running sprint says 'Committed so far' (tasks added later raise the number); a finished one says 'Committed at the sprint end'. The data's success.soFar decides.
+    so_far = bool((B[sid].get("success") or {}).get("soFar"))
+    assert ("Committed so far" if so_far else "Committed at the sprint end") in body, (so_far, body[:400])
+    if not so_far: assert "Committed so far" not in body
     assert "committed at the sprint end" in page.evaluate("() => TT.scTask.p"), "Scrum (i) does not name the Burndown basis"
 
 

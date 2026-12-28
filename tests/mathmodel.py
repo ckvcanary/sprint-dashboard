@@ -88,6 +88,16 @@ def india_tasks(tasks, stories):
     return [t for t in tasks or [] if india(t.get("a")) or (t.get("k") in owner and india(owner[t["k"]]))]
 
 
+def drop_moved_on(tasks, stories, sid):
+    """QA2-01: a ticket with no estimate whose home is a LATER sprint (SUP-49: in Sprint 25 and 27, home 27) is not an open task of the earlier sprint's Burndown.
+    tasks: the sprint's burndown tasks [{k, e?, ...}]; stories: the map's stories [{key, sprint}]. A ticket with an estimate stays."""
+    home = {x.get("key"): x.get("sprint") for x in stories or []}; n = int(sid[1:])
+    def gone(t):
+        h = home.get(t.get("k"))
+        return bool(h and re.match(r"^S\d+$", h) and int(h[1:]) > n and not (t.get("e") or 0) > 0)
+    return [t for t in tasks or [] if not gone(t)]
+
+
 def success(tasks, ad=None, end=None):
     """(closed, committed) for Sprint success: every committed task, closed whenever it closed"""
     return sum(1 for t in tasks or [] if is_closed(t, ad, end)), len(tasks or [])
@@ -123,6 +133,21 @@ def person(sprint_id, wd, name, p, leave, at_ist, tasks=None, end=None):
     passed, upcoming = split_days(wd, lv, kl, at_ist)
     return dict(openN=openN, zero_open=zero_open, name=name, E=p["E"], cap=CAP, capP=capP, leaveH=leaveH, lv=lv, kl=kl, el=el, used=used, left=left, remain=remain, burned=burned, over=over, logged=logged,
                 exp=exp, miss=miss, gap=gap, verdict=verdict, flag=flag, late=late, passed=passed, upcoming=upcoming, avail=avail, used_at=used_at, p=p)
+
+
+def everyone_verdict(M):
+    """The Everyone row of 'Can the work be finished?' (Fixer Q, 28 Dec 2026).
+    While the sprint runs it follows the TEAM totals: Not achievable when the team's remaining estimate is more than the team's time left (0.05 h margin), else Achievable.
+    A person short on their own tasks does not turn the team row; the page names them in a note instead (see short_people).
+    After the sprint ends it mirrors the person rows: Not completed when any person still has remaining work or an open task (that person's row says Not completed), else Completed."""
+    late = any(m["late"] for m in M.values())
+    if not late: return "Not achievable" if sum(m["remain"] for m in M.values()) > sum(m["left"] for m in M.values()) + .05 else "Achievable"
+    return "Not completed" if any(m["remain"] > .05 or m["verdict"] == "Not completed" for m in M.values()) else "Completed"
+
+
+def short_people(M):
+    """people whose own remaining estimate is more than their own time left (named in the note on the Everyone row while the sprint runs)"""
+    return [n for n, m in M.items() if m["remain"] > .05 and m["gap"] > .05]
 
 
 def sprint_days(start, first_work):
@@ -199,6 +224,9 @@ def capacity_page(sprint_id, wd, stories, leave, names):
     rows = []
     for n in names:
         lv = sum(leave_by_day(leave, n, wd).values()); rows.append(dict(n=n, h=by.get(n, 0), lv=lv, cap=max(0, CAP - lv), cnt=cnt.get(n, 0)))
+    # QA1-06 / QA2-02: work with no assignee stays visible as its own 'Unassigned' row (estimate only, no capacity, no leave); the Team row adds up the PEOPLE only
+    un = sum(h for n, h in by.items() if n in (None, "")) 
+    if rows and un > .05: rows.append(dict(n="Unassigned", h=un, lv=0, cap=0, cnt=sum(c for n, c in cnt.items() if n in (None, "")), unassigned=True))
     return rows
 
 
@@ -219,6 +247,8 @@ def check_arithmetic(line, names=()):
     if re.match(r"^Sum of (\d+ )?(the )?original estimates? =", t): return None        # a count of tasks, not arithmetic
     for n in sorted(names, key=len, reverse=True): t = t.replace(n, " ")
     parts = t.split("=")
+    # "(task A) + (task B) = (12 h) + (20 h) = 32 h": the rule in words, then the same sum with numbers; the numbers are what is checked
+    if len(parts) >= 3 and not re.search(r"\d", parts[0]): return check_arithmetic("=".join(parts[1:]), names)
     lhs, rhs = parts[0], parts[1]
     if not re.search(r"\d", lhs) and not re.search(r"[+−×/]", rhs.replace("-", "−")): return None      # "Working hours that have passed so far = 16 hours": a statement, not a sum
     if not re.search(r"\d", lhs) and not re.search(r"\d", rhs): return None                            # "Pace target = (E / D) × d": the rule in letters

@@ -98,7 +98,7 @@ def test_no_estimate_is_plain_muted_text_and_columns_align(pg):
 def test_opened_row_is_a_property_list_with_a_designed_reason_area(pg):
     go(pg); pg.evaluate("bkOpen.add('PROD-9001'); renderBacklog()"); pg.wait_for_timeout(200)
     d = pg.locator("tr.bkmeta .bkdl")
-    labels = d.locator("dt").all_inner_texts(); assert labels[:3] == ["Ticket", "Status", "Story points"] and "Reason" in labels
+    labels = d.locator("dt").all_inner_texts(); assert labels[:4] == ["Ticket", "User story", "Status", "Story points"] and "Reason" in labels
     assert "No reason recorded yet" in pg.inner_text("tr.bkmeta") and "Reason not recorded" not in pg.inner_text("#v-backlog")
     bg = pg.evaluate("getComputedStyle(document.querySelector('tr.bkmeta>td')).backgroundColor")
     assert bg.startswith("rgb") and abs(int(bg[4:].split(",")[0]) - int(bg[4:].split(",")[2].strip(") "))) <= 14, bg      # neutral, not a navy or blue tint

@@ -173,7 +173,7 @@ HARNESS = """async ({src, origin, method, url, headers, body, now, logs, files, 
   };
   const module = {exports: {}}; new Function('module', 'process', 'require', 'Buffer', 'Date', src)(module, {env: {}}, n => blob, Buffer, Date);
   const run = async (spec) => { const out = {headers: {}, chunks: []}; const res = {setHeader: (k, v) => out.headers[k] = v, status: c => (out.code = c, res), json: o => (out.body = o, res), end: () => res, write: c => out.chunks.push(Array.from(c).length)};
-    const bodyArr = spec.body == null ? null : new B(spec.body); const req = {method: spec.method, url: spec.url, headers: Object.assign({}, spec.headers || {}, spec.origin ? {origin: spec.origin} : {}), body: bodyArr};
+    const mk = x => { if (Array.isArray(x)) return new B(x); const o = new B(x.n); o.set(x.head || [], 0); o.fill(x.fill, (x.head || []).length); return o; }; const bodyArr = spec.body == null ? null : mk(spec.body);      /* a big body is sent as {head, fill, n} so a 6.8 MB test does not travel as millions of numbers */ const req = {method: spec.method, url: spec.url, headers: Object.assign({}, spec.headers || {}, spec.origin ? {origin: spec.origin} : {}), body: bodyArr};
     await module.exports(req, res); out.calls = calls.slice(); out.paths = [...store.keys()]; out.stored = Object.fromEntries([...store.entries()].map(([k, v]) => [k, v.buf.length])); return out; };
   const first = await run({method, url, headers, body, origin}); const rest = []; for (const m of (more || [])) rest.push(await run(Object.assign({origin}, m))); first.more = rest; return first;
 }"""
@@ -204,7 +204,7 @@ def test_api_upload_saves_a_private_pdf_and_logs_it(page):
 @pytest.mark.parametrize("kw,code,word", [
     (dict(origin="https://evil.example"), 403, None), (dict(origin=None), 403, None),
     (dict(by="Mallory"), 400, "name"), (dict(by=""), 400, "name"), (dict(sprint="S25; rm"), 400, "sprint"), (dict(sprint="25"), 400, "sprint"),
-    (dict(body=[]), 400, "empty"), (dict(body=list(b"<html>nope</html>")), 400, "PDF"), (dict(body=list(b"%PDF-" + b"0" * 3_600_000)), 413, "5 MB")])
+    (dict(body=[]), 400, "empty"), (dict(body=list(b"<html>nope</html>")), 400, "PDF"), (dict(body=dict(head=list(b"%PDF-"), fill=48, n=5 + 3_600_000)), 413, "5 MB")])
 def test_api_refuses_bad_uploads(page, kw, code, word):
     r = up(page, **kw) if "body" not in kw else api(page, method="POST", url="/api/retro?sprint=S25&by=Aditi&name=a.pdf", body=kw["body"])
     assert r["code"] == code and not [p for p in r["paths"] if p.startswith("retro/")], r
@@ -294,7 +294,7 @@ def test_api_refuses_bad_part_requests(page, url, code):
 def test_api_refuses_when_a_part_is_missing_or_the_total_is_over_5_mb(page):
     r = post_part(page, 2, 2, PDF); assert r["code"] == 400 and "missing" in json.dumps(r["body"]).lower() and not [p for p in r["paths"] if p.startswith("retro/")]
     big = b"z" * 3_400_000
-    r = api(page, method="POST", url=PART.format(1, 2), body=list(PDF + big), more=[dict(method="POST", url=PART.format(2, 2), body=list(big))])
+    r = api(page, method="POST", url=PART.format(1, 2), body=dict(head=list(PDF), fill=122, n=len(PDF) + len(big)), more=[dict(method="POST", url=PART.format(2, 2), body=dict(head=[], fill=122, n=len(big)))])
     assert r["more"][0]["code"] == 413 and "5 MB" in json.dumps(r["more"][0]["body"]) and not [p for p in r["more"][0]["paths"] if p.startswith("retro/S25")], "6.8 MB in total is refused"
     r = api(page, method="POST", url=PART.format(1, 2), body=list(b"<html>" * 10), more=[dict(method="POST", url=PART.format(2, 2), body=list(b"x" * 10))])
     assert r["more"][0]["code"] == 400 and "PDF" in json.dumps(r["more"][0]["body"]), "the joined file must still be a PDF"

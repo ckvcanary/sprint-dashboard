@@ -42,4 +42,5 @@ def test_status_line_after_the_buffer_is_calm(ctx_factory, mock):
         if txt == "Finishing up": break
         pg.wait_for_timeout(250)
     assert "Finishing up" in seen, seen
+    pg.wait_for_function("document.querySelector('#rfps').textContent.includes('Still reading Jira')", timeout=3000)      # 'Finishing up' shows at the whole second, the line under it a moment later (s > expected)
     assert "Still reading Jira" in pg.inner_text("#rfps") and int(pg.get_attribute("#rfpbarwrap", "aria-valuenow")) <= 95

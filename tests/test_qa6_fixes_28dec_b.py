@@ -185,8 +185,16 @@ def test_everyone_verdict_agrees_with_every_person_row_on_real_data(browser, sit
     c, pg, errs = open_page(browser, site, theme="light"); bad = []
     for sid in pg.evaluate("Object.keys(BD).filter(k => /^S\\d+$/.test(k))"):
         pg.evaluate("s => { selOne = s; tab = 'bd'; bdView = 'person'; show(); }", sid); pg.wait_for_timeout(250)
-        rows = pg.evaluate("""() => [...document.querySelectorAll('#tplan tbody tr')].map(r => ({ n: r.cells[0].innerText.trim(), v: ((r.querySelector('.tag') || {}).innerText || '').trim() })).filter(x => x.v)""")
+        rows = pg.evaluate("""() => [...document.querySelectorAll('#tplan tbody tr')].map(r => ({ n: r.cells[0].innerText.trim(), v: ((r.querySelector('.tag') || {}).innerText || '').trim(), t: ((r.querySelector('.vsm') || {}).title || ''), c: [...r.cells].slice(1, 5).map(c => parseFloat(c.innerText)) })).filter(x => x.v)""")
         ev = [r for r in rows if r["n"].startswith("Everyone")]; ppl = [r for r in rows if not r["n"].startswith("Everyone")]
-        if ev and any(r["v"] in ("Not completed", "Not achievable") for r in ppl) and ev[0]["v"] in ("Completed", "Achievable"): bad.append((sid, rows))
+        if not ev: continue
+        # RULE (Fixer Q, 28 Dec 2026): after the sprint ends Everyone mirrors the person rows (any Not completed -> Not completed). While it runs Everyone follows the team
+        # totals (team remaining estimate against team time left): Not achievable exactly when remaining > time left, and when a person row says Not achievable
+        # but the team fits, the Everyone row must carry the note that names it.
+        w, rem, left = ev[0]["v"], ev[0]["c"][2], ev[0]["c"][3]
+        if any(r["v"] == "Not completed" for r in ppl) and w != "Not completed": bad.append((sid, "late", rows))
+        if w in ("Achievable", "Not achievable"):
+            if (w == "Not achievable") != (rem > left + .05): bad.append((sid, "team totals", rows))
+            if w == "Achievable" and any(r["v"] == "Not achievable" for r in ppl) and "short of time on their own tasks" not in ev[0]["t"]: bad.append((sid, "note missing", rows))
     assert not bad, bad
     c.close()

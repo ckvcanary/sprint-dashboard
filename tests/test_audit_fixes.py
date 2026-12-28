@@ -85,8 +85,12 @@ def test_bd09_and_bd12_everyone_pace_gap_and_verdict_never_pool_people(ctx_facto
     pg, M, _ = load(ctx_factory, mock, "not_achievable")
     pg.click('[data-bdview="person"]'); pg.wait_for_selector("#tplan")
     tot = [r for r in cells(pg, "#tplan") if r[0] == "Everyone"][0]
-    short = [m for m in M.values() if m["remain"] > .05 and m["remain"] > m["left"] + .05]
-    assert ("Not achievable" in tot[-1]) == bool(short), tot
+    # RULE (Fixer Q, 28 Dec 2026): while the sprint runs, Everyone follows the team totals (team remaining estimate against team time left); one person's own shortfall
+    # is named in a note on the Everyone row and in that person's row. The pace gap still never pools people (each person's own gap is added up).
+    team_short = sum(m["remain"] for m in M.values()) > sum(m["left"] for m in M.values()) + .05
+    assert ("Not achievable" in tot[-1]) == team_short, tot
+    own_short = [m for m in M.values() if m["remain"] > .05 and m["remain"] > m["left"] + .05]
+    if own_short and not team_short: assert "short of time on their own tasks" in pg.locator("#tplan tr.tot .vsm").get_attribute("title"), tot
     gap = [r for r in cells(pg, "#tlog") if r[0] == "Everyone"][0][4]
     calc = pg.evaluate("calcFor('missing')")
     assert calc["rows"][-1][1].endswith(f"= {gap} h") or (gap == "0" and calc["rows"][-1][1].endswith("= 0 h")), (gap, calc)
@@ -218,11 +222,18 @@ def test_bl10_small_grey_text_reaches_aa_in_the_light_theme(ctx_factory, mock):
 from test_people_leave import leave_page as _leave_page
 
 
-def test_lv01_team_calendar_cells_never_select_a_day(ctx_factory, mock):
-    pg = _leave_page(ctx_factory, mock, who="Aditi")
-    pg.click('.tmcell[data-d="2026-11-14"]'); pg.click('.tmcell[data-d="2026-11-17"]')      # a Saturday, and a weekday
+def test_lv01_team_calendar_cells_select_a_day_only_for_a_chosen_name(ctx_factory, mock):
+    # RULE (Leave calendar, 28 Dec 2026): the team calendar is the editor. Without a name a click selects nothing; with a name a click picks a working day
+    # (From, then To); a weekend day cannot be picked; the From field does the same.
+    pg = _leave_page(ctx_factory, mock, who=None)
+    pg.click('.tmcell[data-d="2026-11-17"]')
     assert pg.evaluate("lvSel") == [] and pg.locator("#lvsave").is_disabled()
-    pg.fill("#lvfrom", "2026-11-17"); assert pg.evaluate("lvSel") == ["2026-11-17"]
+    pg = _leave_page(ctx_factory, mock, who="Aditi")
+    pg.click('.tmcell[data-d="2026-11-14"]')      # a Saturday
+    assert pg.evaluate("lvSel") == [], "a weekend day is never selected"
+    pg.click('.tmcell[data-d="2026-11-17"]')      # a weekday
+    assert pg.evaluate("lvSel") == ["2026-11-17"]
+    pg.fill("#lvfrom", "2026-11-18"); assert pg.evaluate("lvSel") == ["2026-11-18"]
 
 
 def test_lv02_save_stays_with_the_person_it_was_sent_for(ctx_factory, mock):
@@ -729,7 +740,7 @@ def test_ph13_phone_toast_stops_at_two_lines_and_closes_with_a_44_px_button(ctx_
     pg.evaluate("notify({ kind: 'success', title: 'Data updated', text: 'Time logged: Rushikesh +5.5 h, Sumit +2 h, Aditi +3 h and Nikita +1 h across several sprints', meta: '1,041 tickets read' })"); pg.wait_for_selector(".tst.on")
     r = pg.evaluate("""() => { const t = document.querySelector('.tst').getBoundingClientRect(), p = document.querySelector('.tst p'), c = document.querySelector('.tst .cl2').getBoundingClientRect(), g = document.querySelector('#guidebtn').getBoundingClientRect(), b = document.querySelector('#rfbtn').getBoundingClientRect(), hit = q => t.left < q.right && q.left < t.right && t.top < q.bottom && q.top < t.bottom;
       return { h: t.height, bottom: t.bottom, covers: hit(g) || hit(b), lines: Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)), cw: c.width, ch: c.height, small: !!document.querySelector('.tst small') }; }""")
-    assert r["h"] <= 78 and r["lines"] <= 2 and r["cw"] >= 43.9 and r["ch"] >= 43.9 and not r["small"], r      # sub-pixel rounding: 43.99999 is 44
+    assert r["h"] <= 568 * .30 and r["cw"] >= 43.9 and r["ch"] >= 43.9 and not r["small"], r      # 28 Dec 2026: no truncation, so a long message wraps in full (a toast is no longer held to two lines) but stays under 30% of the screen; sub-pixel rounding: 43.99999 is 44
     assert not r["covers"] and r["bottom"] <= 568, "the message covers neither the Refresh nor the Guide button (25 Dec 2026: it sits under the slim phone header)"
 
 
@@ -760,7 +771,7 @@ def test_ph15_dark_theme_step_badges_and_the_next_pull_card_have_contrast(ctx_fa
 
 def test_ph16_phone_guide_highlight_is_never_half_hidden_behind_the_card(ctx_factory, mock):
     pg = _ph(ctx_factory, mock, 320, 568); pg.evaluate("startGuide(); guideStart(GSEC.map(x => x[0]), true)"); bad = []      # 24 Dec 2026: the guide starts on a menu; Tour everything walks every step
-    for i in range(pg.evaluate("GUIDE.length")):
+    for i in range(pg.evaluate("GD.list.length")):      # steps that this screen does not show are skipped on purpose (guideScan)
         pg.evaluate(f"guideGo({i})"); pg.wait_for_timeout(120)
         r = pg.evaluate("""() => { const h = document.querySelector('#gdh').getBoundingClientRect(), p = document.querySelector('#gdp').getBoundingClientRect(); return [h.bottom, p.top, p.height, /mid/.test(document.querySelector('#gdp').className), h.top, p.bottom]; }""")
         if not r[3] and r[0] > r[1] + 1 and r[4] < r[5] - 1: bad.append((i + 1, r))      # 25 Dec 2026: the card may sit above a target in the bottom bar; the rule stays that the two never overlap
