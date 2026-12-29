@@ -4544,5 +4544,25 @@
    "inputsMs": 658
   },
   "bw": 2
+ },
+ {
+  "at": "2026-12-29T13:30:48Z",
+  "trigger": "manual",
+  "ok": true,
+  "issues": 465,
+  "sprint": "Sprint 26",
+  "by": "Refresh button",
+  "ev": "vercel",
+  "src": "button-vercel",
+  "pull": "vp1229133047c76a3e91",
+  "req": "bom1::qmjwn-1798551047487-54258cded149|bom1:bom1::v58ch-1798551047521-9bf60d150dc4",
+  "mode": "incremental",
+  "kept": 10,
+  "secs": 27,
+  "stages": {
+   "lockMs": 194,
+   "inputsMs": 419
+  },
+  "bw": 2
  }
 ]
